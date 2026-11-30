@@ -104,7 +104,14 @@ export async function scoreboard(leagueKey, dates, all = false) {
 
 // ---------- matching a pick to a game ----------
 
-const ALIAS = { latech: "louisianatech", uconn: "connecticut", pitt: "pittsburgh", umass: "massachusetts", ucf: "ucf", ole: "olemiss" };
+const ALIAS = {
+  latech: "louisianatech", uconn: "connecticut", pitt: "pittsburgh", umass: "massachusetts", ucf: "ucf", ole: "olemiss",
+  // nicknames people actually type
+  bucs: "buccaneers", niners: "49ers", sf49ers: "49ers", pats: "patriots", jags: "jaguars", phins: "dolphins", fins: "dolphins",
+  cards: "cardinals", commies: "commanders", skins: "commanders", hawks: "seahawks", pack: "packers", gb: "packers", bolts: "chargers",
+  sixers: "76ers", cavs: "cavaliers", mavs: "mavericks", wolves: "timberwolves", twolves: "timberwolves", blazers: "trailblazers",
+  nugs: "nuggets", pels: "pelicans", grizz: "grizzlies", dubs: "warriors", dawgs: "georgia", bama: "alabama", nova: "villanova",
+};
 
 function teamScore(query, team) {
   let q = nz(query);
@@ -440,6 +447,120 @@ export async function gardeManger(env, book) {
   });
   if (ok) await book.metaSet("prep", today);
   return ok;
+}
+
+// ---------- the prep sheet for one pick ----------
+// Runs the moment a pick is posted: finds the game, then the Garde Manger checks the weather
+// and rest/travel and the Line Cook checks where the number has gone. Posts under the pick in #the-pass.
+
+async function findPickGame(pick) {
+  for (const lg of leaguesFor(pick.sport)) {
+    for (const d of [pick.date, addDays(pick.date, 1)]) {
+      const ev = await scoreboard(lg, compact(d), true).catch(() => []);
+      const hit = findGame(pick, ev.filter((e) => e.state !== "post"));
+      if (hit) return hit;
+    }
+  }
+  return null;
+}
+
+async function weatherFor(book, e) {
+  if (!LEAGUES[e.league].football) return null;
+  if (e.venue.indoor !== false) return `Indoors at ${e.venue.name || "a dome"}. Weather is not a factor.`;
+  const g = await geocode(book, e.venue.city, e.venue.st, { left: 3 });
+  if (!g) return `Outdoors at ${e.venue.name}, but I could not place the stadium on a map.`;
+  const d = await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${g.lat}&longitude=${g.lon}&hourly=temperature_2m,precipitation_probability,precipitation,wind_speed_10m,wind_gusts_10m&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=GMT&forecast_days=7`);
+  const h = d.hourly;
+  const start = h.time.indexOf(e.date.slice(0, 13) + ":00");
+  if (start < 0) return `Outdoors at ${e.venue.name}. Kickoff is past the forecast window; check back closer to the game.`;
+  const hrs = [0, 1, 2, 3].map((k) => start + k).filter((k) => k < h.time.length);
+  const max = (arr) => Math.max(...hrs.map((k) => arr[k] ?? 0));
+  const w = { temp: h.temperature_2m[start], wind: max(h.wind_speed_10m), gust: max(h.wind_gusts_10m), pop: max(h.precipitation_probability), precip: max(h.precipitation) };
+  const base = `${Math.round(w.temp)}°F, wind ${Math.round(w.wind)} mph (gusts ${Math.round(w.gust)}), ${Math.round(w.pop)}% chance of precipitation`;
+  const f = weatherFlags(w);
+  return f.length
+    ? `⚠️ **Flag:** ${f.join(" · ")}\n${base} at ${e.venue.name}. Wind and rain tend to hurt passing games and totals.`
+    : `Clear to cook: ${base} at ${e.venue.name}.`;
+}
+
+async function restFor(book, e) {
+  const bits = [];
+  if (e.league === "nfl") {
+    const prev = await scoreboard("nfl", `${compact(addDays(etDate(new Date(e.date)), -13))}-${compact(addDays(etDate(new Date(e.date)), -1))}`).catch(() => []);
+    const info = ["away", "home"].map((s) => {
+      const t = e[s];
+      const g = prev.filter((x) => x.home.id === t.id || x.away.id === t.id).sort((a, b) => (a.date < b.date ? 1 : -1))[0];
+      return { t, s, days: g ? Math.round((new Date(e.date) - new Date(g.date)) / 864e5) : null, roadAgain: s === "away" && g && g.away.id === t.id };
+    });
+    for (const x of info) {
+      if (x.days == null) bits.push(`${x.t.abbr} off a bye`);
+      else bits.push(`${x.t.abbr} on ${x.days} days rest${x.days <= 5 ? " (short week)" : ""}`);
+      if (x.roadAgain) bits.push(`${x.t.abbr} on the road for a second straight week`);
+    }
+  } else if (e.league === "nba" || e.league === "cbb") {
+    const day = etDate(new Date(e.date));
+    const yday = await scoreboard(e.league, compact(addDays(day, -1)), true).catch(() => []);
+    for (const s of ["away", "home"]) {
+      const t = e[s], g = yday.find((x) => x.home.id === t.id || x.away.id === t.id);
+      if (!g) continue;
+      let trip = "";
+      if (g.venue.city && g.venue.city !== e.venue.city) {
+        const a = await geocode(book, g.venue.city, g.venue.st, { left: 2 }), b = await geocode(book, e.venue.city, e.venue.st, { left: 2 });
+        trip = a && b ? `, ${miles(a, b)} miles from ${g.venue.city}` : `, in from ${g.venue.city}`;
+      }
+      bits.push(`${t.abbr} on a back-to-back${trip}`);
+    }
+    if (!bits.length) bits.push("Neither team played yesterday.");
+  }
+  return bits.length ? bits.join("\n") : null;
+}
+
+function lineFor(pick, hit) {
+  const x = hit.e.lines, bet = parseLine(pick.line);
+  if (!x) return "No market line posted on ESPN yet.";
+  const out = [];
+  if (x.spreadNow != null) {
+    const mine = (v) => (hit.side === "away" ? -v : v);
+    const s = (v) => (v == null ? "?" : v === 0 ? "PK" : sign(v));
+    const team = hit.side ? hit.e[hit.side].abbr : hit.e.home.abbr;
+    out.push(`Spread: ${team} ${s(hit.side ? mine(x.spreadOpen) : x.spreadOpen)} at open → **${s(hit.side ? mine(x.spreadNow) : x.spreadNow)}** now`);
+    if (bet && bet.kind === "spread" && hit.side) {
+      const now = mine(x.spreadNow), edge = Math.round((bet.n - now) * 10) / 10;
+      if (edge > 0) out.push(`✅ We got ${edge} point${edge === 1 ? "" : "s"} better than the current number.`);
+      else if (edge < 0) out.push(`⚠️ The market is ${-edge} point${edge === -1 ? "" : "s"} better than our ticket right now.`);
+      else out.push("Our number matches the market.");
+    }
+  }
+  if (x.totalNow != null) {
+    out.push(`Total: ${x.totalOpen ?? "?"} at open → **${x.totalNow}** now`);
+    if (bet && bet.kind === "total") {
+      const edge = Math.round((bet.over ? x.totalNow - bet.n : bet.n - x.totalNow) * 10) / 10;
+      if (edge > 0) out.push(`✅ We got ${edge} better than the current total.`);
+      else if (edge < 0) out.push(`⚠️ The market total is ${-edge} better than our ticket right now.`);
+    }
+  }
+  return out.join("\n") + (x.provider ? `\n_${x.provider}_` : "");
+}
+
+export async function prepPick(env, book, pick) {
+  const hit = await findPickGame(pick);
+  if (!hit) return { found: false };
+  const e = hit.e;
+  const fields = [];
+  const wx = await weatherFor(book, e).catch(() => null);
+  if (wx) fields.push({ name: "🌦️ Garde Manger: weather", value: wx.slice(0, 1020) });
+  const rest = await restFor(book, e).catch(() => null);
+  if (rest) fields.push({ name: "🧳 Garde Manger: rest and travel", value: rest.slice(0, 1020) });
+  fields.push({ name: "📈 Line Cook: the number", value: lineFor(pick, hit).slice(0, 1020) });
+  const embed = {
+    color: COLOR.garde,
+    title: `Prep sheet: ${pickText(pick)}`,
+    description: `**${LEAGUES[e.league].label} · ${e.short}** · ${new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", month: "short", day: "numeric" }).format(new Date(e.date))}, ${kickoff(e.date)}`,
+    fields,
+    footer: { text: "Weather: Open-Meteo for the game window. Schedule and lines: ESPN (DraftKings). Automated." },
+  };
+  const posted = await post(env, "pass", "Garde Manger", embed);
+  return { found: true, posted, embed };
 }
 
 // ---------- the clock ----------

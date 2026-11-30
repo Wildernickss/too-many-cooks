@@ -1,6 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
 import SEED from "./seed.json";
-import { etDate, expoPick, expoResult, runScheduled, dishwasherGrade, dishwasherRecap, lineCook, gardeManger } from "./kitchen.js";
+import { etDate, expoPick, expoResult, runScheduled, dishwasherGrade, dishwasherRecap, lineCook, gardeManger, prepPick } from "./kitchen.js";
 
 const RESULTS = ["pending", "win", "loss", "push"];
 const str = (v, n) => (v == null ? "" : String(v)).trim().slice(0, n);
@@ -135,7 +135,10 @@ export default {
       const c = clean(await body(request));
       if (!c) return json({ error: "That pick is missing a date, a team or valid units." }, 400);
       const pick = await book.put(crypto.randomUUID(), c);
-      ctx.waitUntil(Promise.resolve(expoPick(env, pick)).catch(() => {}));
+      ctx.waitUntil((async () => {
+        await Promise.resolve(expoPick(env, pick)).catch(() => {});
+        await prepPick(env, book, pick).catch(() => {}); // the prep sheet lands right under the ticket
+      })());
       return json({ pick }, 201);
     }
     // Run a station by hand: POST /api/kitchen/grade | recap | line | prep

@@ -103,6 +103,13 @@ export async function scoreboard(leagueKey, dates, all = false) {
   return (d.events || []).map((e) => shape(e, leagueKey));
 }
 
+// The last couple of weeks of games, one day at a time (ESPN's date-range query comes back empty).
+async function recentGames(lg, endIso, days = 13) {
+  const out = [];
+  for (let i = 1; i <= days; i++) out.push(...(await scoreboard(lg, compact(addDays(endIso, -i))).catch(() => [])));
+  return out;
+}
+
 // ---------- matching a pick to a game ----------
 
 const ALIAS = {
@@ -390,7 +397,7 @@ async function restReport(book, budget, today) {
   // NFL: days since each team's last game.
   const nfl = (await scoreboard("nfl", compact(today)).catch(() => [])).filter((e) => e.state === "pre");
   if (nfl.length) {
-    const prev = await scoreboard("nfl", `${compact(addDays(today, -13))}-${compact(addDays(today, -1))}`).catch(() => []);
+    const prev = await recentGames("nfl", today);
     const last = (id) => prev.filter((e) => e.home.id === id || e.away.id === id).sort((a, b) => (a.date < b.date ? 1 : -1))[0];
     for (const e of nfl) {
       const info = ["away", "home"].map((s) => {
@@ -488,7 +495,7 @@ async function weatherFor(book, e) {
 async function restFor(book, e) {
   const bits = [];
   if (e.league === "nfl") {
-    const prev = await scoreboard("nfl", `${compact(addDays(etDate(new Date(e.date)), -13))}-${compact(addDays(etDate(new Date(e.date)), -1))}`).catch(() => []);
+    const prev = await recentGames("nfl", etDate(new Date(e.date)));
     const info = ["away", "home"].map((s) => {
       const t = e[s];
       const g = prev.filter((x) => x.home.id === t.id || x.away.id === t.id).sort((a, b) => (a.date < b.date ? 1 : -1))[0];

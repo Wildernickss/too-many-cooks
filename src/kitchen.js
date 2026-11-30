@@ -206,7 +206,7 @@ function weekStart(iso) {
 // ---------- Expo ----------
 
 export function expoPick(env, p) {
-  const title = { potd: "ORDER UP: Chef's Special", bonus: "ORDER UP: Side Dish", longshot: "ORDER UP: Flambé 🔥 (long shot)" }[p.type] || "ORDER UP";
+  const title = { potd: "ORDER UP: Chef's Special", bonus: "ORDER UP: Side Dish", longshot: "ORDER UP: Pitmaster 🔥 (long shot)" }[p.type] || "ORDER UP";
   return post(env, "pass", "Expo", {
     color: p.type === "longshot" ? 0xff7a1a : COLOR.expo,
     title,

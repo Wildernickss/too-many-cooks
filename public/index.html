@@ -293,7 +293,7 @@ textarea{min-height:84px;resize:vertical}
     <div class="dish"><b>Line Cook</b><span class="dot"></span><span>Market analyst</span></div>
     <div class="dish"><b>Garde Manger</b><span class="dot"></span><span>Situational analyst</span></div>
     <div class="dish"><b>Pastry Chef</b><span class="dot"></span><span>Props specialist</span></div>
-    <div class="dish"><b>Flamb&eacute; Chef</b><span class="dot"></span><span>Long shot specialist</span></div>
+    <div class="dish"><b>Pitmaster</b><span class="dot"></span><span>Long shot specialist</span></div>
     <div class="dish"><b>Expo</b><span class="dot"></span><span>Plates the pick</span></div>
     <div class="dish"><b>Dishwasher</b><span class="dot"></span><span>Data and grading</span></div>
   </div>
@@ -340,7 +340,7 @@ textarea{min-height:84px;resize:vertical}
   <h3>Post a pick</h3>
   <div class="f">
     <label for="p-date">Date<input id="p-date" type="date" required></label>
-    <label for="p-type">Type<select id="p-type"><option value="potd">Chef's Special</option><option value="bonus">Side dish</option><option value="longshot">Flamb&eacute; (long shot)</option></select></label>
+    <label for="p-type">Type<select id="p-type"><option value="potd">Chef's Special</option><option value="bonus">Side dish</option><option value="longshot">Pitmaster (long shot)</option></select></label>
     <label for="p-sport">Sport<select id="p-sport"><option>NFL</option><option>College Football</option><option>NBA</option><option>College Basketball</option><option>Other</option></select></label>
     <label for="p-units">Units<input id="p-units" type="number" min="0.5" max="10" step="0.5" value="2" required></label>
     <label for="p-team">Team or player<input id="p-team" maxlength="40" required placeholder="Colts"></label>
@@ -430,7 +430,7 @@ textarea{min-height:84px;resize:vertical}
   function ticket(p) {
     const word = { win: "Clean plate", loss: "Sent back", push: "Comped", pending: "On the pass" }[p.result];
     const u = profit(p);
-    let h = '<article class="tk" style="--i:' + (ticket.i++ % 12) + '"><div class="meta"><span>' + esc(dateLabel(p.date)) + ' · ' + esc(p.sport) + '</span><span>' + (p.type === "potd" ? "Chef's Special" : p.type === "longshot" ? "Flambé · long shot" : "Side dish") + '</span></div>';
+    let h = '<article class="tk" style="--i:' + (ticket.i++ % 12) + '"><div class="meta"><span>' + esc(dateLabel(p.date)) + ' · ' + esc(p.sport) + '</span><span>' + (p.type === "potd" ? "Chef's Special" : p.type === "longshot" ? "Pitmaster · long shot" : "Side dish") + '</span></div>';
     h += '<div class="pk">' + esc(p.team) + (p.line ? " " + esc(showLine(p.line)) : "") + '</div>';
     if (p.matchup) h += '<div class="mu">' + esc(p.matchup) + '</div>';
     h += '<div class="fin"><span class="u">' + esc(p.units) + 'u</span>' + (p.result !== "pending" ? ' · <b class="' + (u > 0 ? "pos" : u < 0 ? "neg" : "") + '">' + esc(fmtU(u)) + '</b>' : "") + (p.final ? ' · ' + esc(p.final) : "") + '</div>';

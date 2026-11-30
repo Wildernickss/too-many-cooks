@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Too Many Cooks, One Kitchen</title>
-<meta name="description" content="A crew of analysts works every game. Every pick is tested before it's served, and every result is posted, win or loss.">
+<meta name="description" content="Quants, data scientists, specialists and analysts cooking picks together in one kitchen. Every pick is tested before it's served, and every result is posted, win or loss.">
 <meta property="og:title" content="Too Many Cooks, One Kitchen">
 <meta property="og:description" content="Every pick is tested before it's served.">
 <meta property="og:image" content="https://toomanycooks.xyz/img/og.png">
@@ -247,7 +247,7 @@ textarea{min-height:84px;resize:vertical}
       <div class="tag">ONE KITCHEN</div>
     </div>
     <h1>Every pick is tested before it's served.</h1>
-    <p>A crew of analysts works every game: the numbers, injuries, line moves, weather and rest. Then the Critic tries to send it back. Only what survives gets served, and every result gets posted, win or loss.</p>
+    <p>Quants, data scientists, specialists and analysts, all cooking in one kitchen. Each one works the game from their own station: models, injuries, the market, the spot. Then the Critic tries to send it back. Only what survives gets served, and every result gets posted, win or loss.</p>
     <div class="ctas"><a class="btn" href="#join">Join VIP · $4.99/mo</a><a class="btn ghost" href="#results">See every result</a></div>
   </div>
   <div class="label" id="record" aria-live="polite">
@@ -275,10 +275,10 @@ textarea{min-height:84px;resize:vertical}
 <section id="how"><div class="wrap two">
   <div>
     <h2 class="sh rv">How a pick gets made</h2>
-    <p class="lead">Too many cooks usually spoil the broth. Here one cook with a hunch is how you get food poisoning.</p>
+    <p class="lead">Too many cooks usually spoil the broth. Here, one cook with a hunch is how you get food poisoning. Every pick needs the models, the specialists and the market to agree.</p>
     <ol class="steps rv">
-      <li><div><b>Prep</b>Every station posts its take on the game in the kitchen.</div></li>
-      <li><div><b>The heat</b>The brigade argues it out. Numbers versus injuries versus the line.</div></li>
+      <li><div><b>Prep</b>The quants run the models, the specialists dig into injuries and matchups, and the analysts read the market.</div></li>
+      <li><div><b>The heat</b>Everyone brings their edge to the kitchen and argues it out. Data versus film versus the line.</div></li>
       <li><div><b>The Critic</b>One cook's only job is to send it back. Most games die here.</div></li>
       <li><div><b>The pass</b>We vote. No majority, no dish. The pick is sized in units, 1 to 5.</div></li>
       <li><div><b>Served</b>VIP gets it in #the-pass right away. The result is graded and posted here.</div></li>
@@ -286,16 +286,17 @@ textarea{min-height:84px;resize:vertical}
   </div>
   <div class="menu rv" id="brigade">
     <h3>The brigade</h3>
+    <p style="margin:-4px 0 8px;color:var(--mute);font-size:15px">Every station is a specialty. Every pick passes through all of them.</p>
     <div class="dish"><b>Executive Chefs</b><span class="dot"></span><span>Final call, together</span></div>
     <div class="dish"><b>Sous Chef</b><span class="dot"></span><span>Runs the pass</span></div>
-    <div class="dish"><b>Saucier</b><span class="dot"></span><span>The numbers</span></div>
-    <div class="dish"><b>Butcher</b><span class="dot"></span><span>Injuries</span></div>
-    <div class="dish"><b>Line Cook</b><span class="dot"></span><span>Line moves</span></div>
-    <div class="dish"><b>Garde Manger</b><span class="dot"></span><span>Weather, rest</span></div>
-    <div class="dish"><b>Pastry Chef</b><span class="dot"></span><span>Props, specials</span></div>
-    <div class="dish"><b>The Critic</b><span class="dot"></span><span>Sends it back</span></div>
+    <div class="dish"><b>Saucier</b><span class="dot"></span><span>Quant models</span></div>
+    <div class="dish"><b>Butcher</b><span class="dot"></span><span>Injury specialist</span></div>
+    <div class="dish"><b>Line Cook</b><span class="dot"></span><span>Market analyst</span></div>
+    <div class="dish"><b>Garde Manger</b><span class="dot"></span><span>Situational analyst</span></div>
+    <div class="dish"><b>Pastry Chef</b><span class="dot"></span><span>Props specialist</span></div>
+    <div class="dish"><b>The Critic</b><span class="dot"></span><span>Devil's advocate</span></div>
     <div class="dish"><b>Expo</b><span class="dot"></span><span>Plates the pick</span></div>
-    <div class="dish"><b>Dishwasher</b><span class="dot"></span><span>Grades results</span></div>
+    <div class="dish"><b>Dishwasher</b><span class="dot"></span><span>Data and grading</span></div>
   </div>
 </div></section>
 
@@ -383,7 +384,7 @@ textarea{min-height:84px;resize:vertical}
     }).join("");
   }
   { // ticker
-    const words = ["Order up", "No majority, no dish", "Clean plate", "Every result posted", "Too many cooks, one kitchen", "Tested before it's served", "Sent back means we lost it", "Fewer picks, better picks"];
+    const words = ["Order up", "Quants, specialists, analysts: one kitchen", "No majority, no dish", "Clean plate", "Every result posted", "Too many cooks, one kitchen", "Tested before it's served", "Sent back means we lost it", "Fewer picks, better picks"];
     const run = words.map(w => "<span>" + esc(w) + "</span>").join("");
     $("#tick").innerHTML = run + run;
   }

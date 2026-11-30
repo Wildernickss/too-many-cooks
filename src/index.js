@@ -11,7 +11,7 @@ function clean(d, old) {
   const m = { ...(old || {}), ...d };
   const date = str(m.date, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
-  const type = m.type === "bonus" || m.type === "longshot" ? m.type : "potd";
+  const type = ["bonus", "longshot", "prop"].includes(m.type) ? m.type : "potd";
   const units = Number(m.units);
   if (!(units > 0 && units <= 10)) return null;
   // Long shots (the Pitmaster) carry one or more legs, team sides or player props, and their odds.
@@ -26,7 +26,17 @@ function clean(d, old) {
     odds = str(m.odds, 8).replace(/^(?=\d)/, "+");
     if (!legs.length || !/^\+\d{3,6}$/.test(odds)) return null;
   }
-  const team = str(m.team, 40) || (type === "longshot" ? (legs.length === 1 ? legs[0].pick.slice(0, 40) : legs.length + "-leg parlay") : "");
+  // Props (the Pastry Chef): one player, one stat, over/under/yes, and the player's team for the prep sheet.
+  let prop = null;
+  if (type === "prop") {
+    const q = m.prop || {};
+    const side = ["over", "under", "yes"].includes(q.side) ? q.side : "";
+    const num = str(q.num, 8);
+    const odds = str(q.odds, 6);
+    prop = { player: str(q.player, 40), team: str(q.team, 30), market: str(q.market, 40), side, num: side === "yes" ? "" : num, odds: /^[+-]\d{3,5}$/.test(odds) ? odds : "" };
+    if (!prop.player || !prop.market || !side || (side !== "yes" && !/^\d+(\.\d)?$/.test(prop.num))) return null;
+  }
+  const team = (prop && prop.player) || str(m.team, 40) || (type === "longshot" ? (legs.length === 1 ? legs[0].pick.slice(0, 40) : legs.length + "-leg parlay") : "");
   if (!team) return null;
   const sports = [...new Set(legs.map((l) => l.sport))];
   return {
@@ -34,11 +44,12 @@ function clean(d, old) {
     type,
     sport: type === "longshot" ? (sports.length === 1 ? sports[0] : "Multi-sport") : str(m.sport, 24) || "Other",
     team,
-    line: type === "longshot" ? odds : str(m.line, 16),
+    line: type === "longshot" ? odds : prop ? (prop.side === "yes" ? "yes" : prop.side[0] + prop.num) : str(m.line, 16),
     units,
     matchup: str(m.matchup, 60),
     note: str(m.note, 600),
     ...(type === "longshot" ? { legs, odds } : {}),
+    ...(prop ? { prop } : {}),
     result: RESULTS.includes(m.result) ? m.result : "pending",
     final: str(m.final, 40),
     createdAt: str(m.createdAt, 30) || new Date().toISOString(),

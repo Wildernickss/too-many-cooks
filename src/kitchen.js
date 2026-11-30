@@ -190,10 +190,11 @@ export function gradeAgainst(pick, e, side) {
 
 // ---------- the record ----------
 
-// Flat units, except a Pitmaster long shot pays at its odds when it cashes.
+// Flat units, except parlays (Pitmaster long shots, Pastry Chef prop parlays) pay at their odds.
 export const payout = (p) => {
   const o = Number(String(p.odds || "").replace("+", ""));
-  return p.type === "longshot" && o > 0 ? Math.round(p.units * o) / 100 : p.units;
+  const parlay = p.type === "longshot" || (p.type === "prop" && p.props && p.props.length > 1);
+  return parlay && o > 0 ? Math.round(p.units * o) / 100 : p.units;
 };
 export const profit = (p) => (p.result === "win" ? payout(p) : p.result === "loss" ? -p.units : 0);
 
@@ -209,7 +210,8 @@ export function tally(picks) {
 }
 const rec = (t) => `${t.w}-${t.l}${t.p ? "-" + t.p : ""} (${units(t.u)})`;
 export const propText = (q) => `${q.player} ${q.side === "yes" ? q.market : `${q.side === "over" ? "Over" : "Under"} ${q.num} ${q.market}`}`;
-const pickText = (p) => (p.type === "prop" && p.prop ? propText(p.prop) : `${p.team}${p.line ? " " + p.line : ""}`);
+const pickText = (p) =>
+  p.type === "prop" && p.props ? (p.props.length === 1 ? propText(p.props[0]) : `${p.props.length}-leg prop parlay ${p.odds}`) : `${p.team}${p.line ? " " + p.line : ""}`;
 
 function weekStart(iso) {
   const d = new Date(iso + "T12:00:00Z");
@@ -221,12 +223,15 @@ function weekStart(iso) {
 const SPORT_ICON = (s) => (/football|nfl|cfb/i.test(s) ? "🏈" : /basketball|nba|cbb/i.test(s) ? "🏀" : /nhl|hockey/i.test(s) ? "🏒" : /mlb|baseball/i.test(s) ? "⚾" : /soccer/i.test(s) ? "⚽" : "🎯");
 
 export function expoPick(env, p) {
-  if (p.type === "prop" && p.prop) {
-    const q = p.prop;
+  if (p.type === "prop" && p.props) {
+    const one = p.props.length === 1, q = p.props[0];
     return post(env, "pass", "Expo", {
       color: 0xf472b6,
-      title: "ORDER UP: Pastry Chef 🧁 (prop)",
-      description: `**${propText(q)}**${q.odds ? `  ·  ${q.odds}` : ""}\n${p.units} unit${p.units === 1 ? "" : "s"}${q.team ? ` · ${q.team}` : ""}` + (p.note ? `\n\n${p.note}` : ""),
+      title: one ? "ORDER UP: Pastry Chef 🧁 (prop)" : "ORDER UP: Pastry Chef 🧁 (prop parlay)",
+      description: (one
+        ? `**${propText(q)}**${p.odds ? `  ·  ${p.odds}` : ""}\n${p.units} unit${p.units === 1 ? "" : "s"}${q.team ? ` · ${q.team}` : ""}`
+        : `**${p.props.length}-leg prop parlay · ${p.odds}**\n${p.units}u to win **${payout(p)}u**\n\n` + p.props.map((x, i) => `${i + 1}. ${SPORT_ICON(p.sport)} **${propText(x)}**${x.team ? ` · ${x.team}` : ""}`).join("\n"))
+        + (p.note ? `\n\n${p.note}` : ""),
       footer: { text: `Pastry Chef · ${p.sport} · ${p.date} · Automated ticket` },
     });
   }
@@ -637,13 +642,15 @@ function gameLine(hit) {
 }
 
 export async function prepPick(env, book, pick) {
-  const isProp = pick.type === "prop" && pick.prop;
-  if (isProp && !pick.prop.team) return { found: false };
-  const hit = await findPickGame(isProp ? { team: pick.prop.team, sport: pick.sport, date: pick.date, line: "" } : pick);
+  const isProp = pick.type === "prop" && pick.props;
+  if (isProp && pick.props.length > 1) return prepProps(env, book, pick);
+  const q = isProp && pick.props[0];
+  if (isProp && !q.team) return { found: false };
+  const hit = await findPickGame(isProp ? { team: q.team, sport: pick.sport, date: pick.date, line: "" } : pick);
   if (!hit) return { found: false };
   const e = hit.e;
   const fields = [];
-  const cuts = await butcherFor(e, hit.side, isProp ? pick.prop.player : null).catch(() => null);
+  const cuts = await butcherFor(e, hit.side, isProp ? q.player : null).catch(() => null);
   if (cuts) fields.push(...cuts);
   const wx = await weatherFor(book, e).catch(() => null);
   if (wx) fields.push({ name: "🌦️ Garde Manger: weather", value: wx.slice(0, 1020) });
@@ -658,6 +665,48 @@ export async function prepPick(env, book, pick) {
     description: `**${LEAGUES[e.league].label} · ${e.short}** · ${new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", month: "short", day: "numeric" }).format(new Date(e.date))}, ${kickoff(e.date)}`,
     fields,
     footer: { text: "Weather: Open-Meteo for the game window. Schedule and lines: ESPN (DraftKings). Automated." },
+  };
+  const posted = await post(env, "pass", "Garde Manger", embed);
+  return { found: true, posted, embed };
+}
+
+// A prop parlay: every leg's player checked against his game's injury report, plus each game's weather and number.
+async function prepProps(env, book, pick) {
+  const games = new Map(), lost = [];
+  for (const q of pick.props) {
+    if (!q.team) { lost.push(q); continue; }
+    let g = [...games.values()].find((x) => x.teams.includes(nz(q.team)));
+    if (!g) {
+      const hit = await findPickGame({ team: q.team, sport: pick.sport, date: pick.date, line: "" });
+      if (!hit) { lost.push(q); continue; }
+      g = games.get(hit.e.id) || { hit, teams: [], legs: [] };
+      games.set(hit.e.id, g);
+    }
+    if (!g.teams.includes(nz(q.team))) g.teams.push(nz(q.team));
+    g.legs.push(q);
+  }
+  const fields = [];
+  for (const { hit, legs } of [...games.values()].slice(0, 4)) {
+    const e = hit.e;
+    const d = await getJSON(`${ESPN}/${LEAGUES[e.league].path}/summary?event=${e.id}`).catch(() => ({}));
+    const inj = (d.injuries || []).flatMap((x) => x.injuries || []);
+    const rows = legs.map((q) => {
+      const words = String(q.player).trim().split(/\s+/), first = nz(words[0])[0], last = nz(words.slice(1).join("")), me = nz(q.player);
+      const i = inj.find((x) => { const a = x.athlete || {}; return nz(a.displayName) === me || (last && nz(a.lastName) === last && nz(a.firstName || a.displayName)[0] === first); });
+      return i ? `⚠️ **${q.player}**: ${i.status}${i.details && i.details.type ? ` (${i.details.type})` : ""}` : `✅ **${q.player}**: not on the injury report`;
+    });
+    const wx = await weatherFor(book, e).catch(() => null);
+    const value = [rows.join("\n"), wx ? `🌦️ ${wx}` : "", `📈 ${gameLine(hit).replace(/\n/g, " · ")}`].filter(Boolean).join("\n\n");
+    fields.push({ name: `🔪 ${LEAGUES[e.league].label} · ${e.short} · ${kickoff(e.date)}`, value: value.slice(0, 1020) });
+  }
+  if (lost.length) fields.push({ name: "❔ Couldn't place these legs", value: lost.map((q) => `${q.player}${q.team ? ` (${q.team})` : " (no team given)"}`).join("\n").slice(0, 1020) });
+  if (!fields.length) return { found: false };
+  const embed = {
+    color: COLOR.garde,
+    title: `Prep sheet: ${pickText(pick)}`,
+    description: "Every leg's player checked against the injury report.",
+    fields,
+    footer: { text: "Injuries and lines: ESPN (DraftKings). Weather: Open-Meteo. Automated." },
   };
   const posted = await post(env, "pass", "Garde Manger", embed);
   return { found: true, posted, embed };

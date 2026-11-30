@@ -166,7 +166,57 @@ textarea{min-height:84px;resize:vertical}
 .grade{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .grade button,.grade input{font:600 14px Rubik,sans-serif;min-height:40px;padding:0 12px;border-radius:20px;border:2px solid var(--char);background:#fff;cursor:pointer}
 .grade input{border-radius:10px;flex:1 1 140px;cursor:text}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* motion */
+.chk.run{animation:belt 6s linear infinite}
+@keyframes belt{to{background-position:220px 0}}
+.ticker{background:var(--cherry);color:#fff;overflow:hidden;white-space:nowrap;font:800 18px/1 Rubik,sans-serif;letter-spacing:.08em;padding:12px 0}
+.ticker .tr{display:inline-flex;gap:38px;padding-right:38px;animation:tick 32s linear infinite}
+.ticker span::after{content:"✦";margin-left:38px;color:var(--yolk)}
+@keyframes tick{to{transform:translateX(-50%)}}
+.hero{position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.floaters{position:absolute;inset:0;pointer-events:none;z-index:0}
+.floaters svg{position:absolute;opacity:.32;animation:drift var(--d,18s) ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0) rotate(var(--r0,0deg))}to{transform:translate(var(--dx,30px),var(--dy,-40px)) rotate(var(--r1,20deg))}}
+.steam path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;opacity:0;animation:steam 2.8s ease-in infinite}
+.steam path:nth-child(2){animation-delay:.9s}.steam path:nth-child(3){animation-delay:1.8s}
+@keyframes steam{0%{opacity:0;transform:translateY(8px)}30%{opacity:.85}100%{opacity:0;transform:translateY(-26px)}}
+.js .wm .l{animation:drop .7s cubic-bezier(.2,1.4,.4,1) both}
+.js .wm .l:nth-child(2){animation-delay:.12s}.js .wm .l:nth-child(3){animation-delay:.24s}.js .wm .tag{animation:drop .7s .36s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes drop{from{transform:translateY(-60px) rotate(-4deg);opacity:0}}
+.js .hero h1{animation:rise .7s .45s both}.js .hero p{animation:rise .7s .55s both}.js .hero .ctas{animation:rise .7s .65s both}
+@keyframes rise{from{transform:translateY(24px);opacity:0}}
+.js .label{animation:slap .8s .5s cubic-bezier(.2,1.5,.35,1) both}
+@keyframes slap{from{transform:translateY(-90px) rotate(8deg);opacity:0}}
+.wm svg:hover g:first-of-type{animation:toss .6s}
+@keyframes toss{50%{transform:translateY(-10px) rotate(-75deg)}}
+.brand svg{transition:transform .4s}.brand:hover svg{transform:rotate(-25deg)}
+.btn{transition:transform .15s,box-shadow .15s,background .15s;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.btn:not(.ghost)::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:shine 3.6s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s cubic-bezier(.2,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+.steps li{transition:transform .2s}.steps li:hover{transform:translateX(6px)}
+.js .steps li::before{transform:scale(0);transition:transform .45s cubic-bezier(.2,1.6,.4,1)}
+.steps.in li::before{transform:scale(1)}
+.steps.in li:nth-child(2)::before{transition-delay:.12s}.steps.in li:nth-child(3)::before{transition-delay:.24s}.steps.in li:nth-child(4)::before{transition-delay:.36s}.steps.in li:nth-child(5)::before{transition-delay:.48s}
+.dish .dot{transform-origin:left;transform:translateY(-5px) scaleX(1)}
+.js .menu .dish .dot{transform:translateY(-5px) scaleX(0);transition:transform .6s}
+.menu.in .dish .dot{transform:translateY(-5px) scaleX(1)}
+.dish{transition:background .2s}.dish:hover{background:var(--mint2)}
+.tk{transition:transform .2s}.tk:hover{transform:translateY(-4px) rotate(-.6deg)}
+.js .tickets .tk{opacity:0;transform:translateY(-40px) rotate(-3deg)}
+.tickets.in .tk{opacity:1;transform:none;transition:opacity .5s,transform .6s cubic-bezier(.2,1.4,.4,1);transition-delay:calc(var(--i,0) * 70ms)}
+.tickets.in .stamp{animation:thunk .45s both;animation-delay:calc(var(--i,0) * 70ms + .45s)}
+@keyframes thunk{from{transform:scale(2.4) rotate(-14deg);opacity:0}to{transform:rotate(-4deg);opacity:1}}
+.price{transition:transform .25s}.price:hover{transform:rotate(-1.5deg) scale(1.02)}
+.join h2{display:inline-block;animation:sway 4s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(-2deg) translateY(-3px)}}
+.label .meter i{background:repeating-linear-gradient(-45deg,var(--cherry) 0 10px,#ff3355 10px 20px);background-size:28px 28px;animation:barber 1.2s linear infinite}
+@keyframes barber{to{background-position:28px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.js .tickets .tk{opacity:1!important;transform:none!important}.js .steps li::before,.js .menu .dish .dot{transform:none!important}}
 </style>
 </head>
 <body>
@@ -188,10 +238,10 @@ textarea{min-height:84px;resize:vertical}
 </div></header>
 
 <main id="top">
-<div class="hero"><div class="wrap">
+<div class="hero"><div class="floaters" id="floaters" aria-hidden="true"></div><div class="wrap">
   <div>
     <div class="wm" role="img" aria-label="Too Many Cooks, One Kitchen">
-      <div class="l">T<svg viewBox="-52 -52 104 104"><g transform="rotate(-62)"><use href="#pan"/></g><g class="egg"><use href="#egg"/></g></svg><svg viewBox="-52 -52 104 104"><g transform="rotate(-62)"><use href="#pan"/></g><g class="egg" style="animation-delay:.5s"><use href="#egg"/></g></svg></div>
+      <div class="l">T<svg viewBox="-52 -52 104 104"><g class="steam" transform="translate(-8 -48)"><path d="M-8,0 c-6,-8 6,-14 0,-22"/><path d="M4,0 c-6,-8 6,-14 0,-22"/><path d="M16,0 c-6,-8 6,-14 0,-22"/></g><g transform="rotate(-62)"><use href="#pan"/></g><g class="egg"><use href="#egg"/></g></svg><svg viewBox="-52 -52 104 104"><g transform="rotate(-62)"><use href="#pan"/></g><g class="egg" style="animation-delay:.5s"><use href="#egg"/></g></svg></div>
       <div class="l">MANY</div>
       <div class="l">C<svg viewBox="-52 -52 104 104"><g transform="rotate(145)"><use href="#pan"/></g><g class="egg" style="animation-delay:1s"><use href="#egg"/></g></svg><svg viewBox="-52 -52 104 104"><g transform="rotate(35)"><use href="#pan"/></g><g class="egg" style="animation-delay:1.5s"><use href="#egg"/></g></svg>KS</div>
       <div class="tag">ONE KITCHEN</div>
@@ -214,7 +264,8 @@ textarea{min-height:84px;resize:vertical}
     <div class="fine">Flat units: a win adds the units played, a loss takes them away, a push is zero. No deleted losses. Updated after every final.</div>
   </div>
 </div></div>
-<div class="chk"></div>
+<div class="chk run"></div>
+<div class="ticker" aria-hidden="true"><div class="tr" id="tick"></div></div>
 
 <div class="board"><div class="wrap">
   <div class="felt" id="felt" aria-live="polite"></div>
@@ -223,9 +274,9 @@ textarea{min-height:84px;resize:vertical}
 
 <section id="how"><div class="wrap two">
   <div>
-    <h2 class="sh">How a pick gets made</h2>
+    <h2 class="sh rv">How a pick gets made</h2>
     <p class="lead">Too many cooks usually spoil the broth. Here one cook with a hunch is how you get food poisoning.</p>
-    <ol class="steps">
+    <ol class="steps rv">
       <li><div><b>Prep</b>Every station posts its take on the game in the kitchen.</div></li>
       <li><div><b>The heat</b>The brigade argues it out. Numbers versus injuries versus the line.</div></li>
       <li><div><b>The Critic</b>One cook's only job is to send it back. Most games die here.</div></li>
@@ -233,7 +284,7 @@ textarea{min-height:84px;resize:vertical}
       <li><div><b>Served</b>VIP gets it in #the-pass right away. The result is graded and posted here.</div></li>
     </ol>
   </div>
-  <div class="menu" id="brigade">
+  <div class="menu rv" id="brigade">
     <h3>The brigade</h3>
     <div class="dish"><b>Executive Chef</b><span class="dot"></span><span>Final call</span></div>
     <div class="dish"><b>Sous Chef</b><span class="dot"></span><span>Runs the pass</span></div>
@@ -249,7 +300,7 @@ textarea{min-height:84px;resize:vertical}
 </div></section>
 
 <section class="results" id="results"><div class="wrap">
-  <h2 class="sh">Every result, on the spike</h2>
+  <h2 class="sh rv">Every result, on the spike</h2>
   <p class="lead">Graded picks, newest first. Clean plate is a win, sent back is a loss, comped is a push.</p>
   <div class="filters" role="group" aria-label="Filter results" id="filters"></div>
   <div class="tickets" id="tickets"></div>
@@ -265,7 +316,7 @@ textarea{min-height:84px;resize:vertical}
       <li>The VIP role is added automatically when you join, and removed if you cancel.</li>
     </ul>
   </div>
-  <div class="price"><b>$4.99</b><span>a month · cancel anytime</span><a class="btn" href="https://whop.com/too-many-cooks" rel="noopener">Join VIP on Whop</a></div>
+  <div class="price rv"><b>$4.99</b><span>a month · cancel anytime</span><a class="btn" href="https://whop.com/too-many-cooks" rel="noopener">Join VIP on Whop</a></div>
 </div></section>
 </main>
 
@@ -316,14 +367,45 @@ textarea{min-height:84px;resize:vertical}
   const rec = t => t.w + "-" + t.l + (t.p ? "-" + t.p : "");
   const dateLabel = iso => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 
+
+  document.documentElement.classList.add("js");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  { // drifting kitchen things in the hero
+    const shapes = [
+      '<svg viewBox="-30 -30 60 60" width="W" height="W"><ellipse rx="26" ry="19" fill="#fffdf8"/><circle cx="-2" cy="-2" r="9" fill="#ffc93c"/></svg>',
+      '<svg viewBox="0 0 60 60" width="W" height="W"><circle cx="20" cy="22" r="11" fill="#fffdf8"/><circle cx="30" cy="16" r="13" fill="#fffdf8"/><circle cx="40" cy="22" r="11" fill="#fffdf8"/><rect x="19" y="24" width="22" height="22" rx="3" fill="#fffdf8"/><rect x="19" y="38" width="22" height="8" fill="#e4002b"/></svg>',
+      '<svg viewBox="0 0 60 60" width="W" height="W"><ellipse cx="30" cy="14" rx="9" ry="12" fill="#1e1b18"/><rect x="27" y="22" width="6" height="34" rx="3" fill="#1e1b18"/></svg>',
+      '<svg viewBox="0 0 60 60" width="W" height="W"><path d="M44,14 C54,18 56,30 50,40 C42,54 24,60 8,58 C22,50 30,40 32,28 C33,20 36,14 44,14z" fill="#e4002b"/><path d="M44,15 C44,9 47,6 52,5" stroke="#16794a" stroke-width="5" fill="none" stroke-linecap="round"/></svg>'];
+    let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    $("#floaters").innerHTML = Array.from({ length: 14 }, (_, i) => {
+      const w = 26 + Math.round(rnd() * 30), st = "left:" + Math.round(rnd() * 96) + "%;top:" + Math.round(rnd() * 92) + "%;--d:" + (12 + Math.round(rnd() * 14)) + "s;--dx:" + Math.round(rnd() * 80 - 40) + "px;--dy:" + Math.round(rnd() * 80 - 40) + "px;--r0:" + Math.round(rnd() * 60 - 30) + "deg;--r1:" + Math.round(rnd() * 120 - 60) + "deg;animation-delay:-" + Math.round(rnd() * 10) + "s";
+      return shapes[i % shapes.length].replace("<svg ", '<svg style="' + st + '" ').replace(/W/g, w);
+    }).join("");
+  }
+  { // ticker
+    const words = ["Order up", "No majority, no dish", "Clean plate", "Every result posted", "Too many cooks, one kitchen", "Tested before it's served", "Sent back means we lost it", "Fewer picks, better picks"];
+    const run = words.map(w => "<span>" + esc(w) + "</span>").join("");
+    $("#tick").innerHTML = run + run;
+  }
+  const countTo = (el, to, fmt) => {
+    if (reduce || !isFinite(to)) { el.textContent = fmt(to); return; }
+    const t0 = performance.now(), dur = 1100;
+    const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - (1 - k) ** 3; el.textContent = fmt(to * e); if (k < 1) requestAnimationFrame(step); else el.textContent = fmt(to); };
+    requestAnimationFrame(step);
+  };
+  const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 }) : null;
+  const watch = el => { if (io) io.observe(el); else el.classList.add("in"); };
+  document.querySelectorAll(".rv,.steps,.menu,.tickets").forEach(watch);
+  setTimeout(() => document.querySelectorAll(".rv,.steps,.menu,.tickets").forEach(el => el.classList.add("in")), 4000);
+
   let token = null; try { token = localStorage.getItem("tmc_admin"); } catch (e) {}
   let picks = [], locked = 0, filter = "all", shown = 12;
 
-  function setNum(id, n) { const el = $(id); el.textContent = fmtU(n); el.className = n > 0 ? "pos" : n < 0 ? "neg" : ""; }
+  function setNum(id, n) { const el = $(id); countTo(el, n, fmtU); el.className = n > 0 ? "pos" : n < 0 ? "neg" : ""; }
   function renderFacts() {
     const g = picks.filter(p => p.result !== "pending");
     const t = tally(g), d = today();
-    $("#f-n").textContent = t.n;
+    countTo($("#f-n"), t.n, v => String(Math.round(v)));
     $("#f-rec").textContent = rec(t);
     const pct = t.w + t.l ? t.w / (t.w + t.l) : 0;
     $("#f-pct").textContent = t.w + t.l ? Math.round(pct * 100) + "%" : "—";
@@ -348,7 +430,7 @@ textarea{min-height:84px;resize:vertical}
   function ticket(p) {
     const word = { win: "Clean plate", loss: "Sent back", push: "Comped", pending: "On the pass" }[p.result];
     const u = profit(p);
-    let h = '<article class="tk"><div class="meta"><span>' + esc(dateLabel(p.date)) + ' · ' + esc(p.sport) + '</span><span>' + (p.type === "potd" ? "Chef's Special" : "Side dish") + '</span></div>';
+    let h = '<article class="tk" style="--i:' + (ticket.i++ % 12) + '"><div class="meta"><span>' + esc(dateLabel(p.date)) + ' · ' + esc(p.sport) + '</span><span>' + (p.type === "potd" ? "Chef's Special" : "Side dish") + '</span></div>';
     h += '<div class="pk">' + esc(p.team) + (p.line ? " " + esc(showLine(p.line)) : "") + '</div>';
     if (p.matchup) h += '<div class="mu">' + esc(p.matchup) + '</div>';
     h += '<div class="fin"><span class="u">' + esc(p.units) + 'u</span>' + (p.result !== "pending" ? ' · <b class="' + (u > 0 ? "pos" : u < 0 ? "neg" : "") + '">' + esc(fmtU(u)) + '</b>' : "") + (p.final ? ' · ' + esc(p.final) : "") + '</div>';
@@ -366,8 +448,10 @@ textarea{min-height:84px;resize:vertical}
     else list.sort((a, b) => (a.result === "pending") === (b.result === "pending") ? 0 : a.result === "pending" ? -1 : 1);
     if (filter === "potd") list = list.filter(p => p.type === "potd");
     else if (filter.startsWith("s:")) list = list.filter(p => p.sport === filter.slice(2));
+    ticket.i = 0;
     $("#tickets").innerHTML = list.length ? list.slice(0, shown).map(ticket).join("") : '<div class="empty">No graded picks yet. The first ticket goes on the spike after its game is final.</div>';
     $("#moreBtn").hidden = list.length <= shown;
+    const tw = $("#tickets"); if (tw.classList.contains("in")) { tw.classList.remove("in"); void tw.offsetWidth; tw.classList.add("in"); }
   }
   const renderAll = () => { renderFacts(); renderBoard(); renderResults(); $("#adminbar").classList.toggle("on", !!token); };
 

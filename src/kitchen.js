@@ -1,0 +1,453 @@
+// The automated stations of the kitchen.
+//   Line Cook    - line movement (opening line vs current line, big moves)
+//   Garde Manger - weather for outdoor games, rest and travel from the schedule
+//   Dishwasher   - grades pending picks from final scores, keeps the record
+//   Expo         - posts picks and results to Discord
+// Data: ESPN's public scoreboard (scores, schedule, DraftKings lines) and Open-Meteo (weather).
+// Posting: Discord channel webhooks, kept as secrets. A station whose webhook is not set stays quiet.
+
+const ESPN = "https://site.api.espn.com/apis/site/v2/sports";
+
+export const LEAGUES = {
+  nfl: { path: "football/nfl", label: "NFL", football: true, spread: 1.5, total: 2 },
+  cfb: { path: "football/college-football", label: "CFB", football: true, spread: 1.5, total: 2, all: "groups=80&limit=300" },
+  nba: { path: "basketball/nba", label: "NBA", spread: 2, total: 3 },
+  cbb: { path: "basketball/mens-college-basketball", label: "CBB", spread: 2, total: 3, all: "groups=50&limit=400" },
+};
+
+const WEBHOOKS = { pass: "DISCORD_WEBHOOK_PASS", line: "DISCORD_WEBHOOK_LINE", tab: "DISCORD_WEBHOOK_TAB" };
+const COLOR = { expo: 0xffd23f, line: 0x7df3ff, garde: 0x5cff9d, dish: 0xaeb6cc, win: 0x5cff9d, loss: 0xff6b7a, push: 0xaeb6cc };
+
+// ---------- small helpers ----------
+
+const etFmt = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" });
+export const etDate = (d = new Date()) => etFmt.format(d); // YYYY-MM-DD in Eastern time
+const compact = (iso) => iso.replace(/-/g, "");
+const addDays = (iso, n) => {
+  const d = new Date(iso + "T12:00:00Z");
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+};
+const kickoff = (iso) =>
+  new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" }).format(new Date(iso)) + " ET";
+const sign = (n) => (n > 0 ? "+" : "") + (Math.round(n * 10) / 10);
+const units = (n) => sign(n) + "u";
+const nz = (s) => String(s || "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]/g, "");
+
+async function getJSON(url) {
+  const r = await fetch(url, { headers: { accept: "application/json" } });
+  if (!r.ok) throw new Error(`${r.status} from ${new URL(url).hostname}`);
+  return r.json();
+}
+
+async function post(env, channel, username, embed) {
+  const hook = env[WEBHOOKS[channel]];
+  if (!hook) return false;
+  const r = await fetch(hook, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ username, embeds: [embed], allowed_mentions: { parse: [] } }),
+  });
+  return r.ok;
+}
+
+// ---------- ESPN ----------
+
+function shape(e, leagueKey) {
+  const c = e.competitions[0];
+  const side = (ha) => {
+    const x = c.competitors.find((t) => t.homeAway === ha);
+    return {
+      id: x.team.id,
+      abbr: x.team.abbreviation,
+      name: x.team.displayName,
+      names: [x.team.displayName, x.team.shortDisplayName, x.team.name, x.team.location, x.team.abbreviation].map(nz).filter(Boolean),
+      score: Number(x.score),
+      winner: x.winner === true,
+    };
+  };
+  const o = (c.odds || [])[0];
+  const num = (v) => (v == null || v === "" ? null : Number(String(v).replace(/^[ou]/i, "")));
+  let lines = null;
+  if (o && o.pointSpread && o.pointSpread.home) {
+    lines = {
+      provider: o.provider && o.provider.name,
+      spreadOpen: num(o.pointSpread.home.open && o.pointSpread.home.open.line),
+      spreadNow: num(o.pointSpread.home.close && o.pointSpread.home.close.line),
+      totalOpen: num(o.total && o.total.over && o.total.over.open && o.total.over.open.line),
+      totalNow: num(o.total && o.total.over && o.total.over.close && o.total.over.close.line),
+    };
+  }
+  const v = c.venue || {};
+  return {
+    id: e.id,
+    league: leagueKey,
+    date: e.date,
+    short: e.shortName,
+    state: e.status.type.state, // pre | in | post
+    done: e.status.type.completed === true,
+    home: side("home"),
+    away: side("away"),
+    venue: { name: v.fullName, city: v.address && v.address.city, st: v.address && v.address.state, indoor: v.indoor },
+    neutral: c.neutralSite === true,
+    lines,
+  };
+}
+
+// dates: "YYYYMMDD" or "YYYYMMDD-YYYYMMDD". all=true asks for every game, not only the featured ones.
+export async function scoreboard(leagueKey, dates, all = false) {
+  const L = LEAGUES[leagueKey];
+  const q = `dates=${dates}` + (all && L.all ? `&${L.all}` : "") + (dates.includes("-") ? "&limit=400" : "");
+  const d = await getJSON(`${ESPN}/${L.path}/scoreboard?${q}`);
+  return (d.events || []).map((e) => shape(e, leagueKey));
+}
+
+// ---------- matching a pick to a game ----------
+
+const ALIAS = { latech: "louisianatech", uconn: "connecticut", pitt: "pittsburgh", umass: "massachusetts", ucf: "ucf", ole: "olemiss" };
+
+function teamScore(query, team) {
+  let q = nz(query);
+  q = ALIAS[q] || q;
+  if (!q) return 0;
+  if (team.names.includes(q)) return 3;
+  if (q.length >= 4 && team.names.some((n) => n.startsWith(q))) return 2;
+  if (q.length >= 4 && team.names.some((n) => n.length >= 4 && (n.includes(q) || q.includes(n)))) return 1;
+  return 0;
+}
+
+export function leaguesFor(sport) {
+  const s = String(sport || "").toLowerCase();
+  if (/nfl/.test(s)) return ["nfl"];
+  if (/nba/.test(s)) return ["nba"];
+  if (/cfb|ncaaf|college f|fbs/.test(s)) return ["cfb"];
+  if (/cbb|ncaab|ncaam|college b|hoops/.test(s)) return ["cbb"];
+  return Object.keys(LEAGUES);
+}
+
+// What kind of bet a line is. Props and anything unusual return null and stay manual.
+export function parseLine(line) {
+  const s = String(line || "").trim().toLowerCase();
+  if (!s || s === "ml" || s === "moneyline") return { kind: "ml" };
+  let m = s.match(/^([+-]\d+(?:\.\d+)?)$/);
+  if (m) return { kind: "spread", n: Number(m[1]) };
+  if (s === "pk" || s === "pick" || s === "pick'em") return { kind: "spread", n: 0 };
+  m = s.match(/^(o|u|over|under)\s*(\d+(?:\.\d+)?)$/);
+  if (m) return { kind: "total", over: m[1][0] === "o", n: Number(m[2]) };
+  return null;
+}
+
+export function findGame(pick, events) {
+  const bet = parseLine(pick.line);
+  let best = [], top = 0;
+  for (const e of events) {
+    let s, side = null;
+    if (bet && bet.kind === "total") {
+      const mu = nz(pick.matchup) + " " + nz(pick.team);
+      s = [e.home, e.away].every((t) => t.names.some((n) => n.length >= 3 && mu.includes(n))) ? 2 : 0;
+    } else {
+      const h = teamScore(pick.team, e.home), a = teamScore(pick.team, e.away);
+      s = Math.max(h, a);
+      side = h > a ? "home" : a > h ? "away" : null;
+      if (s && !side) s = 0;
+    }
+    if (s > top) { top = s; best = [{ e, side }]; }
+    else if (s && s === top) best.push({ e, side });
+  }
+  return best.length === 1 ? best[0] : null; // none or ambiguous: leave it for a manual grade
+}
+
+export function gradeAgainst(pick, e, side) {
+  const bet = parseLine(pick.line);
+  if (!bet || !e.done) return null;
+  const final = `${e.away.abbr} ${e.away.score} ${e.home.abbr} ${e.home.score}`;
+  let diff;
+  if (bet.kind === "total") {
+    const sum = e.home.score + e.away.score;
+    diff = bet.over ? sum - bet.n : bet.n - sum;
+  } else {
+    const me = e[side], them = e[side === "home" ? "away" : "home"];
+    diff = me.score - them.score + (bet.kind === "spread" ? bet.n : 0);
+    if (bet.kind === "ml" && diff === 0) return { result: "push", final };
+  }
+  return { result: diff > 0 ? "win" : diff < 0 ? "loss" : "push", final };
+}
+
+// ---------- the record ----------
+
+export const profit = (p) => (p.result === "win" ? p.units : p.result === "loss" ? -p.units : 0);
+
+export function tally(picks) {
+  const t = { w: 0, l: 0, p: 0, u: 0 };
+  for (const x of picks) {
+    if (x.result === "win") t.w++;
+    else if (x.result === "loss") t.l++;
+    else if (x.result === "push") t.p++;
+    t.u += profit(x);
+  }
+  return t;
+}
+const rec = (t) => `${t.w}-${t.l}${t.p ? "-" + t.p : ""} (${units(t.u)})`;
+const pickText = (p) => `${p.team}${p.line ? " " + p.line : ""}`;
+
+function weekStart(iso) {
+  const d = new Date(iso + "T12:00:00Z");
+  return addDays(iso, -((d.getUTCDay() + 6) % 7)); // Monday
+}
+
+// ---------- Expo ----------
+
+export function expoPick(env, p) {
+  const special = p.type !== "bonus";
+  return post(env, "pass", "Expo", {
+    color: COLOR.expo,
+    title: special ? "ORDER UP: Chef's Special" : "ORDER UP: Side Dish",
+    description: `**${pickText(p)}**  ·  ${p.units} unit${p.units === 1 ? "" : "s"}` + (p.matchup ? `\n${p.matchup}` : "") + (p.note ? `\n\n${p.note}` : ""),
+    footer: { text: `${p.sport} · ${p.date} · Automated ticket` },
+  });
+}
+
+export function expoResult(env, p, all) {
+  const word = { win: "CLEAN PLATE", loss: "SENT BACK", push: "COMPED" }[p.result];
+  if (!word) return false;
+  const graded = all.filter((x) => x.result !== "pending");
+  return post(env, "tab", "Expo", {
+    color: COLOR[p.result],
+    title: `${word}: ${pickText(p)}`,
+    description: `${p.units}u  ·  **${units(profit(p))}**` + (p.final ? `\nFinal: ${p.final}` : "") + `\n\nAll time: ${rec(tally(graded))}`,
+    footer: { text: `${p.sport} · ${p.date} · Automated ticket` },
+  });
+}
+
+// ---------- Dishwasher ----------
+
+export async function dishwasherGrade(env, book) {
+  const all = await book.list();
+  const today = etDate();
+  const pending = all.filter((p) => p.result === "pending" && p.date <= today && p.date >= addDays(today, -4));
+  const cache = new Map();
+  const out = [];
+  for (const p of pending) {
+    if (!parseLine(p.line)) continue;
+    for (const lg of leaguesFor(p.sport)) {
+      const key = lg + p.date;
+      if (!cache.has(key)) cache.set(key, await scoreboard(lg, compact(p.date), true).catch(() => []));
+      const hit = findGame(p, cache.get(key));
+      if (!hit) continue;
+      const g = gradeAgainst(p, hit.e, hit.side);
+      if (g) {
+        const { id, ...data } = p;
+        const saved = await book.put(id, { ...data, ...g });
+        const i = all.findIndex((x) => x.id === id);
+        all[i] = saved;
+        await expoResult(env, saved, all);
+        out.push({ id, ...g });
+      }
+      break;
+    }
+  }
+  return out;
+}
+
+export async function dishwasherRecap(env, book) {
+  const all = (await book.list()).filter((p) => p.result !== "pending");
+  const today = etDate(), yday = addDays(today, -1);
+  const since = (d) => all.filter((p) => p.date >= d && p.date <= today);
+  const y = all.filter((p) => p.date === yday);
+  if (!y.length || (await book.metaGet("recap")) === today) return false; // nothing plated, or already posted
+  const lines = y.map((p) => `${{ win: "✅", loss: "❌", push: "➖" }[p.result]} ${pickText(p)} (${p.units}u) ${units(profit(p))}`);
+  await book.metaSet("recap", today);
+  return post(env, "tab", "Dishwasher", {
+    color: COLOR.dish,
+    title: `The Tab: ${yday}`,
+    description: lines.join("\n"),
+    fields: [
+      { name: "Yesterday", value: rec(tally(y)), inline: true },
+      { name: "This week", value: rec(tally(since(weekStart(today)))), inline: true },
+      { name: "This month", value: rec(tally(since(today.slice(0, 8) + "01"))), inline: true },
+      { name: "All time", value: rec(tally(all)), inline: true },
+    ],
+    footer: { text: "Flat units. Win = +units, loss = -units, push = 0. Automated." },
+  });
+}
+
+// ---------- Line Cook ----------
+
+const fav = (e, homeLine) =>
+  homeLine === 0 ? "PK" : homeLine < 0 ? `${e.home.abbr} ${homeLine}` : `${e.away.abbr} ${-homeLine}`;
+
+export async function lineCook(env, book) {
+  const today = etDate();
+  const pending = (await book.list()).filter((p) => p.result === "pending" && p.date === today);
+  const rows = [];
+  for (const lg of Object.keys(LEAGUES)) {
+    const L = LEAGUES[lg];
+    const ev = (await scoreboard(lg, compact(today)).catch(() => [])).filter((e) => e.state === "pre" && e.lines);
+    const ours = new Set();
+    for (const p of pending) if (leaguesFor(p.sport).includes(lg)) { const h = findGame(p, ev); if (h) ours.add(h.e.id); }
+    for (const e of ev) {
+      const x = e.lines;
+      const ds = x.spreadOpen != null && x.spreadNow != null ? x.spreadNow - x.spreadOpen : 0;
+      const dt = x.totalOpen != null && x.totalNow != null ? x.totalNow - x.totalOpen : 0;
+      const mine = ours.has(e.id);
+      if (!(Math.abs(ds) >= (mine ? 0.5 : L.spread) || Math.abs(dt) >= (mine ? 0.5 : L.total))) continue;
+      const last = JSON.parse((await book.metaGet("lm:" + e.id)) || "null");
+      if (last && Math.abs(last.s - x.spreadNow) < 1 && Math.abs(last.t - x.totalNow) < 1) continue; // already called out
+      const parts = [];
+      if (ds) parts.push(`Spread ${fav(e, x.spreadOpen)} → **${fav(e, x.spreadNow)}** (${Math.abs(ds)} toward ${ds < 0 ? e.home.abbr : e.away.abbr})`);
+      if (dt) parts.push(`Total ${x.totalOpen} → **${x.totalNow}** (${dt > 0 ? "up" : "down"} ${Math.abs(dt)})`);
+      rows.push({ e, size: Math.abs(ds) + Math.abs(dt) / 2 + (mine ? 100 : 0), text: `${mine ? "🎟️ " : ""}**${L.label} · ${e.short}** · ${kickoff(e.date)}\n${parts.join("\n")}` });
+    }
+  }
+  if (!rows.length) return 0;
+  rows.sort((a, b) => b.size - a.size);
+  const top = rows.slice(0, 10);
+  const ok = await post(env, "line", "Line Cook", {
+    color: COLOR.line,
+    title: "On the line: big moves since open",
+    description: top.map((r) => r.text).join("\n\n"),
+    footer: { text: "Opening vs current line, DraftKings via ESPN. 🎟️ = a game on our ticket. Automated." },
+  });
+  if (ok) for (const r of top) await book.metaSet("lm:" + r.e.id, JSON.stringify({ s: r.e.lines.spreadNow, t: r.e.lines.totalNow }));
+  return top.length;
+}
+
+// ---------- Garde Manger ----------
+
+const STATES = { AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut", DE: "Delaware", DC: "District of Columbia", FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland", MA: "Massachusetts", MI: "Michigan", MN: "Minnesota", MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming" };
+
+async function geocode(book, city, st, budget) {
+  if (!city) return null;
+  const key = "geo:" + nz(city) + ":" + nz(st);
+  const hit = await book.metaGet(key);
+  if (hit) return JSON.parse(hit);
+  if (budget.left <= 0) return null;
+  budget.left--;
+  const d = await getJSON(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=10&language=en&format=json`).catch(() => null);
+  const list = (d && d.results) || [];
+  const want = STATES[String(st || "").toUpperCase()] || st;
+  const r = list.find((x) => want && x.admin1 === want) || (want ? null : list[0]);
+  if (!r) return null;
+  const g = { lat: r.latitude, lon: r.longitude };
+  await book.metaSet(key, JSON.stringify(g));
+  return g;
+}
+
+function miles(a, b) {
+  const R = 3958.8, rad = Math.PI / 180;
+  const dLat = (b.lat - a.lat) * rad, dLon = (b.lon - a.lon) * rad;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) ** 2;
+  return Math.round((2 * R * Math.asin(Math.sqrt(h))) / 10) * 10;
+}
+
+export function weatherFlags(w) {
+  const f = [];
+  if (w.wind >= 15 || w.gust >= 25) f.push(`wind ${Math.round(w.wind)} mph, gusts ${Math.round(w.gust)}`);
+  if (w.pop >= 50 || w.precip >= 0.05) f.push(`${Math.round(w.pop)}% chance of ${w.temp <= 34 ? "snow or ice" : "rain"}`);
+  if (w.temp <= 25) f.push(`${Math.round(w.temp)}°F at kickoff`);
+  else if (w.temp >= 90) f.push(`${Math.round(w.temp)}°F at kickoff`);
+  return f;
+}
+
+async function weatherReport(book, budget, today) {
+  const games = [];
+  for (const lg of ["nfl", "cfb"]) {
+    for (const e of await scoreboard(lg, compact(today)).catch(() => [])) {
+      if (e.state !== "pre" || e.venue.indoor !== false) continue;
+      const g = await geocode(book, e.venue.city, e.venue.st, budget);
+      if (g) games.push({ e, g });
+    }
+  }
+  if (!games.length) return null;
+  const q = `latitude=${games.map((x) => x.g.lat).join(",")}&longitude=${games.map((x) => x.g.lon).join(",")}`;
+  let d = await getJSON(`https://api.open-meteo.com/v1/forecast?${q}&hourly=temperature_2m,precipitation_probability,precipitation,wind_speed_10m,wind_gusts_10m&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=GMT&forecast_days=3`);
+  if (!Array.isArray(d)) d = [d];
+  const flagged = [];
+  games.forEach(({ e }, i) => {
+    const h = d[i] && d[i].hourly;
+    if (!h) return;
+    const start = h.time.indexOf(e.date.slice(0, 13) + ":00");
+    if (start < 0) return;
+    const hrs = [0, 1, 2, 3].map((k) => start + k).filter((k) => k < h.time.length); // the game window
+    const max = (arr) => Math.max(...hrs.map((k) => arr[k] ?? 0));
+    const w = { temp: h.temperature_2m[start], wind: max(h.wind_speed_10m), gust: max(h.wind_gusts_10m), pop: max(h.precipitation_probability), precip: max(h.precipitation) };
+    const f = weatherFlags(w);
+    if (f.length) flagged.push(`**${LEAGUES[e.league].label} · ${e.short}** · ${kickoff(e.date)} · ${e.venue.name}\n${f.join(" · ")}`);
+  });
+  return { checked: games.length, flagged };
+}
+
+async function restReport(book, budget, today) {
+  const notes = [];
+  // NFL: days since each team's last game.
+  const nfl = (await scoreboard("nfl", compact(today)).catch(() => [])).filter((e) => e.state === "pre");
+  if (nfl.length) {
+    const prev = await scoreboard("nfl", `${compact(addDays(today, -13))}-${compact(addDays(today, -1))}`).catch(() => []);
+    const last = (id) => prev.filter((e) => e.home.id === id || e.away.id === id).sort((a, b) => (a.date < b.date ? 1 : -1))[0];
+    for (const e of nfl) {
+      const info = ["away", "home"].map((s) => {
+        const t = e[s], g = last(t.id);
+        const days = g ? Math.round((new Date(e.date) - new Date(g.date)) / 864e5) : null;
+        return { t, s, days, roadAgain: s === "away" && g && g.away.id === t.id };
+      });
+      const bits = [];
+      for (const x of info) {
+        if (x.days == null) bits.push(`${x.t.abbr} off a bye`);
+        else if (x.days <= 5) bits.push(`${x.t.abbr} on a short week (${x.days} days)`);
+        if (x.roadAgain) bits.push(`${x.t.abbr} on the road for a second straight week`);
+      }
+      const [a, h] = info;
+      if (a.days != null && h.days != null && Math.abs(a.days - h.days) >= 3) bits.push(`rest edge ${a.days > h.days ? a.t.abbr : h.t.abbr} (${Math.max(a.days, h.days)} days vs ${Math.min(a.days, h.days)})`);
+      if (bits.length) notes.push(`**NFL · ${e.short}**: ${bits.join("; ")}`);
+    }
+  }
+  // NBA: back-to-backs, with the trip when the cities are known.
+  const nba = (await scoreboard("nba", compact(today)).catch(() => [])).filter((e) => e.state === "pre");
+  if (nba.length) {
+    const yday = await scoreboard("nba", compact(addDays(today, -1))).catch(() => []);
+    for (const e of nba) {
+      const bits = [];
+      for (const s of ["away", "home"]) {
+        const t = e[s], g = yday.find((x) => x.home.id === t.id || x.away.id === t.id);
+        if (!g) continue;
+        let trip = "";
+        if (g.venue.city && g.venue.city !== e.venue.city) {
+          const a = await geocode(book, g.venue.city, g.venue.st, budget), b = await geocode(book, e.venue.city, e.venue.st, budget);
+          trip = a && b ? `, ${miles(a, b)} miles from ${g.venue.city}` : `, in from ${g.venue.city}`;
+        }
+        bits.push(`${t.abbr} on a back-to-back${trip}`);
+      }
+      if (bits.length) notes.push(`**NBA · ${e.short}**: ${bits.join("; ")}`);
+    }
+  }
+  return notes;
+}
+
+export async function gardeManger(env, book) {
+  const today = etDate();
+  if ((await book.metaGet("prep")) === today) return false;
+  const budget = { left: 25 };
+  const [wx, rest] = [await weatherReport(book, budget, today).catch(() => null), await restReport(book, budget, today).catch(() => [])];
+  const fields = [];
+  if (wx) fields.push({ name: `Weather (${wx.checked} outdoor game${wx.checked === 1 ? "" : "s"} checked)`, value: (wx.flagged.join("\n\n") || "Nothing to flag. Calm and dry at every outdoor kickoff.").slice(0, 1020) });
+  if (rest.length) fields.push({ name: "Rest and travel", value: rest.join("\n").slice(0, 1020) });
+  if (!fields.length) return false;
+  const ok = await post(env, "line", "Garde Manger", {
+    color: COLOR.garde,
+    title: `Prep sheet: ${today}`,
+    fields,
+    footer: { text: "Forecast: Open-Meteo, for the kickoff window. Schedule: ESPN. Automated." },
+  });
+  if (ok) await book.metaSet("prep", today);
+  return ok;
+}
+
+// ---------- the clock ----------
+
+export async function runScheduled(cron, env, book, now = new Date()) {
+  if (cron === "0 13 * * *") return dishwasherRecap(env, book);
+  if (cron === "0 15 * * *") return gardeManger(env, book);
+  await dishwasherGrade(env, book);
+  const h = now.getUTCHours();
+  if (h % 2 === 0 && (h >= 14 || h <= 2)) await lineCook(env, book); // every two hours, 9am to 9pm ET
+}

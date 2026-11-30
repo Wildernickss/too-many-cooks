@@ -1,0 +1,169 @@
+import { DurableObject } from "cloudflare:workers";
+import SEED from "./seed.json";
+import { etDate, expoPick, expoResult, runScheduled, dishwasherGrade, dishwasherRecap, lineCook, gardeManger } from "./kitchen.js";
+
+const RESULTS = ["pending", "win", "loss", "push"];
+const str = (v, n) => (v == null ? "" : String(v)).trim().slice(0, n);
+
+// Clean a pick before it is stored. Returns null when it is not a valid pick.
+function clean(d, old) {
+  if (!d || typeof d !== "object") return null;
+  const m = { ...(old || {}), ...d };
+  const date = str(m.date, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+  const team = str(m.team, 40);
+  const units = Number(m.units);
+  if (!team || !(units > 0 && units <= 10)) return null;
+  return {
+    date,
+    type: m.type === "bonus" ? "bonus" : "potd",
+    sport: str(m.sport, 24) || "Other",
+    team,
+    line: str(m.line, 16),
+    units,
+    matchup: str(m.matchup, 60),
+    note: str(m.note, 600),
+    result: RESULTS.includes(m.result) ? m.result : "pending",
+    final: str(m.final, 40),
+    createdAt: str(m.createdAt, 30) || new Date().toISOString(),
+  };
+}
+
+// One small SQLite-backed object holds every pick.
+export class PickBook extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    const sql = ctx.storage.sql;
+    sql.exec("CREATE TABLE IF NOT EXISTS picks (id TEXT PRIMARY KEY, data TEXT NOT NULL)");
+    sql.exec("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)");
+    // Each seed pick is added once, so picks added to seed.json later also land, and a pick
+    // deleted on the site is never brought back.
+    for (const { id, ...p } of SEED) {
+      if (sql.exec("SELECT v FROM meta WHERE k = ?", "seed:" + id).toArray().length) {
+        // A grade added to seed.json later fills in a pick that is still pending, nothing else.
+        if (p.result && p.result !== "pending") {
+          const row = sql.exec("SELECT data FROM picks WHERE id = ?", id).toArray()[0];
+          const cur = row && JSON.parse(row.data);
+          if (cur && cur.result === "pending")
+            sql.exec("UPDATE picks SET data = ? WHERE id = ?", JSON.stringify({ ...cur, result: p.result, final: p.final || cur.final }), id);
+        }
+        continue;
+      }
+      const c = clean(p);
+      if (c) sql.exec("INSERT OR IGNORE INTO picks (id, data) VALUES (?, ?)", id, JSON.stringify(c));
+      sql.exec("INSERT OR REPLACE INTO meta (k, v) VALUES (?, '1')", "seed:" + id);
+    }
+  }
+  list() {
+    return this.ctx.storage.sql.exec("SELECT id, data FROM picks").toArray().map((r) => ({ id: r.id, ...JSON.parse(r.data) }));
+  }
+  get(id) {
+    const r = this.ctx.storage.sql.exec("SELECT data FROM picks WHERE id = ?", id).toArray()[0];
+    return r ? JSON.parse(r.data) : null;
+  }
+  put(id, data) {
+    this.ctx.storage.sql.exec("INSERT INTO picks (id, data) VALUES (?, ?) ON CONFLICT(id) DO UPDATE SET data = excluded.data", id, JSON.stringify(data));
+    return { id, ...data };
+  }
+  remove(id) {
+    this.ctx.storage.sql.exec("DELETE FROM picks WHERE id = ?", id);
+  }
+  // Small notes the kitchen stations keep (what was already posted, cached city locations).
+  metaGet(k) {
+    const r = this.ctx.storage.sql.exec("SELECT v FROM meta WHERE k = ?", k).toArray()[0];
+    return r ? r.v : null;
+  }
+  metaSet(k, v) {
+    this.ctx.storage.sql.exec("INSERT INTO meta (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v", k, String(v));
+  }
+}
+
+const json = (body, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
+
+async function sameSecret(a, b) {
+  const enc = new TextEncoder();
+  const [x, y] = await Promise.all([crypto.subtle.digest("SHA-256", enc.encode(a)), crypto.subtle.digest("SHA-256", enc.encode(b))]);
+  const u = new Uint8Array(x), v = new Uint8Array(y);
+  let diff = 0;
+  for (let i = 0; i < u.length; i++) diff |= u[i] ^ v[i];
+  return diff === 0;
+}
+async function isAdmin(request, env) {
+  if (!env.ADMIN_PASSWORD) return false;
+  const h = request.headers.get("authorization") || "";
+  if (!h.startsWith("Bearer ")) return false;
+  return sameSecret(h.slice(7), env.ADMIN_PASSWORD);
+}
+async function body(request) {
+  try { return await request.json(); } catch { return null; }
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
+
+    const book = env.BOOK.get(env.BOOK.idFromName("main"));
+    const path = url.pathname.replace(/\/+$/, "");
+    const method = request.method;
+
+    // Open picks are for VIP members in Discord. The public gets graded picks and a count of
+    // today's open ones; signed in as admin you see everything.
+    if (path === "/api/picks" && method === "GET") {
+      const all = await book.list();
+      if (await isAdmin(request, env)) return json({ picks: all, admin: true });
+      const today = etDate();
+      return json({
+        picks: all.filter((p) => p.result !== "pending"),
+        locked: all.filter((p) => p.result === "pending" && p.date === today).length,
+      });
+    }
+
+    if (path === "/api/login" && method === "POST") {
+      if (!env.ADMIN_PASSWORD) return json({ error: "Posting is not set up yet. Add the ADMIN_PASSWORD secret in Cloudflare." }, 503);
+      const b = await body(request);
+      if (b && typeof b.password === "string" && (await sameSecret(b.password, env.ADMIN_PASSWORD))) return json({ ok: true });
+      await new Promise((r) => setTimeout(r, 800));
+      return json({ error: "Wrong password." }, 401);
+    }
+
+    // Everything below changes picks and needs the admin password.
+    if (!(await isAdmin(request, env))) return json({ error: "Not allowed." }, 401);
+
+    if (path === "/api/picks" && method === "POST") {
+      const c = clean(await body(request));
+      if (!c) return json({ error: "That pick is missing a date, a team or valid units." }, 400);
+      const pick = await book.put(crypto.randomUUID(), c);
+      ctx.waitUntil(Promise.resolve(expoPick(env, pick)).catch(() => {}));
+      return json({ pick }, 201);
+    }
+    // Run a station by hand: POST /api/kitchen/grade | recap | line | prep
+    const k = path.match(/^\/api\/kitchen\/(grade|recap|line|prep)$/);
+    if (k && method === "POST") {
+      const job = { grade: dishwasherGrade, recap: dishwasherRecap, line: lineCook, prep: gardeManger }[k[1]];
+      try { return json({ ok: true, result: await job(env, book) }); }
+      catch (e) { return json({ error: String(e.message || e) }, 502); }
+    }
+    const m = path.match(/^\/api\/picks\/([A-Za-z0-9_.-]{1,80})$/);
+    if (m) {
+      const id = m[1];
+      if (method === "DELETE") { await book.remove(id); return json({ ok: true }); }
+      if (method === "PUT" || method === "PATCH") {
+        const old = await book.get(id);
+        if (!old) return json({ error: "That pick no longer exists." }, 404);
+        const c = clean(await body(request), method === "PATCH" ? old : { createdAt: old.createdAt });
+        if (!c) return json({ error: "That pick is missing a date, a team or valid units." }, 400);
+        const pick = await book.put(id, c);
+        if (old.result === "pending" && pick.result !== "pending")
+          ctx.waitUntil(book.list().then((all) => expoResult(env, pick, all)).catch(() => {}));
+        return json({ pick });
+      }
+    }
+    return json({ error: "Not found." }, 404);
+  },
+  async scheduled(controller, env, ctx) {
+    const book = env.BOOK.get(env.BOOK.idFromName("main"));
+    ctx.waitUntil(runScheduled(controller.cron, env, book));
+  },
+};

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Too Many Cooks, One Kitchen</title>
+<meta name="description" content="A crew of analysts works every game. Every pick is tested before it's served, and every result is posted, win or loss.">
+<meta property="og:title" content="Too Many Cooks, One Kitchen">
+<meta property="og:description" content="Every pick is tested before it's served.">
+<meta property="og:image" content="https://toomanycooks.xyz/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<style>
+/* VOICE occasion: a neighborhood diner that runs a test kitchen; friendly, loud, honest about results
+   IDEA the diner's front window: a mint awning, a letter board of today's specials, a menu, receipts on the spike
+   PICTURE the Pick Facts label (a nutrition label of the live record) beside the headline, then the letter board
+   COLOUR mint #9fe3cf awning bands, cherry #e4002b for action and losses-free accents, char #1e1b18 ink, paper #fffdf8, cobalt #1d4fd8 for steps
+   TYPE Libre Franklin 900 for headlines and the label, Rubik for text and buttons, Damion script for diner signs
+   LAYOUT laptop: headline left, label right, then full-width bands; phone: headline, label, board, stacked */
+@font-face{font-family:"Libre Franklin";font-weight:400;font-display:swap;src:url(/fonts/libre-franklin-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Libre Franklin";font-weight:700;font-display:swap;src:url(/fonts/libre-franklin-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Libre Franklin";font-weight:900;font-display:swap;src:url(/fonts/libre-franklin-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:Rubik;font-weight:400;font-display:swap;src:url(/fonts/rubik-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Rubik;font-weight:600;font-display:swap;src:url(/fonts/rubik-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Rubik;font-weight:800;font-display:swap;src:url(/fonts/rubik-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Damion;font-weight:400;font-display:swap;src:url(/fonts/damion-latin-400-normal.woff2) format("woff2")}
+:root{--mint:#9fe3cf;--mint2:#c9f1e5;--cherry:#e4002b;--cherry2:#b8001f;--char:#1e1b18;--paper:#fffdf8;--line:#e6dfd2;--mute:#5d574e;--cobalt:#1d4fd8;--yolk:#ffc93c;--win:#16794a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--char);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1180px;margin:auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.chk{height:22px;background:conic-gradient(var(--char) 25%,#fff 0 50%,var(--char) 0 75%,#fff 0) 0 0/22px 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:30px;font:800 17px Rubik,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--cherry);color:#fff}
+.btn:hover{background:var(--cherry2)}
+.btn.ghost{background:transparent;color:var(--char);box-shadow:inset 0 0 0 2.5px var(--char)}
+.btn.ghost:hover{background:#fff}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 21px/1 "Libre Franklin",sans-serif;letter-spacing:-.03em}
+.brand svg{width:34px;height:34px}
+.top nav{display:flex;gap:18px;margin-left:auto;font-weight:600;font-size:16px}
+.top nav a{text-decoration:none;padding:10px 0}
+.top nav a:hover{color:var(--cherry)}
+.top .btn{min-height:44px;font-size:16px;padding:0 18px}
+@media(max-width:820px){.top nav{display:none}.top .btn{margin-left:auto}}
+
+/* wordmark with pans */
+.wm{font:900 clamp(56px,8.2vw,104px)/.88 "Libre Franklin",sans-serif;letter-spacing:-.045em;display:inline-block}
+.wm .l{display:flex;align-items:flex-end}
+.wm svg{width:.78em;height:.78em;margin:0 .02em .04em;flex:none;overflow:visible}
+.wm .tag{font:800 .25em/1 Rubik,sans-serif;letter-spacing:.32em;background:var(--cherry);color:#fff;padding:.42em .2em .42em .55em;margin-top:.24em;display:inline-block}
+.egg{animation:siz 2.6s ease-in-out infinite}
+@keyframes siz{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+
+/* hero */
+.hero{background:var(--mint)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,70px);align-items:center;padding-top:clamp(30px,5vw,64px);padding-bottom:clamp(30px,5vw,64px)}
+.hero h1{font:900 clamp(38px,5.4vw,64px)/1.02 "Libre Franklin",sans-serif;letter-spacing:-.035em;margin:24px 0 14px;text-wrap:balance}
+.hero p{margin:0 0 22px;max-width:54ch;font-size:18px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* Pick Facts label */
+.label{background:#fff;border:3px solid var(--char);padding:10px 14px 12px;font-family:"Libre Franklin",sans-serif;box-shadow:10px 10px 0 var(--char);max-width:440px;width:100%;justify-self:end}
+.label h2{font:900 44px/1 "Libre Franklin",sans-serif;letter-spacing:-.02em;margin:0;border-bottom:12px solid var(--char);padding-bottom:6px}
+.label .sv{display:flex;justify-content:space-between;font-size:15px;padding:5px 0 3px;border-bottom:6px solid var(--char)}
+.label .ln{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--char);padding:5px 0;font-size:16px}
+.label .ln b{font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+.label .ln.big{font-size:20px}
+.label .ln.thick{border-bottom-width:6px}
+.label .meter{height:12px;background:#eee;margin:4px 0 6px;position:relative}
+.label .meter i{position:absolute;inset:0 auto 0 0;background:var(--cherry);width:0;transition:width 1.2s ease}
+.label .fine{font-size:13px;padding-top:6px;line-height:1.35}
+.pos{color:var(--win)}.neg{color:var(--cherry2)}
+@media(max-width:860px){.label{justify-self:start}}
+
+/* letter board */
+.board{background:var(--char);color:#fff}
+.board .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding-top:34px;padding-bottom:34px}
+.felt{background:#232120;border:10px solid #8a5a3b;border-radius:10px;padding:18px 22px;font:800 clamp(22px,3vw,30px)/1.45 Rubik,sans-serif;letter-spacing:.06em;min-width:min(100%,360px);box-shadow:inset 0 0 0 2px #3a3633}
+.felt .r{display:flex;justify-content:space-between;gap:22px;text-transform:uppercase}
+.felt .r span:last-child{color:var(--mint)}
+.felt i{font-style:normal;display:inline-block;animation:flip .45s both}
+@keyframes flip{from{transform:rotateX(90deg);opacity:0}}
+.board h2{font:400 clamp(40px,5vw,58px)/1 Damion,cursive;color:var(--mint);margin:0 0 8px}
+.board p{margin:0;color:#ddd6cc;max-width:56ch}
+@media(max-width:760px){.board .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* sections */
+section{padding:clamp(36px,6vw,76px) 0}
+.sh{font:900 clamp(32px,4.4vw,48px)/1.05 "Libre Franklin",sans-serif;letter-spacing:-.03em;margin:0 0 10px;text-wrap:balance}
+.lead{color:var(--mute);margin:0 0 26px;max-width:60ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:14px 0;border-top:2px solid var(--char)}
+.steps li:last-child{border-bottom:2px solid var(--char)}
+.steps li::before{content:counter(s);width:38px;height:38px;border-radius:50%;background:var(--cobalt);color:#fff;display:grid;place-items:center;font:900 18px "Libre Franklin",sans-serif}
+.steps b{display:block;font:900 20px/1.2 "Libre Franklin",sans-serif;margin-bottom:2px}
+.menu{background:#fff;border:3px solid var(--char);border-radius:18px;padding:22px 24px 18px}
+.menu h3{font:400 46px/1 Damion,cursive;color:var(--cherry);margin:0 0 10px}
+.dish{display:grid;grid-template-columns:auto minmax(20px,1fr) auto;align-items:baseline;gap:8px;padding:9px 0}
+.dish b{font-weight:600}
+.dish .dot{border-bottom:2px dotted #b9b2a3;transform:translateY(-5px)}
+.dish span:last-child{font:900 15px "Libre Franklin",sans-serif;color:var(--cherry);white-space:nowrap}
+.dish small{grid-column:1/-1;color:var(--mute);font-size:15px;margin-top:-6px}
+
+/* results */
+.results{background:var(--mint2)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.filters button{font:600 15px Rubik,sans-serif;min-height:44px;padding:0 16px;border-radius:24px;border:2px solid var(--char);background:#fff;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--char);color:#fff}
+.tickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.tk{background:#fff;padding:16px 16px 18px;position:relative;box-shadow:0 2px 0 rgba(0,0,0,.08);--z:linear-gradient(135deg,transparent 7px,#fff 0) 0 0/14px 14px repeat-x;border-bottom:0}
+.tk::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:8px;background:linear-gradient(-45deg,transparent 5px,#fff 0) 0 0/12px 8px repeat-x,linear-gradient(45deg,transparent 5px,#fff 0) 0 0/12px 8px repeat-x}
+.tk .meta{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute)}
+.tk .pk{font:900 26px/1.05 "Libre Franklin",sans-serif;letter-spacing:-.02em;margin:8px 0 4px}
+.tk .mu{font-size:15px;color:var(--mute)}
+.tk .fin{font-size:15px;margin-top:8px}
+.tk .u{font:900 18px "Libre Franklin",sans-serif;white-space:nowrap}
+.stamp{display:inline-block;margin-top:10px;transform:rotate(-4deg);border:3px solid currentColor;border-radius:6px;padding:2px 8px;font:800 14px Rubik,sans-serif;letter-spacing:.08em}
+.stamp.win{color:var(--win)}.stamp.loss{color:var(--cherry)}.stamp.push{color:var(--mute)}.stamp.pending{color:var(--cobalt)}
+.empty{background:#fff;border:2px dashed var(--char);padding:26px;text-align:center;font-size:18px}
+.more{margin-top:22px}
+
+/* join */
+.join{background:var(--cherry);color:#fff}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:30px;align-items:center}
+.join h2{font:400 clamp(48px,6vw,72px)/1 Damion,cursive;margin:0 0 8px}
+.join ul{margin:0 0 4px;padding-left:20px}
+.join li{margin:4px 0}
+.price{background:#fff;color:var(--char);border-radius:18px;padding:24px;text-align:center}
+.price b{display:block;font:900 56px/1 "Libre Franklin",sans-serif;letter-spacing:-.03em}
+.price span{color:var(--mute)}
+.price .btn{width:100%;margin-top:16px}
+@media(max-width:760px){.join .wrap{grid-template-columns:minmax(0,1fr)}}
+
+footer{background:var(--char);color:#ddd6cc;padding:34px 0 40px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:flex-start}
+footer .wm{font-size:44px;color:#fff}
+footer p{margin:0 0 6px;max-width:58ch}
+footer button{font:inherit;color:#ddd6cc;background:none;border:0;text-decoration:underline;cursor:pointer;padding:10px 0;min-height:44px}
+
+/* admin */
+.adminbar{background:var(--yolk);display:none}
+.adminbar.on{display:block}
+.adminbar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:10px;padding-bottom:10px;font-weight:600}
+.adminbar button{font:600 15px Rubik,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--char);background:#fff;cursor:pointer}
+dialog{border:3px solid var(--char);border-radius:16px;padding:0;max-width:min(520px,calc(100vw - 24px));width:100%;background:var(--paper);color:var(--char)}
+dialog::backdrop{background:rgba(30,27,24,.55)}
+dialog form{padding:22px}
+dialog h3{font:900 26px "Libre Franklin",sans-serif;margin:0 0 14px}
+.f{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.f label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.f .full{grid-column:1/-1}
+input,select,textarea{font:16px Rubik,sans-serif;padding:10px 12px;border:2px solid var(--char);border-radius:10px;background:#fff;color:var(--char);min-height:46px;width:100%}
+textarea{min-height:84px;resize:vertical}
+.acts{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.err{color:var(--cherry2);font-weight:600;min-height:1.2em;margin:8px 0 0}
+.grade{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.grade button,.grade input{font:600 14px Rubik,sans-serif;min-height:40px;padding:0 12px;border-radius:20px;border:2px solid var(--char);background:#fff;cursor:pointer}
+.grade input{border-radius:10px;flex:1 1 140px;cursor:text}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="pan"><rect x="49" y="-6" width="58" height="13" rx="6.5" fill="currentColor"/><circle r="47" fill="currentColor"/><circle r="38" fill="#e4002b"/></g>
+  <g id="egg"><ellipse cx="-8" cy="-2" rx="15" ry="11" fill="#fffdf8"/><circle cx="-8" cy="-2" r="6" fill="#ffc93c"/></g>
+</defs></svg>
+
+<div class="adminbar" id="adminbar"><div class="wrap">
+  <span>Kitchen login: you see open picks and can post and grade.</span>
+  <button type="button" id="newPick">Post a pick</button>
+  <button type="button" id="logout">Log out</button>
+</div></div>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top" aria-label="Too Many Cooks home"><svg viewBox="-60 -60 120 120" aria-hidden="true"><g transform="translate(-12 10) scale(.6) rotate(-35)" style="color:#1e1b18"><use href="#pan"/></g><g transform="translate(-12 10) scale(.6)"><use href="#egg"/></g></svg>Too Many Cooks</a>
+  <nav aria-label="Sections"><a href="#record">Record</a><a href="#how">How it works</a><a href="#brigade">The brigade</a><a href="#results">Results</a></nav>
+  <a class="btn" href="https://whop.com/too-many-cooks" rel="noopener">Join VIP</a>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <div>
+    <div class="wm" role="img" aria-label="Too Many Cooks, One Kitchen">
+      <div class="l">T<svg viewBox="-52 -52 104 104"><g transform="rotate(-62)"><use href="#pan"/></g><g class="egg"><use href="#egg"/></g></svg><svg viewBox="-52 -52 104 104"><g transform="rotate(-62)"><use href="#pan"/></g><g class="egg" style="animation-delay:.5s"><use href="#egg"/></g></svg></div>
+      <div class="l">MANY</div>
+      <div class="l">C<svg viewBox="-52 -52 104 104"><g transform="rotate(145)"><use href="#pan"/></g><g class="egg" style="animation-delay:1s"><use href="#egg"/></g></svg><svg viewBox="-52 -52 104 104"><g transform="rotate(35)"><use href="#pan"/></g><g class="egg" style="animation-delay:1.5s"><use href="#egg"/></g></svg>KS</div>
+      <div class="tag">ONE KITCHEN</div>
+    </div>
+    <h1>Every pick is tested before it's served.</h1>
+    <p>A crew of analysts works every game: the numbers, injuries, line moves, weather and rest. Then the Critic tries to send it back. Only what survives gets served, and every result gets posted, win or loss.</p>
+    <div class="ctas"><a class="btn" href="#join">Join VIP · $4.99/mo</a><a class="btn ghost" href="#results">See every result</a></div>
+  </div>
+  <div class="label" id="record" aria-live="polite">
+    <h2>Pick Facts</h2>
+    <div class="sv"><span>Serving size 1 unit</span><span id="f-since">Opened 2026</span></div>
+    <div class="ln big thick"><span>Picks served</span><b id="f-n">0</b></div>
+    <div class="ln"><span><b>Record</b></span><b id="f-rec">0-0</b></div>
+    <div class="meter" aria-hidden="true"><i id="f-bar"></i></div>
+    <div class="ln"><span>Hit rate</span><b id="f-pct">—</b></div>
+    <div class="ln"><span><b>Units</b> all time</span><b id="f-u">0.0</b></div>
+    <div class="ln"><span>This month</span><b id="f-m">0.0</b></div>
+    <div class="ln"><span>This week</span><b id="f-w">0.0</b></div>
+    <div class="ln thick"><span>Chef's Specials</span><b id="f-s">0-0</b></div>
+    <div class="fine">Flat units: a win adds the units played, a loss takes them away, a push is zero. No deleted losses. Updated after every final.</div>
+  </div>
+</div></div>
+<div class="chk"></div>
+
+<div class="board"><div class="wrap">
+  <div class="felt" id="felt" aria-live="polite"></div>
+  <div><h2 id="b-title">Today's board</h2><p id="b-text">Open picks go to VIP members in #the-pass on Discord the moment the kitchen signs off. Every result lands here after the final.</p></div>
+</div></div>
+
+<section id="how"><div class="wrap two">
+  <div>
+    <h2 class="sh">How a pick gets made</h2>
+    <p class="lead">Too many cooks usually spoil the broth. Here one cook with a hunch is how you get food poisoning.</p>
+    <ol class="steps">
+      <li><div><b>Prep</b>Every station posts its take on the game in the kitchen.</div></li>
+      <li><div><b>The heat</b>The brigade argues it out. Numbers versus injuries versus the line.</div></li>
+      <li><div><b>The Critic</b>One cook's only job is to send it back. Most games die here.</div></li>
+      <li><div><b>The pass</b>We vote. No majority, no dish. The pick is sized in units, 1 to 5.</div></li>
+      <li><div><b>Served</b>VIP gets it in #the-pass right away. The result is graded and posted here.</div></li>
+    </ol>
+  </div>
+  <div class="menu" id="brigade">
+    <h3>The brigade</h3>
+    <div class="dish"><b>Executive Chef</b><span class="dot"></span><span>Final call</span></div>
+    <div class="dish"><b>Sous Chef</b><span class="dot"></span><span>Runs the pass</span></div>
+    <div class="dish"><b>Saucier</b><span class="dot"></span><span>The numbers</span></div>
+    <div class="dish"><b>Butcher</b><span class="dot"></span><span>Injuries</span></div>
+    <div class="dish"><b>Line Cook</b><span class="dot"></span><span>Line moves</span></div>
+    <div class="dish"><b>Garde Manger</b><span class="dot"></span><span>Weather, rest</span></div>
+    <div class="dish"><b>Pastry Chef</b><span class="dot"></span><span>Props, specials</span></div>
+    <div class="dish"><b>The Critic</b><span class="dot"></span><span>Sends it back</span></div>
+    <div class="dish"><b>Expo</b><span class="dot"></span><span>Plates the pick</span></div>
+    <div class="dish"><b>Dishwasher</b><span class="dot"></span><span>Grades results</span></div>
+  </div>
+</div></section>
+
+<section class="results" id="results"><div class="wrap">
+  <h2 class="sh">Every result, on the spike</h2>
+  <p class="lead">Graded picks, newest first. Clean plate is a win, sent back is a loss, comped is a push.</p>
+  <div class="filters" role="group" aria-label="Filter results" id="filters"></div>
+  <div class="tickets" id="tickets"></div>
+  <div class="more"><button class="btn ghost" type="button" id="moreBtn" hidden>Show more</button></div>
+</div></section>
+
+<section class="join" id="join"><div class="wrap">
+  <div>
+    <h2>Pull up a seat</h2>
+    <ul>
+      <li>Every pick the moment the kitchen signs off, in #the-pass on Discord.</li>
+      <li>Units on every play, and the reasoning behind the Chef's Special.</li>
+      <li>The VIP role is added automatically when you join, and removed if you cancel.</li>
+    </ul>
+  </div>
+  <div class="price"><b>$4.99</b><span>a month · cancel anytime</span><a class="btn" href="https://whop.com/too-many-cooks" rel="noopener">Join VIP on Whop</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="wm" aria-hidden="true"><div class="l">TMC</div></div>
+  <div>
+    <p>21+ only. This is entertainment, not financial advice, and no pick is a guarantee. Bet what you can afford to lose. If it stops being fun, call 1-800-GAMBLER.</p>
+    <p>Too Many Cooks, One Kitchen · toomanycooks.xyz</p>
+    <button type="button" id="loginLink">Kitchen login</button>
+  </div>
+</div></footer>
+
+<dialog id="loginDlg"><form id="loginForm">
+  <h3>Kitchen login</h3>
+  <div class="f"><label class="full" for="pw">Admin password<input id="pw" type="password" autocomplete="current-password" required></label></div>
+  <p class="err" id="loginErr"></p>
+  <div class="acts"><button class="btn ghost" type="button" data-close>Cancel</button><button class="btn" type="submit">Log in</button></div>
+</form></dialog>
+
+<dialog id="pickDlg"><form id="pickForm">
+  <h3>Post a pick</h3>
+  <div class="f">
+    <label for="p-date">Date<input id="p-date" type="date" required></label>
+    <label for="p-type">Type<select id="p-type"><option value="potd">Chef's Special</option><option value="bonus">Side dish</option></select></label>
+    <label for="p-sport">Sport<select id="p-sport"><option>NFL</option><option>College Football</option><option>NBA</option><option>College Basketball</option><option>Other</option></select></label>
+    <label for="p-units">Units<input id="p-units" type="number" min="0.5" max="10" step="0.5" value="2" required></label>
+    <label for="p-team">Team or player<input id="p-team" maxlength="40" required placeholder="Colts"></label>
+    <label for="p-line">Line<input id="p-line" maxlength="16" placeholder="+5.5, ML, o3.5 rec"></label>
+    <label class="full" for="p-mu">Matchup<input id="p-mu" maxlength="60" placeholder="Giants at Colts"></label>
+    <label class="full" for="p-note">Why it survived the Critic<textarea id="p-note" maxlength="600"></textarea></label>
+  </div>
+  <p class="err" id="pickErr"></p>
+  <div class="acts"><button class="btn ghost" type="button" data-close>Cancel</button><button class="btn" type="submit">Send to the pass</button></div>
+</form></dialog>
+
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const tzFmt = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" });
+  const today = () => tzFmt.format(new Date());
+  const addDays = (iso, n) => { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  const weekStart = iso => addDays(iso, -((new Date(iso + "T12:00:00Z").getUTCDay() + 6) % 7));
+  const profit = p => p.result === "win" ? p.units : p.result === "loss" ? -p.units : 0;
+  const fmtU = n => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(Math.round(n * 10) / 10).toFixed(1);
+  const showLine = l => String(l || "").replace(/^o\s*(?=\d)/i, "Over ").replace(/^u\s*(?=\d)/i, "Under ");
+  const tally = ps => { let w = 0, l = 0, p = 0, u = 0; for (const x of ps) { if (x.result === "win") w++; else if (x.result === "loss") l++; else if (x.result === "push") p++; u += profit(x); } return { w, l, p, u, n: w + l + p }; };
+  const rec = t => t.w + "-" + t.l + (t.p ? "-" + t.p : "");
+  const dateLabel = iso => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+
+  let token = null; try { token = localStorage.getItem("tmc_admin"); } catch (e) {}
+  let picks = [], locked = 0, filter = "all", shown = 12;
+
+  function setNum(id, n) { const el = $(id); el.textContent = fmtU(n); el.className = n > 0 ? "pos" : n < 0 ? "neg" : ""; }
+  function renderFacts() {
+    const g = picks.filter(p => p.result !== "pending");
+    const t = tally(g), d = today();
+    $("#f-n").textContent = t.n;
+    $("#f-rec").textContent = rec(t);
+    const pct = t.w + t.l ? t.w / (t.w + t.l) : 0;
+    $("#f-pct").textContent = t.w + t.l ? Math.round(pct * 100) + "%" : "—";
+    requestAnimationFrame(() => { $("#f-bar").style.width = (pct * 100) + "%"; });
+    setNum("#f-u", t.u);
+    setNum("#f-m", tally(g.filter(p => p.date >= d.slice(0, 8) + "01")).u);
+    setNum("#f-w", tally(g.filter(p => p.date >= weekStart(d))).u);
+    $("#f-s").textContent = rec(tally(g.filter(p => p.type === "potd")));
+    const first = g.map(p => p.date).sort()[0];
+    $("#f-since").textContent = first ? "Since " + dateLabel(first) : "Opened 2026";
+  }
+  function renderBoard() {
+    const d = today();
+    const todays = picks.filter(p => p.date === d);
+    const open = token ? todays.filter(p => p.result === "pending").length : locked;
+    const done = tally(todays.filter(p => p.result !== "pending"));
+    const rows = [["On the pass", String(open)], ["Served today", done.n ? rec(done) : "0"], ["Today", done.n ? fmtU(done.u) : "0.0"], ["All time", fmtU(tally(picks.filter(p => p.result !== "pending")).u)]];
+    $("#felt").innerHTML = rows.map((r, i) => '<div class="r"><span>' + esc(r[0]) + '</span><span>' + [...r[1]].map((c, j) => '<i style="animation-delay:' + (i * .3 + j * .06) + 's">' + esc(c) + '</i>').join("") + '</span></div>').join("");
+    $("#b-title").textContent = open ? (open === 1 ? "1 pick on the pass" : open + " picks on the pass") : "Today's board";
+    $("#b-text").textContent = open ? (token ? "You're logged in, so open picks show below with grade buttons. The public sees only the count until each game is final." : "VIP members already have " + (open === 1 ? "it" : "them") + " in #the-pass on Discord. " + (open === 1 ? "It lands" : "They land") + " here, graded, after the final.") : "Nothing on the pass right now. When the kitchen signs off on a pick, VIP gets it in Discord first and the result lands here after the final.";
+  }
+  function ticket(p) {
+    const word = { win: "Clean plate", loss: "Sent back", push: "Comped", pending: "On the pass" }[p.result];
+    const u = profit(p);
+    let h = '<article class="tk"><div class="meta"><span>' + esc(dateLabel(p.date)) + ' · ' + esc(p.sport) + '</span><span>' + (p.type === "potd" ? "Chef's Special" : "Side dish") + '</span></div>';
+    h += '<div class="pk">' + esc(p.team) + (p.line ? " " + esc(showLine(p.line)) : "") + '</div>';
+    if (p.matchup) h += '<div class="mu">' + esc(p.matchup) + '</div>';
+    h += '<div class="fin"><span class="u">' + esc(p.units) + 'u</span>' + (p.result !== "pending" ? ' · <b class="' + (u > 0 ? "pos" : u < 0 ? "neg" : "") + '">' + esc(fmtU(u)) + '</b>' : "") + (p.final ? ' · ' + esc(p.final) : "") + '</div>';
+    h += '<span class="stamp ' + esc(p.result) + '">' + esc(word) + '</span>';
+    if (token && p.note) h += '<div class="mu" style="margin-top:6px">' + esc(p.note) + '</div>';
+    if (token) h += '<div class="grade" data-id="' + esc(p.id) + '"><input aria-label="Final score" placeholder="Final, e.g. NYG 34, IND 30" value="' + esc(p.final) + '"><button data-r="win">Win</button><button data-r="loss">Loss</button><button data-r="push">Push</button>' + (p.result !== "pending" ? '<button data-r="pending">Reopen</button>' : "") + '<button data-r="delete">Delete</button></div>';
+    return h + '</article>';
+  }
+  function renderResults() {
+    const sports = [...new Set(picks.map(p => p.sport))];
+    const opts = [["all", "All"], ["potd", "Chef's Specials"], ...sports.map(s => ["s:" + s, s])];
+    $("#filters").innerHTML = opts.map(o => '<button type="button" data-f="' + esc(o[0]) + '" aria-pressed="' + (filter === o[0]) + '">' + esc(o[1]) + '</button>').join("");
+    let list = picks.slice().sort((a, b) => (b.date + b.createdAt).localeCompare(a.date + a.createdAt));
+    if (!token) list = list.filter(p => p.result !== "pending");
+    else list.sort((a, b) => (a.result === "pending") === (b.result === "pending") ? 0 : a.result === "pending" ? -1 : 1);
+    if (filter === "potd") list = list.filter(p => p.type === "potd");
+    else if (filter.startsWith("s:")) list = list.filter(p => p.sport === filter.slice(2));
+    $("#tickets").innerHTML = list.length ? list.slice(0, shown).map(ticket).join("") : '<div class="empty">No graded picks yet. The first ticket goes on the spike after its game is final.</div>';
+    $("#moreBtn").hidden = list.length <= shown;
+  }
+  const renderAll = () => { renderFacts(); renderBoard(); renderResults(); $("#adminbar").classList.toggle("on", !!token); };
+
+  async function api(path, opts = {}) {
+    const headers = { "content-type": "application/json" };
+    if (token) headers.authorization = "Bearer " + token;
+    const r = await fetch(path, { ...opts, headers, cache: "no-store" });
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 401 && token && path !== "/api/login") { setToken(null); }
+    if (!r.ok) throw new Error(j.error || "Something went wrong.");
+    return j;
+  }
+  function setToken(t) { token = t; try { t ? localStorage.setItem("tmc_admin", t) : localStorage.removeItem("tmc_admin"); } catch (e) {} renderAll(); }
+  async function load() {
+    try { const j = await api("/api/picks"); picks = j.picks || []; locked = j.locked || 0; if (token && !j.admin) setToken(null); renderAll(); }
+    catch (e) { renderAll(); }
+  }
+
+  $("#filters").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; filter = b.dataset.f; shown = 12; renderResults(); });
+  $("#moreBtn").addEventListener("click", () => { shown += 12; renderResults(); });
+  $("#tickets").addEventListener("click", async e => {
+    const b = e.target.closest("button[data-r]"); if (!b) return;
+    const box = b.closest(".grade"), id = box.dataset.id, r = b.dataset.r;
+    b.disabled = true;
+    try {
+      if (r === "delete") { if (b.textContent !== "Sure?") { b.textContent = "Sure?"; b.disabled = false; return; } await api("/api/picks/" + encodeURIComponent(id), { method: "DELETE" }); }
+      else await api("/api/picks/" + encodeURIComponent(id), { method: "PATCH", body: JSON.stringify({ result: r, final: box.querySelector("input").value }) });
+      await load();
+    } catch (err) { b.textContent = err.message; }
+  });
+
+  const loginDlg = $("#loginDlg"), pickDlg = $("#pickDlg");
+  document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => b.closest("dialog").close()));
+  $("#loginLink").addEventListener("click", () => { $("#loginErr").textContent = ""; loginDlg.showModal(); $("#pw").focus(); });
+  $("#loginForm").addEventListener("submit", async e => {
+    e.preventDefault(); const pw = $("#pw").value;
+    try { await api("/api/login", { method: "POST", body: JSON.stringify({ password: pw }) }); setToken(pw); $("#pw").value = ""; loginDlg.close(); load(); }
+    catch (err) { $("#loginErr").textContent = err.message; }
+  });
+  $("#logout").addEventListener("click", () => { setToken(null); load(); });
+  $("#newPick").addEventListener("click", () => { $("#p-date").value = today(); $("#pickErr").textContent = ""; pickDlg.showModal(); $("#p-team").focus(); });
+  $("#pickForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const body = { date: $("#p-date").value, type: $("#p-type").value, sport: $("#p-sport").value, units: Number($("#p-units").value), team: $("#p-team").value, line: $("#p-line").value, matchup: $("#p-mu").value, note: $("#p-note").value };
+    try { await api("/api/picks", { method: "POST", body: JSON.stringify(body) }); pickDlg.close(); e.target.reset(); load(); }
+    catch (err) { $("#pickErr").textContent = err.message; }
+  });
+
+  renderAll();
+  load();
+  setInterval(() => { if (document.visibilityState === "visible") load(); }, 60000);
+}
+</script>
+</body>
+</html>

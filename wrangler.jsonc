@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "too-many-cooks",
+  "main": "src/index.js",
+  "compatibility_date": "2026-06-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "BOOK", "class_name": "PickBook" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PickBook"] }],
+  "routes": [
+    { "pattern": "toomanycooks.xyz", "custom_domain": true },
+    { "pattern": "www.toomanycooks.xyz", "custom_domain": true }
+  ],
+  "triggers": { "crons": ["7 * * * *", "0 13 * * *", "0 15 * * *"] },
+  "observability": { "enabled": true }
+}

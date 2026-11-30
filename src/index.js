@@ -16,7 +16,7 @@ function clean(d, old) {
   if (!team || !(units > 0 && units <= 10)) return null;
   return {
     date,
-    type: m.type === "bonus" ? "bonus" : "potd",
+    type: m.type === "bonus" || m.type === "longshot" ? m.type : "potd",
     sport: str(m.sport, 24) || "Other",
     team,
     line: str(m.line, 16),
@@ -137,7 +137,7 @@ export default {
       const pick = await book.put(crypto.randomUUID(), c);
       ctx.waitUntil((async () => {
         await Promise.resolve(expoPick(env, pick)).catch(() => {});
-        await prepPick(env, book, pick).catch(() => {}); // the prep sheet lands right under the ticket
+        if (pick.type !== "longshot") await prepPick(env, book, pick).catch(() => {}); // the prep sheet lands right under the ticket
       })());
       return json({ pick }, 201);
     }

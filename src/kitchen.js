@@ -2,6 +2,7 @@
 //   Line Cook    - line movement (opening line vs current line, big moves)
 //   Garde Manger - weather for outdoor games, rest and travel from the schedule
 //   Dishwasher   - grades pending picks from final scores, keeps the record
+//   Butcher      - injury report for both teams in a pick's game
 //   Expo         - posts picks and results to Discord
 // Data: ESPN's public scoreboard (scores, schedule, DraftKings lines) and Open-Meteo (weather).
 // Posting: Discord channel webhooks, kept as secrets. A station whose webhook is not set stays quiet.
@@ -205,10 +206,10 @@ function weekStart(iso) {
 // ---------- Expo ----------
 
 export function expoPick(env, p) {
-  const special = p.type !== "bonus";
+  const title = { potd: "ORDER UP: Chef's Special", bonus: "ORDER UP: Side Dish", longshot: "ORDER UP: Flambé 🔥 (long shot)" }[p.type] || "ORDER UP";
   return post(env, "pass", "Expo", {
-    color: COLOR.expo,
-    title: special ? "ORDER UP: Chef's Special" : "ORDER UP: Side Dish",
+    color: p.type === "longshot" ? 0xff7a1a : COLOR.expo,
+    title,
     description: `**${pickText(p)}**  ·  ${p.units} unit${p.units === 1 ? "" : "s"}` + (p.matchup ? `\n${p.matchup}` : "") + (p.note ? `\n\n${p.note}` : ""),
     footer: { text: `${p.sport} · ${p.date} · Automated ticket` },
   });
@@ -235,7 +236,7 @@ export async function dishwasherGrade(env, book) {
   const cache = new Map();
   const out = [];
   for (const p of pending) {
-    if (!parseLine(p.line)) continue;
+    if (p.type === "longshot" || !parseLine(p.line)) continue; // long shots and props grade by hand
     for (const lg of leaguesFor(p.sport)) {
       const key = lg + p.date;
       if (!cache.has(key)) cache.set(key, await scoreboard(lg, compact(p.date), true).catch(() => []));
@@ -450,8 +451,9 @@ export async function gardeManger(env, book) {
 }
 
 // ---------- the prep sheet for one pick ----------
-// Runs the moment a pick is posted: finds the game, then the Garde Manger checks the weather
-// and rest/travel and the Line Cook checks where the number has gone. Posts under the pick in #the-pass.
+// Runs the moment a pick is posted (not for long shots): finds the game, then the Butcher pulls both
+// teams' injury reports, the Garde Manger checks weather and rest/travel, and the Line Cook checks
+// where the number has gone. Posts under the pick in #the-pass.
 
 async function findPickGame(pick) {
   for (const lg of leaguesFor(pick.sport)) {
@@ -542,11 +544,46 @@ function lineFor(pick, hit) {
   return out.join("\n") + (x.provider ? `\n_${x.provider}_` : "");
 }
 
+// ---------- Butcher: injuries for both teams in our game ----------
+
+const INJ_ORDER = ["out", "doubtful", "questionable", "day-to-day", "injured reserve"];
+const injRank = (s) => { const i = INJ_ORDER.indexOf(String(s || "").toLowerCase()); return i < 0 ? 9 : i; };
+
+export function butcherLines(team, list) {
+  const qb = (i) => (i.athlete && i.athlete.position && i.athlete.position.abbreviation) === "QB" ? 0 : 1;
+  const now = list.filter((i) => injRank(i.status) < 4).sort((a, b) => injRank(a.status) - injRank(b.status) || qb(a) - qb(b));
+  const ir = list.filter((i) => injRank(i.status) >= 4);
+  if (!now.length && !ir.length) return "No one on the injury report.";
+  const rows = now.slice(0, 10).map((i) => {
+    const pos = (i.athlete && i.athlete.position && i.athlete.position.abbreviation) || "";
+    const name = (i.athlete && i.athlete.displayName) || "Unknown";
+    const what = i.details && i.details.type ? ` (${i.details.type})` : "";
+    const key = pos === "QB" && injRank(i.status) <= 2 ? "🚨 " : "";
+    return `${key}**${i.status}** · ${pos} ${name}${what}`;
+  });
+  if (now.length > 10) rows.push(`+${now.length - 10} more`);
+  if (ir.length) rows.push(`_${ir.length} on IR / long-term: ${ir.slice(0, 4).map((i) => i.athlete && i.athlete.shortName).filter(Boolean).join(", ")}${ir.length > 4 ? "…" : ""}_`);
+  return rows.join("\n");
+}
+
+async function butcherFor(e, side) {
+  const d = await getJSON(`${ESPN}/${LEAGUES[e.league].path}/summary?event=${e.id}`);
+  const inj = d.injuries || [];
+  const forTeam = (t) => (inj.find((x) => x.team && String(x.team.id) === String(t.id)) || { injuries: [] }).injuries || [];
+  const order = side === "away" ? ["away", "home"] : ["home", "away"];
+  return order.map((s, i) => ({
+    name: `🔪 Butcher: ${e[s].abbr} injuries${side ? (i === 0 ? " (our side)" : " (opponent)") : ""}`,
+    value: butcherLines(e[s], forTeam(e[s])).slice(0, 1020),
+  }));
+}
+
 export async function prepPick(env, book, pick) {
   const hit = await findPickGame(pick);
   if (!hit) return { found: false };
   const e = hit.e;
   const fields = [];
+  const cuts = await butcherFor(e, hit.side).catch(() => null);
+  if (cuts) fields.push(...cuts);
   const wx = await weatherFor(book, e).catch(() => null);
   if (wx) fields.push({ name: "🌦️ Garde Manger: weather", value: wx.slice(0, 1020) });
   const rest = await restFor(book, e).catch(() => null);

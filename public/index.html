@@ -247,7 +247,7 @@ textarea{min-height:84px;resize:vertical}
       <div class="tag">ONE KITCHEN</div>
     </div>
     <h1>Every pick is tested before it's served.</h1>
-    <p>Quants, data scientists, specialists and analysts, all cooking in one kitchen. Each one works the game from their own station: models, injuries, the market, the spot. Then the Critic tries to send it back. Only what survives gets served, and every result gets posted, win or loss.</p>
+    <p>Quants, data scientists, specialists and analysts, all cooking in one kitchen. Each one works the game from their own station: models, injuries, the market, the spot. Then the Executive Chefs vote. Only what passes gets served, and every result gets posted, win or loss.</p>
     <div class="ctas"><a class="btn" href="#join">Join VIP · $4.99/mo</a><a class="btn ghost" href="#results">See every result</a></div>
   </div>
   <div class="label" id="record" aria-live="polite">
@@ -279,14 +279,13 @@ textarea{min-height:84px;resize:vertical}
     <ol class="steps rv">
       <li><div><b>Prep</b>The quants run the models, the specialists dig into injuries and matchups, and the analysts read the market.</div></li>
       <li><div><b>The heat</b>Everyone brings their edge to the kitchen and argues it out. Data versus film versus the line.</div></li>
-      <li><div><b>The Critic</b>One cook's only job is to send it back. Most games die here.</div></li>
       <li><div><b>The pass</b>We vote. No majority, no dish. The pick is sized in units, 1 to 5.</div></li>
       <li><div><b>Served</b>VIP gets it in #the-pass right away. The result is graded and posted here.</div></li>
     </ol>
   </div>
   <div class="menu rv" id="brigade">
     <h3>The brigade</h3>
-    <p style="margin:-4px 0 8px;color:var(--mute);font-size:15px">Every station is a specialty. Every pick passes through all of them.</p>
+    <p style="margin:-4px 0 8px;color:var(--mute);font-size:15px">Every station is a specialty.</p>
     <div class="dish"><b>Executive Chefs</b><span class="dot"></span><span>Final call, together</span></div>
     <div class="dish"><b>Sous Chef</b><span class="dot"></span><span>Runs the pass</span></div>
     <div class="dish"><b>Saucier</b><span class="dot"></span><span>Quant models</span></div>
@@ -294,10 +293,9 @@ textarea{min-height:84px;resize:vertical}
     <div class="dish"><b>Line Cook</b><span class="dot"></span><span>Market analyst</span></div>
     <div class="dish"><b>Garde Manger</b><span class="dot"></span><span>Situational analyst</span></div>
     <div class="dish"><b>Pastry Chef</b><span class="dot"></span><span>Props specialist</span></div>
-    <div class="dish"><b>The Critic</b><span class="dot"></span><span>Devil's advocate</span></div>
+    <div class="dish"><b>Flamb&eacute; Chef</b><span class="dot"></span><span>Long shots, +5000 and up</span></div>
     <div class="dish"><b>Expo</b><span class="dot"></span><span>Plates the pick</span></div>
     <div class="dish"><b>Dishwasher</b><span class="dot"></span><span>Data and grading</span></div>
-    <div class="dish"><b>Maître d'</b><span class="dot"></span><span>Front of house</span></div>
   </div>
 </div></section>
 
@@ -342,13 +340,13 @@ textarea{min-height:84px;resize:vertical}
   <h3>Post a pick</h3>
   <div class="f">
     <label for="p-date">Date<input id="p-date" type="date" required></label>
-    <label for="p-type">Type<select id="p-type"><option value="potd">Chef's Special</option><option value="bonus">Side dish</option></select></label>
+    <label for="p-type">Type<select id="p-type"><option value="potd">Chef's Special</option><option value="bonus">Side dish</option><option value="longshot">Flamb&eacute; (long shot)</option></select></label>
     <label for="p-sport">Sport<select id="p-sport"><option>NFL</option><option>College Football</option><option>NBA</option><option>College Basketball</option><option>Other</option></select></label>
     <label for="p-units">Units<input id="p-units" type="number" min="0.5" max="10" step="0.5" value="2" required></label>
     <label for="p-team">Team or player<input id="p-team" maxlength="40" required placeholder="Colts"></label>
     <label for="p-line">Line<input id="p-line" maxlength="16" placeholder="+5.5, ML, o3.5 rec"></label>
     <label class="full" for="p-mu">Matchup<input id="p-mu" maxlength="60" placeholder="Giants at Colts"></label>
-    <label class="full" for="p-note">Why it survived the Critic<textarea id="p-note" maxlength="600"></textarea></label>
+    <label class="full" for="p-note">Why we're on it<textarea id="p-note" maxlength="600"></textarea></label>
   </div>
   <p class="err" id="pickErr"></p>
   <div class="acts"><button class="btn ghost" type="button" data-close>Cancel</button><button class="btn" type="submit">Send to the pass</button></div>
@@ -432,7 +430,7 @@ textarea{min-height:84px;resize:vertical}
   function ticket(p) {
     const word = { win: "Clean plate", loss: "Sent back", push: "Comped", pending: "On the pass" }[p.result];
     const u = profit(p);
-    let h = '<article class="tk" style="--i:' + (ticket.i++ % 12) + '"><div class="meta"><span>' + esc(dateLabel(p.date)) + ' · ' + esc(p.sport) + '</span><span>' + (p.type === "potd" ? "Chef's Special" : "Side dish") + '</span></div>';
+    let h = '<article class="tk" style="--i:' + (ticket.i++ % 12) + '"><div class="meta"><span>' + esc(dateLabel(p.date)) + ' · ' + esc(p.sport) + '</span><span>' + (p.type === "potd" ? "Chef's Special" : p.type === "longshot" ? "Flambé · long shot" : "Side dish") + '</span></div>';
     h += '<div class="pk">' + esc(p.team) + (p.line ? " " + esc(showLine(p.line)) : "") + '</div>';
     if (p.matchup) h += '<div class="mu">' + esc(p.matchup) + '</div>';
     h += '<div class="fin"><span class="u">' + esc(p.units) + 'u</span>' + (p.result !== "pending" ? ' · <b class="' + (u > 0 ? "pos" : u < 0 ? "neg" : "") + '">' + esc(fmtU(u)) + '</b>' : "") + (p.final ? ' · ' + esc(p.final) : "") + '</div>';

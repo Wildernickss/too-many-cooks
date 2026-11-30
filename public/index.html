@@ -166,6 +166,31 @@ textarea{min-height:84px;resize:vertical}
 .grade{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .grade button,.grade input{font:600 14px Rubik,sans-serif;min-height:40px;padding:0 12px;border-radius:20px;border:2px solid var(--char);background:#fff;cursor:pointer}
 .grade input{border-radius:10px;flex:1 1 140px;cursor:text}
+fieldset{border:0;padding:0;margin:12px 0 0;min-width:0}
+fieldset[hidden]{display:none}
+/* the Pitmaster's smoker: the long-shot form */
+dialog.pit{background:var(--char);color:#fff4e6;border-color:#ff7a1a;max-width:min(620px,calc(100vw - 24px))}
+dialog.pit h3{color:#ff7a1a}
+dialog.pit h3 .smoke{display:inline-block;animation:smoke 2.4s ease-in-out infinite}
+@keyframes smoke{50%{transform:translateY(-3px) scale(1.08)}}
+dialog.pit .btn{background:#ff7a1a;color:var(--char)}
+dialog.pit .btn.ghost{background:transparent;color:#fff4e6;box-shadow:inset 0 0 0 2px #fff4e6}
+dialog.pit .err{color:#ff9a8a}
+dialog.pit select,dialog.pit input,dialog.pit textarea{border-color:#ff7a1a}
+.pit-sub{margin:0 0 4px;color:#d9cbb8;font-size:15px}
+.legs{list-style:none;counter-reset:leg;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.leg{counter-increment:leg;border:2px solid #ff7a1a;border-radius:12px;padding:10px 10px 10px 46px;position:relative;background:#2a2520}
+.leg::before{content:counter(leg);position:absolute;left:10px;top:20px;width:26px;height:26px;border-radius:50%;background:#ff7a1a;color:var(--char);display:grid;place-items:center;font:900 14px "Libre Franklin",sans-serif}
+.lg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 46px;gap:8px}
+.lg .l-pick,.lg .l-game{grid-column:1/-1}
+.l-x{min-height:46px;border-radius:10px;border:2px solid #ff7a1a;background:transparent;color:#ff7a1a;font:900 22px Rubik,sans-serif;cursor:pointer}
+.addleg{margin-top:10px;min-height:46px;width:100%;border:2px dashed #ff7a1a;border-radius:12px;background:transparent;color:#ff7a1a;font:700 16px Rubik,sans-serif;cursor:pointer}
+.pit-sum{margin-top:12px;padding:12px 14px;border-radius:12px;background:#ff7a1a;color:var(--char);font:900 18px/1.25 "Libre Franklin",sans-serif}
+.pit-sum small{display:block;font:600 13px Rubik,sans-serif;margin-top:2px}
+.tk.pit{border-top:6px solid #ff7a1a}
+.tk.pit .meta span:last-child{color:#c2410c;font-weight:700}
+.tlegs{margin:6px 0 0;padding-left:22px;font-size:15px;line-height:1.4}
+.tlegs small{color:var(--mute)}
 
 /* motion */
 .chk.run{animation:belt 6s linear infinite}
@@ -228,6 +253,7 @@ textarea{min-height:84px;resize:vertical}
 <div class="adminbar" id="adminbar"><div class="wrap">
   <span>Kitchen login: you see open picks and can post and grade.</span>
   <button type="button" id="newPick">Post a pick</button>
+  <button type="button" id="newLong">🔥 Post a long shot</button>
   <button type="button" id="logout">Log out</button>
 </div></div>
 
@@ -261,7 +287,7 @@ textarea{min-height:84px;resize:vertical}
     <div class="ln"><span>This month</span><b id="f-m">0.0</b></div>
     <div class="ln"><span>This week</span><b id="f-w">0.0</b></div>
     <div class="ln thick"><span>Chef's Specials</span><b id="f-s">0-0</b></div>
-    <div class="fine">Flat units: a win adds the units played, a loss takes them away, a push is zero. No deleted losses. Updated after every final.</div>
+    <div class="fine">Flat units: a win adds the units played, a loss takes them away, a push is zero. Pitmaster long shots pay at their odds. No deleted losses. Updated after every final.</div>
   </div>
 </div></div>
 <div class="chk run"></div>
@@ -337,19 +363,33 @@ textarea{min-height:84px;resize:vertical}
 </form></dialog>
 
 <dialog id="pickDlg"><form id="pickForm">
-  <h3>Post a pick</h3>
+  <h3 id="pickTitle">Post a pick</h3>
   <div class="f">
     <label for="p-date">Date<input id="p-date" type="date" required></label>
     <label for="p-type">Type<select id="p-type"><option value="potd">Chef's Special</option><option value="bonus">Side dish</option><option value="longshot">Pitmaster (long shot)</option></select></label>
+  </div>
+  <fieldset id="singleFields" class="f">
     <label for="p-sport">Sport<select id="p-sport"><option>NFL</option><option>College Football</option><option>NBA</option><option>College Basketball</option><option>Other</option></select></label>
     <label for="p-units">Units<input id="p-units" type="number" min="0.5" max="10" step="0.5" value="2" required></label>
     <label for="p-team">Team or player<input id="p-team" maxlength="40" required placeholder="Colts"></label>
     <label for="p-line">Line<input id="p-line" maxlength="16" placeholder="+5.5, ML, o3.5 rec"></label>
     <label class="full" for="p-mu">Matchup<input id="p-mu" maxlength="60" placeholder="Giants at Colts"></label>
-    <label class="full" for="p-note">Why we're on it<textarea id="p-note" maxlength="600"></textarea></label>
+  </fieldset>
+  <fieldset id="pitFields" hidden disabled>
+    <p class="pit-sub">Every leg on the ticket, one per row. Team sides and player props both work.</p>
+    <div class="f">
+      <label for="x-units">Stake (units)<input id="x-units" type="number" min="0.1" max="10" step="0.1" value="0.5" required></label>
+      <label for="x-odds">Odds<input id="x-odds" maxlength="7" inputmode="numeric" placeholder="+5500" required></label>
+    </div>
+    <ol class="legs" id="legs"></ol>
+    <button type="button" class="addleg" id="addLeg">+ Add a leg</button>
+    <div class="pit-sum" id="pitSum" aria-live="polite"></div>
+  </fieldset>
+  <div class="f" style="margin-top:12px">
+    <label class="full" for="p-note"><span id="noteLbl">Why we're on it</span><textarea id="p-note" maxlength="600"></textarea></label>
   </div>
   <p class="err" id="pickErr"></p>
-  <div class="acts"><button class="btn ghost" type="button" data-close>Cancel</button><button class="btn" type="submit">Send to the pass</button></div>
+  <div class="acts"><button class="btn ghost" type="button" data-close>Cancel</button><button class="btn" type="submit" id="pickSend">Send to the pass</button></div>
 </form></dialog>
 
 <script>
@@ -360,7 +400,8 @@ textarea{min-height:84px;resize:vertical}
   const today = () => tzFmt.format(new Date());
   const addDays = (iso, n) => { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
   const weekStart = iso => addDays(iso, -((new Date(iso + "T12:00:00Z").getUTCDay() + 6) % 7));
-  const profit = p => p.result === "win" ? p.units : p.result === "loss" ? -p.units : 0;
+  const payout = p => { const o = Number(String(p.odds || "").replace("+", "")); return p.type === "longshot" && o > 0 ? Math.round(p.units * o) / 100 : p.units; };
+  const profit = p => p.result === "win" ? payout(p) : p.result === "loss" ? -p.units : 0;
   const fmtU = n => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(Math.round(n * 10) / 10).toFixed(1);
   const showLine = l => String(l || "").replace(/^o\s*(?=\d)/i, "Over ").replace(/^u\s*(?=\d)/i, "Under ");
   const tally = ps => { let w = 0, l = 0, p = 0, u = 0; for (const x of ps) { if (x.result === "win") w++; else if (x.result === "loss") l++; else if (x.result === "push") p++; u += profit(x); } return { w, l, p, u, n: w + l + p }; };
@@ -430,10 +471,12 @@ textarea{min-height:84px;resize:vertical}
   function ticket(p) {
     const word = { win: "Clean plate", loss: "Sent back", push: "Comped", pending: "On the pass" }[p.result];
     const u = profit(p);
-    let h = '<article class="tk" style="--i:' + (ticket.i++ % 12) + '"><div class="meta"><span>' + esc(dateLabel(p.date)) + ' · ' + esc(p.sport) + '</span><span>' + (p.type === "potd" ? "Chef's Special" : p.type === "longshot" ? "Pitmaster · long shot" : "Side dish") + '</span></div>';
+    const pit = p.type === "longshot";
+    let h = '<article class="tk' + (pit ? " pit" : "") + '" style="--i:' + (ticket.i++ % 12) + '"><div class="meta"><span>' + esc(dateLabel(p.date)) + ' · ' + esc(p.sport) + '</span><span>' + (p.type === "potd" ? "Chef's Special" : p.type === "longshot" ? "Pitmaster · long shot" : "Side dish") + '</span></div>';
     h += '<div class="pk">' + esc(p.team) + (p.line ? " " + esc(showLine(p.line)) : "") + '</div>';
     if (p.matchup) h += '<div class="mu">' + esc(p.matchup) + '</div>';
-    h += '<div class="fin"><span class="u">' + esc(p.units) + 'u</span>' + (p.result !== "pending" ? ' · <b class="' + (u > 0 ? "pos" : u < 0 ? "neg" : "") + '">' + esc(fmtU(u)) + '</b>' : "") + (p.final ? ' · ' + esc(p.final) : "") + '</div>';
+    if (pit && p.legs && p.legs.length) h += '<ol class="tlegs">' + p.legs.map(l => '<li>' + esc(l.pick) + (l.kind === "player" ? ' <small>player prop</small>' : "") + (l.game ? ' <small>· ' + esc(l.game) + '</small>' : "") + '</li>').join("") + '</ol>';
+    h += '<div class="fin"><span class="u">' + esc(p.units) + 'u</span>' + (pit && p.result === "pending" ? ' · to win ' + esc(payout(p)) + 'u' : "") + (p.result !== "pending" ? ' · <b class="' + (u > 0 ? "pos" : u < 0 ? "neg" : "") + '">' + esc(fmtU(u)) + '</b>' : "") + (p.final ? ' · ' + esc(p.final) : "") + '</div>';
     h += '<span class="stamp ' + esc(p.result) + '">' + esc(word) + '</span>';
     if (token && p.note) h += '<div class="mu" style="margin-top:6px">' + esc(p.note) + '</div>';
     if (token) h += '<div class="grade" data-id="' + esc(p.id) + '"><input aria-label="Final score" placeholder="Final, e.g. NYG 34, IND 30" value="' + esc(p.final) + '"><button data-r="win">Win</button><button data-r="loss">Loss</button><button data-r="push">Push</button>' + (p.result !== "pending" ? '<button data-r="pending">Reopen</button>' : "") + '<button data-r="delete">Delete</button></div>';
@@ -492,11 +535,73 @@ textarea{min-height:84px;resize:vertical}
     catch (err) { $("#loginErr").textContent = err.message; }
   });
   $("#logout").addEventListener("click", () => { setToken(null); load(); });
-  $("#newPick").addEventListener("click", () => { $("#p-date").value = today(); $("#pickErr").textContent = ""; pickDlg.showModal(); $("#p-team").focus(); });
+  // The form has two faces: a single pick for the chefs, and the Pitmaster's smoker for long shots.
+  const LEG_SPORTS = ["NFL", "College Football", "NBA", "College Basketball", "NHL", "MLB", "Soccer", "Other"];
+  function addLeg(v = {}) {
+    if ($("#legs").children.length >= 15) return;
+    const li = document.createElement("li");
+    li.className = "leg";
+    li.innerHTML = '<div class="lg">' +
+      '<select class="l-kind" aria-label="Leg type"><option value="team">Team side</option><option value="player">Player prop</option></select>' +
+      '<select class="l-sport" aria-label="Sport">' + LEG_SPORTS.map(x => '<option>' + x + '</option>').join("") + '</select>' +
+      '<button type="button" class="l-x" aria-label="Remove this leg">×</button>' +
+      '<input class="l-pick" maxlength="60" aria-label="The pick" placeholder="Bucs -3.5">' +
+      '<input class="l-game" maxlength="60" aria-label="Game (optional)" placeholder="Game (optional)">' +
+      '</div>';
+    if (v.kind) li.querySelector(".l-kind").value = v.kind;
+    if (v.sport) li.querySelector(".l-sport").value = v.sport;
+    $("#legs").append(li);
+    pitSum();
+    return li;
+  }
+  const odds = () => { const m = $("#x-odds").value.trim().match(/^\+?(\d{3,6})$/); return m ? Number(m[1]) : 0; };
+  function pitSum() {
+    const n = [...$("#legs").querySelectorAll(".l-pick")].filter(i => i.value.trim()).length || $("#legs").children.length;
+    const u = Number($("#x-units").value) || 0, o = odds();
+    const what = n === 1 ? "Long shot single" : n + "-leg parlay";
+    $("#pitSum").innerHTML = esc(what) + (o ? ' · +' + o : "") + (o && u ? ' · ' + u + 'u to win ' + (Math.round(u * o) / 100) + 'u' : "") +
+      (o && o < 5000 ? '<small>Heads up: under +5000. The Pitmaster usually cooks bigger.</small>' : "");
+    $("#legs").querySelectorAll(".leg").forEach(li => { li.querySelector(".l-pick").placeholder = li.querySelector(".l-kind").value === "player" ? "Mike Evans o5.5 receptions" : "Bucs -3.5"; });
+    $("#legs").querySelectorAll(".l-x").forEach(b => { b.disabled = $("#legs").children.length <= 1; });
+  }
+  function setMode(pit) {
+    pickDlg.classList.toggle("pit", pit);
+    $("#singleFields").hidden = $("#singleFields").disabled = pit;
+    $("#pitFields").hidden = $("#pitFields").disabled = !pit;
+    $("#pickTitle").innerHTML = pit ? '<span class="smoke">🔥</span> Fire up the smoker' : "Post a pick";
+    $("#noteLbl").textContent = pit ? "Why it cashes" : "Why we're on it";
+    $("#pickSend").textContent = pit ? "Send the long shot" : "Send to the pass";
+    if (pit && !$("#legs").children.length) { addLeg(); addLeg(); }
+    pitSum();
+  }
+  function openPick(type) {
+    $("#pickForm").reset(); $("#legs").innerHTML = "";
+    $("#p-date").value = today(); $("#p-type").value = type; $("#pickErr").textContent = "";
+    setMode(type === "longshot");
+    pickDlg.showModal();
+    (type === "longshot" ? $("#x-odds") : $("#p-team")).focus();
+  }
+  $("#newPick").addEventListener("click", () => openPick("potd"));
+  $("#newLong").addEventListener("click", () => openPick("longshot"));
+  $("#p-type").addEventListener("change", e => setMode(e.target.value === "longshot"));
+  $("#addLeg").addEventListener("click", () => { const li = addLeg(); if (li) li.querySelector(".l-pick").focus(); });
+  $("#legs").addEventListener("click", e => { const x = e.target.closest(".l-x"); if (x && $("#legs").children.length > 1) { x.closest(".leg").remove(); pitSum(); } });
+  $("#legs").addEventListener("input", pitSum);
+  $("#legs").addEventListener("change", pitSum);
+  $("#x-odds").addEventListener("input", pitSum);
+  $("#x-units").addEventListener("input", pitSum);
   $("#pickForm").addEventListener("submit", async e => {
     e.preventDefault();
-    const body = { date: $("#p-date").value, type: $("#p-type").value, sport: $("#p-sport").value, units: Number($("#p-units").value), team: $("#p-team").value, line: $("#p-line").value, matchup: $("#p-mu").value, note: $("#p-note").value };
-    try { await api("/api/picks", { method: "POST", body: JSON.stringify(body) }); pickDlg.close(); e.target.reset(); load(); }
+    let body;
+    if ($("#p-type").value === "longshot") {
+      const legs = [...$("#legs").querySelectorAll(".leg")].map(li => ({ kind: li.querySelector(".l-kind").value, sport: li.querySelector(".l-sport").value, pick: li.querySelector(".l-pick").value.trim(), game: li.querySelector(".l-game").value.trim() })).filter(l => l.pick);
+      if (!legs.length) { $("#pickErr").textContent = "Add at least one leg."; return; }
+      if (!odds()) { $("#pickErr").textContent = "Odds need to look like +5500."; return; }
+      body = { date: $("#p-date").value, type: "longshot", units: Number($("#x-units").value), odds: "+" + odds(), legs, note: $("#p-note").value };
+    } else {
+      body = { date: $("#p-date").value, type: $("#p-type").value, sport: $("#p-sport").value, units: Number($("#p-units").value), team: $("#p-team").value, line: $("#p-line").value, matchup: $("#p-mu").value, note: $("#p-note").value };
+    }
+    try { await api("/api/picks", { method: "POST", body: JSON.stringify(body) }); pickDlg.close(); load(); }
     catch (err) { $("#pickErr").textContent = err.message; }
   });
 

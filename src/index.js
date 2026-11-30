@@ -11,18 +11,34 @@ function clean(d, old) {
   const m = { ...(old || {}), ...d };
   const date = str(m.date, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
-  const team = str(m.team, 40);
+  const type = m.type === "bonus" || m.type === "longshot" ? m.type : "potd";
   const units = Number(m.units);
-  if (!team || !(units > 0 && units <= 10)) return null;
+  if (!(units > 0 && units <= 10)) return null;
+  // Long shots (the Pitmaster) carry one or more legs, team sides or player props, and their odds.
+  let legs = [], odds = "";
+  if (type === "longshot") {
+    legs = (Array.isArray(m.legs) ? m.legs : []).slice(0, 15).map((l) => ({
+      kind: l && l.kind === "player" ? "player" : "team",
+      sport: str(l && l.sport, 24) || "Other",
+      pick: str(l && l.pick, 60),
+      game: str(l && l.game, 60),
+    })).filter((l) => l.pick);
+    odds = str(m.odds, 8).replace(/^(?=\d)/, "+");
+    if (!legs.length || !/^\+\d{3,6}$/.test(odds)) return null;
+  }
+  const team = str(m.team, 40) || (type === "longshot" ? (legs.length === 1 ? legs[0].pick.slice(0, 40) : legs.length + "-leg parlay") : "");
+  if (!team) return null;
+  const sports = [...new Set(legs.map((l) => l.sport))];
   return {
     date,
-    type: m.type === "bonus" || m.type === "longshot" ? m.type : "potd",
-    sport: str(m.sport, 24) || "Other",
+    type,
+    sport: type === "longshot" ? (sports.length === 1 ? sports[0] : "Multi-sport") : str(m.sport, 24) || "Other",
     team,
-    line: str(m.line, 16),
+    line: type === "longshot" ? odds : str(m.line, 16),
     units,
     matchup: str(m.matchup, 60),
     note: str(m.note, 600),
+    ...(type === "longshot" ? { legs, odds } : {}),
     result: RESULTS.includes(m.result) ? m.result : "pending",
     final: str(m.final, 40),
     createdAt: str(m.createdAt, 30) || new Date().toISOString(),

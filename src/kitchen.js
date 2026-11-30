@@ -190,7 +190,12 @@ export function gradeAgainst(pick, e, side) {
 
 // ---------- the record ----------
 
-export const profit = (p) => (p.result === "win" ? p.units : p.result === "loss" ? -p.units : 0);
+// Flat units, except a Pitmaster long shot pays at its odds when it cashes.
+export const payout = (p) => {
+  const o = Number(String(p.odds || "").replace("+", ""));
+  return p.type === "longshot" && o > 0 ? Math.round(p.units * o) / 100 : p.units;
+};
+export const profit = (p) => (p.result === "win" ? payout(p) : p.result === "loss" ? -p.units : 0);
 
 export function tally(picks) {
   const t = { w: 0, l: 0, p: 0, u: 0 };
@@ -212,7 +217,18 @@ function weekStart(iso) {
 
 // ---------- Expo ----------
 
+const SPORT_ICON = (s) => (/football|nfl|cfb/i.test(s) ? "🏈" : /basketball|nba|cbb/i.test(s) ? "🏀" : /nhl|hockey/i.test(s) ? "🏒" : /mlb|baseball/i.test(s) ? "⚾" : /soccer/i.test(s) ? "⚽" : "🎯");
+
 export function expoPick(env, p) {
+  if (p.type === "longshot") {
+    const legs = (p.legs || []).map((l, i) => `${i + 1}. ${SPORT_ICON(l.sport)} **${l.pick}**${l.kind === "player" ? " _(player prop)_" : ""}${l.game ? ` · ${l.game}` : ""}`);
+    return post(env, "pass", "Expo", {
+      color: 0xff7a1a,
+      title: "ORDER UP: Pitmaster 🔥 (long shot)",
+      description: `**${p.team} · ${p.odds}**\n${p.units}u to win **${payout(p)}u**\n\n${legs.join("\n")}` + (p.note ? `\n\n${p.note}` : ""),
+      footer: { text: `Pitmaster · ${p.sport} · ${p.date} · Automated ticket` },
+    });
+  }
   const title = { potd: "ORDER UP: Chef's Special", bonus: "ORDER UP: Side Dish", longshot: "ORDER UP: Pitmaster 🔥 (long shot)" }[p.type] || "ORDER UP";
   return post(env, "pass", "Expo", {
     color: p.type === "longshot" ? 0xff7a1a : COLOR.expo,
@@ -293,7 +309,7 @@ const fav = (e, homeLine) =>
 
 export async function lineCook(env, book) {
   const today = etDate();
-  const pending = (await book.list()).filter((p) => p.result === "pending" && p.date === today);
+  const pending = (await book.list()).filter((p) => p.result === "pending" && p.date === today && p.type !== "longshot");
   const rows = [];
   for (const lg of Object.keys(LEAGUES)) {
     const L = LEAGUES[lg];

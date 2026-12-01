@@ -181,7 +181,7 @@ window.TMCCards = (() => {
     cy += 46;
     content += `<line x1="${inner}" y1="${cy}" x2="${inner + innerW}" y2="${cy}" stroke="${C.line}" stroke-width="3" stroke-dasharray="10 8"/>`;
     cy += 48;
-    content += brand(inner, cy) + T(inner + innerW, cy, "VIP \u00b7 #the-pass \u00b7 toomanycooks.xyz", { size: 22, wt: 600, fill: C.mute, anchor: "end" });
+    content += brand(inner, cy) + T(inner + innerW, cy, "VIP \u00b7 " + (pit ? "#the-smoker" : pastry ? "#the-pastry-case" : "#the-pass") + " \u00b7 toomanycooks.xyz", { size: 22, wt: 600, fill: C.mute, anchor: "end" });
     const th = cy + 40, H = th + 120;
     // backdrop
     let bg = "";
@@ -259,14 +259,18 @@ window.TMCCards = (() => {
       const rows = [];
       d.games.forEach((g) => { rows.push({ head: gameLine(g.game) }); g.players.forEach((p) => rows.push({ p })); });
       d.lost.forEach((n) => rows.push({ p: { player: n, status: "?" }, lost: true }));
-      const h = 70 + rows.reduce((a, r) => a + (r.head ? 56 : 58), 0) + 20;
+      const h = 70 + rows.reduce((a, r) => a + (r.head ? 56 : 58 + (r.p && r.p.team && r.p.team.names && r.p.team.names.length ? 26 : 0)), 0) + 20;
       let t = tag(60, y + 40, W - 120, h), ty = y + 40 + 70;
       rows.forEach((r) => {
         if (r.head) { t += T(110, ty + 6, r.head, { size: 24, fam: RB, wt: 800, fill: C.mute, ls: 1 }); ty += 56; return; }
-        const p = r.p, st = r.lost ? { bg: C.line, fg: C.char, t: "COULDN'T PLACE" } : p.status ? STATUS(p.status) : { bg: C.win, fg: C.paper, t: "NOT ON THE BLOCK" };
+        const p = r.p, tm = p.team, cuts = tm ? tm.out + tm.doubtful : 0;
+        const st = r.lost ? { bg: C.line, fg: C.char, t: "COULDN'T PLACE" }
+          : tm ? (tm.qb ? { bg: C.cherry, fg: C.paper, t: "QB " + (/out/i.test(tm.qb) ? "OUT" : "ON THE BLOCK") } : cuts ? { bg: C.yolk, fg: C.char, t: tm.abbr + " \u00b7 " + tm.out + " OUT" + (tm.doubtful ? " \u00b7 " + tm.doubtful + " DOUBTFUL" : "") } : { bg: C.win, fg: C.paper, t: (tm.abbr ? tm.abbr + " \u00b7 " : "") + "NO KEY CUTS" })
+          : p.status ? STATUS(p.status) : { bg: C.win, fg: C.paper, t: "NOT ON THE BLOCK" };
         t += T(110, ty + 8, clip(p.player, 560, 34, LF, 900), { size: 34, fam: LF, wt: 900 });
         const c = chip(W - 90, ty - 22, st.t + (p.what ? " \u00b7 " + p.what.toUpperCase() : ""), { bg: st.bg, fg: st.fg, size: 20, h: 38, r: 8, anchor: "end" });
         t += c.svg; ty += 58;
+        if (tm && tm.names && tm.names.length) { t += T(130, ty - 12, clip(tm.names.join("  \u00b7  "), W - 280, 22, RB, 600), { size: 22, fam: RB, wt: 600, fill: C.cherry2 }); ty += 26; }
       });
       s += t; y += 40 + h;
     } else {

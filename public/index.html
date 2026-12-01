@@ -182,7 +182,8 @@ dialog.pit select,dialog.pit input,dialog.pit textarea{border-color:#ff7a1a}
 .leg{counter-increment:leg;border:2px solid #ff7a1a;border-radius:12px;padding:10px 10px 10px 46px;position:relative;background:#2a2520}
 .leg::before{content:counter(leg);position:absolute;left:10px;top:20px;width:26px;height:26px;border-radius:50%;background:#ff7a1a;color:var(--char);display:grid;place-items:center;font:900 14px "Libre Franklin",sans-serif}
 .lg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 46px;gap:8px}
-.lg .l-pick,.lg .l-game{grid-column:1/-1}
+.lg .l-pick,.lg .l-game,.lg .l-team{grid-column:1/-1}
+.leg:not(.player) .l-team{display:none}
 .l-x{min-height:46px;border-radius:10px;border:2px solid #ff7a1a;background:transparent;color:#ff7a1a;font:900 22px Rubik,sans-serif;cursor:pointer}
 .addleg{margin-top:10px;min-height:46px;width:100%;border:2px dashed #ff7a1a;border-radius:12px;background:transparent;color:#ff7a1a;font:700 16px Rubik,sans-serif;cursor:pointer}
 .pit-sum{margin-top:12px;padding:12px 14px;border-radius:12px;background:#ff7a1a;color:var(--char);font:900 18px/1.25 "Libre Franklin",sans-serif}
@@ -321,7 +322,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
 
 <div class="board"><div class="wrap">
   <div class="felt" id="felt" aria-live="polite"></div>
-  <div><h2 id="b-title">Today's board</h2><p id="b-text">Open picks go to VIP members in #the-pass on Discord the moment the kitchen signs off. Every result lands here after the final.</p></div>
+  <div><h2 id="b-title">Today's board</h2><p id="b-text">Open picks go to VIP members on Discord (#the-pass, #the-pastry-case, #the-smoker) the moment the kitchen signs off. Every result lands here after the final.</p></div>
 </div></div>
 
 <section id="how"><div class="wrap two">
@@ -332,7 +333,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
       <li><div><b>Prep</b>The quants run the models, the specialists dig into injuries and matchups, and the analysts read the market.</div></li>
       <li><div><b>The heat</b>Everyone brings their edge to the kitchen and argues it out. Data versus film versus the line.</div></li>
       <li><div><b>The pass</b>We vote. No majority, no dish. The pick is sized in units, 1 to 5.</div></li>
-      <li><div><b>Served</b>VIP gets it in #the-pass right away. The result is graded and posted here.</div></li>
+      <li><div><b>Served</b>VIP gets it right away: chef picks in #the-pass, props in #the-pastry-case, long shots in #the-smoker. The result is graded and posted here.</div></li>
     </ol>
   </div>
   <div class="menu rv" id="brigade">
@@ -363,7 +364,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
   <div>
     <h2>Pull up a seat</h2>
     <ul>
-      <li>Every pick the moment the kitchen signs off, in #the-pass on Discord.</li>
+      <li>Every pick the moment the kitchen signs off: #the-pass, #the-pastry-case and #the-smoker on Discord, each with its full research.</li>
       <li>Units on every play, and the reasoning behind the Chef's Special.</li>
       <li>The VIP role is added automatically when you join, and removed if you cancel.</li>
     </ul>
@@ -506,7 +507,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     const rows = [["On the pass", String(open)], ["Served today", done.n ? rec(done) : "0"], ["Today", done.n ? fmtU(done.u) : "0.0"], ["All time", fmtU(tally(picks.filter(p => p.result !== "pending")).u)]];
     $("#felt").innerHTML = rows.map((r, i) => '<div class="r"><span>' + esc(r[0]) + '</span><span>' + [...r[1]].map((c, j) => '<i style="animation-delay:' + (i * .3 + j * .06) + 's">' + esc(c) + '</i>').join("") + '</span></div>').join("");
     $("#b-title").textContent = open ? (open === 1 ? "1 pick on the pass" : open + " picks on the pass") : "Today's board";
-    $("#b-text").textContent = open ? (token ? "You're logged in, so open picks show below with grade buttons. The public sees only the count until each game is final." : "VIP members already have " + (open === 1 ? "it" : "them") + " in #the-pass on Discord. " + (open === 1 ? "It lands" : "They land") + " here, graded, after the final.") : "Nothing on the pass right now. When the kitchen signs off on a pick, VIP gets it in Discord first and the result lands here after the final.";
+    $("#b-text").textContent = open ? (token ? "You're logged in, so open picks show below with grade buttons. The public sees only the count until each game is final." : "VIP members already have " + (open === 1 ? "it" : "them") + " on Discord. " + (open === 1 ? "It lands" : "They land") + " here, graded, after the final.") : "Nothing on the pass right now. When the kitchen signs off on a pick, VIP gets it in Discord first and the result lands here after the final.";
   }
   function ticket(p) {
     const word = { win: "Clean plate", loss: "Sent back", push: "Comped", pending: "On the pass" }[p.result];
@@ -621,6 +622,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
       '<select class="l-sport" aria-label="Sport">' + LEG_SPORTS.map(x => '<option>' + x + '</option>').join("") + '</select>' +
       '<button type="button" class="l-x" aria-label="Remove this leg">×</button>' +
       '<input class="l-pick" maxlength="60" aria-label="The pick" placeholder="Bucs -3.5">' +
+      '<input class="l-team" maxlength="40" aria-label="His team (optional, helps the Butcher)" placeholder="His team (optional, helps the Butcher)">' +
       '<input class="l-game" maxlength="60" aria-label="Game (optional)" placeholder="Game (optional)">' +
       '</div>';
     if (v.kind) li.querySelector(".l-kind").value = v.kind;
@@ -636,7 +638,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     const what = n === 1 ? "Long shot single" : n + "-leg parlay";
     $("#pitSum").innerHTML = esc(what) + (o ? ' · +' + o : "") + (o && u ? ' · ' + u + 'u to win ' + (Math.round(u * o) / 100) + 'u' : "") +
       (o && o < 5000 ? '<small>Heads up: under +5000. The Pitmaster usually cooks bigger.</small>' : "");
-    $("#legs").querySelectorAll(".leg").forEach(li => { li.querySelector(".l-pick").placeholder = li.querySelector(".l-kind").value === "player" ? "Mike Evans o5.5 receptions" : "Bucs -3.5"; });
+    $("#legs").querySelectorAll(".leg").forEach(li => { li.classList.toggle("player", li.querySelector(".l-kind").value === "player"); li.querySelector(".l-pick").placeholder = li.querySelector(".l-kind").value === "player" ? "Mike Evans o5.5 receptions" : "Bucs -3.5"; });
     $("#legs").querySelectorAll(".l-x").forEach(b => { b.disabled = $("#legs").children.length <= 1; });
   }
   // Markets for the Pastry Chef. "Yes" markets (anytime TD, double-double) have no number.
@@ -771,7 +773,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
       if (legs.length === 1 && odds && !/^[+-]\d{3,5}$/.test(odds)) { $("#pickErr").textContent = "Odds look like -115 or +120 (or leave them blank)."; return; }
       body = { date: $("#p-date").value, type: "prop", sport: $("#q-sport").value, units: Number($("#q-units").value), props: legs, odds, note: $("#p-note").value };
     } else if ($("#p-type").value === "longshot") {
-      const legs = [...$("#legs").querySelectorAll(".leg")].map(li => ({ kind: li.querySelector(".l-kind").value, sport: li.querySelector(".l-sport").value, pick: li.querySelector(".l-pick").value.trim(), game: li.querySelector(".l-game").value.trim() })).filter(l => l.pick);
+      const legs = [...$("#legs").querySelectorAll(".leg")].map(li => ({ kind: li.querySelector(".l-kind").value, sport: li.querySelector(".l-sport").value, pick: li.querySelector(".l-pick").value.trim(), game: li.querySelector(".l-game").value.trim(), team: li.querySelector(".l-kind").value === "player" ? li.querySelector(".l-team").value.trim() : "" })).filter(l => l.pick);
       if (!legs.length) { $("#pickErr").textContent = "Add at least one leg."; return; }
       if (!odds()) { $("#pickErr").textContent = "Odds need to look like +5500."; return; }
       body = { date: $("#p-date").value, type: "longshot", units: Number($("#x-units").value), odds: "+" + odds(), legs, note: $("#p-note").value };

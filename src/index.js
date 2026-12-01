@@ -22,6 +22,7 @@ function clean(d, old) {
       sport: str(l && l.sport, 24) || "Other",
       pick: str(l && l.pick, 60),
       game: str(l && l.game, 60),
+      team: l && l.kind === "player" ? str(l.team, 40) : "",
     })).filter((l) => l.pick);
     odds = str(m.odds, 8).replace(/^(?=\d)/, "+");
     if (!legs.length || !/^\+\d{3,6}$/.test(odds)) return null;

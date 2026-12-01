@@ -16,7 +16,13 @@ export const LEAGUES = {
   cbb: { path: "basketball/mens-college-basketball", label: "CBB", spread: 2, total: 3, all: "groups=50&limit=400" },
 };
 
-const WEBHOOKS = { pass: "DISCORD_WEBHOOK_PASS", line: "DISCORD_WEBHOOK_LINE", tab: "DISCORD_WEBHOOK_TAB" };
+const WEBHOOKS = { pass: "DISCORD_WEBHOOK_PASS", pastry: "DISCORD_WEBHOOK_PASTRY", smoker: "DISCORD_WEBHOOK_SMOKER", line: "DISCORD_WEBHOOK_LINE", tab: "DISCORD_WEBHOOK_TAB" };
+// Each kind of pick has its own room: props in #the-pastry-case, long shots in #the-smoker, the rest at #the-pass.
+// A room with no webhook yet falls back to #the-pass.
+export function pickChannel(env, p) {
+  const ch = p && p.type === "prop" ? "pastry" : p && p.type === "longshot" ? "smoker" : "pass";
+  return env[WEBHOOKS[ch]] ? ch : "pass";
+}
 const COLOR = { expo: 0xffd23f, line: 0x7df3ff, garde: 0x5cff9d, dish: 0xaeb6cc, win: 0x5cff9d, loss: 0xff6b7a, push: 0xaeb6cc };
 
 // ---------- small helpers ----------
@@ -241,7 +247,7 @@ const SPORT_ICON = (s) => (/football|nfl|cfb/i.test(s) ? "🏈" : /basketball|nb
 export function expoPick(env, p) {
   if (p.type === "prop" && p.props) {
     const one = p.props.length === 1, q = p.props[0];
-    return post(env, "pass", "Expo", {
+    return post(env, pickChannel(env, p), "Expo", {
       color: 0xf472b6,
       title: one ? "ORDER UP: Pastry Chef 🧁 (prop)" : "ORDER UP: Pastry Chef 🧁 (prop parlay)",
       description: (one
@@ -253,7 +259,7 @@ export function expoPick(env, p) {
   }
   if (p.type === "longshot") {
     const legs = (p.legs || []).map((l, i) => `${i + 1}. ${SPORT_ICON(l.sport)} **${l.pick}**${l.kind === "player" ? " _(player prop)_" : ""}${l.game ? ` · ${l.game}` : ""}`);
-    return post(env, "pass", "Expo", {
+    return post(env, pickChannel(env, p), "Expo", {
       color: 0xff7a1a,
       title: "ORDER UP: Pitmaster 🔥 (long shot)",
       description: `**${p.team} · ${p.odds}**\n${p.units}u to win **${payout(p)}u**\n\n${legs.join("\n")}` + (p.note ? `\n\n${p.note}` : ""),
@@ -611,9 +617,9 @@ function gameLineData(hit) {
 }
 
 export async function prepData(book, pick) {
-  if (pick.type === "longshot") return { found: false };
+  if (pick.type === "longshot") return legsData(book, pick);
   const isProp = pick.type === "prop" && pick.props;
-  if (isProp && pick.props.length > 1) return parlayData(book, pick);
+  if (isProp && pick.props.length > 1) return legsData(book, pick);
   const q = isProp && pick.props[0];
   if (isProp && !q.team) return { found: false };
   const hit = await findPickGame(isProp ? { team: q.team, sport: pick.sport, date: pick.date, line: "" } : pick);
@@ -635,34 +641,75 @@ export async function prepData(book, pick) {
   };
 }
 
-async function parlayData(book, pick) {
-  const games = new Map(), lost = [];
-  for (const q of pick.props) {
-    if (!q.team) { lost.push(q.player); continue; }
-    let g = [...games.values()].find((x) => x.teams.includes(nz(q.team)));
-    if (!g) {
-      const hit = await findPickGame({ team: q.team, sport: pick.sport, date: pick.date, line: "" });
-      if (!hit) { lost.push(q.player); continue; }
-      g = games.get(hit.e.id) || { hit, teams: [], legs: [] };
-      games.set(hit.e.id, g);
+// The team or player name at the front of a leg: "Bucs -3.5" -> "Bucs", "Mike Evans o5.5 receptions" -> "Mike Evans".
+const LEG_STOP = /^([+-]?\d|[ou]\d|over$|under$|ml$|moneyline$|pk$|pick|anytime$|first$|1st$|1h$|2h$|1q$|tt$|alt$|to$|\()/i;
+export function legName(text) {
+  const out = [];
+  for (const w of String(text || "").trim().split(/\s+/)) { if (LEG_STOP.test(w)) break; out.push(w); }
+  return out.join(" ").split(/\s*(?:\/|\bvs\.?\s|@|\bat\s)\s*/i)[0].trim();
+}
+const NOT_OURS = /nhl|hockey|mlb|baseball|soccer|mls|epl|ufc|mma|tennis|golf/i; // leagues the kitchen doesn't track
+
+// Every leg of a parlay (the Pastry Chef's props or the Pitmaster's long shot), placed in its game.
+async function legsData(book, pick) {
+  const memo = new Map();
+  const slate = (lg, d) => { const k = lg + d; if (!memo.has(k)) memo.set(k, scoreboard(lg, compact(d), true).catch(() => [])); return memo.get(k); };
+  const find = async (team, sport) => {
+    if (!team || NOT_OURS.test(sport || "")) return null;
+    for (const lg of leaguesFor(sport)) for (const d of [pick.date, addDays(pick.date, 1)]) {
+      const hit = findGame({ team, line: "" }, (await slate(lg, d)).filter((e) => e.state !== "post"));
+      if (hit) return hit;
     }
-    if (!g.teams.includes(nz(q.team))) g.teams.push(nz(q.team));
-    g.legs.push(q);
+    return null;
+  };
+  const legs = pick.type === "longshot"
+    ? (pick.legs || []).map((l) => ({ kind: l.kind, text: l.pick, sport: l.sport, look: l.kind === "player" ? [l.team, legName(l.game)] : [legName(l.pick), legName(l.game)] }))
+    : pick.props.map((q) => ({ kind: "prop", q, text: q.player, sport: pick.sport, look: [q.team] }));
+  const games = new Map(), lost = [];
+  for (const leg of legs) {
+    let hit = null;
+    for (const t of leg.look.filter(Boolean)) {
+      // a game we already have saves a trip to ESPN
+      const known = [...games.values()].find((g) => teamScore(t, g.hit.e.home) || teamScore(t, g.hit.e.away));
+      if (known) { const h = teamScore(t, known.hit.e.home), a = teamScore(t, known.hit.e.away); hit = { e: known.hit.e, side: h > a ? "home" : a > h ? "away" : null }; break; }
+      if (games.size < 6 && (hit = await find(t, leg.sport))) break;
+    }
+    if (!hit) { lost.push(leg.text); continue; }
+    if (!games.has(hit.e.id)) games.set(hit.e.id, { hit, legs: [] });
+    games.get(hit.e.id).legs.push({ ...leg, side: hit.side });
   }
   const out = [];
-  for (const { hit, legs } of [...games.values()].slice(0, 4)) {
+  for (const { hit, legs: here } of games.values()) {
     const e = hit.e;
     const sum = await getJSON(`${ESPN}/${LEAGUES[e.league].path}/summary?event=${e.id}`).catch(() => ({}));
+    const byTeam = (t) => (((sum.injuries || []).find((x) => x.team && String(x.team.id) === String(t.id))) || { injuries: [] }).injuries || [];
     const inj = (sum.injuries || []).flatMap((x) => x.injuries || []);
-    out.push({ game: gameInfo(e, null), players: legs.map((q) => playerStatus(inj, q.player)), weather: await weatherData(book, e).catch(() => null), line: gameLineData(hit) });
+    const players = here.map((leg) => {
+      if (leg.kind === "prop") return playerStatus(inj, leg.q.player);
+      if (leg.kind === "player") {
+        // anyone on the report whose full name is in the leg
+        const said = nz(leg.text), i = inj.find((x) => x.athlete && x.athlete.displayName && said.includes(nz(x.athlete.displayName)));
+        const st = i ? { status: i.status, what: (i.details && i.details.type) || "" } : playerStatus(inj, legName(leg.text));
+        return { player: leg.text, status: st.status, what: st.what };
+      }
+      const t = leg.side && e[leg.side];
+      if (!t) return { player: leg.text, team: { abbr: "", out: 0, doubtful: 0, questionable: 0, qb: null, names: [] } };
+      const rows = injRows(byTeam(t)).now.filter((i) => !i.inactive), is = (r, w) => r.status.toLowerCase() === w;
+      const qb = rows.find((r) => r.qb);
+      return { player: leg.text, team: { abbr: t.abbr, out: rows.filter((r) => is(r, "out")).length, doubtful: rows.filter((r) => is(r, "doubtful")).length, questionable: rows.filter((r) => is(r, "questionable")).length,
+        qb: qb ? `${qb.name} (${qb.status})` : null, names: rows.filter((r) => is(r, "out") || is(r, "doubtful")).slice(0, 3).map((r) => `${r.pos} ${r.name}`) } };
+    });
+    out.push({ game: gameInfo(e, null), players, weather: await weatherData(book, e).catch(() => null), line: gameLineData(hit) });
   }
   if (!out.length && !lost.length) return { found: false };
-  return { found: true, kind: "parlay", pick: pickText(pick), games: out, lost };
+  return { found: true, kind: "parlay", longshot: pick.type === "longshot", pick: pickText(pick), games: out, lost };
 }
 
 // ---------- the same data as text (when a card can't be drawn) ----------
 
-const statusLine = (p) => (p.status ? `⚠️ **${p.player}**: ${p.status}${p.what ? ` (${p.what})` : ""}` : `✅ **${p.player}**: not on the injury report`);
+const teamLegLine = (p) => { const t = p.team, n = t.out + t.doubtful;
+  return `${t.qb ? "🚨" : n ? "⚠️" : "✅"} **${p.player}**: ${t.qb ? `QB ${t.qb}. ` : ""}${n || t.questionable ? `${t.out} out, ${t.doubtful} doubtful, ${t.questionable} questionable${t.names.length ? ` (${t.names.join(", ")})` : ""}` : "no key cuts on the report"}`; };
+const statusLine = (p) => p.team ? teamLegLine(p) : (p.status ? `⚠️ **${p.player}**: ${p.status}${p.what ? ` (${p.what})` : ""}` : `✅ **${p.player}**: not on the injury report`);
 function teamInjText(t) {
   if (!t.now.length && !t.ir.length) return "No one on the injury report.";
   const rows = t.now.slice(0, 10).map((i) => `${i.qb ? "🚨 " : ""}**${i.status}** · ${i.pos} ${i.name}${i.what ? ` (${i.what})` : ""}`);
@@ -699,9 +746,9 @@ export function stationEmbed(station, d) {
   if (!d || !d.found) return null;
   const foot = (t) => ({ text: `${t} Automated.` });
   if (d.kind === "parlay") {
-    if (station === "butcher") return { color: 0xb91c1c, title: `🔪 The Butcher's block: ${d.pick}`, description: [...d.games.map((g) => `${gameHead(g.game)}\n${g.players.map(statusLine).join("\n")}`), d.lost.length ? `❔ Couldn't place: ${d.lost.join(", ")}` : ""].filter(Boolean).join("\n\n").slice(0, 4000), footer: foot("Injuries: ESPN.") };
+    if (station === "butcher") return { color: 0xb91c1c, title: `🔪 The Butcher's block: ${d.pick}`, description: [...d.games.map((g) => `${gameHead(g.game)}\n${g.players.map(statusLine).join("\n")}`), d.lost.length ? `❔ Couldn't place in a game we track: ${d.lost.join(", ")}` : ""].filter(Boolean).join("\n\n").slice(0, 4000), footer: foot("Injuries: ESPN.") };
     if (station === "garde") { const w = d.games.filter((g) => g.weather); return w.length ? { color: COLOR.garde, title: "🌦️ Garde Manger: the walk-in report", description: w.map((g) => `${gameHead(g.game)}\n${weatherText(g.weather)}`).join("\n\n").slice(0, 4000), footer: foot("Weather: Open-Meteo.") } : null; }
-    if (station === "line") return { color: COLOR.line, title: "📈 Line Cook: the games", description: d.games.map((g) => `${gameHead(g.game)}\n${lineText(g.line)}`).join("\n\n").slice(0, 4000), footer: foot("Lines: ESPN (DraftKings).") };
+    if (station === "line") return !d.games.length ? null : { color: COLOR.line, title: "📈 Line Cook: the games", description: d.games.map((g) => `${gameHead(g.game)}\n${lineText(g.line)}`).join("\n\n").slice(0, 4000), footer: foot("Lines: ESPN (DraftKings).") };
     return null;
   }
   const head = gameHead(d.game);
@@ -730,7 +777,7 @@ export const STATIONS = {
   line: { name: "Line Cook", channel: "pass" },
   result: { name: "Dishwasher", channel: "tab" },
 };
-export const stationsFor = (pick) => (pick.type === "longshot" ? ["expo"] : ["expo", "butcher", "garde", "line"]);
+export const stationsFor = () => ["expo", "butcher", "garde", "line"];
 
 // Post one station's part: the picture the site drew, or the text version.
 export async function postStation(env, book, station, pick, { png, data, all } = {}) {
@@ -739,12 +786,12 @@ export async function postStation(env, book, station, pick, { png, data, all } =
   if (png) {
     const said = station === "expo" ? `**ORDER UP** · ${pickText(pick)} · ${pick.units}u`
       : station === "result" ? `**${{ win: "CLEAN PLATE", loss: "SENT BACK", push: "COMPED" }[pick.result] || ""}** · ${pickText(pick)} · ${units(profit(pick))}` : "";
-    return postImage(env, st.channel, st.name, png, said);
+    return postImage(env, station === "result" ? st.channel : pickChannel(env, pick), st.name, png, said);
   }
   if (station === "expo") return expoPick(env, pick);
   if (station === "result") return expoResult(env, pick, all || [pick]);
   const embed = stationEmbed(station, data || (await prepData(book, pick)));
-  return embed ? post(env, st.channel, st.name, embed) : false;
+  return embed ? post(env, pickChannel(env, pick), st.name, embed) : false;
 }
 
 // The text path: each chef posts on his own, one after the other.
@@ -753,7 +800,7 @@ export async function prepPick(env, book, pick) {
   if (!data.found) return { found: false };
   for (const station of ["butcher", "garde", "line"]) {
     const embed = stationEmbed(station, data);
-    if (embed) await post(env, "pass", STATIONS[station].name, embed);
+    if (embed) await post(env, pickChannel(env, pick), STATIONS[station].name, embed);
   }
   return { found: true };
 }

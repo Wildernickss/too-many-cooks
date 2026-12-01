@@ -135,6 +135,8 @@ export default {
     const url = new URL(request.url);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
 
+    // Which deploy is live, so an open Kitchen page can tell it is out of date.
+    if (url.pathname === "/api/version") return json({ v: (env.CF_VERSION && env.CF_VERSION.id) || "dev" });
     const book = env.BOOK.get(env.BOOK.idFromName("main"));
     const path = url.pathname.replace(/\/+$/, "");
     const method = request.method;

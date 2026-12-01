@@ -723,7 +723,17 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     if (pastry && !$("#plegs").children.length) addPLeg();
     pitSum();
   }
-  function openPick(type) {
+  // An open page from before a deploy would post the old way, so reload first if the site has changed.
+  let liveVersion = null;
+  const version = () => fetch("/api/version", { cache: "no-store" }).then(r => r.json()).then(j => j.v).catch(() => null);
+  version().then(v => { liveVersion = v; });
+  async function isFresh() {
+    const v = await version();
+    if (liveVersion && v && v !== liveVersion) { location.reload(); return false; }
+    return true;
+  }
+  async function openPick(type) {
+    if (!(await isFresh())) return;
     $("#pickForm").reset(); $("#legs").innerHTML = ""; $("#plegs").innerHTML = "";
     $("#p-date").value = today(); $("#p-type").value = type; $("#pickErr").textContent = "";
     setMode(type);

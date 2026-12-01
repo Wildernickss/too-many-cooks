@@ -405,7 +405,7 @@ function miles(a, b) {
 export function weatherFlags(w) {
   const f = [];
   if (w.wind >= 15 || w.gust >= 25) f.push(`wind ${Math.round(w.wind)} mph, gusts ${Math.round(w.gust)}`);
-  if (w.pop >= 50 || w.precip >= 0.05) f.push(`${Math.round(w.pop)}% chance of ${w.temp <= 34 ? "snow or ice" : "rain"}`);
+  if (w.pop >= 50 || (w.pop >= 30 && w.precip >= 0.1)) f.push(`${Math.round(w.pop)}% chance of ${w.temp <= 34 ? "snow or ice" : "rain"}`);
   if (w.temp <= 25) f.push(`${Math.round(w.temp)}°F at kickoff`);
   else if (w.temp >= 90) f.push(`${Math.round(w.temp)}°F at kickoff`);
   return f;
@@ -533,9 +533,11 @@ const INJ_ORDER = ["out", "doubtful", "questionable", "day-to-day", "injured res
 const injRank = (s) => { const i = INJ_ORDER.indexOf(String(s || "").toLowerCase()); return i < 0 ? 9 : i; };
 function injRows(list) {
   const pos = (i) => (i.athlete && i.athlete.position && i.athlete.position.abbreviation) || "";
+  // A healthy scratch ("Coach's Decision") is not an injury: it shows as inactive and never flags a QB.
+  const scratch = (i) => /coach/i.test((i.details && i.details.type) || "");
   const now = list.filter((i) => injRank(i.status) < 4)
-    .sort((a, b) => injRank(a.status) - injRank(b.status) || (pos(a) === "QB" ? 0 : 1) - (pos(b) === "QB" ? 0 : 1))
-    .map((i) => ({ status: i.status, pos: pos(i), name: (i.athlete && i.athlete.displayName) || "Unknown", what: (i.details && i.details.type) || "", qb: pos(i) === "QB" && injRank(i.status) <= 2 }));
+    .sort((a, b) => (scratch(a) ? 1 : 0) - (scratch(b) ? 1 : 0) || injRank(a.status) - injRank(b.status) || (pos(a) === "QB" ? 0 : 1) - (pos(b) === "QB" ? 0 : 1))
+    .map((i) => ({ status: scratch(i) ? "Inactive" : i.status, pos: pos(i), name: (i.athlete && i.athlete.displayName) || "Unknown", what: scratch(i) ? "Coach's decision" : (i.details && i.details.type) || "", qb: !scratch(i) && pos(i) === "QB" && injRank(i.status) <= 2, inactive: scratch(i) }));
   const ir = list.filter((i) => injRank(i.status) >= 4).map((i) => (i.athlete && (i.athlete.shortName || i.athlete.displayName)) || "").filter(Boolean);
   return { now, ir };
 }

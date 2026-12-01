@@ -209,6 +209,7 @@ window.TMCCards = (() => {
     if (k === "doubtful") return { bg: C.ember, fg: C.char, t: "DOUBTFUL" };
     if (k === "questionable") return { bg: C.yolk, fg: C.char, t: "QUESTIONABLE" };
     if (k.includes("day")) return { bg: C.mint, fg: C.char, t: "DAY-TO-DAY" };
+    if (k === "inactive") return { bg: C.line, fg: C.mute, t: "INACTIVE" };
     return { bg: C.line, fg: C.char, t: String(s || "").toUpperCase() };
   };
   const cleaver = (px, py, s = 1) => `<g transform="translate(${px} ${py}) scale(${s}) rotate(-24)"><rect x="-58" y="-38" width="104" height="66" rx="7" fill="${C.paper}" stroke="${C.char}" stroke-width="7"/><circle cx="24" cy="-18" r="8" fill="${C.char}"/><rect x="40" y="-12" width="56" height="20" rx="10" fill="${C.char}"/><path d="M-52 18h90" stroke="#cfc8bd" stroke-width="5"/></g>`;
@@ -287,7 +288,7 @@ window.TMCCards = (() => {
       y += 60 + Math.max(a.h, b.h);
     }
     y += 50;
-    s += T(60, y, "OUT = chopped  \u00b7  DOUBTFUL = on the block  \u00b7  QUESTIONABLE = being sharpened  \u00b7  IR = in the freezer", { size: 21, wt: 600, fill: C.char, op: 0.75 });
+    s += T(60, y, "OUT = chopped  \u00b7  DOUBTFUL = on the block  \u00b7  QUESTIONABLE = being sharpened  \u00b7  INACTIVE = healthy scratch  \u00b7  IR = in the freezer", { size: fit("OUT = chopped  \u00b7  DOUBTFUL = on the block  \u00b7  QUESTIONABLE = being sharpened  \u00b7  INACTIVE = healthy scratch  \u00b7  IR = in the freezer", W - 120, 21, 15, RB, 600), wt: 600, fill: C.char, op: 0.75 });
     y += 46;
     s += brand(60, y) + T(W - 60, y, d.game ? gameLine(d.game) : "Injuries: ESPN", { size: 22, wt: 600, fill: C.char, anchor: "end", op: 0.75 });
     const H = y + 40;

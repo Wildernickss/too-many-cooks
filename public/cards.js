@@ -354,7 +354,8 @@ window.TMCCards = (() => {
     let H;
     if (d.kind === "parlay") {
       let y = 200;
-      d.games.forEach((g) => { s += weatherPanel(60, y, W - 120, 380, g.weather, g.game) + T(W - 94, y + 56, gameLine(g.game), { size: 20, wt: 700, fill: C.mute, anchor: "end" }); y += 410; });
+      d.games.forEach((g) => { const gx = 60 + 34 + tw("WEATHER", 26, LF, 900, 4) + 28;
+        s += weatherPanel(60, y, W - 120, 380, g.weather, g.game) + T(gx, y + 55, clip(gameLine(g.game), W - 120 - (gx - 60) - 330, 20, RB, 700), { size: 20, wt: 700, fill: C.mute }); y += 410; });
       H = y + 70;
     } else {
       s += T(W - 60, 150, gameLine(d.game), { size: 22, wt: 700, fill: C.char, anchor: "end", op: 0.75 });

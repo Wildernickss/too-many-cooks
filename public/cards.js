@@ -1,0 +1,448 @@
+/* Too Many Cooks: the chefs' cards.
+   Each Discord post is drawn here, in the browser that posts the pick, as an SVG with the site's own
+   fonts baked in, then turned into a PNG. (The server is on Cloudflare's free plan, which leaves no
+   room to draw pictures, so the kitchen's own browser does the plating.)
+
+   TMCCards.render(station, { pick, data, record }) -> Promise<Blob>   station: expo | butcher | garde | line | result
+*/
+window.TMCCards = (() => {
+  const C = {
+    mint: "#9fe3cf", mint2: "#c9f1e5", cherry: "#e4002b", cherry2: "#b8001f", char: "#1e1b18", paper: "#fffdf8",
+    line: "#e6dfd2", mute: "#5d574e", cobalt: "#1d4fd8", yolk: "#ffc93c", win: "#16794a",
+    pink: "#db2777", pink2: "#be185d", blush: "#fbcfe8", ember: "#ff7a1a", ember2: "#c2410c", kraft: "#c9a27e", kraft2: "#b48a63",
+  };
+  const W = 1200;
+  const FONTS = [
+    ["Libre Franklin", 900, "libre-franklin-latin-900-normal"], ["Libre Franklin", 700, "libre-franklin-latin-700-normal"],
+    ["Rubik", 400, "rubik-latin-400-normal"], ["Rubik", 600, "rubik-latin-600-normal"], ["Rubik", 800, "rubik-latin-800-normal"],
+    ["Damion", 400, "damion-latin-400-normal"],
+  ];
+  const LF = "Libre Franklin", RB = "Rubik", DM = "Damion";
+
+  // ---------- fonts, measuring, text ----------
+  let fontCSS = null;
+  async function loadFonts() {
+    if (fontCSS) return fontCSS;
+    const b64 = (buf) => { let s = ""; const a = new Uint8Array(buf); for (let i = 0; i < a.length; i += 0x8000) s += String.fromCharCode.apply(null, a.subarray(i, i + 0x8000)); return btoa(s); };
+    const faces = await Promise.all(FONTS.map(async ([fam, wt, file]) => {
+      const buf = await fetch("/fonts/" + file + ".woff2").then((r) => { if (!r.ok) throw new Error("font"); return r.arrayBuffer(); });
+      return `@font-face{font-family:"${fam}";font-weight:${wt};src:url(data:font/woff2;base64,${b64(buf)}) format("woff2")}`;
+    }));
+    await Promise.all(FONTS.map(([fam, wt]) => document.fonts.load(`${wt} 40px "${fam}"`)));
+    fontCSS = faces.join("");
+    return fontCSS;
+  }
+  const mctx = document.createElement("canvas").getContext("2d");
+  const tw = (t, size, fam = LF, wt = 900, ls = 0) => { mctx.font = `${wt} ${size}px "${fam}"`; return mctx.measureText(String(t)).width + ls * Math.max(0, String(t).length - 1); };
+  const fit = (t, maxW, start, min, fam = LF, wt = 900) => { let s = start; while (s > min && tw(t, s, fam, wt) > maxW) s -= 2; return s; };
+  function wrap(t, maxW, size, fam = RB, wt = 400, maxLines = 3) {
+    const words = String(t || "").split(/\s+/).filter(Boolean), lines = [];
+    let cur = "";
+    for (const w of words) {
+      const next = cur ? cur + " " + w : w;
+      if (tw(next, size, fam, wt) <= maxW || !cur) cur = next; else { lines.push(cur); cur = w; }
+    }
+    if (cur) lines.push(cur);
+    if (lines.length > maxLines) { lines.length = maxLines; let l = lines[maxLines - 1]; while (l && tw(l + "\u2026", size, fam, wt) > maxW) l = l.slice(0, -1); lines[maxLines - 1] = l + "\u2026"; }
+    return lines;
+  }
+  const clip = (t, maxW, size, fam = RB, wt = 400) => { t = String(t || ""); if (tw(t, size, fam, wt) <= maxW) return t; while (t && tw(t + "\u2026", size, fam, wt) > maxW) t = t.slice(0, -1); return t + "\u2026"; };
+  const x = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const T = (px, py, t, { size = 30, fam = RB, wt = 400, fill = C.char, anchor = "start", ls = 0, op = 1, rot = 0 } = {}) =>
+    `<text x="${px}" y="${py}" font-family="${fam}" font-weight="${wt}" font-size="${size}" fill="${fill}" text-anchor="${anchor}"${ls ? ` letter-spacing="${ls}"` : ""}${op < 1 ? ` opacity="${op}"` : ""}${rot ? ` transform="rotate(${rot} ${px} ${py})"` : ""}>${x(t)}</text>`;
+
+  // ---------- shared pieces ----------
+  const pan = (cx, cy, s = 1, ink = C.char) =>
+    `<g transform="translate(${cx} ${cy}) scale(${s})"><g transform="rotate(-35)"><rect x="49" y="-6" width="58" height="13" rx="6.5" fill="${ink}"/><circle r="47" fill="${ink}"/><circle r="38" fill="${C.cherry}"/></g><ellipse cx="-8" cy="-2" rx="15" ry="11" fill="${C.paper}"/><circle cx="-8" cy="-2" r="6" fill="${C.yolk}"/></g>`;
+  const brand = (bx, by, ink = C.char) => pan(bx + 18, by - 10, 0.3, ink) + T(bx + 44, by, "TOO MANY COOKS", { size: 22, fam: LF, wt: 900, fill: ink, ls: 2 });
+  function chip(px, py, t, { bg = C.char, fg = C.paper, size = 22, wt = 800, fam = RB, h = 40, pad = 16, r = 20, anchor = "start" } = {}) {
+    const w = tw(t, size, fam, wt) + pad * 2, left = anchor === "end" ? px - w : px;
+    return { w, svg: `<rect x="${left}" y="${py}" width="${w}" height="${h}" rx="${r}" fill="${bg}"/>` + T(left + pad, py + h / 2 + size * 0.36, t, { size, fam, wt, fill: fg }) };
+  }
+  function stamp(cx, cy, t, color, { size = 40, rot = -6, op = 1 } = {}) {
+    const w = tw(t, size, LF, 900, 3) + 44, h = size + 26;
+    return `<g transform="rotate(${rot} ${cx} ${cy})" opacity="${op}"><rect x="${cx - w / 2}" y="${cy - h / 2}" width="${w}" height="${h}" rx="10" fill="none" stroke="${color}" stroke-width="6"/><rect x="${cx - w / 2 + 8}" y="${cy - h / 2 + 8}" width="${w - 16}" height="${h - 16}" rx="6" fill="none" stroke="${color}" stroke-width="2"/>${T(cx, cy + size * 0.36, t, { size, fam: LF, wt: 900, fill: color, anchor: "middle", ls: 3 })}</g>`;
+  }
+  // A paper ticket with zigzag top and bottom edges.
+  function ticket(px, py, w, h, fill = C.paper, tooth = 14) {
+    let d = `M${px} ${py + tooth}`;
+    for (let i = 0; i < w / (tooth * 2); i++) d += ` l${tooth} ${-tooth} l${tooth} ${tooth}`;
+    d += ` L${px + w} ${py + h - tooth}`;
+    for (let i = 0; i < w / (tooth * 2); i++) d += ` l${-tooth} ${tooth} l${-tooth} ${-tooth}`;
+    return `<path d="${d} Z" fill="${fill}"/>`;
+  }
+  const checker = (px, py, w, h, a, b, sq) => {
+    let s = `<rect x="${px}" y="${py}" width="${w}" height="${h}" fill="${b}"/>`;
+    for (let r = 0; r < Math.ceil(h / sq); r++) for (let c = 0; c < Math.ceil(w / sq); c++) if ((r + c) % 2 === 0) s += `<rect x="${px + c * sq}" y="${py + r * sq}" width="${Math.min(sq, w - c * sq)}" height="${Math.min(sq, h - r * sq)}" fill="${a}"/>`;
+    return s;
+  };
+  const pepper = (px, py, on) =>
+    `<g transform="translate(${px} ${py})"><path d="M6 10 C2 26 12 46 34 50 C24 40 22 26 24 12 Z" fill="${on ? C.cherry : "none"}" stroke="${on ? C.cherry2 : "#cfc8bd"}" stroke-width="3" stroke-linejoin="round"/><path d="M14 10 C14 4 20 2 24 4 L22 10" fill="${on ? C.win : "none"}" stroke="${on ? C.win : "#cfc8bd"}" stroke-width="3" stroke-linejoin="round"/></g>`;
+  const rnd = (seed) => () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const seedOf = (s) => { let h = 7; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) % 2147483647; return h || 7; };
+  const gameLine = (g) => g ? `${g.league} \u00b7 ${g.short} \u00b7 ${g.day.toUpperCase()} \u00b7 ${g.kickoff}` : "";
+  const sign = (n) => (n > 0 ? "+" : "") + (Math.round(n * 10) / 10);
+  const spr = (v) => (v == null ? "?" : v === 0 ? "PK" : sign(v));
+  const unitsText = (u) => `${u} UNIT${Number(u) === 1 ? "" : "S"}`;
+  const payout = (p) => Math.round(p.units * Number(String(p.odds || "0").replace("+", ""))) / 100;
+  const propText = (q) => q.player + " " + (q.side === "yes" ? q.market : (q.side === "over" ? "Over " : "Under ") + q.num + " " + q.market);
+  const propMarket = (q) => (q.side === "yes" ? q.market : (q.side === "over" ? "OVER " : "UNDER ") + q.num + " " + q.market).toUpperCase();
+
+  function svgDoc(h, body, bg) {
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${h}" viewBox="0 0 ${W} ${h}"><style>${fontCSS}</style><rect width="${W}" height="${h}" fill="${bg}"/>${body}</svg>`;
+  }
+  async function toPNG(svg, h) {
+    const img = new Image();
+    img.decoding = "sync";
+    const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    await new Promise((ok, no) => { img.onload = ok; img.onerror = () => no(new Error("card image")); img.src = url; });
+    const cv = document.createElement("canvas");
+    cv.width = W; cv.height = h;
+    cv.getContext("2d").drawImage(img, 0, 0, W, h);
+    return new Promise((ok, no) => cv.toBlob((b) => (b ? ok(b) : no(new Error("card png"))), "image/png"));
+  }
+
+  // ---------- EXPO: the ticket ----------
+  function legRows(rows, px, py, w, color, numFill) {
+    let s = "", y = py;
+    rows.forEach((r, i) => {
+      s += `<circle cx="${px + 22}" cy="${y + 4}" r="22" fill="${color}"/>` + T(px + 22, y + 13, String(i + 1), { size: 24, fam: LF, wt: 900, fill: numFill, anchor: "middle" });
+      s += T(px + 62, y + 14, clip(r.main, w - 62 - (r.tag ? tw(r.tag, 20, RB, 800) + 50 : 0), 34, LF, 700), { size: 34, fam: LF, wt: 700 });
+      if (r.tag) s += chip(px + w, y - 14, r.tag, { bg: C.line, fg: C.char, size: 20, h: 36, anchor: "end" }).svg;
+      if (r.sub) s += T(px + 62, y + 48, clip(r.sub, w - 62, 24), { size: 24, fill: C.mute });
+      y += r.sub ? 84 : 62;
+    });
+    return { svg: s, h: y - py };
+  }
+  function expoCard(pick, data) {
+    const g = data && data.found && data.game, kind = pick.type;
+    const pit = kind === "longshot", pastry = kind === "prop", legs = pit ? pick.legs || [] : pastry ? pick.props || [] : [];
+    const multi = pit || (pastry && legs.length > 1);
+    const theme = pit ? { bg: C.char, head: C.char, headInk: C.ember, accent: C.ember2, stampT: "LONG SHOT", who: "PITMASTER" }
+      : pastry ? { bg: C.blush, head: C.pink, headInk: C.paper, accent: C.pink2, stampT: multi ? "PROP PARLAY" : "PROP", who: "PASTRY CHEF" }
+      : kind === "bonus" ? { bg: C.yolk, head: C.cobalt, headInk: C.paper, accent: C.cobalt, stampT: "SIDE DISH", who: "THE KITCHEN" }
+      : { bg: C.mint, head: C.cherry, headInk: C.paper, accent: C.cherry, stampT: "CHEF'S SPECIAL", who: "THE KITCHEN" };
+    const tx = 90, tw0 = 1020, inner = tx + 56, innerW = tw0 - 112;
+    let body = "", y = 0;
+    // header band
+    const head = (top) => `<rect x="${tx}" y="${top}" width="${tw0}" height="104" fill="${theme.head}"/>` +
+      T(inner, top + 72, "ORDER UP", { size: 66, fam: LF, wt: 900, fill: theme.headInk, ls: 1 }) +
+      T(tx + tw0 - 56, top + 46, theme.who, { size: 22, fam: RB, wt: 800, fill: theme.headInk, anchor: "end", ls: 3, op: 0.9 }) +
+      T(tx + tw0 - 56, top + 80, pit ? "fresh off the smoker" : pastry ? "fresh from the pastry case" : "hot off the pass", { size: 30, fam: DM, fill: theme.headInk, anchor: "end" });
+    const meta = g ? gameLine(g) : `${String(pick.sport || "").toUpperCase()} \u00b7 ${pick.date}`;
+    let content = "", cy = 0; // content measured from ticket top + 104
+    cy = 104 + 58;
+    content += T(inner, cy, clip(meta, innerW - 410, fit(meta, innerW - 410, 26, 19, RB, 600), RB, 600), { size: fit(meta, innerW - 410, 26, 19, RB, 600), wt: 600, fill: C.mute, ls: 1 });
+    const stS = theme.stampT.length > 10 ? 30 : 36, stW = tw(theme.stampT, stS, LF, 900, 3) + 44;
+    const stampSvg = `<rect x="${tx + tw0 - 56 - stW + 6}" y="${128 - (stS + 26) / 2 + 6}" width="${stW - 12}" height="${stS + 14}" fill="${C.paper}" transform="rotate(-5 ${tx + tw0 - 56 - stW / 2} 128)"/>` + stamp(tx + tw0 - 56 - stW / 2, 128, theme.stampT, theme.accent, { size: stS, rot: -5 });
+    cy += 30;
+    if (!multi) {
+      const big = pastry ? legs[0].player.toUpperCase() : (pick.team + (pick.line ? " " + pick.line : "")).toUpperCase();
+      const bs = fit(big, innerW - 20, 140, 64);
+      cy += bs * 0.95;
+      content += T(inner, cy, big, { size: bs, fam: LF, wt: 900, ls: -2 });
+      if (pastry) {
+        const m = propMarket(legs[0]), ms = fit(m, innerW - 20, 64, 34);
+        cy += ms + 10;
+        content += T(inner, cy, m, { size: ms, fam: LF, wt: 900, fill: theme.accent });
+      }
+      const sub = pastry ? [legs[0].team, pick.odds].filter(Boolean).join("  \u00b7  ") : pick.matchup || (g ? `${g.away.name} at ${g.home.name}` : "");
+      if (sub) { cy += 52; content += T(inner, cy, clip(sub, innerW, 32), { size: 32, fill: C.mute }); }
+    } else {
+      const title = pit ? (legs.length === 1 ? "LONG SHOT SINGLE" : `${legs.length}-LEG PARLAY`) : `${legs.length}-LEG PROP PARLAY`;
+      cy += 92;
+      content += T(inner, cy, String(pick.odds), { size: 104, fam: LF, wt: 900, fill: theme.accent, ls: -2 });
+      content += T(inner + tw(pick.odds, 104, LF, 900) + 30, cy - 40, title, { size: fit(title, innerW - tw(pick.odds, 104, LF, 900) - 40, 34, 22), fam: LF, wt: 900 });
+      content += T(inner + tw(pick.odds, 104, LF, 900) + 30, cy, `${pick.units}u to win ${payout(pick)}u`, { size: 32, wt: 600, fill: C.mute });
+      cy += 56;
+      const rows = legs.map((l) => pit
+        ? { main: l.pick, sub: [l.kind === "player" ? "Player prop" : "", l.game].filter(Boolean).join(" \u00b7 "), tag: (l.sport || "").replace("College Football", "CFB").replace("College Basketball", "CBB").toUpperCase() }
+        : { main: propText(l), sub: l.team || "" });
+      const lr = legRows(rows, inner, cy, innerW, pit ? C.ember : C.pink, C.paper);
+      content += lr.svg; cy += lr.h - 20;
+    }
+    // heat
+    cy += 70;
+    if (!multi) {
+      const n = Math.min(5, Math.max(1, Math.round(Number(pick.units) || 1)));
+      content += T(inner, cy, "HEAT", { size: 26, fam: LF, wt: 900, ls: 3 });
+      for (let i = 0; i < 5; i++) content += pepper(inner + 90 + i * 50, cy - 40, i < n);
+      content += T(inner + innerW, cy, unitsText(pick.units), { size: 44, fam: LF, wt: 900, anchor: "end" });
+    } else {
+      content += T(inner, cy, "STAKE", { size: 26, fam: LF, wt: 900, ls: 3 }) + T(inner + 110, cy, unitsText(pick.units), { size: 34, fam: LF, wt: 900 });
+      content += T(inner + innerW, cy, `TO WIN ${payout(pick)}U`, { size: 40, fam: LF, wt: 900, fill: theme.accent, anchor: "end" });
+    }
+    // note
+    if (pick.note) {
+      const lines = wrap(`\u201c${pick.note}\u201d`, innerW, 40, DM, 400, 2);
+      cy += 22;
+      lines.forEach((l) => { cy += 48; content += T(inner, cy, l, { size: 40, fam: DM, fill: theme.accent }); });
+    }
+    cy += 46;
+    content += `<line x1="${inner}" y1="${cy}" x2="${inner + innerW}" y2="${cy}" stroke="${C.line}" stroke-width="3" stroke-dasharray="10 8"/>`;
+    cy += 48;
+    content += brand(inner, cy) + T(inner + innerW, cy, "VIP \u00b7 #the-pass \u00b7 toomanycooks.xyz", { size: 22, wt: 600, fill: C.mute, anchor: "end" });
+    const th = cy + 40, H = th + 120;
+    // backdrop
+    let bg = "";
+    if (pit) {
+      bg += `<defs><radialGradient id="glow" cx="50%" cy="100%" r="75%"><stop offset="0" stop-color="${C.ember}" stop-opacity=".75"/><stop offset=".55" stop-color="${C.cherry}" stop-opacity=".25"/><stop offset="1" stop-color="${C.char}" stop-opacity="0"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#glow)"/>`;
+      const r = rnd(seedOf(pick.odds));
+      for (let i = 0; i < 16; i++) { const fx = i * 80 + r() * 30, fh = 60 + r() * 90; bg += `<path d="M${fx} ${H} C${fx + 10} ${H - fh * 0.6} ${fx + 46} ${H - fh * 0.7} ${fx + 30} ${H - fh} C${fx + 70} ${H - fh * 0.5} ${fx + 70} ${H - 20} ${fx + 80} ${H} Z" fill="${i % 3 ? C.ember : C.yolk}" opacity="${0.55 + r() * 0.35}"/>`; }
+    } else if (pastry) {
+      const r = rnd(seedOf(pick.note + legs.length));
+      const cols = [C.pink, C.yolk, C.mint, C.cobalt, C.paper, C.cherry];
+      for (let i = 0; i < 70; i++) { const sx = r() * W, sy = r() * H; bg += `<rect x="${sx}" y="${sy}" width="22" height="7" rx="3.5" fill="${cols[i % cols.length]}" transform="rotate(${r() * 180} ${sx} ${sy})" opacity=".85"/>`; }
+    } else {
+      bg += checker(0, H - 46, W, 46, C.char, C.paper, 23);
+      bg += checker(0, 0, W, 23, C.char, C.paper, 23);
+    }
+    const shadow = `<g transform="translate(12 16)" opacity=".22">${ticket(tx, 50, tw0, th, C.char)}</g>`;
+    body = bg + `<g transform="rotate(-0.8 ${W / 2} ${H / 2})">${shadow}${ticket(tx, 50, tw0, th)}<g transform="translate(0 64)">${head(0)}${content}${stampSvg}</g></g>`;
+    return { svg: svgDoc(H, body, theme.bg), h: H };
+  }
+
+  // ---------- BUTCHER: the injury report ----------
+  const STATUS = (s) => {
+    const k = String(s || "").toLowerCase();
+    if (k === "out") return { bg: C.cherry, fg: C.paper, t: "OUT" };
+    if (k === "doubtful") return { bg: C.ember, fg: C.char, t: "DOUBTFUL" };
+    if (k === "questionable") return { bg: C.yolk, fg: C.char, t: "QUESTIONABLE" };
+    if (k.includes("day")) return { bg: C.mint, fg: C.char, t: "DAY-TO-DAY" };
+    return { bg: C.line, fg: C.char, t: String(s || "").toUpperCase() };
+  };
+  const cleaver = (px, py, s = 1) => `<g transform="translate(${px} ${py}) scale(${s}) rotate(-24)"><rect x="-58" y="-38" width="104" height="66" rx="7" fill="${C.paper}" stroke="${C.char}" stroke-width="7"/><circle cx="24" cy="-18" r="8" fill="${C.char}"/><rect x="40" y="-12" width="56" height="20" rx="10" fill="${C.char}"/><path d="M-52 18h90" stroke="#cfc8bd" stroke-width="5"/></g>`;
+  // a hanging meat tag
+  function tag(px, py, w, h, fill = C.paper) {
+    const c = 34;
+    return `<path d="M${px + c} ${py} H${px + w} V${py + h} H${px} V${py + c} Z" fill="${fill}" stroke="${C.char}" stroke-width="4"/><circle cx="${px + 26}" cy="${py + 26}" r="9" fill="${C.kraft}" stroke="${C.char}" stroke-width="4"/><path d="M${px + 26} ${py + 17} C${px + 10} ${py - 30} ${px + 60} ${py - 40} ${px + 90} ${py - 60}" stroke="${C.cherry2}" stroke-width="4" fill="none"/>`;
+  }
+  function injuryTag(px, py, w, t) {
+    const rows = t.now.slice(0, 7), more = t.now.length - rows.length;
+    const rowH = 66, h = 150 + Math.max(1, rows.length) * rowH + (more > 0 ? 34 : 0) + (t.ir.length ? 54 : 0) + 20;
+    let s = tag(px, py, w, h);
+    s += T(px + 58, py + 76, t.abbr, { size: 64, fam: LF, wt: 900, ls: -1 });
+    if (t.role) { const r = chip(px + w - 24, py + 30, t.role.toUpperCase(), { bg: t.role === "opponent" ? C.char : C.cherry, fg: C.paper, size: 18, h: 34, anchor: "end" }); s += r.svg; }
+    const qbOut = t.now.some((i) => i.qb);
+    s += T(px + 58, py + 112, clip(t.name, w - 90 - (qbOut ? 190 : 0), 22), { size: 22, wt: 600, fill: C.mute });
+    let y = py + 150;
+    if (!rows.length) {
+      s += stamp(px + w / 2, y + 22, "CLEAN CUTTING BOARD", C.win, { size: 26, rot: -4 });
+      y += rowH;
+    }
+    rows.forEach((i) => {
+      const st = STATUS(i.status), c = chip(px + 30, y - 4, st.t, { bg: st.bg, fg: st.fg, size: 18, h: 34, r: 8, pad: 10 });
+      s += c.svg;
+      const nameX = px + 30 + 168, room = w - (nameX - px) - 24;
+      s += T(nameX, y + 20, i.name, { size: fit(i.name, room, 28, 20, LF, 700), fam: LF, wt: 700, fill: i.qb ? C.cherry : C.char });
+      s += T(nameX, y + 48, clip([i.pos, i.what].filter(Boolean).join(" \u00b7 "), room, 20, RB, 600), { size: 20, wt: 600, fill: C.mute });
+      y += rowH;
+    });
+    if (more > 0) { s += T(px + 30, y + 14, `+${more} more on the board`, { size: 22, wt: 600, fill: C.mute }); y += 34; }
+    if (t.ir.length) {
+      y += 14;
+      s += `<line x1="${px + 30}" y1="${y - 10}" x2="${px + w - 24}" y2="${y - 10}" stroke="${C.line}" stroke-width="3" stroke-dasharray="8 6"/>`;
+      s += T(px + 30, y + 24, clip(`IN THE FREEZER (IR): ${t.ir.join(", ")}`, w - 54, 20, RB, 600), { size: 20, wt: 600, fill: C.cobalt });
+    }
+    if (qbOut) s += stamp(px + w - 110, py + 104, "QB OUT", C.cherry, { size: 28, rot: -7 });
+    return { svg: s, h };
+  }
+  function butcherCard(d) {
+    let s = "", y = 64;
+    s += cleaver(120, 96, 0.95);
+    s += T(206, y + 50, "THE BUTCHER'S BLOCK", { size: 66, fam: LF, wt: 900, ls: -1 });
+    s += T(210, y + 100, d.kind === "parlay" ? "every leg, checked for cuts" : "fresh cuts from the injury report", { size: 40, fam: DM, fill: C.cherry2 });
+    y += 150;
+    if (d.kind === "parlay") {
+      // one long tag: each game, each player
+      const rows = [];
+      d.games.forEach((g) => { rows.push({ head: gameLine(g.game) }); g.players.forEach((p) => rows.push({ p })); });
+      d.lost.forEach((n) => rows.push({ p: { player: n, status: "?" }, lost: true }));
+      const h = 70 + rows.reduce((a, r) => a + (r.head ? 56 : 58), 0) + 20;
+      let t = tag(60, y + 40, W - 120, h), ty = y + 40 + 70;
+      rows.forEach((r) => {
+        if (r.head) { t += T(110, ty + 6, r.head, { size: 24, fam: RB, wt: 800, fill: C.mute, ls: 1 }); ty += 56; return; }
+        const p = r.p, st = r.lost ? { bg: C.line, fg: C.char, t: "COULDN'T PLACE" } : p.status ? STATUS(p.status) : { bg: C.win, fg: C.paper, t: "NOT ON THE BLOCK" };
+        t += T(110, ty + 8, clip(p.player, 560, 34, LF, 900), { size: 34, fam: LF, wt: 900 });
+        const c = chip(W - 90, ty - 22, st.t + (p.what ? " \u00b7 " + p.what.toUpperCase() : ""), { bg: st.bg, fg: st.fg, size: 20, h: 38, r: 8, anchor: "end" });
+        t += c.svg; ty += 58;
+      });
+      s += t; y += 40 + h;
+    } else {
+      // the prop's player first
+      for (const p of d.butcher.players) {
+        const st = p.status ? STATUS(p.status) : null;
+        const h = 120;
+        s += tag(60, y + 40, W - 120, h, st ? C.paper : "#eefaf5");
+        s += T(110, y + 40 + 72, clip(p.player.toUpperCase(), 600, 52, LF, 900), { size: 52, fam: LF, wt: 900, ls: -1 });
+        s += T(110, y + 40 + 106, st ? "check his status before lock" : "healthy and on the menu", { size: 26, fam: DM, fill: st ? C.cherry2 : C.win });
+        const stT = st ? (st.t + (p.what ? " \u00b7 " + p.what.toUpperCase() : "")) : "NOT ON THE BLOCK", stw = tw(stT, 28, LF, 900, 3) + 44;
+        s += stamp(W - 90 - stw / 2, y + 40 + 62, stT, st ? (st.bg === C.yolk ? C.ember2 : st.bg) : C.win, { size: 28, rot: -4 });
+        y += 40 + h + 10;
+      }
+      // the two teams, side by side
+      const tw2 = (W - 120 - 40) / 2;
+      const a = injuryTag(60, y + 60, tw2, d.butcher.teams[0]), b = injuryTag(60 + tw2 + 40, y + 60, tw2, d.butcher.teams[1]);
+      s += a.svg + b.svg;
+      y += 60 + Math.max(a.h, b.h);
+    }
+    y += 50;
+    s += T(60, y, "OUT = chopped  \u00b7  DOUBTFUL = on the block  \u00b7  QUESTIONABLE = being sharpened  \u00b7  IR = in the freezer", { size: 21, wt: 600, fill: C.char, op: 0.75 });
+    y += 46;
+    s += brand(60, y) + T(W - 60, y, d.game ? gameLine(d.game) : "Injuries: ESPN", { size: 22, wt: 600, fill: C.char, anchor: "end", op: 0.75 });
+    const H = y + 40;
+    // kraft paper fibers
+    const r = rnd(seedOf(d.pick)); let fib = "";
+    for (let i = 0; i < 90; i++) { const fx = r() * W, fy = r() * H; fib += `<path d="M${fx} ${fy} q${10 + r() * 30} ${r() * 6 - 3} ${30 + r() * 60} ${r() * 10 - 5}" stroke="${C.kraft2}" stroke-width="2" fill="none" opacity=".55"/>`; }
+    return { svg: svgDoc(H, fib + s, C.kraft), h: H };
+  }
+
+  // ---------- GARDE MANGER: weather, rest and travel ----------
+  const thermo = (px, py, level, hot) => `<g transform="translate(${px} ${py})"><rect x="-22" y="0" width="44" height="210" rx="22" fill="${C.paper}" stroke="${C.char}" stroke-width="7"/><circle cx="0" cy="236" r="42" fill="${hot}" stroke="${C.char}" stroke-width="7"/><rect x="-9" y="${200 - level * 180}" width="18" height="${level * 180 + 30}" fill="${hot}"/>${[40, 80, 120, 160].map((t) => `<path d="M28 ${t}h22" stroke="${C.char}" stroke-width="6" stroke-linecap="round"/>`).join("")}</g>`;
+  const snowflake = (px, py, s, op) => `<g transform="translate(${px} ${py}) scale(${s})" stroke="${C.paper}" stroke-width="5" stroke-linecap="round" opacity="${op}"><path d="M0 -20V20M-20 0H20M-14 -14L14 14M14 -14L-14 14"/></g>`;
+  function weatherPanel(px, py, w, h, wx, g) {
+    let s = `<rect x="${px}" y="${py}" width="${w}" height="${h}" rx="22" fill="${C.paper}" stroke="${C.char}" stroke-width="5"/>`;
+    s += T(px + 34, py + 56, "WEATHER", { size: 26, fam: LF, wt: 900, ls: 4 });
+    if (!wx || wx.indoor || wx.unknown) {
+      const head = !wx ? "INDOORS" : wx.indoor ? "DOME GAME" : "FORECAST PENDING";
+      const sub = !wx ? "hoops don't get rained out" : wx.indoor ? "climate controlled, weather is off the table" : "too far out for a kickoff forecast";
+      s += T(px + 34, py + 170, head, { size: fit(head, w - 68, 80, 40), fam: LF, wt: 900, ls: -1 });
+      s += T(px + 34, py + 224, sub, { size: 34, fam: DM, fill: C.cobalt });
+      if (wx && wx.venue) s += T(px + 34, py + h - 40, clip(wx.venue, w - 68, 24), { size: 24, wt: 600, fill: C.mute });
+      return s;
+    }
+    const flag = wx.flags.length > 0, hot = wx.temp >= 85 ? C.ember : wx.temp <= 35 ? C.cobalt : C.cherry;
+    s += thermo(px + 90, py + 90, Math.max(0.05, Math.min(1, (wx.temp - 10) / 90)), hot);
+    s += T(px + 170, py + 190, `${wx.temp}\u00b0`, { size: 120, fam: LF, wt: 900, ls: -3 });
+    const stats = [["WIND", `${wx.wind} mph`], ["GUSTS", `${wx.gust} mph`], [wx.snow ? "SNOW/ICE" : "RAIN", `${wx.pop}%`]];
+    stats.forEach(([k, v], i) => { const sx = px + 170 + i * 150; s += T(sx, py + 240, k, { size: 18, wt: 800, fill: C.mute, ls: 2 }) + T(sx, py + 276, v, { size: 32, fam: LF, wt: 900 }); });
+    const vt = flag ? "WEATHER FLAG" : "CLEAR TO COOK", vw = tw(vt, 24, LF, 900, 3) + 44;
+    s += stamp(px + w - 30 - vw / 2, py + 46, vt, flag ? C.cherry : C.win, { size: 24, rot: 4 });
+    if (flag) wrap(wx.flags.map((f) => f.charAt(0).toUpperCase() + f.slice(1)).join(" \u00b7 "), w - 200, 24, RB, 700, 2).forEach((l, i) => { s += T(px + 170, py + 322 + i * 30, l, { size: 24, wt: 700, fill: C.cherry2 }); });
+    s += T(px + 170, py + h - 24, clip(wx.venue, w - 200, 22), { size: 22, wt: 600, fill: C.mute });
+    return s;
+  }
+  function restPanel(px, py, w, h, r) {
+    let s = `<rect x="${px}" y="${py}" width="${w}" height="${h}" rx="22" fill="${C.paper}" stroke="${C.char}" stroke-width="5"/>`;
+    s += T(px + 34, py + 56, "REST & TRAVEL", { size: 26, fam: LF, wt: 900, ls: 4 });
+    if (!r) { s += T(px + 34, py + 140, "Not tracked for this sport.", { size: 28, fill: C.mute }); return s; }
+    const labels = r.teams.map((t) => r.kind === "nfl"
+      ? { abbr: t.abbr, big: t.bye ? "OFF A BYE" : `${t.days} DAYS`, small: t.bye ? "fully rested" : t.short ? "short week" : t.roadAgain ? "of rest, road again" : "of rest", warn: t.short || t.roadAgain }
+      : { abbr: t.abbr, big: t.b2b ? "BACK-TO-BACK" : "FRESH LEGS", small: t.b2b ? (t.miles ? `${t.miles.toLocaleString()} mi from ${t.from}` : t.from ? `in from ${t.from}` : "played yesterday") : "no game yesterday", warn: t.b2b });
+    labels.forEach((l, i) => {
+      const ly = py + 90 + i * 150, lw = w - 68;
+      s += `<rect x="${px + 34}" y="${ly}" width="${lw}" height="126" rx="14" fill="${l.warn ? "#fff4cc" : C.mint2}" stroke="${l.warn ? C.ember : C.win}" stroke-width="4" stroke-dasharray="${l.warn ? "0" : "12 6"}"/>`;
+      s += T(px + 58, ly + 80, l.abbr, { size: 48, fam: LF, wt: 900, ls: -1 });
+      const bx = px + 58 + Math.max(110, tw(l.abbr, 48, LF, 900) + 24), room = lw - (bx - px - 34) - 20;
+      s += T(bx, ly + 62, l.big, { size: fit(l.big, room, 40, 24), fam: LF, wt: 900, fill: l.warn ? C.ember2 : C.char });
+      s += T(bx, ly + 100, l.small, { size: fit(l.small, room, 26, 16, RB, 600), wt: 600, fill: C.mute });
+    });
+    return s;
+  }
+  function gardeCard(d) {
+    let s = "";
+    const r = rnd(seedOf(d.pick));
+    for (let i = 0; i < 18; i++) s += snowflake(r() * W, r() * 700, 0.6 + r() * 0.8, 0.5);
+    s += thermo(110, 40, 0.3, C.cobalt).replace('translate(110 40)', 'translate(96 46) scale(.42)');
+    s += T(150, 104, "GARDE MANGER", { size: 66, fam: LF, wt: 900, ls: -1 });
+    s += T(152, 150, "the walk-in report", { size: 40, fam: DM, fill: C.cobalt });
+    let H;
+    if (d.kind === "parlay") {
+      let y = 200;
+      d.games.forEach((g) => { s += weatherPanel(60, y, W - 120, 380, g.weather, g.game) + T(W - 94, y + 56, gameLine(g.game), { size: 20, wt: 700, fill: C.mute, anchor: "end" }); y += 410; });
+      H = y + 70;
+    } else {
+      s += T(W - 60, 150, gameLine(d.game), { size: 22, wt: 700, fill: C.char, anchor: "end", op: 0.75 });
+      s += weatherPanel(60, 200, 620, 410, d.weather, d.game);
+      s += restPanel(710, 200, 430, 410, d.rest);
+      H = 690;
+    }
+    s += brand(60, H - 40) + T(W - 60, H - 40, "Weather: Open-Meteo \u00b7 Schedule: ESPN", { size: 20, wt: 600, fill: C.char, anchor: "end", op: 0.7 });
+    return { svg: svgDoc(H, s, C.mint), h: H };
+  }
+
+  // ---------- LINE COOK: the number ----------
+  function lineCard(d) {
+    let s = "";
+    for (let gx = 0; gx < W; gx += 40) s += `<line x1="${gx}" y1="0" x2="${gx}" y2="2000" stroke="${C.paper}" stroke-opacity=".07" stroke-width="2"/>`;
+    for (let gy = 0; gy < 2000; gy += 40) s += `<line x1="0" y1="${gy}" x2="${W}" y2="${gy}" stroke="${C.paper}" stroke-opacity=".07" stroke-width="2"/>`;
+    s += `<g transform="translate(70 52)"><rect width="104" height="84" rx="12" fill="${C.paper}" stroke="${C.char}" stroke-width="6"/><path d="M16 64l24-26 18 12 30-32" fill="none" stroke="${C.cherry}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+    s += T(196, 104, "LINE COOK", { size: 66, fam: LF, wt: 900, fill: C.paper, ls: -1 });
+    s += T(200, 150, d.kind === "single" ? "where the number's at" : "the game on the board", { size: 40, fam: DM, fill: C.yolk });
+    const panel = (py, g, l, showEdge) => {
+      let p = `<rect x="60" y="${py}" width="${W - 120}" height="${showEdge && l.edge ? 400 : 300}" rx="22" fill="${C.paper}" stroke="${C.char}" stroke-width="5"/>`;
+      p += T(96, py + 52, gameLine(g), { size: 22, wt: 800, fill: C.mute, ls: 1 });
+      if (!l || l.none) { p += T(96, py + 170, "NO LINE POSTED YET", { size: 64, fam: LF, wt: 900 }); return { svg: p, h: 300 }; }
+      const openT = l.game ? (l.spread ? l.spread.openText : "") : l.spread ? `${l.team} ${spr(l.spread.open)}` : "";
+      const nowT = l.game ? (l.spread ? l.spread.nowText : "") : l.spread ? `${l.team} ${spr(l.spread.now)}` : "";
+      if (openT) {
+        p += T(96, py + 100, "SPREAD \u00b7 OPEN", { size: 20, wt: 800, fill: C.mute, ls: 2 }) + T(96, py + 176, openT, { size: fit(openT, 400, 76, 40), fam: LF, wt: 900, fill: C.mute });
+        p += `<path d="M540 ${py + 150} h90 m-26 -26 l26 26 l-26 26" fill="none" stroke="${C.cherry}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+        p += T(670, py + 100, "NOW", { size: 20, wt: 800, fill: C.mute, ls: 2 }) + T(670, py + 176, nowT, { size: fit(nowT, 440, 96, 44), fam: LF, wt: 900 });
+      }
+      if (l.total) {
+        const mv = l.total.open != null ? Math.round((l.total.now - l.total.open) * 10) / 10 : 0;
+        const o = `TOTAL  ${l.total.open ?? "?"}`, ow = tw(o, 34, LF, 900);
+        p += T(96, py + 252, o, { size: 34, fam: LF, wt: 900, fill: C.mute });
+        p += `<path d="M${96 + ow + 20} ${py + 240} h40 m-14 -14 l14 14 l-14 14" fill="none" stroke="${C.cherry}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+        p += T(96 + ow + 80, py + 252, String(l.total.now), { size: 34, fam: LF, wt: 900 });
+        if (mv) p += chip(96 + ow + 100 + tw(String(l.total.now), 34, LF, 900), py + 222, `${mv > 0 ? "UP" : "DOWN"} ${Math.abs(mv)}`, { bg: mv > 0 ? C.win : C.cherry, size: 20, h: 40 }).svg;
+      }
+      if (showEdge && l.edge) {
+        const n = l.edge.n, good = n > 0, bad = n < 0;
+        const col = good ? C.win : bad ? C.cherry : C.yolk, ink = good || bad ? C.paper : C.char;
+        const msg = good ? `WE BEAT THE MARKET BY ${n}` : bad ? `MARKET IS ${-n} BETTER THAN OUR TICKET` : "RIGHT ON THE NUMBER";
+        p += `<rect x="96" y="${py + 290}" width="${W - 192}" height="80" rx="14" fill="${col}"/>`;
+        p += T(126, py + 344, msg, { size: fit(msg, W - 520, 40, 26), fam: LF, wt: 900, fill: ink });
+        p += T(W - 126, py + 344, `OURS ${l.edge.kind === "spread" ? spr(l.edge.ours) : l.edge.ours}  \u00b7  MKT ${l.edge.kind === "spread" ? spr(l.edge.market) : l.edge.market}`, { size: 24, wt: 800, fill: ink, anchor: "end" });
+        return { svg: p, h: 400 };
+      }
+      return { svg: p, h: 300 };
+    };
+    let y = 200;
+    if (d.kind === "parlay") d.games.forEach((g) => { const r = panel(y, g.game, g.line, false); s += r.svg; y += r.h + 26; });
+    else { const r = panel(y, d.game, d.line, d.kind === "single"); s += r.svg; y += r.h + 26; }
+    const prov = d.kind === "parlay" ? (d.games[0] && d.games[0].line.provider) : d.line && d.line.provider;
+    const H = y + 70;
+    s += brand(60, H - 40, C.paper) + T(W - 60, H - 40, `Lines: ${prov || "ESPN"} via ESPN`, { size: 20, wt: 600, fill: C.paper, anchor: "end", op: 0.8 });
+    return { svg: svgDoc(H, s, C.cobalt), h: H };
+  }
+
+  // ---------- DISHWASHER: the result ----------
+  function resultCard(pick, record) {
+    const r = pick.result;
+    const th = r === "win" ? { bg: C.mint, ink: C.win, word: "CLEAN PLATE", line: "licked clean" } : r === "loss" ? { bg: "#ffd9de", ink: C.cherry, word: "SENT BACK", line: "back to the kitchen" } : { bg: C.line, ink: C.mute, word: "COMPED", line: "on the house" };
+    const profit = r === "win" ? (pick.type === "longshot" || (pick.type === "prop" && (pick.props || []).length > 1) ? payout(pick) : pick.units) : r === "loss" ? -pick.units : 0;
+    const what = pick.type === "prop" && pick.props ? (pick.props.length === 1 ? propText(pick.props[0]) : `${pick.props.length}-leg prop parlay ${pick.odds}`) : pick.type === "longshot" ? `${pick.team} ${pick.odds}` : `${pick.team}${pick.line ? " " + pick.line : ""}`;
+    const H = 675;
+    let s = "";
+    // the plate
+    s += `<circle cx="300" cy="330" r="210" fill="${C.paper}" stroke="${C.char}" stroke-width="8"/><circle cx="300" cy="330" r="150" fill="none" stroke="${C.line}" stroke-width="10"/>`;
+    if (r === "win") s += `<path d="M190 250a130 130 0 0 1 90-70" stroke="${C.mint}" stroke-width="16" stroke-linecap="round" fill="none"/>` + [[460, 150, 18], [500, 200, 10], [420, 110, 8]].map(([a, b, c]) => `<circle cx="${a}" cy="${b}" r="${c}" fill="none" stroke="${C.win}" stroke-width="5"/>`).join("");
+    if (r === "loss") s += `<path d="M300 120 L280 220 L320 280 L285 380 L310 540" stroke="${C.char}" stroke-width="7" fill="none" stroke-linejoin="round"/>`;
+    s += stamp(300, 330, th.word, th.ink, { size: 50, rot: -12 });
+    s += T(580, 150, "THE DISHWASHER", { size: 26, fam: LF, wt: 900, ls: 4, fill: C.char });
+    s += T(580, 200, th.line, { size: 40, fam: DM, fill: th.ink });
+    const big = what.toUpperCase(), bl = wrap(big, 560, fit(big, 560, 64, 40), LF, 900, 2), bs = fit(big, 560, 64, 40);
+    let y = 270; bl.forEach((l) => { s += T(580, y, l, { size: bs, fam: LF, wt: 900, ls: -1 }); y += bs + 8; });
+    y += 70;
+    s += T(580, y, (profit > 0 ? "+" : profit < 0 ? "\u2212" : "") + Math.abs(Math.round(profit * 10) / 10).toFixed(1) + "u", { size: 110, fam: LF, wt: 900, fill: th.ink, ls: -3 });
+    if (pick.final) { y += 56; s += T(580, y, clip(`Final: ${pick.final}`, 560, 30), { size: 30, wt: 600, fill: C.mute }); }
+    if (record) { y += 52; s += T(580, y, `ALL TIME  ${record}`, { size: 30, fam: LF, wt: 900 }); }
+    s += checker(0, H - 46, W, 46, C.char, C.paper, 23);
+    s += brand(60, H - 76) + T(W - 60, H - 76, "every result, win or loss \u00b7 toomanycooks.xyz", { size: 20, wt: 600, fill: C.char, anchor: "end", op: 0.75 });
+    return { svg: svgDoc(H, s, th.bg), h: H };
+  }
+
+  async function render(station, { pick, data, record } = {}) {
+    await loadFonts();
+    const card = station === "expo" ? expoCard(pick, data)
+      : station === "butcher" ? butcherCard(data)
+      : station === "garde" ? gardeCard(data)
+      : station === "line" ? lineCard(data)
+      : station === "result" ? resultCard(pick, record) : null;
+    if (!card) throw new Error("No card for " + station);
+    return toPNG(card.svg, card.h);
+  }
+  return { render };
+})();

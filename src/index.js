@@ -1,6 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
 import SEED from "./seed.json";
-import { etDate, expoPick, expoResult, runScheduled, dishwasherGrade, dishwasherRecap, lineCook, gardeManger, prepPick } from "./kitchen.js";
+import { etDate, expoPick, expoResult, runScheduled, dishwasherGrade, dishwasherRecap, lineCook, gardeManger, prepPick, prepData, postStation, stationsFor, STATIONS } from "./kitchen.js";
 
 const RESULTS = ["pending", "win", "loss", "push"];
 const str = (v, n) => (v == null ? "" : String(v)).trim().slice(0, n);
@@ -163,14 +163,42 @@ export default {
     if (!(await isAdmin(request, env))) return json({ error: "Not allowed." }, 401);
 
     if (path === "/api/picks" && method === "POST") {
-      const c = clean(await body(request));
+      const raw = await body(request);
+      const c = clean(raw);
       if (!c) return json({ error: "That pick is missing a date, a team or valid units." }, 400);
       const pick = await book.put(crypto.randomUUID(), c);
-      ctx.waitUntil((async () => {
-        await Promise.resolve(expoPick(env, pick)).catch(() => {});
-        if (pick.type !== "longshot") await prepPick(env, book, pick).catch(() => {}); // the prep sheet lands right under the ticket
-      })());
-      return json({ pick }, 201);
+      // With graphics on, the site draws each chef's card and sends them one by one (below).
+      // Otherwise the chefs post text right away, each on his own.
+      if (!(raw && raw.graphics))
+        ctx.waitUntil((async () => {
+          await Promise.resolve(expoPick(env, pick)).catch(() => {});
+          if (pick.type !== "longshot") await prepPick(env, book, pick).catch(() => {});
+        })());
+      return json({ pick, stations: stationsFor(pick) }, 201);
+    }
+    // Everything the chefs found for one pick, as data for the cards.
+    const pp = path.match(/^\/api\/picks\/([A-Za-z0-9_.-]{1,80})\/prep$/);
+    if (pp && method === "GET") {
+      const pick = await book.get(pp[1]);
+      if (!pick) return json({ error: "That pick no longer exists." }, 404);
+      try { return json({ data: await prepData(book, pick) }); }
+      catch (e) { return json({ data: { found: false }, error: String(e.message || e) }); }
+    }
+    // One chef's post: a PNG card in the body, or nothing for the text version.
+    const ps = path.match(/^\/api\/picks\/([A-Za-z0-9_.-]{1,80})\/post\/([a-z]+)$/);
+    if (ps && method === "POST") {
+      const [, id, station] = ps;
+      if (!STATIONS[station]) return json({ error: "No such station." }, 404);
+      const pick = await book.get(id);
+      if (!pick) return json({ error: "That pick no longer exists." }, 404);
+      let png = null;
+      if ((request.headers.get("content-type") || "").startsWith("image/png")) {
+        png = await request.arrayBuffer();
+        const b = new Uint8Array(png, 0, Math.min(8, png.byteLength));
+        if (png.byteLength > 8e6 || b[0] !== 0x89 || b[1] !== 0x50) return json({ error: "That isn't a PNG card." }, 400);
+      }
+      const ok = await postStation(env, book, station, pick, { png, all: station === "result" ? await book.list() : undefined }).catch(() => false);
+      return json({ ok: !!ok }, ok ? 200 : 502);
     }
     // Run a station by hand: POST /api/kitchen/grade | recap | line | prep
     const k = path.match(/^\/api\/kitchen\/(grade|recap|line|prep)$/);
@@ -186,10 +214,11 @@ export default {
       if (method === "PUT" || method === "PATCH") {
         const old = await book.get(id);
         if (!old) return json({ error: "That pick no longer exists." }, 404);
-        const c = clean(await body(request), method === "PATCH" ? old : { createdAt: old.createdAt });
+        const raw = await body(request);
+        const c = clean(raw, method === "PATCH" ? old : { createdAt: old.createdAt });
         if (!c) return json({ error: "That pick is missing a date, a team or valid units." }, 400);
         const pick = await book.put(id, c);
-        if (old.result === "pending" && pick.result !== "pending")
+        if (old.result === "pending" && pick.result !== "pending" && !(raw && raw.graphics))
           ctx.waitUntil(book.list().then((all) => expoResult(env, pick, all)).catch(() => {}));
         return json({ pick });
       }

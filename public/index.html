@@ -430,6 +430,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
   <div class="acts"><button class="btn ghost" type="button" data-close>Cancel</button><button class="btn" type="submit" id="pickSend">Send to the pass</button></div>
 </form></dialog>
 
+<script src="/cards.js" charset="utf-8"></script>
 <script>
 {
   const $ = s => document.querySelector(s);
@@ -563,10 +564,42 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     b.disabled = true;
     try {
       if (r === "delete") { if (b.textContent !== "Sure?") { b.textContent = "Sure?"; b.disabled = false; return; } await api("/api/picks/" + encodeURIComponent(id), { method: "DELETE" }); }
-      else await api("/api/picks/" + encodeURIComponent(id), { method: "PATCH", body: JSON.stringify({ result: r, final: box.querySelector("input").value }) });
+      else {
+        const before = picks.find(p => p.id === id), graphics = !!window.TMCCards && r !== "pending";
+        const j = await api("/api/picks/" + encodeURIComponent(id), { method: "PATCH", body: JSON.stringify({ result: r, final: box.querySelector("input").value, graphics }) });
+        await load();
+        if (graphics && before && before.result === "pending" && j.pick) {
+          b.textContent = "Washing…";
+          const t = tally(picks.filter(p => p.result !== "pending"));
+          await sendCard({ ...j.pick, id }, "result", { record: rec(t) + " (" + fmtU(t.u) + "u)" });
+        }
+      }
       await load();
     } catch (err) { b.textContent = err.message; }
   });
+
+  // ---- the chefs' cards: drawn here, sent to Discord through the site, one chef at a time ----
+  const CHEF_SAYS = { expo: "Expo is plating the ticket…", butcher: "The Butcher is cutting…", garde: "Garde Manger is checking the walk-in…", line: "Line Cook is reading the number…", result: "The Dishwasher is on it…" };
+  async function sendCard(pick, station, extra = {}) {
+    let png = null;
+    try { png = await TMCCards.render(station, { pick, ...extra }); } catch (e) { console.warn("card", station, e); }
+    const post = (body, type) => fetch("/api/picks/" + encodeURIComponent(pick.id) + "/post/" + station, { method: "POST", headers: { authorization: "Bearer " + token, "content-type": type }, body, cache: "no-store" });
+    let r = png ? await post(png, "image/png").catch(() => null) : null;
+    if (!r || !r.ok) r = await post("{}", "application/json").catch(() => null); // the text version, so nothing is lost
+    return !!(r && r.ok);
+  }
+  async function servePick(pick, stations, say) {
+    let data = { found: false };
+    if (stations.length > 1) {
+      say("The chefs are prepping…");
+      try { data = (await api("/api/picks/" + encodeURIComponent(pick.id) + "/prep")).data || data; } catch (e) {}
+    }
+    for (const st of stations) {
+      if (st !== "expo" && !data.found) continue; // no game on the board, no prep to post
+      say(CHEF_SAYS[st] || "Plating…");
+      await sendCard(pick, st, { data });
+    }
+  }
 
   const loginDlg = $("#loginDlg"), pickDlg = $("#pickDlg");
   document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => b.closest("dialog").close()));
@@ -735,8 +768,15 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     } else {
       body = { date: $("#p-date").value, type: $("#p-type").value, sport: $("#p-sport").value, units: Number($("#p-units").value), team: $("#p-team").value, line: $("#p-line").value, matchup: $("#p-mu").value, note: $("#p-note").value };
     }
-    try { await api("/api/picks", { method: "POST", body: JSON.stringify(body) }); pickDlg.close(); load(); }
+    body.graphics = !!window.TMCCards;
+    const send = $("#pickSend"); send.disabled = true;
+    try {
+      const j = await api("/api/picks", { method: "POST", body: JSON.stringify(body) });
+      if (body.graphics) await servePick(j.pick, j.stations || ["expo"], t => { $("#pickErr").textContent = t; });
+      pickDlg.close(); load();
+    }
     catch (err) { $("#pickErr").textContent = err.message; }
+    finally { send.disabled = false; }
   });
 
   renderAll();

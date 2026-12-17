@@ -61,6 +61,9 @@ function clean(d, old) {
   };
 }
 
+// Test picks to remove from the record (the Nov 30 Bucs -3.5 test).
+const REMOVED = ["cbba006b-8c3f-4ed2-8d5b-89f3cf00598f"];
+
 // One small SQLite-backed object holds every pick.
 export class PickBook extends DurableObject {
   constructor(ctx, env) {
@@ -84,6 +87,12 @@ export class PickBook extends DurableObject {
       const c = clean(p);
       if (c) sql.exec("INSERT OR IGNORE INTO picks (id, data) VALUES (?, ?)", id, JSON.stringify(c));
       sql.exec("INSERT OR REPLACE INTO meta (k, v) VALUES (?, '1')", "seed:" + id);
+    }
+    // Picks removed for good (tests that should never count), once per id.
+    for (const id of REMOVED) {
+      if (sql.exec("SELECT v FROM meta WHERE k = ?", "removed:" + id).toArray().length) continue;
+      sql.exec("DELETE FROM picks WHERE id = ?", id);
+      sql.exec("INSERT OR REPLACE INTO meta (k, v) VALUES (?, '1')", "removed:" + id);
     }
   }
   list() {

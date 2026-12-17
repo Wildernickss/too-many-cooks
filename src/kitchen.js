@@ -16,7 +16,7 @@ export const LEAGUES = {
   cbb: { path: "basketball/mens-college-basketball", label: "CBB", spread: 2, total: 3, all: "groups=50&limit=400" },
 };
 
-const WEBHOOKS = { pass: "DISCORD_WEBHOOK_PASS", pastry: "DISCORD_WEBHOOK_PASTRY", smoker: "DISCORD_WEBHOOK_SMOKER", line: "DISCORD_WEBHOOK_LINE", tab: "DISCORD_WEBHOOK_TAB" };
+const WEBHOOKS = { pass: "DISCORD_WEBHOOK_PASS", pastry: "DISCORD_WEBHOOK_PASTRY", smoker: "DISCORD_WEBHOOK_SMOKER", line: "DISCORD_WEBHOOK_LINE", tab: "DISCORD_WEBHOOK_TAB", garde: "DISCORD_WEBHOOK_GARDE" };
 // Each kind of pick has its own room: props in #the-pastry-case, long shots in #the-smoker, the rest at #the-pass.
 // A room with no webhook yet falls back to #the-pass.
 export function pickChannel(env, p) {
@@ -53,7 +53,8 @@ const AVATAR = { Expo: "expo", Butcher: "butcher", "Garde Manger": "garde-manger
 const avatar = (name) => (AVATAR[name] ? `${SITE}/chefs/${AVATAR[name]}.png` : undefined);
 
 async function post(env, channel, username, embed) {
-  const hook = env[WEBHOOKS[channel]];
+  // The Garde Manger's daily sheet has its own channel; until its webhook is set it posts in #the-line.
+  const hook = env[WEBHOOKS[channel]] || (channel === "garde" ? env[WEBHOOKS.line] : undefined);
   if (!hook) return false;
   const r = await fetch(hook, {
     method: "POST",
@@ -500,7 +501,7 @@ export async function gardeManger(env, book) {
   if (wx) fields.push({ name: `Weather (${wx.checked} outdoor game${wx.checked === 1 ? "" : "s"} checked)`, value: (wx.flagged.join("\n\n") || "Nothing to flag. Calm and dry at every outdoor kickoff.").slice(0, 1020) });
   if (rest.length) fields.push({ name: "Rest and travel", value: rest.join("\n").slice(0, 1020) });
   if (!fields.length) return false;
-  const ok = await post(env, "line", "Garde Manger", {
+  const ok = await post(env, "garde", "Garde Manger", {
     color: COLOR.garde,
     title: `Prep sheet: ${today}`,
     fields,

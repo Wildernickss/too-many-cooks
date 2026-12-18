@@ -88,37 +88,42 @@ def hat(x, y, w, rot, band):
 
 
 def invite():
-    """Discord invite background (1920x1080).
+    """Discord invite background. SQUARE on purpose (1080 drawn at 2x = 2160x2160).
 
-    A phone shows only the middle column of this picture (about 460px wide on the
-    narrowest phones) at full height, and the invite box covers the middle of it
-    (roughly 28% to 72% down). So everything that must be read sits in a 420px
-    centre column, above y=290 or below y=790. The sides only show on computers
-    and carry hats, never the logo.
+    The phone app asks Discord for a small copy and shows only the middle strip of
+    it at full height, so a 16:9 picture comes out blurry there. A square picture
+    puts nearly twice as many pixels in that strip. Two layouts share the square:
+
+    - Phone: sees x 290-790 (308-772 on the narrowest), full height, with the invite
+      box over y 300-780. Logo sits top centre, text bottom centre.
+    - Computer (16:9): sees the full width but only y 236-844, with the invite box in
+      the middle. Logo sits on the left, text on the right, hats around them.
+      Neither layout can see the other's logo or text.
     """
-    import random
-    r = random.Random(7)
-    hats = ""
-    for col in list(range(0, 7)) + list(range(12, 19)):          # skip the centre column
-        for row in range(4):
-            x = col * 100 + r.randint(4, 40) + (0 if col < 7 else 20)
-            y = 90 + row * 232 + r.randint(0, 110)
-            hats += hat(x, y, r.randint(64, 118), r.randint(-24, 24), r.choice([C["cherry"], C["char"]]))
-    return page(1920, 1080, C["mint"],
-        '<div class="checker top" style="--c:48px"></div><div class="checker bot" style="--c:48px"></div>'
-        f'{hats}<div class="top">{stacked(tag=True)}</div>'
-        '<div class="low"><div class="bar">THE KITCHEN IS OPEN</div><div class="sub">Every pick voted on.<br>Every result posted.</div></div>',
+    hats = "".join(hat(x, y, w, r, band) for x, y, w, r, band in [
+        (26, 262, 84, -14, C["cherry"]), (150, 300, 66, 12, C["char"]), (20, 700, 70, 16, C["char"]), (130, 728, 88, -10, C["cherry"]),
+        (836, 258, 72, 14, C["char"]), (960, 290, 86, -12, C["cherry"]), (826, 716, 88, 8, C["cherry"]), (966, 742, 64, -18, C["char"])])
+    return page(1080, 1080, C["mint"],
+        '<div class="checker top" style="--c:27px"></div><div class="checker bot" style="--c:27px"></div>'
+        f'{hats}<div class="ph top">{stacked(tag=True)}</div>'
+        '<div class="ph low"><div class="bar">THE KITCHEN IS OPEN</div><div class="sub">Every pick voted on.<br>Every result posted.</div></div>'
+        f'<div class="pc left">{stacked(tag=True)}</div>'
+        '<div class="pc right"><div class="bar">THE KITCHEN IS OPEN</div><div class="sub">Every pick<br>voted on.<br>Every result<br>posted.</div></div>',
         ".hat{position:absolute;opacity:.5}"
-        ".top{position:absolute;top:84px;left:0;right:0;display:flex;justify-content:center}"
-        ".wm{font-size:60px}.wm .l{justify-content:flex-start}.tag{font-size:13px;padding:6px 3px 6px 8px;margin-top:14px}"
-        ".low{position:absolute;top:822px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:22px}"
-        f".bar{{font-size:25px;letter-spacing:.14em;padding:10px 12px 10px 16px;background:{C['char']}}}"
-        ".sub{font-weight:800;font-size:33px;line-height:1.25;text-align:center}")
+        ".ph{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center}"
+        ".ph.top{top:66px}.ph.top .wm{font-size:46px}.ph.top .tag{font-size:10px;padding:5px 2px 5px 6px;margin-top:10px}"
+        ".wm .l{justify-content:flex-start}"
+        ".ph.low{top:858px;gap:16px}"
+        f".bar{{font-size:20px;letter-spacing:.14em;padding:8px 9px 8px 13px;background:{C['char']}}}"
+        ".sub{font-weight:800;font-size:27px;line-height:1.25;text-align:center}"
+        ".pc{position:absolute;top:236px;height:608px;width:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}"
+        ".pc.left{left:22px}.pc.right{left:808px}"
+        ".pc .wm{font-size:54px}.pc .tag{font-size:12px;padding:6px 3px 6px 7px;margin-top:12px}"
+        ".pc .bar{font-size:15px;letter-spacing:.1em;padding:7px 7px 7px 10px}.pc .sub{font-size:30px}")
 
 
 ASSETS = {
-    # Drawn at 2x (3840x2160): a phone blows the middle strip up to full width, so 1920 looks soft.
-    "discord-invite.png": (1920, 1080, invite(), 2),
+    "discord-invite.png": (1080, 1080, invite(), 2),
     # file: (width, height, html)
     "x-avatar.png": (512, 512, avatar(C["char"], C["paper"])),
     "discord-icon.png": (512, 512, avatar(C["mint"], C["char"])),

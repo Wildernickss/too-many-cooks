@@ -21,11 +21,11 @@ Auto-grading covers moneyline, spread and game totals (`ML`, `+3.5`, `-2`, `o45.
 
 One file, `public/cards.js`, draws every card: the Kitchen page uses it when a pick is posted or graded by hand, the site's results show the same result cards, and the scheduled posts (line moves, the prep sheet, automatic grades, the daily tab) use it too.
 
-The server can't draw pictures on Cloudflare's free plan, so scheduled posts wait in a short queue. A GitHub job (`.github/workflows/plate.yml`, every five minutes) opens `/plate.html` on the live site, draws each waiting card and sends it back to be posted. It needs no secrets: the site checks a token GitHub signs for that workflow (`src/github.js`). A card nobody drew within 25 minutes goes out as text with the same facts, so nothing is lost. Set a `PLATING` variable to `off` in Cloudflare to post text right away instead.
+Scheduled posts wait in a short queue. Right after a station runs, the site opens its own `/plate.html` in a browser Cloudflare lends the Worker (the `BROWSER` binding, `src/plate.js`), draws each waiting card and the page sends the picture straight back to be posted. A card that can't be drawn is tried again every five minutes, and after 25 minutes it goes out as text with the same facts, so nothing is lost. Set a `PLATING` variable to `off` in Cloudflare to post text right away instead.
 
 Each graded pick saves the all-time record as it stood (`rec`), so its card says the same thing in Discord and on the site.
 
-GitHub turns scheduled workflows off after 60 days with no commits to the repo; it emails first, and "Enable workflow" on the Actions tab turns it back on. Until then posts fall back to text.
+To check the drawing by hand: Actions tab, "Plate the cards", Run workflow. It does a dry run that posts nothing, then draws whatever is waiting. It needs no secrets; the site checks a token GitHub signs for that workflow (`src/github.js`). GitHub's own schedule proved unreliable (it never fired), which is why the site draws the cards itself.
 
 ## Secrets (Cloudflare > Worker > Settings > Variables and Secrets)
 

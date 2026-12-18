@@ -3,6 +3,9 @@
   "name": "too-many-cooks",
   "main": "src/index.js",
   "compatibility_date": "2026-06-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // A real browser on Cloudflare's side, used to draw the scheduled cards (src/plate.js).
+  "browser": { "binding": "BROWSER" },
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",

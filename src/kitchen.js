@@ -111,9 +111,9 @@ async function postImage(env, channel, username, png, content = "") {
 
 // ---------- the plating queue ----------
 // The scheduled posts (line moves, the prep sheet, automatic grades, the daily tab) are drawn as the
-// same graphic cards as everything else. This server can't draw pictures, so each post waits in a
-// short queue; a GitHub job picks it up every few minutes, draws the card with the site's own
-// cards.js and sends it back here to post. Anything still waiting after PLATE_WAIT posts as text,
+// same graphic cards as everything else. Each post waits in a short queue; right after the station
+// runs, the site opens its own /plate.html in a browser Cloudflare lends it, draws the card with
+// cards.js and posts it (src/plate.js). Anything still waiting after PLATE_WAIT posts as text,
 // so nothing is ever lost. Set the PLATING variable to "off" to post text right away instead.
 const PLATE_WAIT = 25 * 60 * 1000;
 

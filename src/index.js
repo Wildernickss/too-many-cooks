@@ -2,6 +2,7 @@ import { DurableObject } from "cloudflare:workers";
 import SEED from "./seed.json";
 import { adoptPost, postedStations, etDate, expoPick, expoResult, runScheduled, dishwasherGrade, dishwasherRecap, lineCook, gardeManger, prepPick, prepData, postStation, stationsFor, STATIONS, recordWith, plateQueue, platePost, plateSweep } from "./kitchen.js";
 import { fromOurWorkflow } from "./github.js";
+import { plateNow, hasPlateTicket, SAMPLE } from "./plate.js";
 
 const RESULTS = ["pending", "win", "loss", "push"];
 const str = (v, n) => (v == null ? "" : String(v)).trim().slice(0, n);
@@ -183,11 +184,13 @@ export default {
       return json({ error: "Wrong password." }, 401);
     }
 
-    // The plating queue: scheduled posts waiting to be drawn as cards. Open to the Kitchen login
-    // and to this repo's own GitHub job, which draws them with the site's cards.js.
+    // The plating queue: scheduled posts waiting to be drawn as cards. The site draws them itself
+    // in a browser Cloudflare lends it (src/plate.js); that page sends each picture back here with
+    // a short-lived pass. Also open to the Kitchen login and to this repo's manual GitHub check.
     const pq = path.match(/^\/api\/kitchen\/queue(?:\/([a-z0-9-]{1,40}))?$/);
     if (pq) {
-      if (!((await isAdmin(request, env)) || (await fromOurWorkflow(request, env)))) return json({ error: "Not allowed." }, 401);
+      const sending = pq[1] && method === "POST" && (await hasPlateTicket(request, env));
+      if (!(sending || (await isAdmin(request, env)) || (await fromOurWorkflow(request, env)))) return json({ error: "Not allowed." }, 401);
       if (!pq[1] && method === "GET") return json({ items: await plateQueue(book) });
       if (pq[1] && method === "POST") {
         const png = await request.arrayBuffer();
@@ -197,6 +200,16 @@ export default {
         return ok === null ? json({ gone: true }, 404) : json({ ok: !!ok }, ok ? 200 : 502);
       }
       return json({ error: "Not found." }, 404);
+    }
+
+    // Draw now: POST /api/kitchen/plate draws whatever is waiting; /api/kitchen/draw-test is a dry
+    // run that draws a sample and posts nothing. Kitchen login or this repo's manual GitHub check.
+    const pn = path.match(/^\/api\/kitchen\/(plate|draw-test)$/);
+    if (pn && method === "POST") {
+      if (!((await isAdmin(request, env)) || (await fromOurWorkflow(request, env)))) return json({ error: "Not allowed." }, 401);
+      const t0 = Date.now();
+      try { return json({ ok: true, drawn: await plateNow(env, pn[1] === "plate" ? await plateQueue(book) : [SAMPLE]), ms: Date.now() - t0 }); }
+      catch (e) { return json({ ok: false, error: String((e && e.message) || e).slice(0, 300), ms: Date.now() - t0 }, 502); }
     }
 
     // Everything below changes picks and needs the admin password.
@@ -278,6 +291,13 @@ export default {
   },
   async scheduled(controller, env, ctx) {
     const book = env.BOOK.get(env.BOOK.idFromName("main"));
-    ctx.waitUntil(runScheduled(controller.cron, env, book));
+    // Run the station, then draw whatever is waiting. A card that can't be drawn stays queued: the
+    // next five-minute tick tries again, and after 25 minutes it posts as text.
+    ctx.waitUntil((async () => {
+      const sweep = controller.cron === "*/5 * * * *";
+      if (!sweep) await runScheduled(controller.cron, env, book).catch(() => {});
+      if (env.BROWSER && env.PLATING !== "off") await plateQueue(book).then((q) => plateNow(env, q)).catch(() => {});
+      if (sweep) await runScheduled(controller.cron, env, book).catch(() => {});
+    })());
   },
 };

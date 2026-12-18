@@ -117,7 +117,8 @@ def invite():
 
 
 ASSETS = {
-    "discord-invite.png": (1920, 1080, invite()),
+    # Drawn at 2x (3840x2160): a phone blows the middle strip up to full width, so 1920 looks soft.
+    "discord-invite.png": (1920, 1080, invite(), 2),
     # file: (width, height, html)
     "x-avatar.png": (512, 512, avatar(C["char"], C["paper"])),
     "discord-icon.png": (512, 512, avatar(C["mint"], C["char"])),
@@ -166,12 +167,12 @@ async def main(only):
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
         b = await p.chromium.launch()
-        for name, (w, h, html) in ASSETS.items():
+        for name, (w, h, html, *scale) in ASSETS.items():
             if only and not any(o in name for o in only):
                 continue
             tmp = HERE / f".tmp-{pathlib.Path(name).stem}.html"
             tmp.write_text(html)
-            pg = await b.new_page(viewport={"width": w, "height": h})
+            pg = await b.new_page(viewport={"width": w, "height": h}, device_scale_factor=scale[0] if scale else 1)
             await pg.goto(tmp.as_uri())
             await pg.evaluate("document.fonts.ready")
             await pg.screenshot(path=str(HERE / name))

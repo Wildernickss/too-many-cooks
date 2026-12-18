@@ -1,6 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
 import SEED from "./seed.json";
-import { etDate, expoPick, expoResult, runScheduled, dishwasherGrade, dishwasherRecap, lineCook, gardeManger, prepPick, prepData, postStation, stationsFor, STATIONS, recordWith, plateQueue, platePost, plateSweep } from "./kitchen.js";
+import { postedStations, etDate, expoPick, expoResult, runScheduled, dishwasherGrade, dishwasherRecap, lineCook, gardeManger, prepPick, prepData, postStation, stationsFor, STATIONS, recordWith, plateQueue, platePost, plateSweep } from "./kitchen.js";
 import { fromOurWorkflow } from "./github.js";
 
 const RESULTS = ["pending", "win", "loss", "push"];
@@ -237,7 +237,8 @@ export default {
         const b = new Uint8Array(png, 0, Math.min(8, png.byteLength));
         if (png.byteLength > 8e6 || b[0] !== 0x89 || b[1] !== 0x50) return json({ error: "That isn't a PNG card." }, 400);
       }
-      const ok = await postStation(env, book, station, pick, { png, all: station === "result" ? await book.list() : undefined }).catch(() => false);
+      const edit = url.searchParams.get("edit") === "1"; // fix the post that is already up, don't send a new one
+      const ok = await postStation(env, book, station, { id, ...pick }, { png, edit, all: station === "result" ? await book.list() : undefined }).catch(() => false);
       return json({ ok: !!ok }, ok ? 200 : 502);
     }
     // Run a station by hand: POST /api/kitchen/grade | recap | line | prep
@@ -264,7 +265,8 @@ export default {
         const pick = await book.put(id, c);
         if (old.result === "pending" && pick.result !== "pending" && !(raw && raw.graphics))
           ctx.waitUntil(Promise.resolve(expoResult(env, pick, all)).catch(() => {}));
-        return json({ pick });
+        // Which of this pick's Discord posts the site can fix in place after an edit.
+        return json({ pick, posted: await postedStations(book, id) });
       }
     }
     return json({ error: "Not found." }, 404);

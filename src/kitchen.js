@@ -56,15 +56,39 @@ const avatar = (name) => (AVATAR[name] ? `${SITE}/chefs/${AVATAR[name]}.png` : u
 // The Garde Manger's daily sheet has its own channel; until its webhook is set it posts in #the-line.
 const hookFor = (env, channel) => env[WEBHOOKS[channel]] || (channel === "garde" ? env[WEBHOOKS.line] : undefined);
 
+// Ask Discord to answer with the message it made, so its id can be kept and the post edited later.
+const waitUrl = (hook) => hook + (hook.includes("?") ? "&" : "?") + "wait=true";
+const sentId = async (r) => { if (!r.ok) return false; try { return (await r.json()).id || true; } catch (e) { return true; } };
+// Where a pick's posts went: one note per pick and chef, so an edit on the site can fix the same post.
+const postedKey = (pickId, station) => "m:" + pickId + ":" + station;
+async function remember(book, pickId, station, channel, id) {
+  if (book && pickId && typeof id === "string") await book.metaSet(postedKey(pickId, station), JSON.stringify({ channel, id }));
+}
+export async function postedStations(book, pickId) {
+  return (await book.metaList("m:" + pickId + ":")).map(({ k }) => k.split(":").pop());
+}
+// Change a picture post in place: the new card replaces the old one.
+async function editImage(env, channel, messageId, png, content = "") {
+  const hook = hookFor(env, channel);
+  if (!hook || !/^\d{5,25}$/.test(String(messageId))) return false;
+  const u = new URL(hook);
+  u.pathname = u.pathname.replace(/\/$/, "") + "/messages/" + messageId;
+  const form = new FormData();
+  form.append("payload_json", JSON.stringify({ content, embeds: [], allowed_mentions: { parse: [] }, attachments: [{ id: 0, filename: "card.png" }] }));
+  form.append("files[0]", new Blob([png], { type: "image/png" }), "card.png");
+  const r = await fetch(u, { method: "PATCH", body: form });
+  return r.ok;
+}
+
 async function post(env, channel, username, embed) {
   const hook = hookFor(env, channel);
   if (!hook) return false;
-  const r = await fetch(hook, {
+  const r = await fetch(waitUrl(hook), {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ username, avatar_url: avatar(username), embeds: [embed], allowed_mentions: { parse: [] } }),
   });
-  return r.ok;
+  return sentId(r);
 }
 
 // A picture the site drew, posted as an attachment.
@@ -74,8 +98,8 @@ async function postImage(env, channel, username, png, content = "") {
   const form = new FormData();
   form.append("payload_json", JSON.stringify({ username, avatar_url: avatar(username), content, allowed_mentions: { parse: [] }, attachments: [{ id: 0, filename: "card.png" }] }));
   form.append("files[0]", new Blob([png], { type: "image/png" }), "card.png");
-  const r = await fetch(hook, { method: "POST", body: form });
-  return r.ok;
+  const r = await fetch(waitUrl(hook), { method: "POST", body: form });
+  return sentId(r);
 }
 
 // ---------- the plating queue ----------
@@ -104,6 +128,7 @@ export async function platePost(env, book, id, png) {
   if (!raw) return null; // already posted (as text, or by an earlier run)
   const j = JSON.parse(raw);
   const ok = await postImage(env, j.channel, j.name, png, j.said || "").catch(() => false);
+  if (ok && j.station === "result" && j.card && j.card.pick) await remember(book, j.card.pick.id, "result", j.channel, ok);
   return ok || post(env, j.channel, j.name, j.embed);
 }
 // Anything that waited too long goes out as text.
@@ -860,19 +885,29 @@ export const isSinglePlay = (p) => !(p && (p.type === "prop" || p.type === "long
 export const stationsFor = (p) => (isSinglePlay(p) ? ["expo"] : ["expo", "butcher", "garde", "line"]);
 
 // Post one station's part: the picture the site drew, or the text version.
-export async function postStation(env, book, station, pick, { png, data, all } = {}) {
+export async function postStation(env, book, station, pick, { png, data, all, edit } = {}) {
   const st = STATIONS[station];
   if (!st) return false;
-  if (isSinglePlay(pick) && station !== "expo" && station !== "result") return false; // no prep cards at #the-pass
-  if (png) {
-    const said = station === "expo" ? `**ORDER UP** · ${pickText(pick)} · ${pick.units}u`
-      : station === "result" ? resultSaid(pick) : "";
-    return postImage(env, station === "result" ? st.channel : pickChannel(env, pick), st.name, png, said);
+  const channel = station === "result" ? st.channel : pickChannel(env, pick);
+  const said = station === "expo" ? `**ORDER UP** · ${pickText(pick)} · ${pick.units}u`
+    : station === "result" ? resultSaid(pick) : "";
+  // A pick was edited on the site: redraw the same Discord post in place. Only posts we kept the id of.
+  if (edit) {
+    const was = JSON.parse((await book.metaGet(postedKey(pick.id, station))) || "null");
+    if (!was || !png) return false;
+    return editImage(env, was.channel || channel, was.id, png, said);
   }
-  if (station === "expo") return expoPick(env, pick);
-  if (station === "result") return expoResult(env, pick, all || [pick]);
-  const embed = stationEmbed(station, data || (await prepData(book, pick)));
-  return embed ? post(env, pickChannel(env, pick), st.name, embed) : false;
+  if (isSinglePlay(pick) && station !== "expo" && station !== "result") return false; // no prep cards at #the-pass
+  let sent;
+  if (png) sent = await postImage(env, channel, st.name, png, said);
+  else if (station === "expo") sent = await expoPick(env, pick);
+  else if (station === "result") sent = await expoResult(env, pick, all || [pick]);
+  else {
+    const embed = stationEmbed(station, data || (await prepData(book, pick)));
+    sent = embed ? await post(env, channel, st.name, embed) : false;
+  }
+  await remember(book, pick.id, station, channel, sent);
+  return sent;
 }
 
 // The text path: each chef posts on his own, one after the other.

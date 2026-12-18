@@ -761,12 +761,12 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
 
   // ---- the chefs' cards: drawn here, sent to Discord through the site, one chef at a time ----
   const CHEF_SAYS = { expo: "Expo is plating the ticket…", butcher: "The Butcher is cutting…", garde: "Weather Manager is checking the forecast…", line: "Line Cook is reading the number…", result: "The Dishwasher is on it…" };
-  async function sendCard(pick, station, extra = {}) {
+  async function sendCard(pick, station, extra = {}, edit = false) {
     let png = null;
     try { png = await TMCCards.render(station, { pick, ...extra }); } catch (e) { console.warn("card", station, e); }
-    const post = (body, type) => fetch("/api/picks/" + encodeURIComponent(pick.id) + "/post/" + station, { method: "POST", headers: { authorization: "Bearer " + token, "content-type": type }, body, cache: "no-store" });
+    const post = (body, type) => fetch("/api/picks/" + encodeURIComponent(pick.id) + "/post/" + station + (edit ? "?edit=1" : ""), { method: "POST", headers: { authorization: "Bearer " + token, "content-type": type }, body, cache: "no-store" });
     let r = png ? await post(png, "image/png").catch(() => null) : null;
-    if (!r || !r.ok) r = await post("{}", "application/json").catch(() => null); // the text version, so nothing is lost
+    if ((!r || !r.ok) && !edit) r = await post("{}", "application/json").catch(() => null); // the text version, so nothing is lost
     return !!(r && r.ok);
   }
   async function servePick(pick, stations, say) {
@@ -1002,7 +1002,19 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     try {
       if (editing) {
         // An edit only corrects what is saved. graphics:true keeps the server from posting anything.
-        await api("/api/picks/" + encodeURIComponent(editing), { method: "PATCH", body: JSON.stringify({ ...body, graphics: true }) });
+        const id = editing, say = t => { $("#pickErr").textContent = t; };
+        const j = await api("/api/picks/" + encodeURIComponent(id), { method: "PATCH", body: JSON.stringify({ ...body, graphics: true }) });
+        // Then fix the same posts in Discord, in place: the ticket, any prep cards, the result card.
+        const posted = window.TMCCards ? (j.posted || []) : [], prep = st => st !== "expo" && st !== "result";
+        if (!posted.length) { say("Saved on the site. This pick's Discord post was made before the site could edit posts, so fix that one by hand."); load(); return; }
+        say("Fixing the Discord post…");
+        let data = { found: false }, missed = 0;
+        if (posted.some(prep)) { try { data = (await api("/api/picks/" + encodeURIComponent(id) + "/prep")).data || data; } catch (e) {} }
+        for (const st of posted) {
+          if (prep(st) && !data.found) continue;
+          if (!(await sendCard({ ...j.pick, id }, st, st === "result" ? { record: j.pick.rec } : { data }, true))) missed++;
+        }
+        if (missed) { say("Saved on the site, but Discord didn't take the fix. Edit or delete that post there by hand."); load(); return; }
         pickDlg.close(); load(); return;
       }
       const j = await api("/api/picks", { method: "POST", body: JSON.stringify(body) });

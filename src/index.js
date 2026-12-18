@@ -1,6 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
 import SEED from "./seed.json";
-import { postedStations, etDate, expoPick, expoResult, runScheduled, dishwasherGrade, dishwasherRecap, lineCook, gardeManger, prepPick, prepData, postStation, stationsFor, STATIONS, recordWith, plateQueue, platePost, plateSweep } from "./kitchen.js";
+import { adoptPost, postedStations, etDate, expoPick, expoResult, runScheduled, dishwasherGrade, dishwasherRecap, lineCook, gardeManger, prepPick, prepData, postStation, stationsFor, STATIONS, recordWith, plateQueue, platePost, plateSweep } from "./kitchen.js";
 import { fromOurWorkflow } from "./github.js";
 
 const RESULTS = ["pending", "win", "loss", "push"];
@@ -224,6 +224,9 @@ export default {
       try { return json({ data: await prepData(book, pick) }); }
       catch (e) { return json({ data: { found: false }, error: String(e.message || e) }); }
     }
+    // Which of a pick's Discord posts the site can fix in place.
+    const pd = path.match(/^\/api\/picks\/([A-Za-z0-9_.-]{1,80})\/posted$/);
+    if (pd && method === "GET") return json({ posted: await postedStations(book, pd[1]) });
     // One chef's post: a PNG card in the body, or nothing for the text version.
     const ps = path.match(/^\/api\/picks\/([A-Za-z0-9_.-]{1,80})\/post\/([a-z]+)$/);
     if (ps && method === "POST") {
@@ -257,6 +260,7 @@ export default {
         if (!old) return json({ error: "That pick no longer exists." }, 404);
         const raw = await body(request);
         if (raw && typeof raw === "object") delete raw.rec; // the record is the server's to stamp
+        const discord = raw && typeof raw.discord === "string" ? raw.discord : "";
         const c = clean(raw, method === "PATCH" ? old : { createdAt: old.createdAt, rec: old.rec });
         if (!c) return json({ error: "That pick is missing a date, a team or valid units." }, 400);
         const all = await book.list();
@@ -265,6 +269,7 @@ export default {
         const pick = await book.put(id, c);
         if (old.result === "pending" && pick.result !== "pending" && !(raw && raw.graphics))
           ctx.waitUntil(Promise.resolve(expoResult(env, pick, all)).catch(() => {}));
+        if (discord && !(await adoptPost(env, book, pick, discord))) return json({ pick, posted: await postedStations(book, id), error: "Saved, but that doesn't look like a Discord message link." });
         // Which of this pick's Discord posts the site can fix in place after an edit.
         return json({ pick, posted: await postedStations(book, id) });
       }

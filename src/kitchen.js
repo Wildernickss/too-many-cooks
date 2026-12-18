@@ -64,6 +64,13 @@ const postedKey = (pickId, station) => "m:" + pickId + ":" + station;
 async function remember(book, pickId, station, channel, id) {
   if (book && pickId && typeof id === "string") await book.metaSet(postedKey(pickId, station), JSON.stringify({ channel, id }));
 }
+// A ticket posted before ids were kept can be adopted: paste its Discord message link (or id) once.
+export async function adoptPost(env, book, pick, link) {
+  const m = String(link || "").trim().match(/(\d{15,25})\/?$/);
+  if (!m) return false;
+  await remember(book, pick.id, "expo", pickChannel(env, pick), m[1]);
+  return true;
+}
 export async function postedStations(book, pickId) {
   return (await book.metaList("m:" + pickId + ":")).map(({ k }) => k.split(":").pop());
 }

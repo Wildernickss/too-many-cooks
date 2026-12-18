@@ -548,6 +548,9 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
   <div class="f" style="margin-top:12px">
     <label class="full" for="p-note"><span id="noteLbl">Why we're on it</span><textarea id="p-note" maxlength="600"></textarea></label>
   </div>
+  <div class="f" id="discordWrap" hidden style="margin-top:12px">
+    <label class="full" for="p-discord">Discord message link for this ticket<input id="p-discord" maxlength="120" inputmode="url" placeholder="https://discord.com/channels/…"><small style="display:block;font-weight:400;font-size:13px;line-height:1.35;margin-top:6px">This ticket went up before the site could edit posts. In Discord, hold the ticket (or right-click it), choose Copy Message Link and paste it here. The site will fix that post in place.</small></label>
+  </div>
   <p class="err" id="pickErr"></p>
   <div class="acts"><button class="btn ghost" type="button" data-close>Cancel</button><button class="btn" type="submit" id="pickSend">Send to the pass</button></div>
 </form></dialog>
@@ -918,7 +921,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
   }
   async function openPick(type) {
     if (!(await isFresh())) return;
-    editing = null;
+    editing = null; $("#discordWrap").hidden = true;
     [...$("#p-type").options].forEach(o => { o.disabled = false; });
     $("#pickForm").reset(); $("#legs").innerHTML = ""; $("#plegs").innerHTML = "";
     $("#p-date").value = today(); $("#p-type").value = type; $("#pickErr").textContent = "";
@@ -956,6 +959,9 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     }
     setMode(p.type);
     if (p.type === "prop") propSum();
+    // A ticket the site has no Discord id for can be adopted by pasting its message link.
+    $("#discordWrap").hidden = true;
+    api("/api/picks/" + encodeURIComponent(p.id) + "/posted").then(j => { if (editing === p.id) $("#discordWrap").hidden = (j.posted || []).includes("expo"); }).catch(() => {});
     pickDlg.showModal();
     ({ longshot: $("#legs .l-pick"), prop: $("#plegs .q-player") }[p.type] || $("#p-team")).focus();
   }
@@ -1003,10 +1009,12 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
       if (editing) {
         // An edit only corrects what is saved. graphics:true keeps the server from posting anything.
         const id = editing, say = t => { $("#pickErr").textContent = t; };
-        const j = await api("/api/picks/" + encodeURIComponent(id), { method: "PATCH", body: JSON.stringify({ ...body, graphics: true }) });
+        const link = $("#discordWrap").hidden ? "" : $("#p-discord").value.trim();
+        const j = await api("/api/picks/" + encodeURIComponent(id), { method: "PATCH", body: JSON.stringify({ ...body, graphics: true, ...(link ? { discord: link } : {}) }) });
+        if (j.error) { say(j.error); load(); return; }
         // Then fix the same posts in Discord, in place: the ticket, any prep cards, the result card.
         const posted = window.TMCCards ? (j.posted || []) : [], prep = st => st !== "expo" && st !== "result";
-        if (!posted.length) { say("Saved on the site. This pick's Discord post was made before the site could edit posts, so fix that one by hand."); load(); return; }
+        if (!posted.length) { say("Saved on the site. To fix the Discord ticket too, paste its message link above and save again."); load(); return; }
         say("Fixing the Discord post…");
         let data = { found: false }, missed = 0;
         if (posted.some(prep)) { try { data = (await api("/api/picks/" + encodeURIComponent(id) + "/prep")).data || data; } catch (e) {} }

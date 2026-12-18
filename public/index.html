@@ -471,6 +471,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
   <h2 class="sh rv" style="--d:1">Every result, on the record</h2>
   <p class="lead rv" style="--d:2">Graded picks, newest first. Wins, losses and pushes all stay up.</p>
   <div class="filters" role="group" aria-label="Filter results" id="filters"></div>
+  <div id="chefTab" hidden style="margin:0 0 16px;padding:12px 14px;border:2px solid var(--char);border-radius:12px;background:#fff;font:600 14px/1.5 Rubik,sans-serif"></div>
   <div class="tickets" id="tickets"></div>
   <div class="more"><button class="btn ghost" type="button" id="moreBtn" hidden>Show more</button></div>
 </div></section>
@@ -515,6 +516,9 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
   <div class="f">
     <label for="p-date">Date<input id="p-date" type="date" required></label>
     <label for="p-type">Type<select id="p-type"><option value="potd">Chef's Special</option><option value="bonus">Side dish</option><option value="prop">Pastry Chef (prop)</option><option value="longshot">Pitmaster (long shot)</option></select></label>
+  </div>
+  <div class="f" style="margin-bottom:12px">
+    <label class="full" for="p-chef">Chef posting<select id="p-chef" required><option value="">Who's posting?</option></select></label>
   </div>
   <fieldset id="singleFields" class="f">
     <label for="p-sport">Sport<select id="p-sport"><option>NFL</option><option>College Football</option><option>NBA</option><option>College Basketball</option><option>Other</option></select></label>
@@ -638,7 +642,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
   setTimeout(() => document.querySelectorAll(".rv,.tickets").forEach(el => el.classList.add("in")), 6000);
 
   let token = null; try { token = localStorage.getItem("tmc_admin"); } catch (e) {}
-  let picks = [], locked = 0, filter = "all", shown = 12;
+  let picks = [], locked = 0, filter = "all", shown = 12, chefs = [];
 
   function setNum(id, n) { const el = $(id); countTo(el, n, fmtU); el.className = n > 0 ? "pos" : n < 0 ? "neg" : ""; }
   function renderFacts() {
@@ -677,7 +681,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
   function ticket(p) {
     if (p.result === "pending" || !window.TMCCards || !TMCCards.svg) return ticketHTML(p);
     let h = '<article class="tk card" data-card="' + esc(p.id) + '" style="--i:' + (ticket.i++ % 12) + '"><img alt="' + esc(cardAlt(p)) + '" width="1200" height="675" loading="lazy">';
-    if (token) h += gradeBox(p);
+    if (token) h += '<div class="mu" style="padding:8px 10px 0;background:#fff">Posted by ' + esc(p.chef || "nobody tagged") + '</div>' + gradeBox(p);
     return h + '</article>';
   }
   async function drawCards() {
@@ -705,10 +709,24 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     h += '<div class="fin"><span class="u">' + esc(p.units) + 'u</span>' + ((pit || multi) && p.result === "pending" ? ' · to win ' + esc(payout(p)) + 'u' : "") + (p.result !== "pending" ? ' · <b class="' + (u > 0 ? "pos" : u < 0 ? "neg" : "") + '">' + esc(fmtU(u)) + '</b>' : "") + (p.final ? ' · ' + esc(p.final) : "") + '</div>';
     h += '<span class="stamp ' + esc(p.result) + '">' + esc(word) + '</span>';
     if (token && p.note) h += '<div class="mu" style="margin-top:6px">' + esc(p.note) + '</div>';
+    if (token) h += '<div class="mu" style="margin-top:6px">Posted by <b>' + esc(p.chef || "nobody tagged") + '</b></div>';
     if (token) h += '<div class="grade" data-id="' + esc(p.id) + '"><input aria-label="Final score" placeholder="Final, e.g. NYG 34, IND 30" value="' + esc(p.final) + '"><button data-r="win">Win</button><button data-r="loss">Loss</button><button data-r="push">Push</button>' + (p.result !== "pending" ? '<button data-r="pending">Reopen</button>' : "") + '<button data-r="edit">Edit</button><button data-r="delete">Delete</button></div>';
     return h + '</article>';
   }
+  // Kitchen only: every chef's record, so each one answers for his own picks.
+  function renderChefs() {
+    const box = $("#chefTab");
+    if (!token || !chefs.length) { box.hidden = true; return; }
+    const rows = [...chefs, ""].map(c => {
+      const mine = picks.filter(p => (p.chef || "") === c); if (!mine.length) return "";
+      const n = r => mine.filter(p => p.result === r).length, u = mine.reduce((s, p) => s + (p.result === "pending" ? 0 : profit(p)), 0);
+      return '<div>' + esc(c || "Not tagged") + ': <b>' + n("win") + '-' + n("loss") + (n("push") ? '-' + n("push") : "") + '</b> · ' + esc(fmtU(u)) + 'u' + (n("pending") ? ' · ' + n("pending") + ' open' : "") + '</div>';
+    }).join("");
+    box.innerHTML = '<div style="font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px;margin-bottom:4px">By chef (Kitchen login only)</div>' + (rows || "<div>No picks yet.</div>");
+    box.hidden = false;
+  }
   function renderResults() {
+    renderChefs();
     const sports = [...new Set(picks.map(p => p.sport))];
     const opts = [["all", "All"], ["potd", "Chef's Specials"], ...sports.map(s => ["s:" + s, s])];
     $("#filters").innerHTML = opts.map(o => '<button type="button" data-f="' + esc(o[0]) + '" aria-pressed="' + (filter === o[0]) + '">' + esc(o[1]) + '</button>').join("");
@@ -736,7 +754,12 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
   }
   function setToken(t) { token = t; try { t ? localStorage.setItem("tmc_admin", t) : localStorage.removeItem("tmc_admin"); } catch (e) {} renderAll(); }
   async function load() {
-    try { const j = await api("/api/picks"); picks = j.picks || []; locked = j.locked || 0; if (token && !j.admin) setToken(null); renderAll(); }
+    try {
+      const j = await api("/api/picks"); picks = j.picks || []; locked = j.locked || 0; chefs = j.chefs || [];
+      const sel = $("#p-chef"), keep = sel.value;
+      sel.innerHTML = '<option value="">Who\'s posting?</option>' + chefs.map(c => '<option>' + esc(c) + '</option>').join(""); sel.value = keep;
+      if (token && !j.admin) setToken(null); renderAll();
+    }
     catch (e) { renderAll(); }
   }
 
@@ -924,6 +947,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     editing = null; $("#discordWrap").hidden = true;
     [...$("#p-type").options].forEach(o => { o.disabled = false; });
     $("#pickForm").reset(); $("#legs").innerHTML = ""; $("#plegs").innerHTML = "";
+    try { $("#p-chef").value = localStorage.getItem("tmc-chef") || ""; } catch (e) {} // this phone's usual chef
     $("#p-date").value = today(); $("#p-type").value = type; $("#pickErr").textContent = "";
     setMode(type);
     pickDlg.showModal();
@@ -939,7 +963,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     editing = p.id;
     // A single play can switch between Chef's Special and Side dish; props and long shots keep their type.
     [...$("#p-type").options].forEach(o => { o.disabled = single ? (o.value === "prop" || o.value === "longshot") : o.value !== p.type; });
-    $("#p-date").value = p.date; $("#p-type").value = p.type; $("#p-note").value = p.note || "";
+    $("#p-date").value = p.date; $("#p-type").value = p.type; $("#p-note").value = p.note || ""; $("#p-chef").value = p.chef || "";
     if (p.type === "longshot") {
       $("#x-units").value = p.units; $("#x-odds").value = p.odds || "";
       (p.legs || []).forEach(l => { const li = addLeg(l); if (!li) return; li.querySelector(".l-pick").value = l.pick || ""; li.querySelector(".l-game").value = l.game || ""; li.querySelector(".l-team").value = l.team || ""; });
@@ -1003,6 +1027,9 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     } else {
       body = { date: $("#p-date").value, type: $("#p-type").value, sport: $("#p-sport").value, units: Number($("#p-units").value), team: $("#p-team").value, line: $("#p-line").value, matchup: $("#p-mu").value, note: $("#p-note").value };
     }
+    body.chef = $("#p-chef").value;
+    if (!body.chef) { $("#pickErr").textContent = "Pick which chef is posting."; return; }
+    if (!editing) { try { localStorage.setItem("tmc-chef", body.chef); } catch (e) {} }
     body.graphics = !!window.TMCCards;
     const send = $("#pickSend"); send.disabled = true;
     try {

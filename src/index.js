@@ -7,6 +7,12 @@ import { plateNow, hasPlateTicket, SAMPLE } from "./plate.js";
 const RESULTS = ["pending", "win", "loss", "push"];
 const str = (v, n) => (v == null ? "" : String(v)).trim().slice(0, n);
 
+// The Executive Chefs (the Discord role, Dec 18 2026). Every pick is tagged with the chef who posted it,
+// chosen from this list on the pick form. Private: only the Kitchen login sees it. Keep it in step
+// with the Executive Chef role in Discord when someone joins or leaves.
+export const CHEFS = ["Wildernickss", "acandrew77", "chewy", "Cryptocowboy", "Ctbro93", "fitzcarlton1993", "Skillz25", "Smacked247", "stanielnotdaniel69"];
+const publicPick = ({ chef, ...p }) => p; // what the public sees: no chef
+
 // Clean a pick before it is stored. Returns null when it is not a valid pick.
 function clean(d, old) {
   if (!d || typeof d !== "object") return null;
@@ -57,6 +63,7 @@ function clean(d, old) {
     note: str(m.note, 600),
     ...(type === "longshot" ? { legs, odds } : {}),
     ...(props ? { props, odds: podds } : {}),
+    ...(CHEFS.includes(m.chef) ? { chef: m.chef } : {}),
     result: RESULTS.includes(m.result) ? m.result : "pending",
     final: str(m.final, 40),
     // The all-time record when this pick was graded (set by the server, shown on its result card).
@@ -168,10 +175,10 @@ export default {
     // today's open ones; signed in as admin you see everything.
     if (path === "/api/picks" && method === "GET") {
       const all = await book.list();
-      if (await isAdmin(request, env)) return json({ picks: all, admin: true });
+      if (await isAdmin(request, env)) return json({ picks: all, admin: true, chefs: CHEFS });
       const today = etDate();
       return json({
-        picks: all.filter((p) => p.result !== "pending"),
+        picks: all.filter((p) => p.result !== "pending").map(publicPick),
         locked: all.filter((p) => p.result === "pending" && p.date === today).length,
       });
     }
@@ -219,6 +226,7 @@ export default {
       const raw = await body(request);
       const c = clean(raw);
       if (!c) return json({ error: "That pick is missing a date, a team or valid units." }, 400);
+      if (!c.chef) return json({ error: "Pick which chef is posting." }, 400);
       const pick = await book.put(crypto.randomUUID(), c);
       // With graphics on, the site draws each chef's card and sends them one by one (below).
       // Otherwise the chefs post text right away, each on his own.

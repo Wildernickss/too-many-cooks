@@ -396,7 +396,7 @@ export async function dishwasherGrade(env, book) {
         const i = all.findIndex((x) => x.id === id);
         all[i] = saved;
         // The same result card as a hand grade: the pick as saved, with its record.
-        await serve(env, book, { channel: "tab", name: "Dishwasher", embed: resultEmbed(saved, all), station: "result", card: { pick: saved, record: saved.rec }, said: resultSaid(saved) });
+        await serve(env, book, { channel: "tab", name: "Dishwasher", embed: resultEmbed(saved, all), station: "result", card: { pick: (({ chef, ...rest }) => rest)(saved), record: saved.rec }, said: resultSaid(saved) });
         out.push({ id, ...g });
       }
       break;

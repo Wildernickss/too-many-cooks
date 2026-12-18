@@ -1,6 +1,7 @@
 import { DurableObject } from "cloudflare:workers";
 import SEED from "./seed.json";
-import { etDate, expoPick, expoResult, runScheduled, dishwasherGrade, dishwasherRecap, lineCook, gardeManger, prepPick, prepData, postStation, stationsFor, STATIONS } from "./kitchen.js";
+import { etDate, expoPick, expoResult, runScheduled, dishwasherGrade, dishwasherRecap, lineCook, gardeManger, prepPick, prepData, postStation, stationsFor, STATIONS, recordWith, plateQueue, platePost, plateSweep } from "./kitchen.js";
+import { fromOurWorkflow } from "./github.js";
 
 const RESULTS = ["pending", "win", "loss", "push"];
 const str = (v, n) => (v == null ? "" : String(v)).trim().slice(0, n);
@@ -57,6 +58,8 @@ function clean(d, old) {
     ...(props ? { props, odds: podds } : {}),
     result: RESULTS.includes(m.result) ? m.result : "pending",
     final: str(m.final, 40),
+    // The all-time record when this pick was graded (set by the server, shown on its result card).
+    ...(RESULTS.includes(m.result) && m.result !== "pending" && m.rec ? { rec: str(m.rec, 40) } : {}),
     createdAt: str(m.createdAt, 30) || new Date().toISOString(),
   };
 }
@@ -117,6 +120,15 @@ export class PickBook extends DurableObject {
   metaSet(k, v) {
     this.ctx.storage.sql.exec("INSERT INTO meta (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v", k, String(v));
   }
+  // Every note whose key starts with a prefix, oldest key first (the plating queue).
+  metaList(prefix) {
+    return this.ctx.storage.sql.exec("SELECT k, v FROM meta WHERE k >= ? AND k < ? ORDER BY k LIMIT 50", prefix, prefix + "\uffff").toArray().map((r) => ({ k: r.k, v: r.v }));
+  }
+  // Read a note and remove it in one step, so two callers can never both get it.
+  metaTake(k) {
+    const r = this.ctx.storage.sql.exec("DELETE FROM meta WHERE k = ? RETURNING v", k).toArray()[0];
+    return r ? r.v : null;
+  }
 }
 
 const json = (body, status = 200) =>
@@ -171,6 +183,22 @@ export default {
       return json({ error: "Wrong password." }, 401);
     }
 
+    // The plating queue: scheduled posts waiting to be drawn as cards. Open to the Kitchen login
+    // and to this repo's own GitHub job, which draws them with the site's cards.js.
+    const pq = path.match(/^\/api\/kitchen\/queue(?:\/([a-z0-9-]{1,40}))?$/);
+    if (pq) {
+      if (!((await isAdmin(request, env)) || (await fromOurWorkflow(request, env)))) return json({ error: "Not allowed." }, 401);
+      if (!pq[1] && method === "GET") return json({ items: await plateQueue(book) });
+      if (pq[1] && method === "POST") {
+        const png = await request.arrayBuffer();
+        const b = new Uint8Array(png, 0, Math.min(8, png.byteLength));
+        if (png.byteLength > 8e6 || b[0] !== 0x89 || b[1] !== 0x50) return json({ error: "That isn't a PNG card." }, 400);
+        const ok = await platePost(env, book, pq[1], png);
+        return ok === null ? json({ gone: true }, 404) : json({ ok: !!ok }, ok ? 200 : 502);
+      }
+      return json({ error: "Not found." }, 404);
+    }
+
     // Everything below changes picks and needs the admin password.
     if (!(await isAdmin(request, env))) return json({ error: "Not allowed." }, 401);
 
@@ -213,9 +241,9 @@ export default {
       return json({ ok: !!ok }, ok ? 200 : 502);
     }
     // Run a station by hand: POST /api/kitchen/grade | recap | line | prep
-    const k = path.match(/^\/api\/kitchen\/(grade|recap|line|prep)$/);
+    const k = path.match(/^\/api\/kitchen\/(grade|recap|line|prep|sweep)$/);
     if (k && method === "POST") {
-      const job = { grade: dishwasherGrade, recap: dishwasherRecap, line: lineCook, prep: gardeManger }[k[1]];
+      const job = { grade: dishwasherGrade, recap: dishwasherRecap, line: lineCook, prep: gardeManger, sweep: (e, b) => plateSweep(e, b, 0) }[k[1]];
       try { return json({ ok: true, result: await job(env, book) }); }
       catch (e) { return json({ error: String(e.message || e) }, 502); }
     }
@@ -227,11 +255,15 @@ export default {
         const old = await book.get(id);
         if (!old) return json({ error: "That pick no longer exists." }, 404);
         const raw = await body(request);
-        const c = clean(raw, method === "PATCH" ? old : { createdAt: old.createdAt });
+        if (raw && typeof raw === "object") delete raw.rec; // the record is the server's to stamp
+        const c = clean(raw, method === "PATCH" ? old : { createdAt: old.createdAt, rec: old.rec });
         if (!c) return json({ error: "That pick is missing a date, a team or valid units." }, 400);
+        const all = await book.list();
+        // Graded just now: stamp the record as it stands with this pick in it. A changed grade restamps.
+        if (c.result !== "pending" && (old.result !== c.result || !c.rec)) c.rec = recordWith(all, { id, ...c });
         const pick = await book.put(id, c);
         if (old.result === "pending" && pick.result !== "pending" && !(raw && raw.graphics))
-          ctx.waitUntil(book.list().then((all) => expoResult(env, pick, all)).catch(() => {}));
+          ctx.waitUntil(Promise.resolve(expoResult(env, pick, all)).catch(() => {}));
         return json({ pick });
       }
     }

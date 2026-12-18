@@ -17,6 +17,6 @@
     { "pattern": "toomanycooks.xyz", "custom_domain": true },
     { "pattern": "www.toomanycooks.xyz", "custom_domain": true }
   ],
-  "triggers": { "crons": ["7 * * * *", "0 13 * * *", "0 15 * * *"] },
+  "triggers": { "crons": ["7 * * * *", "0 13 * * *", "0 15 * * *", "*/5 * * * *"] },
   "observability": { "enabled": true }
 }

@@ -37,6 +37,7 @@ const addDays = (iso, n) => {
 };
 const kickoff = (iso) =>
   new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" }).format(new Date(iso)) + " ET";
+const dayFmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", month: "short", day: "numeric" });
 const sign = (n) => (n > 0 ? "+" : "") + (Math.round(n * 10) / 10);
 const units = (n) => sign(n) + "u";
 const nz = (s) => String(s || "").toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]/g, "");
@@ -52,9 +53,11 @@ const SITE = "https://toomanycooks.xyz";
 const AVATAR = { Expo: "expo", Butcher: "butcher", "Garde Manger": "garde-manger", "Line Cook": "line-cook", Dishwasher: "dishwasher" };
 const avatar = (name) => (AVATAR[name] ? `${SITE}/chefs/${AVATAR[name]}.png` : undefined);
 
+// The Garde Manger's daily sheet has its own channel; until its webhook is set it posts in #the-line.
+const hookFor = (env, channel) => env[WEBHOOKS[channel]] || (channel === "garde" ? env[WEBHOOKS.line] : undefined);
+
 async function post(env, channel, username, embed) {
-  // The Garde Manger's daily sheet has its own channel; until its webhook is set it posts in #the-line.
-  const hook = env[WEBHOOKS[channel]] || (channel === "garde" ? env[WEBHOOKS.line] : undefined);
+  const hook = hookFor(env, channel);
   if (!hook) return false;
   const r = await fetch(hook, {
     method: "POST",
@@ -66,13 +69,55 @@ async function post(env, channel, username, embed) {
 
 // A picture the site drew, posted as an attachment.
 async function postImage(env, channel, username, png, content = "") {
-  const hook = env[WEBHOOKS[channel]];
+  const hook = hookFor(env, channel);
   if (!hook) return false;
   const form = new FormData();
   form.append("payload_json", JSON.stringify({ username, avatar_url: avatar(username), content, allowed_mentions: { parse: [] }, attachments: [{ id: 0, filename: "card.png" }] }));
   form.append("files[0]", new Blob([png], { type: "image/png" }), "card.png");
   const r = await fetch(hook, { method: "POST", body: form });
   return r.ok;
+}
+
+// ---------- the plating queue ----------
+// The scheduled posts (line moves, the prep sheet, automatic grades, the daily tab) are drawn as the
+// same graphic cards as everything else. This server can't draw pictures, so each post waits in a
+// short queue; a GitHub job picks it up every few minutes, draws the card with the site's own
+// cards.js and sends it back here to post. Anything still waiting after PLATE_WAIT posts as text,
+// so nothing is ever lost. Set the PLATING variable to "off" to post text right away instead.
+const PLATE_WAIT = 25 * 60 * 1000;
+
+// job: { channel, name, embed, station, card, said }
+async function serve(env, book, job) {
+  if (!hookFor(env, job.channel)) return false;
+  if (env.PLATING === "off") return post(env, job.channel, job.name, job.embed);
+  const id = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+  await book.metaSet("q:" + id, JSON.stringify({ ...job, at: Date.now() }));
+  return true;
+}
+// What is waiting to be drawn: only what the card needs, nothing about where it posts.
+export async function plateQueue(book) {
+  return (await book.metaList("q:")).map(({ k, v }) => { const j = JSON.parse(v); return { id: k.slice(2), station: j.station, card: j.card, at: j.at }; });
+}
+// One drawn card comes back: post it, or the text version if Discord turns the picture down.
+export async function platePost(env, book, id, png) {
+  const raw = await book.metaTake("q:" + id);
+  if (!raw) return null; // already posted (as text, or by an earlier run)
+  const j = JSON.parse(raw);
+  const ok = await postImage(env, j.channel, j.name, png, j.said || "").catch(() => false);
+  return ok || post(env, j.channel, j.name, j.embed);
+}
+// Anything that waited too long goes out as text.
+export async function plateSweep(env, book, wait = PLATE_WAIT) {
+  let n = 0;
+  for (const { k, v } of await book.metaList("q:")) {
+    if (Date.now() - (JSON.parse(v).at || 0) < wait) continue;
+    const raw = await book.metaTake(k);
+    if (!raw) continue;
+    const j = JSON.parse(raw);
+    await post(env, j.channel, j.name, j.embed).catch(() => false);
+    n++;
+  }
+  return n;
 }
 
 // ---------- ESPN ----------
@@ -231,7 +276,12 @@ export function tally(picks) {
   }
   return t;
 }
-const rec = (t) => `${t.w}-${t.l}${t.p ? "-" + t.p : ""} (${units(t.u)})`;
+const fmtU = (n) => (n > 0 ? "+" : n < 0 ? "\u2212" : "") + Math.abs(Math.round(n * 10) / 10).toFixed(1);
+// One wording for a record, on the site, on the cards and in text: 3-1 (+2.0u)
+const rec = (t) => `${t.w}-${t.l}${t.p ? "-" + t.p : ""} (${fmtU(t.u)}u)`;
+// The all-time record as it stood the moment a pick was graded. It is saved on the pick, so the
+// card in Discord and the card on the site always say the same thing.
+export const recordWith = (all, pick) => rec(tally(all.filter((x) => x.id !== pick.id && x.result !== "pending").concat(pick.result !== "pending" ? [pick] : [])));
 export const propText = (q) => `${q.player} ${q.side === "yes" ? q.market : `${q.side === "over" ? "Over" : "Under"} ${q.num} ${q.market}`}`;
 const pickText = (p) =>
   p.type === "prop" && p.props ? (p.props.length === 1 ? propText(p.props[0]) : `${p.props.length}-leg prop parlay ${p.odds}`) : `${p.team}${p.line ? " " + p.line : ""}`;
@@ -276,16 +326,19 @@ export function expoPick(env, p) {
   });
 }
 
-export function expoResult(env, p, all) {
-  const word = { win: "CLEAN PLATE", loss: "SENT BACK", push: "COMPED" }[p.result];
-  if (!word) return false;
-  const graded = all.filter((x) => x.result !== "pending");
-  return post(env, "tab", "Dishwasher", {
+const RESULT_WORD = { win: "CLEAN PLATE", loss: "SENT BACK", push: "COMPED" };
+const resultSaid = (p) => `**${RESULT_WORD[p.result] || ""}** · ${pickText(p)} · ${fmtU(profit(p))}u`;
+function resultEmbed(p, all) {
+  return {
     color: COLOR[p.result],
-    title: `${word}: ${pickText(p)}`,
-    description: `${p.units}u  ·  **${units(profit(p))}**` + (p.final ? `\nFinal: ${p.final}` : "") + `\n\nAll time: ${rec(tally(graded))}`,
+    title: `${RESULT_WORD[p.result]}: ${pickText(p)}`,
+    description: `${p.units}u  ·  **${fmtU(profit(p))}u**` + (p.final ? `\nFinal: ${p.final}` : "") + `\n\nAll time: ${p.rec || recordWith(all || [], p)}`,
     footer: { text: `${p.sport} · ${p.date} · Automated ticket` },
-  });
+  };
+}
+export function expoResult(env, p, all) {
+  if (!RESULT_WORD[p.result]) return false;
+  return post(env, "tab", "Dishwasher", resultEmbed(p, all));
 }
 
 // ---------- Dishwasher ----------
@@ -306,10 +359,12 @@ export async function dishwasherGrade(env, book) {
       const g = gradeAgainst(p, hit.e, hit.side);
       if (g) {
         const { id, ...data } = p;
-        const saved = await book.put(id, { ...data, ...g });
+        const graded = { ...data, ...g };
+        const saved = await book.put(id, { ...graded, rec: recordWith(all, { id, ...graded }) });
         const i = all.findIndex((x) => x.id === id);
         all[i] = saved;
-        await expoResult(env, saved, all);
+        // The same result card as a hand grade: the pick as saved, with its record.
+        await serve(env, book, { channel: "tab", name: "Dishwasher", embed: resultEmbed(saved, all), station: "result", card: { pick: saved, record: saved.rec }, said: resultSaid(saved) });
         out.push({ id, ...g });
       }
       break;
@@ -324,19 +379,22 @@ export async function dishwasherRecap(env, book) {
   const since = (d) => all.filter((p) => p.date >= d && p.date <= today);
   const y = all.filter((p) => p.date === yday);
   if (!y.length || (await book.metaGet("recap")) === today) return false; // nothing plated, or already posted
-  const lines = y.map((p) => `${{ win: "✅", loss: "❌", push: "➖" }[p.result]} ${pickText(p)} (${p.units}u) ${units(profit(p))}`);
+  // One set of rows and totals feeds the card and the text version.
+  const rows = y.slice(0, 12).map((p) => ({ result: p.result, text: pickText(p), units: p.units, profit: Math.round(profit(p) * 10) / 10 }));
+  const stats = [["Yesterday", rec(tally(y))], ["This week", rec(tally(since(weekStart(today))))], ["This month", rec(tally(since(today.slice(0, 8) + "01")))], ["All time", rec(tally(all))]];
+  const day = dayFmt.format(new Date(yday + "T17:00:00Z"));
   await book.metaSet("recap", today);
-  return post(env, "tab", "Dishwasher", {
-    color: COLOR.dish,
-    title: `The Tab: ${yday}`,
-    description: lines.join("\n"),
-    fields: [
-      { name: "Yesterday", value: rec(tally(y)), inline: true },
-      { name: "This week", value: rec(tally(since(weekStart(today)))), inline: true },
-      { name: "This month", value: rec(tally(since(today.slice(0, 8) + "01"))), inline: true },
-      { name: "All time", value: rec(tally(all)), inline: true },
-    ],
-    footer: { text: "Flat units. Win = +units, loss = -units, push = 0. Automated." },
+  return serve(env, book, {
+    channel: "tab", name: "Dishwasher", station: "recap",
+    card: { data: { day, rows, more: y.length - rows.length, stats } },
+    said: `**The Tab** · ${day} · ${stats[0][1]}`,
+    embed: {
+      color: COLOR.dish,
+      title: `The Tab: ${day}`,
+      description: rows.map((r) => `${{ win: "✅", loss: "❌", push: "➖" }[r.result]} ${r.text} (${r.units}u) ${fmtU(r.profit)}u`).join("\n") + (y.length > rows.length ? `\nand ${y.length - rows.length} more` : ""),
+      fields: stats.map(([name, value]) => ({ name, value, inline: true })),
+      footer: { text: "Flat units. Win = +units, loss = -units, push = 0. Automated." },
+    },
   });
 }
 
@@ -362,20 +420,31 @@ export async function lineCook(env, book) {
       if (!(Math.abs(ds) >= (mine ? 0.5 : L.spread) || Math.abs(dt) >= (mine ? 0.5 : L.total))) continue;
       const last = JSON.parse((await book.metaGet("lm:" + e.id)) || "null");
       if (last && Math.abs(last.s - x.spreadNow) < 1 && Math.abs(last.t - x.totalNow) < 1) continue; // already called out
-      const parts = [];
-      if (ds) parts.push(`Spread ${fav(e, x.spreadOpen)} → **${fav(e, x.spreadNow)}** (${Math.abs(ds)} toward ${ds < 0 ? e.home.abbr : e.away.abbr})`);
-      if (dt) parts.push(`Total ${x.totalOpen} → **${x.totalNow}** (${dt > 0 ? "up" : "down"} ${Math.abs(dt)})`);
-      rows.push({ e, size: Math.abs(ds) + Math.abs(dt) / 2 + (mine ? 100 : 0), text: `${mine ? "🎟️ " : ""}**${L.label} · ${e.short}** · ${kickoff(e.date)}\n${parts.join("\n")}` });
+      // One row of facts feeds the card and the text version.
+      const row = {
+        league: L.label, short: e.short, kickoff: kickoff(e.date), mine,
+        spread: ds ? { open: fav(e, x.spreadOpen), now: fav(e, x.spreadNow), by: Math.abs(ds), toward: ds < 0 ? e.home.abbr : e.away.abbr } : null,
+        total: dt ? { open: x.totalOpen, now: x.totalNow, by: Math.abs(dt), up: dt > 0 } : null,
+      };
+      rows.push({ e, row, size: Math.abs(ds) + Math.abs(dt) / 2 + (mine ? 100 : 0) });
     }
   }
   if (!rows.length) return 0;
   rows.sort((a, b) => b.size - a.size);
-  const top = rows.slice(0, 10);
-  const ok = await post(env, "line", "Line Cook", {
-    color: COLOR.line,
-    title: "On the line: big moves since open",
-    description: top.map((r) => r.text).join("\n\n"),
-    footer: { text: "Opening vs current line, DraftKings via ESPN. 🎟️ = a game on our ticket. Automated." },
+  const top = rows.slice(0, 8);
+  const text = ({ row: r }) => `${r.mine ? "🎟️ " : ""}**${r.league} · ${r.short}** · ${r.kickoff}`
+    + (r.spread ? `\nSpread ${r.spread.open} → **${r.spread.now}** (${r.spread.by} toward ${r.spread.toward})` : "")
+    + (r.total ? `\nTotal ${r.total.open} → **${r.total.now}** (${r.total.up ? "up" : "down"} ${r.total.by})` : "");
+  const ok = await serve(env, book, {
+    channel: "line", name: "Line Cook", station: "lineboard",
+    card: { data: { rows: top.map((r) => r.row), stamp: new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(new Date()) + " ET" } },
+    said: `**On the line** · ${top.length} big move${top.length === 1 ? "" : "s"} since open`,
+    embed: {
+      color: COLOR.line,
+      title: "On the line: big moves since open",
+      description: top.map(text).join("\n\n"),
+      footer: { text: "Opening vs current line, DraftKings via ESPN. 🎟️ = a game on our ticket. Automated." },
+    },
   });
   if (ok) for (const r of top) await book.metaSet("lm:" + r.e.id, JSON.stringify({ s: r.e.lines.spreadNow, t: r.e.lines.totalNow }));
   return top.length;
@@ -441,7 +510,7 @@ async function weatherReport(book, budget, today) {
     const max = (arr) => Math.max(...hrs.map((k) => arr[k] ?? 0));
     const w = { temp: h.temperature_2m[start], wind: max(h.wind_speed_10m), gust: max(h.wind_gusts_10m), pop: max(h.precipitation_probability), precip: max(h.precipitation) };
     const f = weatherFlags(w);
-    if (f.length) flagged.push(`**${LEAGUES[e.league].label} · ${e.short}** · ${kickoff(e.date)} · ${e.venue.name}\n${f.join(" · ")}`);
+    if (f.length) flagged.push({ league: LEAGUES[e.league].label, short: e.short, kickoff: kickoff(e.date), venue: e.venue.name || "", temp: Math.round(w.temp), flags: f });
   });
   return { checked: games.length, flagged };
 }
@@ -467,7 +536,7 @@ async function restReport(book, budget, today) {
       }
       const [a, h] = info;
       if (a.days != null && h.days != null && Math.abs(a.days - h.days) >= 3) bits.push(`rest edge ${a.days > h.days ? a.t.abbr : h.t.abbr} (${Math.max(a.days, h.days)} days vs ${Math.min(a.days, h.days)})`);
-      if (bits.length) notes.push(`**NFL · ${e.short}**: ${bits.join("; ")}`);
+      if (bits.length) notes.push({ league: "NFL", short: e.short, bits });
     }
   }
   // NBA: back-to-backs, with the trip when the cities are known.
@@ -486,7 +555,7 @@ async function restReport(book, budget, today) {
         }
         bits.push(`${t.abbr} on a back-to-back${trip}`);
       }
-      if (bits.length) notes.push(`**NBA · ${e.short}**: ${bits.join("; ")}`);
+      if (bits.length) notes.push({ league: "NBA", short: e.short, bits });
     }
   }
   return notes;
@@ -497,15 +566,23 @@ export async function gardeManger(env, book) {
   if ((await book.metaGet("prep")) === today) return false;
   const budget = { left: 25 };
   const [wx, rest] = [await weatherReport(book, budget, today).catch(() => null), await restReport(book, budget, today).catch(() => [])];
+  // The same rows feed the card and the text version (six weather flags, eight rest notes at most).
+  const flagged = wx ? wx.flagged.slice(0, 6) : [], notes = rest.slice(0, 8);
   const fields = [];
-  if (wx) fields.push({ name: `Weather (${wx.checked} outdoor game${wx.checked === 1 ? "" : "s"} checked)`, value: (wx.flagged.join("\n\n") || "Nothing to flag. Calm and dry at every outdoor kickoff.").slice(0, 1020) });
-  if (rest.length) fields.push({ name: "Rest and travel", value: rest.join("\n").slice(0, 1020) });
+  if (wx) fields.push({ name: `Weather (${wx.checked} outdoor game${wx.checked === 1 ? "" : "s"} checked)`, value: (flagged.map((g) => `**${g.league} · ${g.short}** · ${g.kickoff} · ${g.venue}\n${g.flags.join(" · ")}`).join("\n\n") || "Nothing to flag. Calm and dry at every outdoor kickoff.").slice(0, 1020) });
+  if (notes.length) fields.push({ name: "Rest and travel", value: notes.map((n) => `**${n.league} · ${n.short}**: ${n.bits.join("; ")}`).join("\n").slice(0, 1020) });
   if (!fields.length) return false;
-  const ok = await post(env, "garde", "Garde Manger", {
-    color: COLOR.garde,
-    title: `Prep sheet: ${today}`,
-    fields,
-    footer: { text: "Forecast: Open-Meteo, for the kickoff window. Schedule: ESPN. Automated." },
+  const day = dayFmt.format(new Date(today + "T17:00:00Z"));
+  const ok = await serve(env, book, {
+    channel: "garde", name: "Garde Manger", station: "prepsheet",
+    card: { data: { day, weather: wx ? { checked: wx.checked, flagged } : null, rest: notes } },
+    said: `**Prep sheet** · ${day}`,
+    embed: {
+      color: COLOR.garde,
+      title: `Prep sheet: ${day}`,
+      fields,
+      footer: { text: "Forecast: Open-Meteo, for the kickoff window. Schedule: ESPN. Automated." },
+    },
   });
   if (ok) await book.metaSet("prep", today);
   return ok;
@@ -527,7 +604,6 @@ async function findPickGame(pick) {
   return null;
 }
 
-const dayFmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", month: "short", day: "numeric" });
 function gameInfo(e, side) {
   return {
     league: LEAGUES[e.league].label, football: !!LEAGUES[e.league].football, short: e.short, date: e.date,
@@ -786,7 +862,7 @@ export async function postStation(env, book, station, pick, { png, data, all } =
   if (!st) return false;
   if (png) {
     const said = station === "expo" ? `**ORDER UP** · ${pickText(pick)} · ${pick.units}u`
-      : station === "result" ? `**${{ win: "CLEAN PLATE", loss: "SENT BACK", push: "COMPED" }[pick.result] || ""}** · ${pickText(pick)} · ${units(profit(pick))}` : "";
+      : station === "result" ? resultSaid(pick) : "";
     return postImage(env, station === "result" ? st.channel : pickChannel(env, pick), st.name, png, said);
   }
   if (station === "expo") return expoPick(env, pick);
@@ -809,6 +885,7 @@ export async function prepPick(env, book, pick) {
 // ---------- the clock ----------
 
 export async function runScheduled(cron, env, book, now = new Date()) {
+  if (cron === "*/5 * * * *") return plateSweep(env, book); // cards nobody drew in time go out as text
   if (cron === "0 13 * * *") return dishwasherRecap(env, book);
   if (cron === "0 15 * * *") return gardeManger(env, book);
   await dishwasherGrade(env, book);

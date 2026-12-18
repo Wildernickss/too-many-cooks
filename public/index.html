@@ -225,6 +225,10 @@ section{padding:clamp(48px,7vw,92px) 0}
 .tickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
 .tk{background:#fff;padding:18px 18px 20px;position:relative;border:2px solid var(--char);border-radius:14px;transition:transform .35s var(--ease),box-shadow .35s}
 .tk:hover{transform:translateY(-5px) rotate(-.6deg);box-shadow:8px 8px 0 var(--char)}
+.tickets:has(.tk.card){grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
+.tk.card{padding:0;overflow:hidden;background:var(--mint,#9fe3cf)}
+.tk.card img{display:block;width:100%;height:auto;aspect-ratio:1200/675}
+.tk.card .grade{margin:0;padding:10px;background:#fff;border-top:2px solid var(--char)}
 .tk .meta{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute)}
 .tk .pk{font:900 26px/1.05 "Libre Franklin",sans-serif;letter-spacing:-.03em;margin:10px 0 4px}
 .tk .mu{font-size:15px;color:var(--mute)}
@@ -642,7 +646,27 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     $("#b-title").textContent = open ? (open === 1 ? "1 pick is live." : open + " picks are live.") : "Nothing on the board yet.";
     $("#b-text").textContent = open ? (token ? "You're logged in, so open picks show in the track record with grade buttons. The public only sees the count until each game is final." : "VIP members have " + (open === 1 ? "it" : "them") + " in Discord now. " + (open === 1 ? "It shows" : "They show") + " up here, graded, once the game is final.") : "When the team approves a pick, VIP members get it in Discord right away. The result shows up here once the game is final.";
   }
+  // A graded pick shows as its result card: the same drawing, from the same saved pick, that went to Discord.
+  const cardURL = new Map();
+  const cardAlt = p => ({ win: "Win", loss: "Loss", push: "Push" }[p.result]) + ": " + (p.type === "prop" && p.props && p.props.length === 1 ? propText(p.props[0]) : p.team + (p.line ? " " + showLine(p.line) : "")) + ", " + fmtU(profit(p)) + "u" + (p.final ? ". Final: " + p.final : "") + (p.rec ? ". All time " + p.rec : "") + ". " + dateLabel(p.date) + ", " + p.sport;
   function ticket(p) {
+    if (p.result === "pending" || !window.TMCCards || !TMCCards.svg) return ticketHTML(p);
+    let h = '<article class="tk card" data-card="' + esc(p.id) + '" style="--i:' + (ticket.i++ % 12) + '"><img alt="' + esc(cardAlt(p)) + '" width="1200" height="675" loading="lazy">';
+    if (token) h += gradeBox(p);
+    return h + '</article>';
+  }
+  async function drawCards() {
+    for (const el of document.querySelectorAll("#tickets [data-card]")) {
+      const p = picks.find(x => x.id === el.dataset.card); if (!p) continue;
+      const key = [p.id, p.result, p.final, p.rec, p.units, p.team, p.line, p.odds].join("|");
+      try {
+        if (!cardURL.has(key)) { const c = await TMCCards.svg("result", { pick: p, record: p.rec }); cardURL.set(key, URL.createObjectURL(new Blob([c.svg], { type: "image/svg+xml" }))); }
+        const img = el.querySelector("img"); if (img && el.isConnected) img.src = cardURL.get(key);
+      } catch (e) { if (el.isConnected) { ticket.i = 0; el.outerHTML = ticketHTML(p); } }
+    }
+  }
+  const gradeBox = p => '<div class="grade" data-id="' + esc(p.id) + '"><input aria-label="Final score" placeholder="Final, e.g. NYG 34, IND 30" value="' + esc(p.final) + '"><button data-r="win">Win</button><button data-r="loss">Loss</button><button data-r="push">Push</button>' + (p.result !== "pending" ? '<button data-r="pending">Reopen</button>' : "") + '<button data-r="delete">Delete</button></div>';
+  function ticketHTML(p) {
     const word = { win: "Win", loss: "Loss", push: "Push", pending: "Open" }[p.result];
     const u = profit(p);
     const pastry = p.type === "prop" && p.props, multi = pastry && p.props.length > 1, pit = p.type === "longshot";
@@ -671,6 +695,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     ticket.i = 0;
     $("#tickets").innerHTML = list.length ? list.slice(0, shown).map(ticket).join("") : '<div class="empty">No graded picks yet. Results show up here as soon as games are final.</div>';
     $("#moreBtn").hidden = list.length <= shown;
+    drawCards();
     const tw = $("#tickets"); if (tw.classList.contains("in")) { tw.classList.remove("in"); void tw.offsetWidth; tw.classList.add("in"); }
   }
   const renderAll = () => { renderFacts(); renderBoard(); renderResults(); $("#adminbar").classList.toggle("on", !!token); };
@@ -704,8 +729,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
         await load();
         if (graphics && before && before.result === "pending" && j.pick) {
           b.textContent = "Washing…";
-          const t = tally(picks.filter(p => p.result !== "pending"));
-          await sendCard({ ...j.pick, id }, "result", { record: rec(t) + " (" + fmtU(t.u) + "u)" });
+          await sendCard({ ...j.pick, id }, "result", { record: j.pick.rec }); // the record the site saved on the pick
         }
       }
       await load();

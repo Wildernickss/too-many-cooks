@@ -4,6 +4,8 @@
    room to draw pictures, so the kitchen's own browser does the plating.)
 
    TMCCards.render(station, { pick, data, record }) -> Promise<Blob>   station: expo | butcher | garde | line | result
+   Scheduled posts use the same drawing: lineboard | prepsheet | recap (a GitHub job opens /plate.html and calls render).
+   TMCCards.svg(station, ...) -> { svg, w, h } is the same card for the site itself to show.
 */
 window.TMCCards = (() => {
   const C = {
@@ -26,6 +28,9 @@ window.TMCCards = (() => {
     const b64 = (buf) => { let s = ""; const a = new Uint8Array(buf); for (let i = 0; i < a.length; i += 0x8000) s += String.fromCharCode.apply(null, a.subarray(i, i + 0x8000)); return btoa(s); };
     const faces = await Promise.all(FONTS.map(async ([fam, wt, file]) => {
       const buf = await fetch("/fonts/" + file + ".woff2").then((r) => { if (!r.ok) throw new Error("font"); return r.arrayBuffer(); });
+      // The page measures text with these same files, wherever the card is drawn (the Kitchen page,
+      // the site's results, the plating page), so every card is laid out identically.
+      try { const face = new FontFace(fam, buf.slice(0), { weight: String(wt) }); await face.load(); document.fonts.add(face); } catch (e) {}
       return `@font-face{font-family:"${fam}";font-weight:${wt};src:url(data:font/woff2;base64,${b64(buf)}) format("woff2")}`;
     }));
     await Promise.all(FONTS.map(([fam, wt]) => document.fonts.load(`${wt} 40px "${fam}"`)));
@@ -440,15 +445,155 @@ window.TMCCards = (() => {
     return { svg: svgDoc(H, s, th.bg), h: H };
   }
 
-  async function render(station, { pick, data, record } = {}) {
-    await loadFonts();
+  // ---------- the scheduled posts: the same kitchen, drawn from the same data the text would use ----------
+  const arrow = (ax, ay, len, sw, col = C.cherry) => `<path d="M${ax} ${ay} h${len} m${-len * 0.36} ${-len * 0.36} l${len * 0.36} ${len * 0.36} l${-len * 0.36} ${len * 0.36}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const cap = (t) => String(t).charAt(0).toUpperCase() + String(t).slice(1);
+
+  // LINE COOK: big moves since open, across the slate.
+  function lineBoard(d) {
+    let s = "";
+    for (let gx = 0; gx < W; gx += 40) s += `<line x1="${gx}" y1="0" x2="${gx}" y2="2400" stroke="${C.paper}" stroke-opacity=".07" stroke-width="2"/>`;
+    for (let gy = 0; gy < 2400; gy += 40) s += `<line x1="0" y1="${gy}" x2="${W}" y2="${gy}" stroke="${C.paper}" stroke-opacity=".07" stroke-width="2"/>`;
+    s += `<g transform="translate(70 52)"><rect width="104" height="84" rx="12" fill="${C.paper}" stroke="${C.char}" stroke-width="6"/><path d="M16 64l24-26 18 12 30-32" fill="none" stroke="${C.cherry}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+    s += T(196, 104, "LINE COOK", { size: 66, fam: LF, wt: 900, fill: C.paper, ls: -1 });
+    s += T(200, 150, "big moves since open", { size: 40, fam: DM, fill: C.yolk });
+    if (d.stamp) s += T(W - 60, 150, String(d.stamp).toUpperCase(), { size: 22, wt: 700, fill: C.paper, anchor: "end", op: 0.85 });
+    let y = 200;
+    (d.rows || []).forEach((r) => {
+      const h = 172;
+      s += `<rect x="60" y="${y}" width="${W - 120}" height="${h}" rx="22" fill="${C.paper}" stroke="${C.char}" stroke-width="5"/>`;
+      if (r.mine) s += `<rect x="60" y="${y}" width="${W - 120}" height="${h}" rx="22" fill="none" stroke="${C.yolk}" stroke-width="10"/><rect x="60" y="${y}" width="${W - 120}" height="${h}" rx="22" fill="none" stroke="${C.char}" stroke-width="3"/>`;
+      const tag = r.mine ? chip(W - 92, y + 22, "ON OUR TICKET", { bg: C.cherry, size: 18, h: 36, anchor: "end" }) : null;
+      if (tag) s += tag.svg;
+      s += T(96, y + 50, clip(`${r.league} \u00b7 ${r.short} \u00b7 ${r.kickoff}`, W - 200 - (tag ? tag.w + 20 : 0), 24, RB, 800), { size: 24, wt: 800, ls: 0.5 });
+      const cols = [];
+      if (r.spread) cols.push({ label: "SPREAD", note: `${r.spread.by} TOWARD ${r.spread.toward}`, open: String(r.spread.open), now: String(r.spread.now), col: C.cobalt });
+      if (r.total) cols.push({ label: "TOTAL", note: `${r.total.up ? "UP" : "DOWN"} ${r.total.by}`, open: String(r.total.open), now: String(r.total.now), col: r.total.up ? C.win : C.cherry });
+      cols.forEach((c, i) => {
+        const cx = 96 + i * 520;
+        s += T(cx, y + 92, c.label, { size: 18, wt: 800, fill: C.mute, ls: 2 });
+        s += chip(cx + tw(c.label, 18, RB, 800, 2) + 16, y + 70, c.note, { bg: c.col, size: 16, h: 30, pad: 12, r: 15 }).svg;
+        const os = fit(c.open, 170, 40, 22), ns = fit(c.now, 210, 54, 28), ow = tw(c.open, os, LF, 900);
+        s += T(cx, y + 148, c.open, { size: os, fam: LF, wt: 900, fill: C.mute });
+        s += arrow(cx + ow + 26, y + 134, 36, 7);
+        s += T(cx + ow + 84, y + 148, c.now, { size: ns, fam: LF, wt: 900 });
+      });
+      y += h + 18;
+    });
+    const H = y + 62;
+    s += brand(60, H - 40, C.paper) + T(W - 60, H - 40, "Opening vs current line \u00b7 DraftKings via ESPN", { size: 20, wt: 600, fill: C.paper, anchor: "end", op: 0.8 });
+    return { svg: svgDoc(H, s, C.cobalt), h: H };
+  }
+
+  // GARDE MANGER: the daily prep sheet (weather flags, rest and travel).
+  function prepSheet(d) {
+    let s = "";
+    const r = rnd(seedOf(d.day));
+    for (let i = 0; i < 34; i++) s += snowflake(r() * W, r() * 2200, 0.6 + r() * 0.8, 0.5);
+    s += thermo(110, 40, 0.3, C.cobalt).replace("translate(110 40)", "translate(96 46) scale(.42)");
+    s += T(150, 104, "GARDE MANGER", { size: 66, fam: LF, wt: 900, ls: -1 });
+    s += T(152, 150, "the daily prep sheet", { size: 40, fam: DM, fill: C.cobalt });
+    s += T(W - 60, 150, String(d.day || "").toUpperCase(), { size: 22, wt: 700, anchor: "end", op: 0.75 });
+    const head = (y, t, sub) => T(60, y, t, { size: 26, fam: LF, wt: 900, ls: 4 }) + (sub ? T(60 + tw(t, 26, LF, 900, 4) + 22, y, sub, { size: 22, wt: 600, fill: C.mute }) : "");
+    const box = (y, h, fill = C.paper) => `<rect x="60" y="${y}" width="${W - 120}" height="${h}" rx="22" fill="${fill}" stroke="${C.char}" stroke-width="5"/>`;
+    let y = 196;
+    const wx = d.weather;
+    if (wx) {
+      s += head(y + 30, "WEATHER", `${wx.checked} outdoor game${wx.checked === 1 ? "" : "s"} checked`);
+      y += 54;
+      if (!wx.flagged.length) {
+        s += box(y, 160) + T(96, y + 84, "NOTHING TO FLAG", { size: 60, fam: LF, wt: 900, ls: -1 });
+        s += T(98, y + 130, "calm and dry at every outdoor kickoff", { size: 34, fam: DM, fill: C.cobalt });
+        s += stamp(W - 230, y + 80, "CLEAR TO COOK", C.win, { size: 28, rot: 4 });
+        y += 178;
+      } else wx.flagged.forEach((g) => {
+        const sw = tw("WEATHER FLAG", 22, LF, 900, 3) + 44;
+        s += box(y, 160);
+        s += T(96, y + 52, clip(`${g.league} \u00b7 ${g.short} \u00b7 ${g.kickoff}`, W - 250 - sw, 26, RB, 800), { size: 26, wt: 800 });
+        s += T(96, y + 84, clip(g.venue, W - 250 - sw, 20, RB, 600), { size: 20, wt: 600, fill: C.mute });
+        s += T(96, y + 130, clip(g.flags.map(cap).join(" \u00b7 "), W - 200, 28, RB, 700), { size: 28, wt: 700, fill: C.cherry2 });
+        s += stamp(W - 92 - sw / 2, y + 50, "WEATHER FLAG", C.cherry, { size: 22, rot: 4 });
+        y += 178;
+      });
+    }
+    if (d.rest && d.rest.length) {
+      y += wx ? 14 : 0;
+      s += head(y + 30, "REST & TRAVEL");
+      y += 54;
+      d.rest.forEach((n) => {
+        const lines = wrap(n.bits.map(cap).join(" \u00b7 "), 660, 24, RB, 600, 3), h = Math.max(92, 40 + lines.length * 32 + 12);
+        s += box(y, h) + `<rect x="60" y="${y}" width="14" height="${h}" rx="7" fill="${C.ember}"/>`;
+        s += T(100, y + 46, n.league, { size: 18, wt: 800, fill: C.mute, ls: 2 }) + T(100, y + 76, clip(n.short, 290, 28, LF, 900), { size: 28, fam: LF, wt: 900 });
+        lines.forEach((l, i) => { s += T(420, y + 50 + i * 32 + (h - 40 - lines.length * 32) / 2 - 6, l, { size: 24, wt: 600 }); });
+        y += h + 14;
+      });
+    }
+    const H = y + 70;
+    s += brand(60, H - 40) + T(W - 60, H - 40, "Weather: Open-Meteo \u00b7 Schedule: ESPN", { size: 20, wt: 600, fill: C.char, anchor: "end", op: 0.7 });
+    return { svg: svgDoc(H, s, C.mint), h: H };
+  }
+
+  // DISHWASHER: the tab, yesterday's dishes and the running record.
+  function recapCard(d) {
+    let s = "";
+    const rows = d.rows || [];
+    s += `<g transform="translate(60 44)"><circle cx="52" cy="52" r="50" fill="${C.paper}" stroke="${C.char}" stroke-width="7"/><circle cx="52" cy="52" r="33" fill="none" stroke="${C.line}" stroke-width="7"/></g>`;
+    s += T(190, 104, "THE TAB", { size: 66, fam: LF, wt: 900, ls: -1 });
+    s += T(192, 150, "yesterday's dishes, washed and counted", { size: 40, fam: DM, fill: C.cherry });
+    s += T(W - 60, 150, String(d.day || "").toUpperCase(), { size: 22, wt: 700, anchor: "end", op: 0.75 });
+    const rowH = 66, th = 56 + rows.length * rowH + (d.more > 0 ? 44 : 0) + 30;
+    let y = 196;
+    s += ticket(68, y, 1064, th);
+    y += 44;
+    const col = { win: C.win, loss: C.cherry, push: C.mute }, word = { win: "WIN", loss: "LOSS", push: "PUSH" };
+    rows.forEach((r, i) => {
+      if (i) s += `<path d="M96 ${y - 6}H${W - 96}" stroke="${C.line}" stroke-width="3" stroke-dasharray="4 8"/>`;
+      s += `<rect x="96" y="${y + 6}" width="96" height="38" rx="19" fill="${col[r.result] || C.mute}"/>` + T(144, y + 32, word[r.result] || "", { size: 18, wt: 800, fill: C.paper, anchor: "middle", ls: 1 });
+      const p = (r.profit > 0 ? "+" : r.profit < 0 ? "\u2212" : "") + Math.abs(r.profit).toFixed(1) + "u";
+      s += T(W - 96, y + 38, p, { size: 34, fam: LF, wt: 900, fill: col[r.result] || C.mute, anchor: "end" });
+      s += T(W - 290, y + 36, `${r.units}u`, { size: 24, wt: 600, fill: C.mute, anchor: "end" });
+      s += T(214, y + 36, clip(r.text, W - 290 - 214 - 90, 28, RB, 700), { size: 28, wt: 700 });
+      y += rowH;
+    });
+    if (d.more > 0) { s += T(214, y + 24, `and ${d.more} more`, { size: 24, wt: 600, fill: C.mute }); }
+    y = 196 + th + 26;
+    const stats = d.stats || [], gap = 18, bw = (W - 120 - gap * (stats.length - 1)) / Math.max(1, stats.length);
+    stats.forEach(([k, v], i) => {
+      const bx = 60 + i * (bw + gap), first = i === 0;
+      s += `<rect x="${bx}" y="${y}" width="${bw}" height="124" rx="18" fill="${first ? C.char : C.paper}" stroke="${C.char}" stroke-width="5"/>`;
+      s += T(bx + 22, y + 42, String(k).toUpperCase(), { size: 18, wt: 800, fill: first ? C.mint : C.mute, ls: 2 });
+      s += T(bx + 22, y + 94, v, { size: fit(v, bw - 44, 36, 20), fam: LF, wt: 900, fill: first ? C.paper : C.char });
+    });
+    y += 124;
+    const H = y + 120;
+    s += checker(0, H - 46, W, 46, C.char, C.paper, 23);
+    s += brand(60, H - 76) + T(W - 60, H - 76, "every result, win or loss \u00b7 toomanycooks.xyz", { size: 20, wt: 600, fill: C.char, anchor: "end", op: 0.75 });
+    return { svg: svgDoc(H, s, C.mint), h: H };
+  }
+
+  // One place decides what every card looks like: Discord, the site and the scheduled posts all call this.
+  function build(station, { pick, data, record } = {}) {
     const card = station === "expo" ? expoCard(pick, data)
       : station === "butcher" ? butcherCard(data)
       : station === "garde" ? gardeCard(data)
       : station === "line" ? lineCard(data)
-      : station === "result" ? resultCard(pick, record) : null;
+      : station === "result" ? resultCard(pick, record)
+      : station === "lineboard" ? lineBoard(data)
+      : station === "prepsheet" ? prepSheet(data)
+      : station === "recap" ? recapCard(data) : null;
     if (!card) throw new Error("No card for " + station);
+    return card;
+  }
+  async function render(station, args) {
+    await loadFonts();
+    const card = build(station, args);
     return toPNG(card.svg, card.h);
   }
-  return { render };
+  // The same drawing as a picture the page can show as is (the site's results use this).
+  async function svg(station, args) {
+    await loadFonts();
+    const card = build(station, args);
+    return { svg: card.svg, w: W, h: card.h };
+  }
+  return { render, svg };
 })();

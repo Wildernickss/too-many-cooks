@@ -3,151 +3,278 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Too Many Cooks, One Kitchen</title>
-<meta name="description" content="Quants, data scientists, specialists and analysts cooking picks together in one kitchen. Every pick is tested before it's served, and every result is posted, win or loss.">
-<meta property="og:title" content="Too Many Cooks, One Kitchen">
-<meta property="og:description" content="Every pick is tested before it's served.">
+<title>Too Many Cooks · One Kitchen</title>
+<meta name="description" content="A team of analysts, data scientists and former ball players. We research every game together and vote before a pick goes out. Every result is tracked publicly, win or loss.">
+<meta property="og:title" content="Too Many Cooks · One Kitchen">
+<meta property="og:description" content="Everybody has a pick. We have a process.">
 <meta property="og:image" content="https://toomanycooks.xyz/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <style>
-/* VOICE occasion: a neighborhood diner that runs a test kitchen; friendly, loud, honest about results
-   IDEA the diner's front window: a mint awning, a letter board of today's specials, a menu, receipts on the spike
-   PICTURE the Pick Facts label (a nutrition label of the live record) beside the headline, then the letter board
-   COLOUR mint #9fe3cf awning bands, cherry #e4002b for action and losses-free accents, char #1e1b18 ink, paper #fffdf8, cobalt #1d4fd8 for steps
-   TYPE Libre Franklin 900 for headlines and the label, Rubik for text and buttons, Damion script for diner signs
-   LAYOUT laptop: headline left, label right, then full-width bands; phone: headline, label, board, stacked */
 @font-face{font-family:"Libre Franklin";font-weight:400;font-display:swap;src:url(/fonts/libre-franklin-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Libre Franklin";font-weight:700;font-display:swap;src:url(/fonts/libre-franklin-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"Libre Franklin";font-weight:900;font-display:swap;src:url(/fonts/libre-franklin-latin-900-normal.woff2) format("woff2")}
 @font-face{font-family:Rubik;font-weight:400;font-display:swap;src:url(/fonts/rubik-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Rubik;font-weight:600;font-display:swap;src:url(/fonts/rubik-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:Rubik;font-weight:800;font-display:swap;src:url(/fonts/rubik-latin-800-normal.woff2) format("woff2")}
-@font-face{font-family:Damion;font-weight:400;font-display:swap;src:url(/fonts/damion-latin-400-normal.woff2) format("woff2")}
-:root{--mint:#9fe3cf;--mint2:#c9f1e5;--cherry:#e4002b;--cherry2:#b8001f;--char:#1e1b18;--paper:#fffdf8;--line:#e6dfd2;--mute:#5d574e;--cobalt:#1d4fd8;--yolk:#ffc93c;--win:#16794a}
+:root{--mint:#9fe3cf;--mint2:#d4f3ea;--cherry:#e4002b;--cherry2:#b8001f;--char:#1e1b18;--paper:#fffdf8;--sand:#f3f0e9;--line:#e3ddd1;--mute:#5d574e;--cobalt:#1d4fd8;--yolk:#ffc93c;--win:#16794a;--ember:#ff7a1a;--pink:#db2777;--ease:cubic-bezier(.2,1,.3,1)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-padding-top:76px}
-body{margin:0;background:var(--paper);color:var(--char);font:17px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--char);font:17px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.wrap{max-width:1180px;margin:auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
-.chk{height:22px;background:conic-gradient(var(--char) 25%,#fff 0 50%,var(--char) 0 75%,#fff 0) 0 0/22px 22px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:30px;font:800 17px Rubik,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--cherry);color:#fff}
-.btn:hover{background:var(--cherry2)}
-.btn.ghost{background:transparent;color:var(--char);box-shadow:inset 0 0 0 2.5px var(--char)}
-.btn.ghost:hover{background:#fff}
-.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding-left:max(4vw,18px);padding-right:max(4vw,18px)}
+h1,h2,h3{text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:40px;font:700 17px "Libre Franklin",sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--cherry);color:#fff;position:relative;overflow:hidden;isolation:isolate;transition:transform .25s var(--ease),box-shadow .25s,background .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(228,0,43,.7)}
+.btn::after{content:"";position:absolute;inset:0 auto 0 -60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-15deg);animation:shine 4.5s ease-in-out infinite;z-index:-1}
+@keyframes shine{0%,65%{left:-60%}100%{left:130%}}
+.btn.ghost{background:transparent;color:var(--char);box-shadow:inset 0 0 0 2px var(--char)}
+.btn.ghost::after{display:none}
+.btn.ghost:hover{background:var(--char);color:#fff;box-shadow:inset 0 0 0 2px var(--char),0 10px 24px -12px rgba(0,0,0,.6)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+.pos{color:var(--win)}.neg{color:var(--cherry2)}
 
-/* top bar */
-.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:18px;min-height:68px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 21px/1 "Libre Franklin",sans-serif;letter-spacing:-.03em}
-.brand svg{width:34px;height:34px}
-.top nav{display:flex;gap:18px;margin-left:auto;font-weight:600;font-size:16px}
-.top nav a{text-decoration:none;padding:10px 0}
-.top nav a:hover{color:var(--cherry)}
-.top .btn{min-height:44px;font-size:16px;padding:0 18px}
-@media(max-width:820px){.top nav{display:none}.top .btn{margin-left:auto}}
-
-/* wordmark with pans */
-.wm{font:900 clamp(56px,8.2vw,104px)/.88 "Libre Franklin",sans-serif;letter-spacing:-.045em;display:inline-block}
-.wm .l{display:flex;align-items:flex-end}
-.wm svg{width:.78em;height:.78em;margin:0 .02em .04em;flex:none;overflow:visible}
-.wm .tag{font:800 .25em/1 Rubik,sans-serif;letter-spacing:.32em;background:var(--cherry);color:#fff;padding:.42em .2em .42em .55em;margin-top:.24em;display:inline-block}
-.egg{animation:siz 2.6s ease-in-out infinite}
-@keyframes siz{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+/* progress + header */
+.prog{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--cherry);transform-origin:0 50%;transform:scaleX(var(--p,0));z-index:30}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,253,248,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1.5px solid var(--char)}
+.top .wrap{display:flex;align-items:center;gap:22px;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 22px/1 "Libre Franklin",sans-serif;letter-spacing:-.035em}
+.brand svg{width:36px;height:36px;transition:transform .5s var(--ease)}
+.brand:hover svg{transform:rotate(-30deg) translateY(-3px)}
+.top nav{display:flex;gap:6px;margin-left:auto;font-weight:700;font-size:16px}
+.top nav a{text-decoration:none;padding:10px 14px;border-radius:30px;position:relative;transition:background .2s}
+.top nav a:hover{background:var(--mint2)}
+.top .btn{min-height:46px;font-size:16px;padding:0 22px}
+@media(max-width:860px){.top nav{display:none}.top .btn{margin-left:auto}}
 
 /* hero */
-.hero{background:var(--mint)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,70px);align-items:center;padding-top:clamp(30px,5vw,64px);padding-bottom:clamp(30px,5vw,64px)}
-.hero h1{font:900 clamp(38px,5.4vw,64px)/1.02 "Libre Franklin",sans-serif;letter-spacing:-.035em;margin:24px 0 14px;text-wrap:balance}
-.hero p{margin:0 0 22px;max-width:54ch;font-size:18px}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero{background:var(--mint);position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:clamp(30px,4vw,56px);align-items:center;padding-top:clamp(34px,5vw,60px);padding-bottom:clamp(40px,5vw,64px)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.wm{font:900 clamp(44px,4.8vw,64px)/.88 "Libre Franklin",sans-serif;letter-spacing:-.045em;display:inline-block}
+.wm .l{display:flex;align-items:flex-end}
+.wm svg{width:.78em;height:.78em;margin:0 .02em .04em;flex:none;overflow:visible}
+.wm .tag{font:800 .22em/1 Rubik,sans-serif;letter-spacing:.32em;background:var(--cherry);color:#fff;padding:.42em .2em .42em .55em;margin-top:.26em;display:inline-block}
+.egg{animation:siz 2.6s ease-in-out infinite}
+@keyframes siz{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+.wm svg:hover>g:first-of-type{animation:toss .7s var(--ease)}
+@keyframes toss{50%{transform:translateY(-12px) rotate(-80deg)}}
+.steam path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;opacity:0;animation:steam 2.8s ease-in infinite}
+.steam path:nth-child(2){animation-delay:.9s}.steam path:nth-child(3){animation-delay:1.8s}
+@keyframes steam{0%{opacity:0;transform:translateY(8px)}30%{opacity:.85}100%{opacity:0;transform:translateY(-26px)}}
+.hero h1{font:900 clamp(40px,4.9vw,66px)/.98 "Libre Franklin",sans-serif;letter-spacing:-.045em;margin:26px 0 18px}
+.hero h1 .w{display:inline-block}
+.hero h1 .ln{display:block}
+.hero p.lede{margin:0 0 26px;max-width:58ch;font-size:18px;line-height:1.55}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.fine-under{margin:14px 0 0;font-size:15px;color:#2f4a42}
+.fine-under a{font-weight:700}
 
-/* Pick Facts label */
-.label{background:#fff;border:3px solid var(--char);padding:10px 14px 12px;font-family:"Libre Franklin",sans-serif;box-shadow:10px 10px 0 var(--char);max-width:440px;width:100%;justify-self:end}
-.label h2{font:900 44px/1 "Libre Franklin",sans-serif;letter-spacing:-.02em;margin:0;border-bottom:12px solid var(--char);padding-bottom:6px}
-.label .sv{display:flex;justify-content:space-between;font-size:15px;padding:5px 0 3px;border-bottom:6px solid var(--char)}
-.label .ln{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--char);padding:5px 0;font-size:16px}
-.label .ln b{font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
-.label .ln.big{font-size:20px}
-.label .ln.thick{border-bottom-width:6px}
-.label .meter{height:12px;background:#eee;margin:4px 0 6px;position:relative}
-.label .meter i{position:absolute;inset:0 auto 0 0;background:var(--cherry);width:0;transition:width 1.2s ease}
-.label .fine{font-size:13px;padding-top:6px;line-height:1.35}
-.pos{color:var(--win)}.neg{color:var(--cherry2)}
-@media(max-width:860px){.label{justify-self:start}}
+/* the kitchen card */
+.kc{background:#fff;border:2px solid var(--char);border-radius:20px;box-shadow:12px 12px 0 var(--char);overflow:hidden;transform-style:preserve-3d;transition:transform .5s var(--ease),box-shadow .5s;will-change:transform}
+.kc .kh{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--char);color:#fff;padding:14px 24px;font:800 14px Rubik,sans-serif;letter-spacing:.12em}
+.kc .kh span:last-child{color:var(--yolk);font-size:12.5px}
+.kc .kb{padding:22px 24px 22px}
+.kc h2{font:900 clamp(30px,3.2vw,40px)/1 "Libre Franklin",sans-serif;letter-spacing:-.04em;margin:0 0 8px}
+.kc .sub{color:var(--mute);margin:0 0 12px;font-size:17px}
+.kr{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-top:1.5px solid var(--line)}
+.kr .ic{width:52px;height:52px;border-radius:12px;background:var(--mint);border:2px solid var(--char);display:grid;place-items:center;font:900 22px "Libre Franklin",sans-serif;transition:transform .4s var(--ease),background .3s}
+.kr:hover .ic{transform:rotate(-8deg) scale(1.08);background:var(--yolk)}
+.kr b{display:block;font:700 20px/1.2 "Libre Franklin",sans-serif}
+.kr small{color:var(--mute);font-size:15px}
+.kc .no1{display:flex;gap:10px;align-items:center;margin-top:8px;background:var(--sand);border-radius:10px;padding:11px 16px;font-weight:700}
+.kc .no1 i{font-style:normal;color:var(--cherry);display:inline-block;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 
-/* letter board */
-.board{background:var(--char);color:#fff}
-.board .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding-top:34px;padding-bottom:34px}
-.felt{background:#232120;border:10px solid #8a5a3b;border-radius:10px;padding:18px 22px;font:800 clamp(22px,3vw,30px)/1.45 Rubik,sans-serif;letter-spacing:.06em;min-width:min(100%,360px);box-shadow:inset 0 0 0 2px #3a3633}
-.felt .r{display:flex;justify-content:space-between;gap:22px;text-transform:uppercase}
-.felt .r span:last-child{color:var(--mint)}
-.felt i{font-style:normal;display:inline-block;animation:flip .45s both}
-@keyframes flip{from{transform:rotateX(90deg);opacity:0}}
-.board h2{font:400 clamp(40px,5vw,58px)/1 Damion,cursive;color:var(--mint);margin:0 0 8px}
-.board p{margin:0;color:#ddd6cc;max-width:56ch}
-@media(max-width:760px){.board .wrap{grid-template-columns:minmax(0,1fr)}}
+/* floating hats */
+.floaters{position:absolute;inset:0;pointer-events:none;z-index:0}
+.floaters .fl{position:absolute;opacity:.5;transform:translate3d(calc(var(--mx,0px)*var(--z)),calc(var(--my,0px)*var(--z)),0)}
+.floaters .fl svg{display:block;animation:drift var(--d,18s) ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0) rotate(var(--r0,0deg))}to{transform:translate(var(--dx,30px),var(--dy,-40px)) rotate(var(--r1,20deg))}}
+.spark{position:absolute;pointer-events:none;width:8px;height:8px;border-radius:50%;z-index:40}
+
+/* red band */
+.band{background:var(--cherry);color:#fff;overflow:hidden;white-space:nowrap;font:800 16px/1 Rubik,sans-serif;letter-spacing:.12em;padding:16px 0;position:relative;z-index:2}
+.band .tr{display:inline-flex;gap:56px;padding-right:56px;animation:tick 36s linear infinite}
+.band:hover .tr{animation-play-state:paused}
+.band span::after{content:"✦";margin-left:56px;color:var(--yolk);display:inline-block;animation:spin 4s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
 
 /* sections */
-section{padding:clamp(36px,6vw,76px) 0}
-.sh{font:900 clamp(32px,4.4vw,48px)/1.05 "Libre Franklin",sans-serif;letter-spacing:-.03em;margin:0 0 10px;text-wrap:balance}
-.lead{color:var(--mute);margin:0 0 26px;max-width:60ch}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
-@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
-.steps{list-style:none;margin:0;padding:0;counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:14px 0;border-top:2px solid var(--char)}
-.steps li:last-child{border-bottom:2px solid var(--char)}
-.steps li::before{content:counter(s);width:38px;height:38px;border-radius:50%;background:var(--cobalt);color:#fff;display:grid;place-items:center;font:900 18px "Libre Franklin",sans-serif}
-.steps b{display:block;font:900 20px/1.2 "Libre Franklin",sans-serif;margin-bottom:2px}
-.menu{background:#fff;border:3px solid var(--char);border-radius:18px;padding:22px 24px 18px}
-.menu h3{font:400 46px/1 Damion,cursive;color:var(--cherry);margin:0 0 10px}
-.dish{display:grid;grid-template-columns:auto minmax(20px,1fr) auto;align-items:baseline;gap:8px;padding:9px 0}
-.dish b{font-weight:600}
-.dish .dot{border-bottom:2px dotted #b9b2a3;transform:translateY(-5px)}
-.dish span:last-child{font:900 15px "Libre Franklin",sans-serif;color:var(--cherry);white-space:nowrap}
-.dish small{grid-column:1/-1;color:var(--mute);font-size:15px;margin-top:-6px}
+section{padding:clamp(48px,7vw,92px) 0}
+.sh{font:900 clamp(34px,4.6vw,54px)/1 "Libre Franklin",sans-serif;letter-spacing:-.045em;margin:0 0 10px}
+.lead{color:var(--mute);margin:0 0 30px;max-width:62ch;font-size:18px}
+.kick{display:inline-flex;align-items:center;gap:8px;font:800 13px Rubik,sans-serif;letter-spacing:.16em;color:var(--cherry);margin-bottom:10px}
+.kick::before{content:"";width:22px;height:2px;background:currentColor;transform-origin:left;transform:scaleX(var(--k,1));transition:transform .8s var(--ease) .2s}
+.alt{background:var(--sand);border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line)}
+
+/* board: facts + live */
+.boardg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.boardg{grid-template-columns:minmax(0,1fr)}}
+.label{background:#fff;border:2.5px solid var(--char);padding:16px 20px 16px;box-shadow:10px 10px 0 var(--char);border-radius:4px}
+.label h3{font:900 44px/1 "Libre Franklin",sans-serif;letter-spacing:-.035em;margin:0;border-bottom:12px solid var(--char);padding-bottom:10px}
+.label .sv{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);padding:6px 0;border-bottom:5px solid var(--char)}
+.label .ln{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1.5px solid var(--char);padding:9px 0;font-size:17px;transition:background .2s,padding .3s var(--ease)}
+.label .ln:hover{background:var(--mint2);padding-left:8px;padding-right:8px}
+.label .ln b{font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:20px}
+.label .ln.big span{font-weight:700}
+.label .ln.big b{font-size:30px;letter-spacing:-.02em}
+.label .ln.thick{border-bottom-width:5px}
+.label .meter{height:12px;background:var(--sand);margin:8px 0 2px;position:relative;border-radius:6px;overflow:hidden}
+.label .meter i{position:absolute;inset:0 auto 0 0;width:0;transition:width 1.4s var(--ease);background:repeating-linear-gradient(-45deg,var(--cherry) 0 10px,#ff3355 10px 20px);background-size:28px 28px;animation:barber 1.2s linear infinite}
+@keyframes barber{to{background-position:28px 0}}
+.label .fine{font-size:13.5px;padding-top:10px;line-height:1.4;color:var(--mute)}
+.live{background:var(--char);color:#fff;border-radius:20px;overflow:hidden;border:2px solid var(--char)}
+.live .lh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 22px;border-bottom:1px solid #3a3633}
+.live .lh h3{margin:0;font:900 24px "Libre Franklin",sans-serif;letter-spacing:-.02em}
+.pill{display:inline-flex;align-items:center;gap:8px;font:700 13.5px Rubik,sans-serif;background:#2c2926;border-radius:30px;padding:6px 12px}
+.pill i{width:9px;height:9px;border-radius:50%;background:#9a938a}
+.pill.on i{background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.7);animation:ping 1.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.live .lb{background:var(--sand);color:var(--char);padding:22px 22px 24px}
+.live .lb h4{margin:0 0 8px;font:900 26px/1.1 "Libre Franklin",sans-serif;letter-spacing:-.03em}
+.live .lb p{margin:0;color:var(--mute)}
+.felt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#3a3633}
+.felt .r{background:var(--char);padding:16px 18px}
+.felt .r span:first-child{display:block;font:700 12px Rubik,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b9b2a7;margin-bottom:6px}
+.felt .r span:last-child{font:900 26px/1 "Libre Franklin",sans-serif;color:var(--mint);font-variant-numeric:tabular-nums}
+.felt i{font-style:normal;display:inline-block;animation:flip .5s both}
+@keyframes flip{from{transform:rotateX(90deg);opacity:0}}
+@media(max-width:560px){.felt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.note{display:flex;gap:10px;align-items:flex-start;margin-top:16px;color:var(--mute);font-size:15px}
+
+/* steps */
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
+@media(max-width:860px){.steps3{grid-template-columns:minmax(0,1fr)}}
+.st{background:#fff;border:2px solid var(--char);border-radius:18px;padding:22px 22px 24px;counter-increment:s;position:relative;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s}
+.st:hover{transform:translateY(-6px);box-shadow:0 18px 0 -6px var(--char)}
+.st .n{display:flex;align-items:center;gap:12px;font:800 15px Rubik,sans-serif;letter-spacing:.12em;color:var(--cherry);margin-bottom:12px}
+.st .n::before{content:counter(s);width:38px;height:38px;border-radius:50%;border:2px solid var(--char);background:var(--mint);color:var(--char);display:grid;place-items:center;font:900 17px "Libre Franklin",sans-serif;transition:transform .5s var(--ease)}
+.st:hover .n::before{transform:rotate(360deg)}
+.st h3{margin:0 0 8px;font:900 25px/1.1 "Libre Franklin",sans-serif;letter-spacing:-.03em}
+.st p{margin:0;color:var(--mute)}
+.st .bar{position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--cherry);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.st:hover .bar{transform:scaleX(1)}
+
+/* rooms */
+.rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:760px){.rooms{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.room{grid-template-columns:52px minmax(0,1fr);padding:18px}.room .ic{width:52px;height:52px;font-size:24px}.room .tag2{position:absolute;top:12px;right:12px}.room h3{padding-right:56px}.floaters .fl{opacity:.3}}
+.room{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:18px;align-items:center;padding:22px 22px;border:2px solid var(--char);border-radius:18px;background:#fff;text-decoration:none;overflow:hidden;isolation:isolate;transition:transform .4s var(--ease),box-shadow .4s,color .3s}
+.room:hover{transform:translateY(-4px);box-shadow:8px 8px 0 var(--char)}
+.room .ic{width:64px;height:64px;border-radius:16px;border:2px solid var(--char);display:grid;place-items:center;font-size:30px;background:var(--mint);transition:transform .5s var(--ease)}
+.room h3{margin:0;font:900 24px/1.1 "Libre Franklin",sans-serif;letter-spacing:-.03em}
+.room p{margin:4px 0 0;color:var(--mute);font-size:16px;transition:color .3s}
+.room .tag2{font:800 12px Rubik,sans-serif;letter-spacing:.14em;padding:6px 10px;border-radius:30px;border:2px solid var(--char);white-space:nowrap;background:var(--paper)}
+.room .tag2.free{background:var(--mint)}
+.room .fx{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .4s}
+.room:hover .fx{opacity:1}
+/* smoker: fire */
+.room.smoker:hover{color:#fff}
+.room.smoker:hover p{color:#f3d9c4}
+.room.smoker:hover .tag2{color:var(--char);background:var(--yolk)}
+.room.smoker .fx{background:linear-gradient(to top,#2a0f05,#1e1b18 70%)}
+.flame{position:absolute;bottom:-30px;width:var(--w,60px);height:var(--h,110px);left:var(--x,10%);border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:radial-gradient(ellipse at 50% 80%,#ffd166 0,#ff7a1a 40%,rgba(228,0,43,.8) 70%,transparent 72%);filter:blur(6px);mix-blend-mode:screen;animation:flick var(--t,1.1s) ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes flick{0%{transform:scaleY(.8) scaleX(1) translateY(10px)}50%{transform:scaleY(1.15) scaleX(.85) translateY(0)}100%{transform:scaleY(.95) scaleX(1.1) translateY(6px)}}
+.room.smoker:hover .ic{transform:rotate(-10deg) scale(1.1);background:var(--ember)}
+.ember{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffb347;box-shadow:0 0 8px 2px #ff7a1a;pointer-events:none;z-index:2}
+/* pastry: sprinkles */
+.room.pastry .fx{background:linear-gradient(135deg,#fff0f6,#ffe4ef)}
+.room.pastry:hover .ic{transform:rotate(12deg) scale(1.1);background:#ffc2da}
+.sprink{position:absolute;width:4px;height:11px;border-radius:3px;pointer-events:none;z-index:3}
+/* pass: bell + steam */
+.room.pass .fx{background:linear-gradient(135deg,var(--mint2),#fff)}
+.room.pass:hover .ic{animation:ding .7s var(--ease)}
+@keyframes ding{20%{transform:rotate(-18deg)}40%{transform:rotate(14deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(4deg)}}
+.room .steamfx{position:absolute;left:44px;top:6px;display:flex;gap:6px}
+.room .steamfx i{width:4px;height:18px;border-radius:4px;background:#8fd3c0;opacity:0}
+.room.pass:hover .steamfx i{animation:puff 1.4s ease-out infinite}
+.room.pass:hover .steamfx i:nth-child(2){animation-delay:.3s}.room.pass:hover .steamfx i:nth-child(3){animation-delay:.6s}
+@keyframes puff{0%{opacity:0;transform:translateY(10px) scaleY(.6)}40%{opacity:.9}100%{opacity:0;transform:translateY(-22px) scaleY(1.2)}}
+/* tab: receipt */
+.room.tab .fx{background:repeating-linear-gradient(0deg,#fff 0 26px,#f6f2ea 26px 27px)}
+.room.tab:hover .ic{transform:translateY(-4px)}
+.room .rcpt{position:absolute;right:22px;top:100%;width:110px;background:#fff;border:1.5px dashed var(--char);font:700 11px/1.5 Rubik,monospace;padding:6px 8px;transition:transform .7s var(--ease);z-index:0}
+.room.tab:hover .rcpt{transform:translateY(-62px)}
+
+/* brigade marquee */
+.brig{margin-top:30px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.brig .tr{display:inline-flex;gap:12px;padding-right:12px;animation:tick 40s linear infinite;white-space:nowrap}
+.brig:hover .tr{animation-play-state:paused}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border:2px solid var(--char);border-radius:40px;background:#fff;font-weight:700;transition:transform .3s var(--ease),background .3s}
+.chip:hover{transform:translateY(-4px) rotate(-2deg);background:var(--yolk)}
+.chip small{font-weight:400;color:var(--mute)}
+.chip em{font-style:normal;font-size:20px}
 
 /* results */
-.results{background:var(--mint2)}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-.filters button{font:600 15px Rubik,sans-serif;min-height:44px;padding:0 16px;border-radius:24px;border:2px solid var(--char);background:#fff;cursor:pointer}
+.results{background:var(--mint2);border-top:1.5px solid var(--char)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.filters button{font:700 15px "Libre Franklin",sans-serif;min-height:44px;padding:0 18px;border-radius:30px;border:2px solid var(--char);background:#fff;cursor:pointer;transition:transform .2s,background .2s}
+.filters button:hover{transform:translateY(-2px)}
 .filters button[aria-pressed=true]{background:var(--char);color:#fff}
-.tickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-.tk{background:#fff;padding:16px 16px 18px;position:relative;box-shadow:0 2px 0 rgba(0,0,0,.08);--z:linear-gradient(135deg,transparent 7px,#fff 0) 0 0/14px 14px repeat-x;border-bottom:0}
-.tk::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:8px;background:linear-gradient(-45deg,transparent 5px,#fff 0) 0 0/12px 8px repeat-x,linear-gradient(45deg,transparent 5px,#fff 0) 0 0/12px 8px repeat-x}
+.tickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.tk{background:#fff;padding:18px 18px 20px;position:relative;border:2px solid var(--char);border-radius:14px;transition:transform .35s var(--ease),box-shadow .35s}
+.tk:hover{transform:translateY(-5px) rotate(-.6deg);box-shadow:8px 8px 0 var(--char)}
 .tk .meta{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute)}
-.tk .pk{font:900 26px/1.05 "Libre Franklin",sans-serif;letter-spacing:-.02em;margin:8px 0 4px}
+.tk .pk{font:900 26px/1.05 "Libre Franklin",sans-serif;letter-spacing:-.03em;margin:10px 0 4px}
 .tk .mu{font-size:15px;color:var(--mute)}
-.tk .fin{font-size:15px;margin-top:8px}
+.tk .fin{font-size:15px;margin-top:10px}
 .tk .u{font:900 18px "Libre Franklin",sans-serif;white-space:nowrap}
-.stamp{display:inline-block;margin-top:10px;transform:rotate(-4deg);border:3px solid currentColor;border-radius:6px;padding:2px 8px;font:800 14px Rubik,sans-serif;letter-spacing:.08em}
+.stamp{display:inline-block;margin-top:12px;transform:rotate(-4deg);border:2.5px solid currentColor;border-radius:6px;padding:2px 10px;font:800 14px Rubik,sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .stamp.win{color:var(--win)}.stamp.loss{color:var(--cherry)}.stamp.push{color:var(--mute)}.stamp.pending{color:var(--cobalt)}
-.empty{background:#fff;border:2px dashed var(--char);padding:26px;text-align:center;font-size:18px}
-.more{margin-top:22px}
+.empty{background:#fff;border:2px dashed var(--char);border-radius:14px;padding:30px;text-align:center;font-size:18px;grid-column:1/-1}
+.more{margin-top:24px}
 
 /* join */
-.join{background:var(--cherry);color:#fff}
-.join .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:30px;align-items:center}
-.join h2{font:400 clamp(48px,6vw,72px)/1 Damion,cursive;margin:0 0 8px}
-.join ul{margin:0 0 4px;padding-left:20px}
-.join li{margin:4px 0}
-.price{background:#fff;color:var(--char);border-radius:18px;padding:24px;text-align:center}
-.price b{display:block;font:900 56px/1 "Libre Franklin",sans-serif;letter-spacing:-.03em}
-.price span{color:var(--mute)}
-.price .btn{width:100%;margin-top:16px}
-.price .btn.ghost{margin-top:10px}
-@media(max-width:760px){.join .wrap{grid-template-columns:minmax(0,1fr)}}
+.join{background:var(--cherry);color:#fff;position:relative;overflow:hidden}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:center;position:relative;z-index:1}
+@media(max-width:820px){.join .wrap{grid-template-columns:minmax(0,1fr)}}
+.join h2{font:900 clamp(44px,6vw,76px)/.95 "Libre Franklin",sans-serif;letter-spacing:-.05em;margin:0 0 14px}
+.join p{font-size:19px;margin:0 0 18px;max-width:46ch}
+.join ul{list-style:none;margin:0;padding:0}
+.join li{display:flex;gap:10px;margin:8px 0;font-size:17px}
+.join li::before{content:"✓";color:var(--yolk);font-weight:900}
+.price{background:#fff;color:var(--char);border:2px solid var(--char);border-radius:20px;padding:26px;box-shadow:12px 12px 0 var(--char);transition:transform .5s var(--ease)}
+.price:hover{transform:rotate(-1.5deg) translateY(-4px)}
+.price .amt{display:flex;align-items:baseline;gap:10px}
+.price .amt b{font:900 64px/1 "Libre Franklin",sans-serif;letter-spacing:-.05em}
+.price .amt span{font-size:19px}
+.price small{display:block;color:var(--mute);margin:6px 0 18px;font-size:15px}
+.price .btn{width:100%}
+.price .btn+.btn{margin-top:10px}
+.join .hats{position:absolute;inset:0;pointer-events:none;opacity:.14}
 
-footer{background:var(--char);color:#ddd6cc;padding:34px 0 40px;font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;align-items:flex-start}
-footer .wm{font-size:44px;color:#fff}
-footer p{margin:0 0 6px;max-width:58ch}
-footer button{font:inherit;color:#ddd6cc;background:none;border:0;text-decoration:underline;cursor:pointer;padding:10px 0;min-height:44px}
+footer{background:var(--char);color:#cfc8bd;padding:34px 0 40px;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:flex-start}
+footer b{color:#fff;font-size:16px}
+footer p{margin:4px 0;max-width:70ch}
+footer button{font:inherit;color:#cfc8bd;background:none;border:0;text-decoration:underline;cursor:pointer;padding:10px 0;min-height:44px}
 
+/* reveals */
+.js .rv{opacity:0;transform:translateY(36px);transition:opacity .8s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
+.js .rv.in{opacity:1;transform:none}
+.js .hero h1 .w{opacity:0;transform:translateY(.5em) rotate(4deg);animation:word .8s var(--ease) both;animation-delay:calc(.25s + var(--i) * 70ms)}
+@keyframes word{to{opacity:1;transform:none}}
+.js .wm .l{animation:drop .8s cubic-bezier(.2,1.4,.4,1) both}
+.js .wm .l:nth-child(2){animation-delay:.1s}.js .wm .l:nth-child(3){animation-delay:.2s}.js .wm .tag{animation:drop .8s .3s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes drop{from{transform:translateY(-60px) rotate(-4deg);opacity:0}}
+.js .hero .lede,.js .hero .ctas,.js .hero .fine-under{animation:rise .8s var(--ease) both}
+.js .hero .lede{animation-delay:.75s}.js .hero .ctas{animation-delay:.85s}.js .hero .fine-under{animation-delay:.95s}
+@keyframes rise{from{transform:translateY(24px);opacity:0}}
+.js .kc{animation:slap 1s .4s cubic-bezier(.2,1.3,.35,1) both}
+@keyframes slap{from{transform:translateY(80px) rotate(6deg);opacity:0}}
+.js .kr{opacity:0;transform:translateX(24px);animation:slide .7s var(--ease) both}
+.js .kr:nth-of-type(1){animation-delay:.9s}.js .kr:nth-of-type(2){animation-delay:1.02s}.js .kr:nth-of-type(3){animation-delay:1.14s}
+@keyframes slide{to{opacity:1;transform:none}}
+.js .tickets .tk{opacity:0;transform:translateY(-40px) rotate(-3deg)}
+.tickets.in .tk{opacity:1;transform:none;transition:opacity .5s,transform .7s cubic-bezier(.2,1.4,.4,1),box-shadow .35s;transition-delay:calc(var(--i,0) * 70ms)}
+.tickets.in .tk:hover{transform:translateY(-5px) rotate(-.6deg);transition-delay:0s}
+.tickets.in .stamp{animation:thunk .45s both;animation-delay:calc(var(--i,0) * 70ms + .45s)}
+@keyframes thunk{from{transform:scale(2.4) rotate(-14deg);opacity:0}to{transform:rotate(-4deg);opacity:1}}
+</style>
+<style>
 /* admin */
 .adminbar{background:var(--yolk);display:none}
 .adminbar.on{display:block}
@@ -219,56 +346,8 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
 .tlegs{margin:6px 0 0;padding-left:22px;font-size:15px;line-height:1.4}
 .tlegs small{color:var(--mute)}
 
-/* motion */
-.chk.run{animation:belt 6s linear infinite}
-@keyframes belt{to{background-position:220px 0}}
-.ticker{background:var(--cherry);color:#fff;overflow:hidden;white-space:nowrap;font:800 18px/1 Rubik,sans-serif;letter-spacing:.08em;padding:12px 0}
-.ticker .tr{display:inline-flex;gap:38px;padding-right:38px;animation:tick 32s linear infinite}
-.ticker span::after{content:"✦";margin-left:38px;color:var(--yolk)}
-@keyframes tick{to{transform:translateX(-50%)}}
-.hero{position:relative;overflow:hidden}
-.hero .wrap{position:relative;z-index:1}
-.floaters{position:absolute;inset:0;pointer-events:none;z-index:0}
-.floaters svg{position:absolute;opacity:.32;animation:drift var(--d,18s) ease-in-out infinite alternate}
-@keyframes drift{from{transform:translate(0,0) rotate(var(--r0,0deg))}to{transform:translate(var(--dx,30px),var(--dy,-40px)) rotate(var(--r1,20deg))}}
-.steam path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;opacity:0;animation:steam 2.8s ease-in infinite}
-.steam path:nth-child(2){animation-delay:.9s}.steam path:nth-child(3){animation-delay:1.8s}
-@keyframes steam{0%{opacity:0;transform:translateY(8px)}30%{opacity:.85}100%{opacity:0;transform:translateY(-26px)}}
-.js .wm .l{animation:drop .7s cubic-bezier(.2,1.4,.4,1) both}
-.js .wm .l:nth-child(2){animation-delay:.12s}.js .wm .l:nth-child(3){animation-delay:.24s}.js .wm .tag{animation:drop .7s .36s cubic-bezier(.2,1.4,.4,1) both}
-@keyframes drop{from{transform:translateY(-60px) rotate(-4deg);opacity:0}}
-.js .hero h1{animation:rise .7s .45s both}.js .hero p{animation:rise .7s .55s both}.js .hero .ctas{animation:rise .7s .65s both}
-@keyframes rise{from{transform:translateY(24px);opacity:0}}
-.js .label{animation:slap .8s .5s cubic-bezier(.2,1.5,.35,1) both}
-@keyframes slap{from{transform:translateY(-90px) rotate(8deg);opacity:0}}
-.wm svg:hover g:first-of-type{animation:toss .6s}
-@keyframes toss{50%{transform:translateY(-10px) rotate(-75deg)}}
-.brand svg{transition:transform .4s}.brand:hover svg{transform:rotate(-25deg)}
-.btn{transition:transform .15s,box-shadow .15s,background .15s;position:relative;overflow:hidden}
-.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(0,0,0,.18)}
-.btn:not(.ghost)::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:shine 3.6s ease-in-out infinite}
-@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
-.rv{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s cubic-bezier(.2,1,.3,1)}
-.rv.in{opacity:1;transform:none}
-.steps li{transition:transform .2s}.steps li:hover{transform:translateX(6px)}
-.js .steps li::before{transform:scale(0);transition:transform .45s cubic-bezier(.2,1.6,.4,1)}
-.steps.in li::before{transform:scale(1)}
-.steps.in li:nth-child(2)::before{transition-delay:.12s}.steps.in li:nth-child(3)::before{transition-delay:.24s}.steps.in li:nth-child(4)::before{transition-delay:.36s}.steps.in li:nth-child(5)::before{transition-delay:.48s}
-.dish .dot{transform-origin:left;transform:translateY(-5px) scaleX(1)}
-.js .menu .dish .dot{transform:translateY(-5px) scaleX(0);transition:transform .6s}
-.menu.in .dish .dot{transform:translateY(-5px) scaleX(1)}
-.dish{transition:background .2s}.dish:hover{background:var(--mint2)}
-.tk{transition:transform .2s}.tk:hover{transform:translateY(-4px) rotate(-.6deg)}
-.js .tickets .tk{opacity:0;transform:translateY(-40px) rotate(-3deg)}
-.tickets.in .tk{opacity:1;transform:none;transition:opacity .5s,transform .6s cubic-bezier(.2,1.4,.4,1);transition-delay:calc(var(--i,0) * 70ms)}
-.tickets.in .stamp{animation:thunk .45s both;animation-delay:calc(var(--i,0) * 70ms + .45s)}
-@keyframes thunk{from{transform:scale(2.4) rotate(-14deg);opacity:0}to{transform:rotate(-4deg);opacity:1}}
-.price{transition:transform .25s}.price:hover{transform:rotate(-1.5deg) scale(1.02)}
-.join h2{display:inline-block;animation:sway 4s ease-in-out infinite}
-@keyframes sway{50%{transform:rotate(-2deg) translateY(-3px)}}
-.label .meter i{background:repeating-linear-gradient(-45deg,var(--cherry) 0 10px,#ff3355 10px 20px);background-size:28px 28px;animation:barber 1.2s linear infinite}
-@keyframes barber{to{background-position:28px 0}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.js .tickets .tk{opacity:1!important;transform:none!important}.js .steps li::before,.js .menu .dish .dot{transform:none!important}}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rv,.js .tickets .tk,.js .kr,.js .hero h1 .w{opacity:1!important;transform:none!important}.floaters{display:none}}
 </style>
 </head>
 <body>
@@ -276,6 +355,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
   <g id="pan"><rect x="49" y="-6" width="58" height="13" rx="6.5" fill="currentColor"/><circle r="47" fill="currentColor"/><circle r="38" fill="#e4002b"/></g>
   <g id="egg"><ellipse cx="-8" cy="-2" rx="15" ry="11" fill="#fffdf8"/><circle cx="-8" cy="-2" r="6" fill="#ffc93c"/></g>
 </defs></svg>
+<div class="prog" id="prog" aria-hidden="true"></div>
 
 <div class="adminbar" id="adminbar"><div class="wrap">
   <span>Kitchen login: you see open picks and can post and grade.</span>
@@ -287,12 +367,12 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
 
 <header class="top"><div class="wrap">
   <a class="brand" href="#top" aria-label="Too Many Cooks home"><svg viewBox="-60 -60 120 120" aria-hidden="true"><g transform="translate(-12 10) scale(.6) rotate(-35)" style="color:#1e1b18"><use href="#pan"/></g><g transform="translate(-12 10) scale(.6)"><use href="#egg"/></g></svg>Too Many Cooks</a>
-  <nav aria-label="Sections"><a href="#record">Record</a><a href="#how">How it works</a><a href="#brigade">The brigade</a><a href="#results">Results</a></nav>
+  <nav aria-label="Sections"><a href="#board">Today's Picks</a><a href="#results">Track Record</a><a href="#kitchen">The Kitchen</a></nav>
   <a class="btn" href="https://whop.com/too-many-cooks" rel="noopener">Join VIP</a>
 </div></header>
 
 <main id="top">
-<div class="hero"><div class="floaters" id="floaters" aria-hidden="true"></div><div class="wrap">
+<div class="hero" id="hero"><div class="floaters" id="floaters" aria-hidden="true"></div><div class="wrap">
   <div>
     <div class="wm" role="img" aria-label="Too Many Cooks, One Kitchen">
       <div class="l">T<svg viewBox="-52 -52 104 104"><g class="steam" transform="translate(-8 -48)"><path d="M-8,0 c-6,-8 6,-14 0,-22"/><path d="M4,0 c-6,-8 6,-14 0,-22"/><path d="M16,0 c-6,-8 6,-14 0,-22"/></g><g transform="rotate(-62)"><use href="#pan"/></g><g class="egg"><use href="#egg"/></g></svg><svg viewBox="-52 -52 104 104"><g transform="rotate(-62)"><use href="#pan"/></g><g class="egg" style="animation-delay:.5s"><use href="#egg"/></g></svg></div>
@@ -300,87 +380,114 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
       <div class="l">C<svg viewBox="-52 -52 104 104"><g transform="rotate(145)"><use href="#pan"/></g><g class="egg" style="animation-delay:1s"><use href="#egg"/></g></svg><svg viewBox="-52 -52 104 104"><g transform="rotate(35)"><use href="#pan"/></g><g class="egg" style="animation-delay:1.5s"><use href="#egg"/></g></svg>KS</div>
       <div class="tag">ONE KITCHEN</div>
     </div>
-    <h1>Every pick is tested before it's served.</h1>
-    <p>Quants, data scientists, specialists and analysts, all cooking in one kitchen. Each one works the game from their own station: models, injuries, the market, the spot. Then the Executive Chefs vote. Only what passes gets served, and every result gets posted, win or loss.</p>
-    <div class="ctas"><a class="btn" href="#join">Join VIP · $4.99/mo</a><a class="btn ghost" href="https://discord.gg/sHBsBXfXXx" rel="noopener">Join the Discord</a><a class="btn ghost" href="#results">See every result</a></div>
+    <h1 id="h1"><span class="ln">Everybody has a pick.</span><span class="ln">We have a process.</span></h1>
+    <p class="lede">A team of analysts, data scientists and former ball players. We combine the numbers, firsthand knowledge of the game and market research, then vote on every pick. Every result is tracked publicly, win or loss.</p>
+    <div class="ctas"><a class="btn" href="#board">See today's picks</a><a class="btn ghost" href="#how">How it works</a></div>
+    <p class="fine-under">Free public results · <a href="https://discord.gg/sHBsBXfXXx" rel="noopener">Join the free Discord</a> · VIP $4.99/month</p>
   </div>
-  <div class="label" id="record" aria-live="polite">
-    <h2>Pick Facts</h2>
-    <div class="sv"><span>Serving size 1 unit</span><span id="f-since">Opened 2026</span></div>
-    <div class="ln big thick"><span>Picks served</span><b id="f-n">0</b></div>
-    <div class="ln"><span><b>Record</b></span><b id="f-rec">0-0</b></div>
-    <div class="meter" aria-hidden="true"><i id="f-bar"></i></div>
-    <div class="ln"><span>Hit rate</span><b id="f-pct">—</b></div>
-    <div class="ln"><span><b>Units</b> all time</span><b id="f-u">0.0</b></div>
-    <div class="ln"><span>This month</span><b id="f-m">0.0</b></div>
-    <div class="ln"><span>This week</span><b id="f-w">0.0</b></div>
-    <div class="ln thick"><span>Chef's Specials</span><b id="f-s">0-0</b></div>
-    <div class="fine">Flat units: a win adds the units played, a loss takes them away, a push is zero. Parlays (long shots and prop parlays) pay at their odds. No deleted losses. Updated after every final.</div>
+  <div class="kc" id="kc">
+    <div class="kh"><span>THE KITCHEN</span><span>ONE TEAM · ONE DECISION</span></div>
+    <div class="kb">
+      <h2>It takes a team.</h2>
+      <p class="sub">Different backgrounds, different angles, one table.</p>
+      <div class="kr"><span class="ic">Σ</span><div><b>Data scientists</b><small>Models, probabilities and the numbers.</small></div></div>
+      <div class="kr"><span class="ic">▤</span><div><b>Sports analysts</b><small>Matchups, injury reports and the betting market.</small></div></div>
+      <div class="kr"><span class="ic">★</span><div><b>Former ball players</b><small>Firsthand feel for the game and the spot.</small></div></div>
+      <div class="no1"><i>✦</i> No one cook calls the shots.</div>
+    </div>
   </div>
 </div></div>
-<div class="chk run"></div>
-<div class="ticker" aria-hidden="true"><div class="tr" id="tick"></div></div>
+<div class="band" aria-hidden="true"><div class="tr" id="tick"></div></div>
 
-<div class="board"><div class="wrap">
-  <div class="felt" id="felt" aria-live="polite"></div>
-  <div><h2 id="b-title">Today's board</h2><p id="b-text">Open picks go to VIP members on Discord (#the-pass, #the-pastry-case, #the-smoker) the moment the kitchen signs off. Every result lands here after the final.</p></div>
-</div></div>
-
-<section id="how"><div class="wrap two">
-  <div>
-    <h2 class="sh rv">How a pick gets made</h2>
-    <p class="lead">Too many cooks usually spoil the broth. Here, one cook with a hunch is how you get food poisoning. Every pick needs the models, the specialists and the market to agree.</p>
-    <ol class="steps rv">
-      <li><div><b>Prep</b>The quants run the models, the specialists dig into injuries and matchups, and the analysts read the market.</div></li>
-      <li><div><b>The heat</b>Everyone brings their edge to the kitchen and argues it out. Data versus film versus the line.</div></li>
-      <li><div><b>The pass</b>We vote. No majority, no dish. The pick is sized in units, 1 to 5.</div></li>
-      <li><div><b>Served</b>VIP gets it right away: chef picks in #the-pass, props in #the-pastry-case, long shots in #the-smoker. The result is graded and posted here.</div></li>
-    </ol>
-  </div>
-  <div class="menu rv" id="brigade">
-    <h3>The brigade</h3>
-    <p style="margin:-4px 0 8px;color:var(--mute);font-size:15px">Every station is a specialty.</p>
-    <div class="dish"><b>Executive Chefs</b><span class="dot"></span><span>Final call, together</span></div>
-    <div class="dish"><b>Sous Chef</b><span class="dot"></span><span>Runs the pass</span></div>
-    <div class="dish"><b>Saucier</b><span class="dot"></span><span>Quant models</span></div>
-    <div class="dish"><b>Butcher</b><span class="dot"></span><span>Injury specialist</span></div>
-    <div class="dish"><b>Line Cook</b><span class="dot"></span><span>Market analyst</span></div>
-    <div class="dish"><b>Garde Manger</b><span class="dot"></span><span>Situational analyst</span></div>
-    <div class="dish"><b>Pastry Chef</b><span class="dot"></span><span>Props specialist</span></div>
-    <div class="dish"><b>Pitmaster</b><span class="dot"></span><span>Long shot specialist</span></div>
-    <div class="dish"><b>Expo</b><span class="dot"></span><span>Plates the pick</span></div>
-    <div class="dish"><b>Dishwasher</b><span class="dot"></span><span>Data and grading</span></div>
+<section id="board"><div class="wrap">
+  <div class="kick rv">LIVE</div>
+  <h2 class="sh rv" style="--d:1">Today's board</h2>
+  <p class="lead rv" style="--d:2">Open picks and an honest record of every result.</p>
+  <div class="boardg">
+    <div class="label rv" id="record" aria-live="polite" style="--d:2">
+      <h3>Pick Facts</h3>
+      <div class="sv"><span>1 unit = 1 standard bet</span><span id="f-since">Opened 2026</span></div>
+      <div class="ln big thick"><span>Net units</span><b id="f-u">0.0</b></div>
+      <div class="ln"><span>Record (W-L-P)</span><b id="f-rec">0-0</b></div>
+      <div class="meter" aria-hidden="true"><i id="f-bar"></i></div>
+      <div class="ln"><span>Hit rate</span><b id="f-pct">—</b></div>
+      <div class="ln"><span>ROI</span><b id="f-roi">—</b></div>
+      <div class="ln"><span>Graded picks</span><b id="f-n">0</b></div>
+      <div class="ln"><span>This month</span><b id="f-m">0.0</b></div>
+      <div class="ln"><span>This week</span><b id="f-w">0.0</b></div>
+      <div class="ln thick"><span>Chef's Specials</span><b id="f-s">0-0</b></div>
+      <div class="fine">Flat units: a win adds the units played, a loss takes them away, a push is zero. Parlays pay at their posted odds. Every win, loss and push counts. Nothing gets deleted.</div>
+    </div>
+    <div class="rv" style="--d:3">
+      <div class="live">
+        <div class="lh"><h3>Live picks</h3><span class="pill" id="b-pill"><i></i><span>No open picks</span></span></div>
+        <div class="felt" id="felt" aria-live="polite"></div>
+        <div class="lb"><h4 id="b-title">Nothing on the board yet.</h4><p id="b-text">When the team approves a pick, VIP members get it in Discord right away. The result shows up here once the game is final.</p></div>
+      </div>
+      <p class="note"><span aria-hidden="true">ⓘ</span><span>Open picks are VIP only until the game is final. Then every result goes on the public record below.</span></p>
+    </div>
   </div>
 </div></section>
 
+<section class="alt" id="how"><div class="wrap">
+  <div class="kick rv">THE PROCESS</div>
+  <h2 class="sh rv" style="--d:1">How a pick gets made</h2>
+  <p class="lead rv" style="--d:2">The whole team has a say. If there's no majority, there's no pick.</p>
+  <div class="steps3">
+    <article class="st rv" style="--d:1"><div class="n">PREP</div><h3>Research the game.</h3><p>Data scientists run the models, analysts work the injuries and matchups, and the former players break down the spot.</p><span class="bar"></span></article>
+    <article class="st rv" style="--d:2"><div class="n">THE HEAT</div><h3>Challenge the case.</h3><p>The team puts the evidence on the table, pokes holes in it and votes. No majority, no pick.</p><span class="bar"></span></article>
+    <article class="st rv" style="--d:3"><div class="n">SERVED</div><h3>Post and grade.</h3><p>Approved picks go to VIP in Discord with units and the reasoning. After the final, the result goes on the public record.</p><span class="bar"></span></article>
+  </div>
+</div></section>
+
+<section id="kitchen"><div class="wrap">
+  <div class="kick rv">INSIDE THE KITCHEN</div>
+  <h2 class="sh rv" style="--d:1">Where the picks land</h2>
+  <p class="lead rv" style="--d:2">Every pick goes to its own room in Discord, so you always know what you're looking at.</p>
+  <div class="rooms">
+    <a class="room pass rv" style="--d:1" href="https://whop.com/too-many-cooks" rel="noopener"><span class="fx"></span><span class="steamfx" aria-hidden="true"><i></i><i></i><i></i></span><span class="ic" aria-hidden="true">🛎️</span><div><h3>The Pass</h3><p>Single plays from the Executive Chefs, with units and the reasoning.</p></div><span class="tag2">VIP</span></a>
+    <a class="room pastry rv" style="--d:2" href="https://whop.com/too-many-cooks" rel="noopener"><span class="fx"></span><span class="ic" aria-hidden="true">🧁</span><div><h3>The Pastry Case</h3><p>Player props and prop parlays from the Pastry Chef.</p></div><span class="tag2">VIP</span></a>
+    <a class="room smoker rv" style="--d:3" href="https://whop.com/too-many-cooks" rel="noopener"><span class="fx"><i class="flame" style="--x:4%;--w:70px;--h:120px;--t:1s"></i><i class="flame" style="--x:22%;--w:90px;--h:150px;--t:1.3s"></i><i class="flame" style="--x:44%;--w:70px;--h:110px;--t:.9s"></i><i class="flame" style="--x:62%;--w:100px;--h:160px;--t:1.2s"></i><i class="flame" style="--x:84%;--w:70px;--h:120px;--t:1.05s"></i></span><span class="ic" aria-hidden="true">🔥</span><div><h3>The Smoker</h3><p>Long shot parlays from the Pitmaster. Small stakes, big payouts.</p></div><span class="tag2">VIP</span></a>
+    <a class="room tab rv" style="--d:4" href="https://discord.gg/sHBsBXfXXx" rel="noopener"><span class="fx"></span><span class="rcpt" aria-hidden="true">WIN · CLEAN PLATE<br>LOSS · SENT BACK<br>PUSH · COMPED</span><span class="ic" aria-hidden="true">🧾</span><div><h3>The Tab</h3><p>Every result, graded and posted. Line moves and weather too.</p></div><span class="tag2 free">FREE</span></a>
+  </div>
+  <div class="brig" aria-label="The brigade"><div class="tr" id="brig"></div></div>
+</div></section>
+
 <section class="results" id="results"><div class="wrap">
-  <h2 class="sh rv">Every result, on the spike</h2>
-  <p class="lead">Graded picks, newest first. Clean plate is a win, sent back is a loss, comped is a push.</p>
+  <div class="kick rv">TRACK RECORD</div>
+  <h2 class="sh rv" style="--d:1">Every result, on the record</h2>
+  <p class="lead rv" style="--d:2">Graded picks, newest first. Wins, losses and pushes all stay up.</p>
   <div class="filters" role="group" aria-label="Filter results" id="filters"></div>
   <div class="tickets" id="tickets"></div>
   <div class="more"><button class="btn ghost" type="button" id="moreBtn" hidden>Show more</button></div>
 </div></section>
 
-<section class="join" id="join"><div class="wrap">
-  <div>
-    <h2>Pull up a seat</h2>
+<section class="join" id="join"><div class="hats" id="joinHats" aria-hidden="true"></div><div class="wrap">
+  <div class="rv">
+    <h2>Pull up a seat.</h2>
+    <p>Get the full research behind every approved pick, not just a screenshot of a bet slip.</p>
     <ul>
-      <li>Every pick the moment the kitchen signs off: #the-pass, #the-pastry-case and #the-smoker on Discord, each with its full research.</li>
-      <li>Units on every play, and the reasoning behind the Chef's Special.</li>
-      <li>The VIP role is added automatically when you join, and removed if you cancel.</li>
+      <li>Every pick the moment it's approved, with units and the reasoning</li>
+      <li>Single plays, props and long shots, each in its own room</li>
+      <li>VIP access is added when you join and removed if you cancel</li>
     </ul>
   </div>
-  <div class="price rv"><b>$4.99</b><span>a month · cancel anytime</span><a class="btn" href="https://whop.com/too-many-cooks" rel="noopener">Join VIP on Whop</a><a class="btn ghost" href="https://discord.gg/sHBsBXfXXx" rel="noopener">Join the free Discord</a></div>
+  <div class="price rv" style="--d:2">
+    <div class="amt"><b>$4.99</b><span>/ month</span></div>
+    <small>Cancel anytime · 21+ only</small>
+    <a class="btn" href="https://whop.com/too-many-cooks" rel="noopener">Join VIP on Whop</a>
+    <a class="btn ghost" href="https://discord.gg/sHBsBXfXXx" rel="noopener">Join the free Discord</a>
+  </div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-  <div class="wm" aria-hidden="true"><div class="l">TMC</div></div>
   <div>
-    <p>21+ only. This is entertainment, not financial advice, and no pick is a guarantee. Bet what you can afford to lose. If it stops being fun, call 1-800-GAMBLER.</p>
-    <p>Too Many Cooks, One Kitchen · toomanycooks.xyz</p>
-    <button type="button" id="loginLink">Kitchen login</button>
+    <b>Too Many Cooks · One Kitchen</b>
+    <p>21+ only. Sports picks are entertainment, not financial advice, and no pick is a guarantee. Only bet what you can afford to lose. If it stops being fun, call 1-800-GAMBLER.</p>
+    <p>toomanycooks.xyz</p>
   </div>
+  <button type="button" id="loginLink">Kitchen login</button>
 </div></footer>
 
 <dialog id="loginDlg"><form id="loginForm">
@@ -453,22 +560,33 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
 
   document.documentElement.classList.add("js");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  { // drifting kitchen things in the hero
-    const shapes = [
+  { // chef hats, pans and eggs drifting behind the hero; they lean toward the cursor
+    const hat = (c, band) => '<svg viewBox="0 0 64 64" width="W" height="W"><circle cx="20" cy="24" r="13" fill="' + c + '"/><circle cx="32" cy="17" r="15" fill="' + c + '"/><circle cx="44" cy="24" r="13" fill="' + c + '"/><rect x="19" y="26" width="26" height="26" rx="3" fill="' + c + '"/><rect x="19" y="43" width="26" height="9" fill="' + band + '"/></svg>';
+    const shapes = [hat("#fffdf8", "#e4002b"), hat("#fffdf8", "#1e1b18"),
       '<svg viewBox="-30 -30 60 60" width="W" height="W"><ellipse rx="26" ry="19" fill="#fffdf8"/><circle cx="-2" cy="-2" r="9" fill="#ffc93c"/></svg>',
-      '<svg viewBox="0 0 60 60" width="W" height="W"><circle cx="20" cy="22" r="11" fill="#fffdf8"/><circle cx="30" cy="16" r="13" fill="#fffdf8"/><circle cx="40" cy="22" r="11" fill="#fffdf8"/><rect x="19" y="24" width="22" height="22" rx="3" fill="#fffdf8"/><rect x="19" y="38" width="22" height="8" fill="#e4002b"/></svg>',
-      '<svg viewBox="0 0 60 60" width="W" height="W"><ellipse cx="30" cy="14" rx="9" ry="12" fill="#1e1b18"/><rect x="27" y="22" width="6" height="34" rx="3" fill="#1e1b18"/></svg>',
-      '<svg viewBox="0 0 60 60" width="W" height="W"><path d="M44,14 C54,18 56,30 50,40 C42,54 24,60 8,58 C22,50 30,40 32,28 C33,20 36,14 44,14z" fill="#e4002b"/><path d="M44,15 C44,9 47,6 52,5" stroke="#16794a" stroke-width="5" fill="none" stroke-linecap="round"/></svg>'];
-    let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-    $("#floaters").innerHTML = Array.from({ length: 14 }, (_, i) => {
-      const w = 26 + Math.round(rnd() * 30), st = "left:" + Math.round(rnd() * 96) + "%;top:" + Math.round(rnd() * 92) + "%;--d:" + (12 + Math.round(rnd() * 14)) + "s;--dx:" + Math.round(rnd() * 80 - 40) + "px;--dy:" + Math.round(rnd() * 80 - 40) + "px;--r0:" + Math.round(rnd() * 60 - 30) + "deg;--r1:" + Math.round(rnd() * 120 - 60) + "deg;animation-delay:-" + Math.round(rnd() * 10) + "s";
-      return shapes[i % shapes.length].replace("<svg ", '<svg style="' + st + '" ').replace(/W/g, w);
+      hat("#fffdf8", "#e4002b")];
+    let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const build = (n, big) => Array.from({ length: n }, (_, i) => {
+      const w = (big ? 46 : 34) + Math.round(rnd() * (big ? 50 : 30)), z = (.4 + rnd() * 1.4).toFixed(2);
+      const st = "left:" + Math.round(rnd() * 96) + "%;top:" + Math.round(rnd() * 92) + "%;--z:" + z;
+      const an = "--d:" + (14 + Math.round(rnd() * 14)) + "s;--dx:" + Math.round(rnd() * 90 - 45) + "px;--dy:" + Math.round(rnd() * 90 - 45) + "px;--r0:" + Math.round(rnd() * 50 - 25) + "deg;--r1:" + Math.round(rnd() * 100 - 50) + "deg;animation-delay:-" + Math.round(rnd() * 12) + "s";
+      return '<span class="fl" style="' + st + '">' + shapes[i % shapes.length].replace("<svg ", '<svg style="' + an + '" ').replace(/W/g, w) + '</span>';
     }).join("");
+    $("#floaters").innerHTML = build(13, true);
+    $("#joinHats").innerHTML = '<div class="floaters">' + build(12, false) + '</div>';
+    if (!reduce && matchMedia("(pointer:fine)").matches) {
+      const hero = $("#hero"); let raf = 0, mx = 0, my = 0;
+      hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); mx = (e.clientX - r.left - r.width / 2) / 18; my = (e.clientY - r.top - r.height / 2) / 18;
+        if (!raf) raf = requestAnimationFrame(() => { raf = 0; $("#floaters").style.setProperty("--mx", mx + "px"); $("#floaters").style.setProperty("--my", my + "px"); }); });
+    }
   }
-  { // ticker
-    const words = ["Order up", "Quants, specialists, analysts: one kitchen", "No majority, no dish", "Clean plate", "Every result posted", "Too many cooks, one kitchen", "Tested before it's served", "Sent back means we lost it", "Fewer picks, better picks"];
-    const run = words.map(w => "<span>" + esc(w) + "</span>").join("");
+  { // the red band and the brigade
+    const words = ["No deleted losses", "Every pick tracked", "No majority, no pick", "One team, one decision", "Every result posted", "Fewer picks, better picks"];
+    const run = words.map(w => "<span>" + esc(w.toUpperCase()) + "</span>").join("");
     $("#tick").innerHTML = run + run;
+    const crew = [["👨‍🍳", "Executive Chefs", "make the final call"], ["🍳", "Sous Chef", "runs the pass"], ["🫕", "Saucier", "quant models"], ["🔪", "Butcher", "injuries"], ["📈", "Line Cook", "the betting market"], ["🌦️", "Garde Manger", "weather, rest, travel"], ["🧁", "Pastry Chef", "player props"], ["🔥", "Pitmaster", "long shots"], ["🛎️", "Expo", "posts the picks"], ["🧽", "Dishwasher", "grades every result"]];
+    const chips = crew.map(c => '<span class="chip"><em>' + c[0] + '</em>' + esc(c[1]) + ' <small>· ' + esc(c[2]) + '</small></span>').join("");
+    $("#brig").innerHTML = chips + chips;
   }
   const countTo = (el, to, fmt) => {
     if (reduce || !isFinite(to)) { el.textContent = fmt(to); return; }
@@ -478,8 +596,8 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
   };
   const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 }) : null;
   const watch = el => { if (io) io.observe(el); else el.classList.add("in"); };
-  document.querySelectorAll(".rv,.steps,.menu,.tickets").forEach(watch);
-  setTimeout(() => document.querySelectorAll(".rv,.steps,.menu,.tickets").forEach(el => el.classList.add("in")), 4000);
+  document.querySelectorAll(".rv,.tickets").forEach(watch);
+  setTimeout(() => document.querySelectorAll(".rv,.tickets").forEach(el => el.classList.add("in")), 6000);
 
   let token = null; try { token = localStorage.getItem("tmc_admin"); } catch (e) {}
   let picks = [], locked = 0, filter = "all", shown = 12;
@@ -497,6 +615,9 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     setNum("#f-m", tally(g.filter(p => p.date >= d.slice(0, 8) + "01")).u);
     setNum("#f-w", tally(g.filter(p => p.date >= weekStart(d))).u);
     $("#f-s").textContent = rec(tally(g.filter(p => p.type === "potd")));
+    const risked = g.filter(p => p.result !== "push").reduce((s, p) => s + Number(p.units || 0), 0);
+    $("#f-roi").textContent = risked ? (t.u >= 0 ? "+" : "−") + Math.abs(Math.round(t.u / risked * 1000) / 10).toFixed(1) + "%" : "—";
+    $("#f-roi").className = t.u > 0 ? "pos" : t.u < 0 ? "neg" : "";
     const first = g.map(p => p.date).sort()[0];
     $("#f-since").textContent = first ? "Since " + dateLabel(first) : "Opened 2026";
   }
@@ -505,13 +626,15 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     const todays = picks.filter(p => p.date === d);
     const open = token ? todays.filter(p => p.result === "pending").length : locked;
     const done = tally(todays.filter(p => p.result !== "pending"));
-    const rows = [["On the pass", String(open)], ["Served today", done.n ? rec(done) : "0"], ["Today", done.n ? fmtU(done.u) : "0.0"], ["All time", fmtU(tally(picks.filter(p => p.result !== "pending")).u)]];
-    $("#felt").innerHTML = rows.map((r, i) => '<div class="r"><span>' + esc(r[0]) + '</span><span>' + [...r[1]].map((c, j) => '<i style="animation-delay:' + (i * .3 + j * .06) + 's">' + esc(c) + '</i>').join("") + '</span></div>').join("");
-    $("#b-title").textContent = open ? (open === 1 ? "1 pick on the pass" : open + " picks on the pass") : "Today's board";
-    $("#b-text").textContent = open ? (token ? "You're logged in, so open picks show below with grade buttons. The public sees only the count until each game is final." : "VIP members already have " + (open === 1 ? "it" : "them") + " on Discord. " + (open === 1 ? "It lands" : "They land") + " here, graded, after the final.") : "Nothing on the pass right now. When the kitchen signs off on a pick, VIP gets it in Discord first and the result lands here after the final.";
+    const rows = [["Open now", String(open)], ["Graded today", done.n ? rec(done) : "0"], ["Today", done.n ? fmtU(done.u) : "0.0"], ["All time", fmtU(tally(picks.filter(p => p.result !== "pending")).u)]];
+    $("#felt").innerHTML = rows.map((r, i) => '<div class="r"><span>' + esc(r[0]) + '</span><span>' + [...r[1]].map((c, j) => '<i style="animation-delay:' + (i * .2 + j * .06) + 's">' + esc(c) + '</i>').join("") + '</span></div>').join("");
+    $("#b-pill").classList.toggle("on", !!open);
+    $("#b-pill span").textContent = open ? open + (open === 1 ? " open pick" : " open picks") : "No open picks";
+    $("#b-title").textContent = open ? (open === 1 ? "1 pick is live." : open + " picks are live.") : "Nothing on the board yet.";
+    $("#b-text").textContent = open ? (token ? "You're logged in, so open picks show in the track record with grade buttons. The public only sees the count until each game is final." : "VIP members have " + (open === 1 ? "it" : "them") + " in Discord now. " + (open === 1 ? "It shows" : "They show") + " up here, graded, once the game is final.") : "When the team approves a pick, VIP members get it in Discord right away. The result shows up here once the game is final.";
   }
   function ticket(p) {
-    const word = { win: "Clean plate", loss: "Sent back", push: "Comped", pending: "On the pass" }[p.result];
+    const word = { win: "Win", loss: "Loss", push: "Push", pending: "Open" }[p.result];
     const u = profit(p);
     const pastry = p.type === "prop" && p.props, multi = pastry && p.props.length > 1, pit = p.type === "longshot";
     const kind = { potd: "Chef's Special", longshot: "Pitmaster · long shot", prop: "Pastry Chef · prop" }[p.type] || "Side dish";
@@ -537,7 +660,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     if (filter === "potd") list = list.filter(p => p.type === "potd");
     else if (filter.startsWith("s:")) list = list.filter(p => p.sport === filter.slice(2));
     ticket.i = 0;
-    $("#tickets").innerHTML = list.length ? list.slice(0, shown).map(ticket).join("") : '<div class="empty">No graded picks yet. The first ticket goes on the spike after its game is final.</div>';
+    $("#tickets").innerHTML = list.length ? list.slice(0, shown).map(ticket).join("") : '<div class="empty">No graded picks yet. Results show up here as soon as games are final.</div>';
     $("#moreBtn").hidden = list.length <= shown;
     const tw = $("#tickets"); if (tw.classList.contains("in")) { tw.classList.remove("in"); void tw.offsetWidth; tw.classList.add("in"); }
   }
@@ -791,6 +914,58 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     catch (err) { $("#pickErr").textContent = err.message; }
     finally { send.disabled = false; }
   });
+
+  // ---- motion: scroll progress, tilt, sprinkles, embers, sparks ----
+  {
+    const prog = $("#prog");
+    const onScroll = () => { const h = document.documentElement; prog.style.setProperty("--p", h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)); };
+    addEventListener("scroll", onScroll, { passive: true }); onScroll();
+    document.querySelectorAll(".hero h1 .ln").forEach((ln, k) => { let i = k * 4; ln.innerHTML = ln.textContent.split(" ").map(w => '<span class="w" style="--i:' + (i++) + '">' + esc(w) + '</span>').join(" "); });
+    const fine = matchMedia("(pointer:fine)").matches;
+    if (!reduce && fine) {
+      const kc = $("#kc");
+      kc.addEventListener("pointermove", e => { const r = kc.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; kc.style.transform = "perspective(900px) rotateY(" + (x * 8) + "deg) rotateX(" + (-y * 8) + "deg) translateY(-4px)"; kc.style.boxShadow = (12 - x * 10) + "px " + (12 - y * 10) + "px 0 var(--char)"; });
+      kc.addEventListener("pointerleave", () => { kc.style.transform = ""; kc.style.boxShadow = ""; });
+      document.querySelectorAll(".btn").forEach(b => {
+        b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); b.style.translate = ((e.clientX - r.left - r.width / 2) / 8) + "px " + ((e.clientY - r.top - r.height / 2) / 6) + "px"; });
+        b.addEventListener("pointerleave", () => { b.style.translate = ""; });
+      });
+    }
+    if (!reduce) {
+      const COLORS = ["#e4002b", "#ffc93c", "#1d4fd8", "#16794a", "#db2777", "#9fe3cf", "#ff7a1a"];
+      const burst = (host, x, y, n, make) => { for (let i = 0; i < n; i++) make(host, x, y, i); };
+      const sprinkle = (host, x, y) => {
+        const s = document.createElement("i"); s.className = "sprink"; s.style.background = COLORS[(Math.random() * COLORS.length) | 0];
+        s.style.left = x + "px"; s.style.top = y + "px"; host.append(s);
+        const a = Math.random() * Math.PI * 2, v = 60 + Math.random() * 110, r0 = Math.random() * 360;
+        s.animate([{ transform: "translate(0,0) rotate(" + r0 + "deg)", opacity: 1 }, { transform: "translate(" + Math.cos(a) * v + "px," + (Math.sin(a) * v - 30) + "px) rotate(" + (r0 + 300) + "deg)", opacity: 1, offset: .6 }, { transform: "translate(" + Math.cos(a) * v * 1.2 + "px," + (Math.sin(a) * v + 70) + "px) rotate(" + (r0 + 480) + "deg)", opacity: 0 }], { duration: 1100 + Math.random() * 500, easing: "cubic-bezier(.2,.8,.4,1)" }).onfinish = () => s.remove();
+      };
+      const ember = (host, x, y) => {
+        const s = document.createElement("i"); s.className = "ember"; s.style.left = x + "px"; s.style.top = y + "px"; host.append(s);
+        const dx = Math.random() * 60 - 30, dy = -(80 + Math.random() * 120);
+        s.animate([{ transform: "translate(0,0) scale(1)", opacity: 1 }, { transform: "translate(" + dx + "px," + dy + "px) scale(.2)", opacity: 0 }], { duration: 900 + Math.random() * 700, easing: "ease-out" }).onfinish = () => s.remove();
+      };
+      const pastry = $(".room.pastry"), smoker = $(".room.smoker");
+      let lastP = 0;
+      pastry.addEventListener("pointerenter", e => { const r = pastry.getBoundingClientRect(); burst(pastry, e.clientX - r.left, e.clientY - r.top, 34, sprinkle); });
+      pastry.addEventListener("pointermove", e => { const t = performance.now(); if (t - lastP < 70) return; lastP = t; const r = pastry.getBoundingClientRect(); burst(pastry, e.clientX - r.left, e.clientY - r.top, 3, sprinkle); });
+      let fire = 0;
+      smoker.addEventListener("pointerenter", () => { clearInterval(fire); fire = setInterval(() => { const r = smoker.getBoundingClientRect(); burst(smoker, Math.random() * r.width, r.height - 6, 2, ember); }, 70); });
+      smoker.addEventListener("pointerleave", () => clearInterval(fire));
+      smoker.addEventListener("focus", () => smoker.dispatchEvent(new Event("pointerenter")));
+      smoker.addEventListener("blur", () => clearInterval(fire));
+      // a tap on the hero throws a few hot sparks
+      $("#hero").addEventListener("pointerdown", e => {
+        if (e.target.closest("a,button")) return;
+        for (let i = 0; i < 14; i++) {
+          const s = document.createElement("i"); s.className = "spark"; s.style.background = COLORS[i % 3 === 0 ? 1 : i % 3 === 1 ? 0 : 6];
+          s.style.left = e.pageX + "px"; s.style.top = e.pageY + "px"; s.style.position = "absolute"; document.body.append(s);
+          const a = Math.random() * Math.PI * 2, v = 40 + Math.random() * 90;
+          s.animate([{ transform: "translate(-50%,-50%) scale(1)", opacity: 1 }, { transform: "translate(calc(-50% + " + Math.cos(a) * v + "px),calc(-50% + " + (Math.sin(a) * v + 40) + "px)) scale(.2)", opacity: 0 }], { duration: 700 + Math.random() * 400, easing: "cubic-bezier(.2,.8,.4,1)" }).onfinish = () => s.remove();
+        }
+      });
+    }
+  }
 
   renderAll();
   load();

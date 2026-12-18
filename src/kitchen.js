@@ -854,12 +854,16 @@ export const STATIONS = {
   line: { name: "Line Cook", channel: "pass" },
   result: { name: "Dishwasher", channel: "tab" },
 };
-export const stationsFor = () => ["expo", "butcher", "garde", "line"];
+// Single plays are just the play: #the-pass gets the ticket and nothing else.
+// Props and long shots still get the injury, weather and line cards in their own rooms.
+export const isSinglePlay = (p) => !(p && (p.type === "prop" || p.type === "longshot"));
+export const stationsFor = (p) => (isSinglePlay(p) ? ["expo"] : ["expo", "butcher", "garde", "line"]);
 
 // Post one station's part: the picture the site drew, or the text version.
 export async function postStation(env, book, station, pick, { png, data, all } = {}) {
   const st = STATIONS[station];
   if (!st) return false;
+  if (isSinglePlay(pick) && station !== "expo" && station !== "result") return false; // no prep cards at #the-pass
   if (png) {
     const said = station === "expo" ? `**ORDER UP** · ${pickText(pick)} · ${pick.units}u`
       : station === "result" ? resultSaid(pick) : "";
@@ -873,6 +877,7 @@ export async function postStation(env, book, station, pick, { png, data, all } =
 
 // The text path: each chef posts on his own, one after the other.
 export async function prepPick(env, book, pick) {
+  if (isSinglePlay(pick)) return { found: false }; // single plays are just the play
   const data = await prepData(book, pick);
   if (!data.found) return { found: false };
   for (const station of ["butcher", "garde", "line"]) {

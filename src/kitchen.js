@@ -50,7 +50,7 @@ async function getJSON(url) {
 
 // Each chef posts under his own name and face.
 const SITE = "https://toomanycooks.xyz";
-const AVATAR = { Expo: "expo", Butcher: "butcher", "Garde Manger": "garde-manger", "Line Cook": "line-cook", Dishwasher: "dishwasher" };
+const AVATAR = { Expo: "expo", Butcher: "butcher", "Weather Manager": "garde-manger", "Line Cook": "line-cook", Dishwasher: "dishwasher" };
 const avatar = (name) => (AVATAR[name] ? `${SITE}/chefs/${AVATAR[name]}.png` : undefined);
 
 // The Garde Manger's daily sheet has its own channel; until its webhook is set it posts in #the-line.
@@ -574,7 +574,7 @@ export async function gardeManger(env, book) {
   if (!fields.length) return false;
   const day = dayFmt.format(new Date(today + "T17:00:00Z"));
   const ok = await serve(env, book, {
-    channel: "garde", name: "Garde Manger", station: "prepsheet",
+    channel: "garde", name: "Weather Manager", station: "prepsheet",
     card: { data: { day, weather: wx ? { checked: wx.checked, flagged } : null, rest: notes } },
     said: `**Prep sheet** · ${day}`,
     embed: {
@@ -824,7 +824,7 @@ export function stationEmbed(station, d) {
   const foot = (t) => ({ text: `${t} Automated.` });
   if (d.kind === "parlay") {
     if (station === "butcher") return { color: 0xb91c1c, title: `🔪 The Butcher's block: ${d.pick}`, description: [...d.games.map((g) => `${gameHead(g.game)}\n${g.players.map(statusLine).join("\n")}`), d.lost.length ? `❔ Couldn't place in a game we track: ${d.lost.join(", ")}` : ""].filter(Boolean).join("\n\n").slice(0, 4000), footer: foot("Injuries: ESPN.") };
-    if (station === "garde") { const w = d.games.filter((g) => g.weather); return w.length ? { color: COLOR.garde, title: "🌦️ Garde Manger: the walk-in report", description: w.map((g) => `${gameHead(g.game)}\n${weatherText(g.weather)}`).join("\n\n").slice(0, 4000), footer: foot("Weather: Open-Meteo.") } : null; }
+    if (station === "garde") { const w = d.games.filter((g) => g.weather); return w.length ? { color: COLOR.garde, title: "🌦️ Weather Manager: the forecast", description: w.map((g) => `${gameHead(g.game)}\n${weatherText(g.weather)}`).join("\n\n").slice(0, 4000), footer: foot("Weather: Open-Meteo.") } : null; }
     if (station === "line") return !d.games.length ? null : { color: COLOR.line, title: "📈 Line Cook: the games", description: d.games.map((g) => `${gameHead(g.game)}\n${lineText(g.line)}`).join("\n\n").slice(0, 4000), footer: foot("Lines: ESPN (DraftKings).") };
     return null;
   }
@@ -839,7 +839,7 @@ export function stationEmbed(station, d) {
     const w = weatherText(d.weather), r = restText(d.rest);
     if (w) fields.push({ name: "🌦️ Weather", value: w.slice(0, 1020) });
     if (r) fields.push({ name: "🧳 Rest and travel", value: r.slice(0, 1020) });
-    return fields.length ? { color: COLOR.garde, title: `🌦️ Garde Manger: ${d.pick}`, description: head, fields, footer: foot("Weather: Open-Meteo for the game window. Schedule: ESPN.") } : null;
+    return fields.length ? { color: COLOR.garde, title: `🌦️ Weather Manager: ${d.pick}`, description: head, fields, footer: foot("Weather: Open-Meteo for the game window. Schedule: ESPN.") } : null;
   }
   if (station === "line") return { color: COLOR.line, title: `📈 Line Cook: ${d.pick}`, description: `${head}\n\n${lineText(d.line)}`, footer: foot("Lines: ESPN (DraftKings).") };
   return null;
@@ -850,7 +850,7 @@ export function stationEmbed(station, d) {
 export const STATIONS = {
   expo: { name: "Expo", channel: "pass" },
   butcher: { name: "Butcher", channel: "pass" },
-  garde: { name: "Garde Manger", channel: "pass" },
+  garde: { name: "Weather Manager", channel: "pass" },
   line: { name: "Line Cook", channel: "pass" },
   result: { name: "Dishwasher", channel: "tab" },
 };

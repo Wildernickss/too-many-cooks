@@ -354,8 +354,8 @@ window.TMCCards = (() => {
     const r = rnd(seedOf(d.pick));
     for (let i = 0; i < 18; i++) s += snowflake(r() * W, r() * 700, 0.6 + r() * 0.8, 0.5);
     s += thermo(110, 40, 0.3, C.cobalt).replace('translate(110 40)', 'translate(96 46) scale(.42)');
-    s += T(150, 104, "GARDE MANGER", { size: 66, fam: LF, wt: 900, ls: -1 });
-    s += T(152, 150, "the walk-in report", { size: 40, fam: DM, fill: C.cobalt });
+    s += T(150, 104, "WEATHER MANAGER", { size: 54, fam: LF, wt: 900, ls: -1 });
+    s += T(152, 150, "the forecast", { size: 40, fam: DM, fill: C.cobalt });
     let H;
     if (d.kind === "parlay") {
       let y = 200;
@@ -491,7 +491,7 @@ window.TMCCards = (() => {
     const r = rnd(seedOf(d.day));
     for (let i = 0; i < 34; i++) s += snowflake(r() * W, r() * 2200, 0.6 + r() * 0.8, 0.5);
     s += thermo(110, 40, 0.3, C.cobalt).replace("translate(110 40)", "translate(96 46) scale(.42)");
-    s += T(150, 104, "GARDE MANGER", { size: 66, fam: LF, wt: 900, ls: -1 });
+    s += T(150, 104, "WEATHER MANAGER", { size: 54, fam: LF, wt: 900, ls: -1 });
     s += T(152, 150, "the daily prep sheet", { size: 40, fam: DM, fill: C.cobalt });
     s += T(W - 60, 150, String(d.day || "").toUpperCase(), { size: 22, wt: 700, anchor: "end", op: 0.75 });
     const head = (y, t, sub) => T(60, y, t, { size: 26, fam: LF, wt: 900, ls: 4 }) + (sub ? T(60 + tw(t, 26, LF, 900, 4) + 22, y, sub, { size: 22, wt: 600, fill: C.mute }) : "");

@@ -619,7 +619,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     const words = ["No deleted losses", "Every pick tracked", "No majority, no pick", "One team, one decision", "Every result posted", "Fewer picks, better picks"];
     const run = words.map(w => "<span>" + esc(w.toUpperCase()) + "</span>").join("");
     $("#tick").innerHTML = run + run;
-    const crew = [["👨‍🍳", "Executive Chefs", "make the final call"], ["🍳", "Sous Chef", "runs the pass"], ["🫕", "Saucier", "quant models"], ["🔪", "Butcher", "injuries"], ["📈", "Line Cook", "the betting market"], ["🌦️", "Garde Manger", "weather, rest, travel"], ["🧁", "Pastry Chef", "player props"], ["🔥", "Pitmaster", "long shots"], ["🛎️", "Expo", "posts the picks"], ["🧽", "Dishwasher", "grades every result"]];
+    const crew = [["👨‍🍳", "Executive Chefs", "make the final call"], ["🍳", "Sous Chef", "runs the pass"], ["🫕", "Saucier", "quant models"], ["🔪", "Butcher", "injuries"], ["📈", "Line Cook", "the betting market"], ["🌦️", "Weather Manager", "weather, rest, travel"], ["🧁", "Pastry Chef", "player props"], ["🔥", "Pitmaster", "long shots"], ["🛎️", "Expo", "posts the picks"], ["🧽", "Dishwasher", "grades every result"]];
     const chips = crew.map(c => '<span class="chip"><em>' + c[0] + '</em>' + esc(c[1]) + ' <small>· ' + esc(c[2]) + '</small></span>').join("");
     $("#brig").innerHTML = chips + chips;
   }
@@ -759,7 +759,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
   });
 
   // ---- the chefs' cards: drawn here, sent to Discord through the site, one chef at a time ----
-  const CHEF_SAYS = { expo: "Expo is plating the ticket…", butcher: "The Butcher is cutting…", garde: "Garde Manger is checking the walk-in…", line: "Line Cook is reading the number…", result: "The Dishwasher is on it…" };
+  const CHEF_SAYS = { expo: "Expo is plating the ticket…", butcher: "The Butcher is cutting…", garde: "Weather Manager is checking the forecast…", line: "Line Cook is reading the number…", result: "The Dishwasher is on it…" };
   async function sendCard(pick, station, extra = {}) {
     let png = null;
     try { png = await TMCCards.render(station, { pick, ...extra }); } catch (e) { console.warn("card", station, e); }

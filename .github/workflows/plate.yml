@@ -4,6 +4,11 @@
 name: Plate the cards
 on:
   workflow_dispatch:
+    inputs:
+      grade:
+        description: "Also run the hourly grading pass now"
+        type: boolean
+        default: false
 permissions:
   contents: read
   id-token: write
@@ -18,6 +23,7 @@ jobs:
         run: |
           set -uo pipefail
           TOKEN=$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=$SITE" | jq -r .value)
+          if [ "${{ inputs.grade }}" = "true" ]; then echo "grade now: $(curl -sS -m 120 -X POST -H "Authorization: Bearer $TOKEN" "$SITE/api/kitchen/grade-now")"; fi
           echo "dry run:  $(curl -sS -m 90 -X POST -H "Authorization: Bearer $TOKEN" "$SITE/api/kitchen/draw-test")"
           echo "waiting:  $(curl -sS -m 30 -H "Authorization: Bearer $TOKEN" "$SITE/api/kitchen/queue" | jq -c '[.items[] | {id, station}]')"
           echo "draw now: $(curl -sS -m 90 -X POST -H "Authorization: Bearer $TOKEN" "$SITE/api/kitchen/plate")"

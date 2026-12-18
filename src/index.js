@@ -1,6 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
 import SEED from "./seed.json";
-import { adoptPost, postedStations, etDate, expoPick, expoResult, runScheduled, dishwasherGrade, dishwasherRecap, lineCook, gardeManger, prepPick, prepData, postStation, stationsFor, STATIONS, recordWith, plateQueue, platePost, plateSweep } from "./kitchen.js";
+import { adoptPost, postedStations, etDate, expoPick, expoResult, runScheduled, dishwasherGrade, dishwasherRecap, lineCook, gardeManger, prepPick, prepData, postStation, stationsFor, STATIONS, gradeReport, recordWith, plateQueue, platePost, plateSweep } from "./kitchen.js";
 import { fromOurWorkflow } from "./github.js";
 import { plateNow, hasPlateTicket, SAMPLE } from "./plate.js";
 
@@ -211,10 +211,19 @@ export default {
 
     // Draw now: POST /api/kitchen/plate draws whatever is waiting; /api/kitchen/draw-test is a dry
     // run that draws a sample and posts nothing. Kitchen login or this repo's manual GitHub check.
-    const pn = path.match(/^\/api\/kitchen\/(plate|draw-test)$/);
+    const pn = path.match(/^\/api\/kitchen\/(plate|draw-test|grade-now)$/);
     if (pn && method === "POST") {
       if (!((await isAdmin(request, env)) || (await fromOurWorkflow(request, env)))) return json({ error: "Not allowed." }, 401);
       const t0 = Date.now();
+      // grade-now: the same grading pass the clock runs every hour, with a note on each open pick first.
+      if (pn[1] === "grade-now") {
+        try {
+          const before = await gradeReport(book);
+          const graded = await dishwasherGrade(env, book);
+          const drawn = env.BROWSER && env.PLATING !== "off" ? await plateNow(env, await plateQueue(book)).catch((e) => String(e.message || e)) : [];
+          return json({ ok: true, before, graded, drawn, ms: Date.now() - t0 });
+        } catch (e) { return json({ ok: false, error: String((e && e.message) || e).slice(0, 300) }, 502); }
+      }
       try { return json({ ok: true, drawn: await plateNow(env, pn[1] === "plate" ? await plateQueue(book) : [SAMPLE]), ms: Date.now() - t0 }); }
       catch (e) { return json({ ok: false, error: String((e && e.message) || e).slice(0, 300), ms: Date.now() - t0 }, 502); }
     }

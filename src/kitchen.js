@@ -375,6 +375,27 @@ export function expoResult(env, p, all) {
 
 // ---------- Dishwasher ----------
 
+// Why a pick has or hasn't graded: for each open single play, the game the grader found and where it stands.
+export async function gradeReport(book) {
+  const all = await book.list(), today = etDate(), out = [];
+  for (const p of all.filter((x) => x.result === "pending")) {
+    const row = { pick: pickText(p), date: p.date, sport: p.sport, type: p.type };
+    if (p.type === "longshot" || p.type === "prop" || !parseLine(p.line)) { out.push({ ...row, why: "graded by hand (prop, long shot or no line to grade)" }); continue; }
+    if (!(p.date <= today && p.date >= addDays(today, -4))) { out.push({ ...row, why: "outside the grading window (today back four days): " + today }); continue; }
+    const leagues = leaguesFor(p.sport);
+    if (!leagues.length) { out.push({ ...row, why: "no league matches that sport" }); continue; }
+    let found = null; const seen = {};
+    for (const lg of leagues) {
+      const ev = await scoreboard(lg, compact(p.date), true).catch(() => null);
+      seen[lg] = ev ? ev.length : "fetch failed";
+      const hit = ev && findGame(p, ev);
+      if (hit) { found = { league: lg, game: hit.e.short, side: hit.side, state: hit.e.state, done: hit.e.done, wouldGrade: gradeAgainst(p, hit.e, hit.side) || null }; break; }
+    }
+    out.push({ ...row, games: seen, found, why: found ? (found.wouldGrade ? "ready to grade" : "game found but not final yet") : "no single game matched that team on that date" });
+  }
+  return out;
+}
+
 export async function dishwasherGrade(env, book) {
   const all = await book.list();
   const today = etDate();

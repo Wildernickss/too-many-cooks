@@ -33,3 +33,7 @@ GitHub turns scheduled workflows off after 60 days with no commits to the repo; 
 - `DISCORD_WEBHOOK_PASS`, `DISCORD_WEBHOOK_LINE`, `DISCORD_WEBHOOK_TAB` — Discord webhook URLs for #the-pass, #the-line, #the-tab
 
 A station with no webhook stays quiet.
+
+## Brand kit
+
+Logo rules and every logo file are in `brand/`. Read `brand/README.md` before making any graphic: every pan has a handle, and logo files are built with `python3 brand/make.py`, never drawn by hand.

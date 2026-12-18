@@ -80,7 +80,44 @@ def avatar(bg, ink):
     return page(512, 512, bg, stacked(), f"body{{color:{ink}}}.wm{{font-size:96px;margin-top:6px}}")
 
 
+def hat(x, y, w, rot, band):
+    """A faint chef hat for backgrounds (same drawing as the site's floating hats)."""
+    return (f'<svg class="hat" style="left:{x}px;top:{y}px;width:{w}px;height:{w}px;transform:rotate({rot}deg)" viewBox="0 0 64 64">'
+            '<circle cx="20" cy="24" r="13" fill="#FFFDF8"/><circle cx="32" cy="17" r="15" fill="#FFFDF8"/><circle cx="44" cy="24" r="13" fill="#FFFDF8"/>'
+            f'<rect x="19" y="26" width="26" height="26" rx="3" fill="#FFFDF8"/><rect x="19" y="43" width="26" height="9" fill="{band}"/></svg>')
+
+
+def invite():
+    """Discord invite background (1920x1080).
+
+    A phone shows only the middle column of this picture (about 460px wide on the
+    narrowest phones) at full height, and the invite box covers the middle of it
+    (roughly 28% to 72% down). So everything that must be read sits in a 420px
+    centre column, above y=290 or below y=790. The sides only show on computers
+    and carry hats, never the logo.
+    """
+    import random
+    r = random.Random(7)
+    hats = ""
+    for col in list(range(0, 7)) + list(range(12, 19)):          # skip the centre column
+        for row in range(4):
+            x = col * 100 + r.randint(4, 40) + (0 if col < 7 else 20)
+            y = 90 + row * 232 + r.randint(0, 110)
+            hats += hat(x, y, r.randint(64, 118), r.randint(-24, 24), r.choice([C["cherry"], C["char"]]))
+    return page(1920, 1080, C["mint"],
+        '<div class="checker top" style="--c:48px"></div><div class="checker bot" style="--c:48px"></div>'
+        f'{hats}<div class="top">{stacked(tag=True)}</div>'
+        '<div class="low"><div class="bar">THE KITCHEN IS OPEN</div><div class="sub">Every pick voted on.<br>Every result posted.</div></div>',
+        ".hat{position:absolute;opacity:.5}"
+        ".top{position:absolute;top:84px;left:0;right:0;display:flex;justify-content:center}"
+        ".wm{font-size:60px}.wm .l{justify-content:flex-start}.tag{font-size:13px;padding:6px 3px 6px 8px;margin-top:14px}"
+        ".low{position:absolute;top:822px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:22px}"
+        f".bar{{font-size:25px;letter-spacing:.14em;padding:10px 12px 10px 16px;background:{C['char']}}}"
+        ".sub{font-weight:800;font-size:33px;line-height:1.25;text-align:center}")
+
+
 ASSETS = {
+    "discord-invite.png": (1920, 1080, invite()),
     # file: (width, height, html)
     "x-avatar.png": (512, 512, avatar(C["char"], C["paper"])),
     "discord-icon.png": (512, 512, avatar(C["mint"], C["char"])),

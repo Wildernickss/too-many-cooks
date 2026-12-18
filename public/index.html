@@ -579,13 +579,35 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
       '<svg viewBox="-30 -30 60 60" width="W" height="W"><ellipse rx="26" ry="19" fill="#fffdf8"/><circle cx="-2" cy="-2" r="9" fill="#ffc93c"/></svg>',
       hat("#fffdf8", "#e4002b")];
     let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-    const build = (n, big) => Array.from({ length: n }, (_, i) => {
+    // box = the container's size, keep = a rectangle inside it that no hat may cross (the wordmark), lean = how far the cursor can pull a hat
+    const build = (n, big, box, keep, lean) => Array.from({ length: n }, (_, i) => {
       const w = (big ? 46 : 34) + Math.round(rnd() * (big ? 50 : 30)), z = (.4 + rnd() * 1.4).toFixed(2);
-      const st = "left:" + Math.round(rnd() * 96) + "%;top:" + Math.round(rnd() * 92) + "%;--z:" + z;
-      const an = "--d:" + (14 + Math.round(rnd() * 14)) + "s;--dx:" + Math.round(rnd() * 90 - 45) + "px;--dy:" + Math.round(rnd() * 90 - 45) + "px;--r0:" + Math.round(rnd() * 50 - 25) + "deg;--r1:" + Math.round(rnd() * 100 - 50) + "deg;animation-delay:-" + Math.round(rnd() * 12) + "s";
+      const dx = Math.round(rnd() * 90 - 45), dy = Math.round(rnd() * 90 - 45), m = w * .25 + 12 + (lean || 0) * z;
+      let l = 0, t = 0, ok = false;
+      for (let k = 0; k < 60 && !ok; k++) {
+        l = Math.round(rnd() * 96); t = Math.round(rnd() * 92);
+        if (!keep) { ok = true; break; }
+        const x = l / 100 * box.w, y = t / 100 * box.h; // everywhere the hat can be while it drifts, turns and leans
+        ok = x + w + Math.max(0, dx) + m < keep.l || x + Math.min(0, dx) - m > keep.r || y + w + Math.max(0, dy) + m < keep.t || y + Math.min(0, dy) - m > keep.b;
+      }
+      if (!ok) return "";
+      const st = "left:" + l + "%;top:" + t + "%;--z:" + z;
+      const an = "--d:" + (14 + Math.round(rnd() * 14)) + "s;--dx:" + dx + "px;--dy:" + dy + "px;--r0:" + Math.round(rnd() * 50 - 25) + "deg;--r1:" + Math.round(rnd() * 100 - 50) + "deg;animation-delay:-" + Math.round(rnd() * 12) + "s";
       return '<span class="fl" style="' + st + '">' + shapes[i % shapes.length].replace("<svg ", '<svg style="' + an + '" ').replace(/W/g, w) + '</span>';
     }).join("");
-    $("#floaters").innerHTML = build(13, true);
+    const fine = !reduce && matchMedia("(pointer:fine)").matches;
+    let heroW = 0;
+    const heroHats = () => { // the hats stay clear of the wordmark at every screen size
+      const hr = $("#hero").getBoundingClientRect(), wr = $("#hero .wm").getBoundingClientRect();
+      heroW = hr.width; seed = 11;
+      $("#floaters").innerHTML = build(13, true, { w: hr.width, h: hr.height },
+        { l: wr.left - hr.left, t: wr.top - hr.top, r: wr.right - hr.left, b: wr.bottom - hr.top }, fine ? hr.width / 36 : 0);
+    };
+    heroHats();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(heroHats);
+    addEventListener("load", heroHats);
+    { let rt = 0; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (Math.abs($("#hero").getBoundingClientRect().width - heroW) > 1) heroHats(); }, 200); }); }
+    seed = 29;
     $("#joinHats").innerHTML = '<div class="floaters">' + build(12, false) + '</div>';
     if (!reduce && matchMedia("(pointer:fine)").matches) {
       const hero = $("#hero"); let raf = 0, mx = 0, my = 0;

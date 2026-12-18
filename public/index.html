@@ -687,7 +687,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
       } catch (e) { if (el.isConnected) { ticket.i = 0; el.outerHTML = ticketHTML(p); } }
     }
   }
-  const gradeBox = p => '<div class="grade" data-id="' + esc(p.id) + '"><input aria-label="Final score" placeholder="Final, e.g. NYG 34, IND 30" value="' + esc(p.final) + '"><button data-r="win">Win</button><button data-r="loss">Loss</button><button data-r="push">Push</button>' + (p.result !== "pending" ? '<button data-r="pending">Reopen</button>' : "") + '<button data-r="delete">Delete</button></div>';
+  const gradeBox = p => '<div class="grade" data-id="' + esc(p.id) + '"><input aria-label="Final score" placeholder="Final, e.g. NYG 34, IND 30" value="' + esc(p.final) + '"><button data-r="win">Win</button><button data-r="loss">Loss</button><button data-r="push">Push</button>' + (p.result !== "pending" ? '<button data-r="pending">Reopen</button>' : "") + '<button data-r="edit">Edit</button><button data-r="delete">Delete</button></div>';
   function ticketHTML(p) {
     const word = { win: "Win", loss: "Loss", push: "Push", pending: "Open" }[p.result];
     const u = profit(p);
@@ -702,7 +702,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     h += '<div class="fin"><span class="u">' + esc(p.units) + 'u</span>' + ((pit || multi) && p.result === "pending" ? ' · to win ' + esc(payout(p)) + 'u' : "") + (p.result !== "pending" ? ' · <b class="' + (u > 0 ? "pos" : u < 0 ? "neg" : "") + '">' + esc(fmtU(u)) + '</b>' : "") + (p.final ? ' · ' + esc(p.final) : "") + '</div>';
     h += '<span class="stamp ' + esc(p.result) + '">' + esc(word) + '</span>';
     if (token && p.note) h += '<div class="mu" style="margin-top:6px">' + esc(p.note) + '</div>';
-    if (token) h += '<div class="grade" data-id="' + esc(p.id) + '"><input aria-label="Final score" placeholder="Final, e.g. NYG 34, IND 30" value="' + esc(p.final) + '"><button data-r="win">Win</button><button data-r="loss">Loss</button><button data-r="push">Push</button>' + (p.result !== "pending" ? '<button data-r="pending">Reopen</button>' : "") + '<button data-r="delete">Delete</button></div>';
+    if (token) h += '<div class="grade" data-id="' + esc(p.id) + '"><input aria-label="Final score" placeholder="Final, e.g. NYG 34, IND 30" value="' + esc(p.final) + '"><button data-r="win">Win</button><button data-r="loss">Loss</button><button data-r="push">Push</button>' + (p.result !== "pending" ? '<button data-r="pending">Reopen</button>' : "") + '<button data-r="edit">Edit</button><button data-r="delete">Delete</button></div>';
     return h + '</article>';
   }
   function renderResults() {
@@ -742,6 +742,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
   $("#tickets").addEventListener("click", async e => {
     const b = e.target.closest("button[data-r]"); if (!b) return;
     const box = b.closest(".grade"), id = box.dataset.id, r = b.dataset.r;
+    if (r === "edit") { editPick(picks.find(p => p.id === id)); return; }
     b.disabled = true;
     try {
       if (r === "delete") { if (b.textContent !== "Sure?") { b.textContent = "Sure?"; b.disabled = false; return; } await api("/api/picks/" + encodeURIComponent(id), { method: "DELETE" }); }
@@ -890,6 +891,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
       $("#propSum").textContent = n + "-leg prop parlay" + (o ? " · " + o : "") + " · " + u + "u" + (m && Number(u) ? " to win " + Math.round(Number(u) * Number(m[1])) / 100 + "u" : "");
     }
   }
+  let editing = null; // the id of the pick being edited, or null when posting a new one
   function setMode(type) {
     const pit = type === "longshot", pastry = type === "prop";
     pickDlg.classList.toggle("pit", pit);
@@ -902,6 +904,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     $("#pickSend").textContent = pit ? "Send the long shot" : pastry ? "Send the prop" : "Send to the pass";
     if (pit && !$("#legs").children.length) { addLeg(); addLeg(); }
     if (pastry && !$("#plegs").children.length) addPLeg();
+    if (editing) { $("#pickTitle").textContent = "Edit the pick"; $("#pickSend").textContent = "Save changes"; }
     pitSum();
   }
   // An open page from before a deploy would post the old way, so reload first if the site has changed.
@@ -915,11 +918,46 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
   }
   async function openPick(type) {
     if (!(await isFresh())) return;
+    editing = null;
+    [...$("#p-type").options].forEach(o => { o.disabled = false; });
     $("#pickForm").reset(); $("#legs").innerHTML = ""; $("#plegs").innerHTML = "";
     $("#p-date").value = today(); $("#p-type").value = type; $("#pickErr").textContent = "";
     setMode(type);
     pickDlg.showModal();
     ({ longshot: $("#x-odds"), prop: $("#plegs .q-player") }[type] || $("#p-team")).focus();
+  }
+  // Fix a typo on a pick that is already up: the same form, filled in. Saving changes the site and the
+  // result card; it posts nothing to Discord, so a ticket already sent there stays as it was.
+  const setOpt = (sel, v) => { if (!v) return; if (![...sel.options].some(o => o.value === v)) sel.add(new Option(v)); sel.value = v; };
+  async function editPick(p) {
+    if (!p || !(await isFresh())) return;
+    const single = p.type !== "prop" && p.type !== "longshot";
+    $("#pickForm").reset(); $("#legs").innerHTML = ""; $("#plegs").innerHTML = ""; $("#pickErr").textContent = "";
+    editing = p.id;
+    // A single play can switch between Chef's Special and Side dish; props and long shots keep their type.
+    [...$("#p-type").options].forEach(o => { o.disabled = single ? (o.value === "prop" || o.value === "longshot") : o.value !== p.type; });
+    $("#p-date").value = p.date; $("#p-type").value = p.type; $("#p-note").value = p.note || "";
+    if (p.type === "longshot") {
+      $("#x-units").value = p.units; $("#x-odds").value = p.odds || "";
+      (p.legs || []).forEach(l => { const li = addLeg(l); if (!li) return; li.querySelector(".l-pick").value = l.pick || ""; li.querySelector(".l-game").value = l.game || ""; li.querySelector(".l-team").value = l.team || ""; });
+    } else if (p.type === "prop") {
+      setOpt($("#q-sport"), p.sport); $("#q-units").value = p.units; $("#q-odds").value = p.odds || "";
+      (p.props || []).forEach(q => {
+        const li = addPLeg(); if (!li) return;
+        li.querySelector(".q-player").value = q.player || ""; li.querySelector(".q-team").value = q.team || "";
+        const sel = li.querySelector(".q-market");
+        if ([...sel.options].some(o => o.value === q.market)) sel.value = q.market; else { sel.value = "__other"; li.querySelector(".q-other").value = q.market || ""; }
+        marketChanged(li);
+        const r = li.querySelector('input[type="radio"][value="' + q.side + '"]'); if (r && !r.disabled) r.checked = true;
+        li.querySelector(".q-num").value = q.num || "";
+      });
+    } else {
+      setOpt($("#p-sport"), p.sport); $("#p-units").value = p.units; $("#p-team").value = p.team || ""; $("#p-line").value = p.line || ""; $("#p-mu").value = p.matchup || "";
+    }
+    setMode(p.type);
+    if (p.type === "prop") propSum();
+    pickDlg.showModal();
+    ({ longshot: $("#legs .l-pick"), prop: $("#plegs .q-player") }[p.type] || $("#p-team")).focus();
   }
   $("#newPick").addEventListener("click", () => openPick("potd"));
   $("#newLong").addEventListener("click", () => openPick("longshot"));
@@ -962,6 +1000,11 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     body.graphics = !!window.TMCCards;
     const send = $("#pickSend"); send.disabled = true;
     try {
+      if (editing) {
+        // An edit only corrects what is saved. graphics:true keeps the server from posting anything.
+        await api("/api/picks/" + encodeURIComponent(editing), { method: "PATCH", body: JSON.stringify({ ...body, graphics: true }) });
+        pickDlg.close(); load(); return;
+      }
       const j = await api("/api/picks", { method: "POST", body: JSON.stringify(body) });
       if (body.graphics) await servePick(j.pick, j.stations || ["expo"], t => { $("#pickErr").textContent = t; });
       pickDlg.close(); load();

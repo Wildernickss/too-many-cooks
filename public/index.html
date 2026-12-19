@@ -689,6 +689,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
 
   let token = null; try { token = localStorage.getItem("tmc_admin"); } catch (e) {}
   let picks = [], locked = 0, filter = "all", shown = 12, chefs = [];
+  let ladderNow = null; // the Lucky 7 Ladder, shown first in the list below
 
   function setNum(id, n) { const el = $(id); countTo(el, n, fmtU); el.className = n > 0 ? "pos" : n < 0 ? "neg" : ""; }
   function renderFacts() {
@@ -726,7 +727,20 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     if (token) h += '<div class="mu" style="padding:8px 10px 0;background:#fff">Posted by ' + esc(p.chef || "nobody tagged") + '</div>' + gradeBox(p);
     return h + '</article>';
   }
+  const ladAlt = l => { const last = l.plays[l.plays.length - 1], hits = l.plays.filter(p => p.status === "hit").length;
+    return "Lucky 7 Ladder #" + l.n + ": " + (!last ? "starting soon" : last.status === "bust" ? "busted on play " + l.plays.length : hits >= 7 ? "cashed, 7 for 7" : last.status === "next" ? "play " + l.plays.length + " is up: " + last.legs.map(g => g.pick).join(", ") + " at " + last.odds : hits + " for " + hits + " so far"); };
+  let ladCardKey = "", ladCardURL = "", ladCardAR = "1200/1500";
+  async function drawLadderCard() {
+    const el = document.querySelector("#tickets [data-lad]"); if (!el || !ladderNow) return;
+    const key = JSON.stringify(ladderNow);
+    try {
+      if (key !== ladCardKey) { const c = await TMCCards.svg("ladder", { data: ladderNow }); if (ladCardURL) URL.revokeObjectURL(ladCardURL); ladCardURL = URL.createObjectURL(new Blob([c.svg], { type: "image/svg+xml" })); ladCardKey = key; ladCardAR = c.w + "/" + c.h; }
+      const now = document.querySelector("#tickets [data-lad]"), img = now && now.querySelector("img");
+      if (img) { img.style.aspectRatio = ladCardAR; img.src = ladCardURL; }
+    } catch (e) { const now = document.querySelector("#tickets [data-lad]"); if (now) now.remove(); }
+  }
   async function drawCards() {
+    drawLadderCard();
     for (const el of document.querySelectorAll("#tickets [data-card]")) {
       const p = picks.find(x => x.id === el.dataset.card); if (!p) continue;
       const key = [p.id, p.result, p.final, p.rec, p.units, p.team, p.line, p.odds].join("|");
@@ -779,7 +793,9 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     if (filter === "potd") list = list.filter(p => p.type === "potd");
     else if (filter.startsWith("s:")) list = list.filter(p => p.sport === filter.slice(2));
     ticket.i = 0;
-    $("#tickets").innerHTML = list.length ? list.slice(0, shown).map(ticket).join("") : '<div class="empty">No graded picks yet. Results show up here as soon as games are final.</div>';
+    const L = ladderNow, ladHTML = L && filter === "all" && window.TMCCards && TMCCards.svg
+      ? '<article class="tk card" data-lad="1" style="--i:0;background:#1e1b18"><img alt="' + esc(ladAlt(L)) + '" width="1200" height="1500" loading="lazy" style="aspect-ratio:1200/1500">' + (token ? '<div class="grade" style="display:flex;justify-content:flex-end"><button type="button" data-openlad>🪜 Open the ladder</button></div>' : "") + '</article>' : "";
+    $("#tickets").innerHTML = list.length || ladHTML ? ladHTML + list.slice(0, shown).map(ticket).join("") : '<div class="empty">No graded picks yet. Results show up here as soon as games are final.</div>';
     $("#moreBtn").hidden = list.length <= shown;
     drawCards();
     const tw = $("#tickets"); if (tw.classList.contains("in")) { tw.classList.remove("in"); void tw.offsetWidth; tw.classList.add("in"); }
@@ -798,7 +814,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
   function setToken(t) { token = t; try { t ? localStorage.setItem("tmc_admin", t) : localStorage.removeItem("tmc_admin"); } catch (e) {} renderAll(); }
   async function load() {
     try {
-      const j = await api("/api/picks"); picks = j.picks || []; locked = j.locked || 0; chefs = j.chefs || [];
+      const j = await api("/api/picks"); picks = j.picks || []; locked = j.locked || 0; chefs = j.chefs || []; ladderNow = j.ladder || null;
       const sel = $("#p-chef"), keep = sel.value;
       sel.innerHTML = '<option value="">Who\'s posting?</option>' + chefs.map(c => '<option>' + esc(c) + '</option>').join(""); sel.value = keep;
       if (token && !j.admin) setToken(null); renderAll();
@@ -1107,7 +1123,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
   }
   async function ladDo(body) {
     $("#ladErr").textContent = "";
-    try { const j = await api("/api/ladder", { method: "POST", body: JSON.stringify(body) }); lad = j.ladder; ladOn = !!j.connected; await ladDraw(); return true; }
+    try { const j = await api("/api/ladder", { method: "POST", body: JSON.stringify(body) }); lad = j.ladder; ladOn = !!j.connected; ladderNow = lad; renderResults(); await ladDraw(); return true; }
     catch (e) { $("#ladErr").textContent = e.message; return false; }
   }
   $("#newLad").addEventListener("click", async () => {
@@ -1132,6 +1148,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     } catch (err) { msg("Couldn't read that screenshot. You can still type the play in below."); }
     finally { $("#ladSlipBtn").style.opacity = ""; e.target.value = ""; }
   });
+  $("#tickets").addEventListener("click", e => { if (e.target.closest("[data-openlad]")) $("#newLad").click(); });
   $("#ladForm").addEventListener("submit", e => e.preventDefault());
   $("#ladGo").addEventListener("click", () => ladDo({ action: "start", start: $("#l-start").value, free: $("#l-free").checked }));
   $("#ladSave").addEventListener("click", () => ladDo({ action: "play", text: $("#l-legs").value, odds: $("#l-odds").value }));

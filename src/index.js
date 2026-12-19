@@ -4,7 +4,7 @@ import { adoptPost, postedStations, etDate, expoPick, expoResult, runScheduled, 
 import { fromOurWorkflow } from "./github.js";
 import { readSlip } from "./slip.js";
 import { plateNow, redrawPicks, hasPlateTicket, SAMPLE } from "./plate.js";
-import { getLadder, changeLadder } from "./ladder.js";
+import { getLadder, changeLadder, ladderDone } from "./ladder.js";
 import { quantApi } from "./quant.js";
 
 const RESULTS = ["pending", "win", "loss", "push"];
@@ -177,12 +177,15 @@ export default {
     // Open picks are for VIP members in Discord. The public gets graded picks and a count of
     // today's open ones; signed in as admin you see everything.
     if (path === "/api/picks" && method === "GET") {
-      const all = await book.list();
-      if (await isAdmin(request, env)) return json({ picks: all, admin: true, chefs: CHEFS });
+      const all = await book.list(), ladder = await getLadder(book);
+      if (await isAdmin(request, env)) return json({ picks: all, admin: true, chefs: CHEFS, ladder });
       const today = etDate();
       return json({
         picks: all.filter((p) => p.result !== "pending").map(publicPick),
         locked: all.filter((p) => p.result === "pending" && p.date === today).length,
+        // The Lucky 7 Ladder shows to everyone when it is a free ladder or once it is over; a ladder
+        // that is not free stays with the Kitchen login while it is still climbing, like open picks.
+        ladder: ladder && (ladder.free || ladderDone(ladder)) ? ladder : null,
       });
     }
 

@@ -13,7 +13,7 @@ const str = (v, n) => (v == null ? "" : String(v)).trim().slice(0, n);
 // The Executive Chefs (the Discord role, Dec 18 2026). Every pick is tagged with the chef who posted it,
 // chosen from this list on the pick form. Private: only the Kitchen login sees it. Keep it in step
 // with the Executive Chef role in Discord when someone joins or leaves.
-export const CHEFS = ["Wildernickss", "acandrew77", "chewy", "Cryptocowboy", "Ctbro93", "fitzcarlton1993", "Skillz25", "Smacked247", "stanielnotdaniel69"];
+export const CHEFS = ["Wildernickss", "acandrew77", "chewy", "Cryptocowboy", "Ctbro93", "fitzcarlton1993", "Skillz25", "Smacked247", "stanielnotdaniel69", "Spoonie Luv"];
 const publicPick = ({ chef, ...p }) => p; // what the public sees: no chef
 
 // Clean a pick before it is stored. Returns null when it is not a valid pick.

@@ -6,6 +6,8 @@
   "compatibility_flags": ["nodejs_compat"],
   // A real browser on Cloudflare's side, used to draw the scheduled cards (src/plate.js).
   "browser": { "binding": "BROWSER" },
+  // Cloudflare's own AI models, used to read bet slip screenshots (src/slip.js).
+  "ai": { "binding": "AI" },
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",

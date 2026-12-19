@@ -2,6 +2,7 @@ import { DurableObject } from "cloudflare:workers";
 import SEED from "./seed.json";
 import { adoptPost, postedStations, etDate, expoPick, expoResult, runScheduled, dishwasherGrade, dishwasherRecap, lineCook, gardeManger, prepPick, prepData, postStation, stationsFor, STATIONS, gradeReport, recordWith, plateQueue, platePost, plateSweep } from "./kitchen.js";
 import { fromOurWorkflow } from "./github.js";
+import { readSlip } from "./slip.js";
 import { plateNow, redrawPicks, hasPlateTicket, SAMPLE } from "./plate.js";
 
 const RESULTS = ["pending", "win", "loss", "push"];
@@ -273,6 +274,16 @@ export default {
     // Which of a pick's Discord posts the site can fix in place.
     const pd = path.match(/^\/api\/picks\/([A-Za-z0-9_.-]{1,80})\/posted$/);
     if (pd && method === "GET") return json({ posted: await postedStations(book, pd[1]) });
+    // A bet slip screenshot in the body: Cloudflare's AI reads it and the Kitchen page fills the pick
+    // form with what it found. Nothing is saved or posted here, and the picture is not kept.
+    if (path === "/api/slip" && method === "POST") {
+      const type = (request.headers.get("content-type") || "").split(";")[0].trim();
+      if (type !== "image/jpeg" && type !== "image/png") return json({ error: "Send a JPEG or PNG screenshot." }, 400);
+      const bytes = new Uint8Array(await request.arrayBuffer());
+      if (bytes.length < 500 || bytes.length > 3_000_000) return json({ error: "That picture is too small or too big." }, 400);
+      const got = await readSlip(env, bytes, type);
+      return got.slip ? json({ slip: got.slip }) : json({ error: got.error }, 422);
+    }
     // One chef's post: a PNG card in the body, or nothing for the text version.
     const ps = path.match(/^\/api\/picks\/([A-Za-z0-9_.-]{1,80})\/post\/([a-z]+)$/);
     if (ps && method === "POST") {

@@ -513,6 +513,11 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
 
 <dialog id="pickDlg"><form id="pickForm">
   <h3 id="pickTitle">Post a pick</h3>
+  <div id="slipBox" style="margin:0 0 14px;padding:12px 14px;border:2px dashed var(--char);border-radius:12px;background:#fff">
+    <label for="slipFile" class="btn ghost" id="slipBtn" style="display:inline-block;cursor:pointer;margin:0">📷 Fill from a bet slip screenshot</label>
+    <input id="slipFile" type="file" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden">
+    <p id="slipMsg" style="margin:8px 0 0;font:400 13px/1.4 Rubik,sans-serif">Optional. Pick a screenshot from DraftKings, FanDuel or Kalshi and the form fills itself in. Or just type the pick below.</p>
+  </div>
   <div class="f">
     <label for="p-date">Date<input id="p-date" type="date" required></label>
     <label for="p-type">Type<select id="p-type"><option value="potd">Chef's Special</option><option value="bonus">Side dish</option><option value="prop">Pastry Chef (prop)</option><option value="longshot">Pitmaster (long shot)</option></select></label>
@@ -944,7 +949,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
   }
   async function openPick(type) {
     if (!(await isFresh())) return;
-    editing = null; $("#discordWrap").hidden = true;
+    editing = null; $("#discordWrap").hidden = true; slipReset(false);
     [...$("#p-type").options].forEach(o => { o.disabled = false; });
     $("#pickForm").reset(); $("#legs").innerHTML = ""; $("#plegs").innerHTML = "";
     try { $("#p-chef").value = localStorage.getItem("tmc-chef") || ""; } catch (e) {} // this phone's usual chef
@@ -960,10 +965,21 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     if (!p || !(await isFresh())) return;
     const single = p.type !== "prop" && p.type !== "longshot";
     $("#pickForm").reset(); $("#legs").innerHTML = ""; $("#plegs").innerHTML = ""; $("#pickErr").textContent = "";
-    editing = p.id;
+    editing = p.id; slipReset(true);
     // A single play can switch between Chef's Special and Side dish; props and long shots keep their type.
     [...$("#p-type").options].forEach(o => { o.disabled = single ? (o.value === "prop" || o.value === "longshot") : o.value !== p.type; });
     $("#p-date").value = p.date; $("#p-type").value = p.type; $("#p-note").value = p.note || ""; $("#p-chef").value = p.chef || "";
+    fillFields(p);
+    setMode(p.type);
+    if (p.type === "prop") propSum();
+    // A ticket the site has no Discord id for can be adopted by pasting its message link.
+    $("#discordWrap").hidden = true;
+    api("/api/picks/" + encodeURIComponent(p.id) + "/posted").then(j => { if (editing === p.id) $("#discordWrap").hidden = (j.posted || []).includes("expo"); }).catch(() => {});
+    pickDlg.showModal();
+    ({ longshot: $("#legs .l-pick"), prop: $("#plegs .q-player") }[p.type] || $("#p-team")).focus();
+  }
+  // Put a pick's bet fields into whichever of the three forms it belongs to (editing, or a read slip).
+  function fillFields(p) {
     if (p.type === "longshot") {
       $("#x-units").value = p.units; $("#x-odds").value = p.odds || "";
       (p.legs || []).forEach(l => { const li = addLeg(l); if (!li) return; li.querySelector(".l-pick").value = l.pick || ""; li.querySelector(".l-game").value = l.game || ""; li.querySelector(".l-team").value = l.team || ""; });
@@ -973,7 +989,8 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
         const li = addPLeg(); if (!li) return;
         li.querySelector(".q-player").value = q.player || ""; li.querySelector(".q-team").value = q.team || "";
         const sel = li.querySelector(".q-market");
-        if ([...sel.options].some(o => o.value === q.market)) sel.value = q.market; else { sel.value = "__other"; li.querySelector(".q-other").value = q.market || ""; }
+        const opt = [...sel.options].find(o => o.value.toLowerCase() === String(q.market || "").toLowerCase() && o.value !== "__other");
+        if (opt) sel.value = opt.value; else { sel.value = "__other"; li.querySelector(".q-other").value = q.market || ""; }
         marketChanged(li);
         const r = li.querySelector('input[type="radio"][value="' + q.side + '"]'); if (r && !r.disabled) r.checked = true;
         li.querySelector(".q-num").value = q.num || "";
@@ -981,14 +998,43 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     } else {
       setOpt($("#p-sport"), p.sport); $("#p-units").value = p.units; $("#p-team").value = p.team || ""; $("#p-line").value = p.line || ""; $("#p-mu").value = p.matchup || "";
     }
-    setMode(p.type);
-    if (p.type === "prop") propSum();
-    // A ticket the site has no Discord id for can be adopted by pasting its message link.
-    $("#discordWrap").hidden = true;
-    api("/api/picks/" + encodeURIComponent(p.id) + "/posted").then(j => { if (editing === p.id) $("#discordWrap").hidden = (j.posted || []).includes("expo"); }).catch(() => {});
-    pickDlg.showModal();
-    ({ longshot: $("#legs .l-pick"), prop: $("#plegs .q-player") }[p.type] || $("#p-team")).focus();
   }
+
+  // ---- Fill the form from a bet slip screenshot ----
+  const SLIP_HELP = "Optional. Pick a screenshot from DraftKings, FanDuel or Kalshi and the form fills itself in. Or just type the pick below.";
+  function slipReset(hide) { $("#slipBox").hidden = !!hide; $("#slipMsg").textContent = SLIP_HELP; $("#slipFile").value = ""; }
+  // Shrink the screenshot in the browser first: smaller to send, and plenty for reading text.
+  async function slipImage(file) {
+    const img = await createImageBitmap(file), max = 1568, k = Math.min(1, max / Math.max(img.width, img.height));
+    const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    return new Promise((ok, no) => c.toBlob(b => (b ? ok(b) : no(new Error("no image"))), "image/jpeg", 0.85));
+  }
+  function applySlip(s) {
+    const type = s.form === "prop" ? "prop" : s.form === "longshot" ? "longshot" : ($("#p-type").value === "bonus" ? "bonus" : "potd");
+    const keep = { date: $("#p-date").value, chef: $("#p-chef").value, note: $("#p-note").value };
+    $("#legs").innerHTML = ""; $("#plegs").innerHTML = "";
+    $("#p-type").value = type;
+    fillFields({ type, units: 1, odds: s.odds || "", sport: s.sport || "Other", team: s.team || "", line: s.line || "", matchup: s.matchup || "", props: s.props || [], legs: s.longLegs || [] });
+    $("#p-date").value = keep.date; $("#p-chef").value = keep.chef; $("#p-note").value = keep.note;
+    setMode(type);
+    if (type === "prop") propSum();
+  }
+  $("#slipFile").addEventListener("change", async e => {
+    const file = e.target.files && e.target.files[0], msg = t => { $("#slipMsg").textContent = t; };
+    if (!file) return;
+    msg("Reading the slip…"); $("#slipBtn").style.opacity = ".5";
+    try {
+      const blob = await slipImage(file);
+      const r = await fetch("/api/slip", { method: "POST", headers: { "content-type": "image/jpeg", authorization: "Bearer " + token }, body: blob });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.slip) { msg((j.error || "Couldn't read that screenshot.") + " You can still type the pick in below."); return; }
+      applySlip(j.slip);
+      const s = j.slip, bits = [s.book, s.legs > 1 ? s.legs + " legs" : "", s.odds, s.stake ? "$" + s.stake + " on the slip" : ""].filter(Boolean).join(" · ");
+      msg("Filled in from the slip" + (bits ? " (" + bits + ")" : "") + ". Check every field and set the units before you send.");
+    } catch (err) { msg("Couldn't read that screenshot. You can still type the pick in below."); }
+    finally { $("#slipBtn").style.opacity = ""; e.target.value = ""; }
+  });
   $("#newPick").addEventListener("click", () => openPick("potd"));
   $("#newLong").addEventListener("click", () => openPick("longshot"));
   $("#newProp").addEventListener("click", () => openPick("prop"));

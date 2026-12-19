@@ -108,11 +108,27 @@ window.TMCCards = (() => {
   function svgDoc(h, body, bg) {
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${h}" viewBox="0 0 ${W} ${h}"><style>${fontCSS}</style><rect width="${W}" height="${h}" fill="${bg}"/>${body}</svg>`;
   }
+  // The card is drawn as an SVG picture with its fonts inside it, then copied onto a canvas. Safari
+  // (every browser on an iPhone) can hand the picture over before those fonts are ready, and the copy
+  // then has every shape and no words at all. So the words are checked before the card leaves: the
+  // drawing is compared with the same card with its text taken out, and while the two still match
+  // it waits and looks again. A card that never gets its words is not sent (the caller posts text).
   async function toPNG(svg, h) {
-    const img = new Image();
-    img.decoding = "sync";
-    const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-    await new Promise((ok, no) => { img.onload = ok; img.onerror = () => no(new Error("card image")); img.src = url; });
+    const load = (src) => new Promise((ok, no) => { const img = new Image(); img.decoding = "sync"; img.onload = () => ok(img); img.onerror = () => no(new Error("card image")); img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(src); });
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const sw = 300, sh = Math.max(1, Math.round(h / 4));
+    const small = (im) => { const c = document.createElement("canvas"); c.width = sw; c.height = sh; const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(im, 0, 0, sw, sh); return g.getImageData(0, 0, sw, sh).data; };
+    const same = (a, b) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false; return true; };
+    let img = await load(svg);
+    if (/<text[\s>]/.test(svg)) {
+      const bare = small(await load(svg.replace(/<text[\s>][\s\S]*?<\/text>/g, "")));
+      let ok = false;
+      for (let t = 0; t < 14 && !ok; t++) {
+        if (t) { await sleep(150); if (t % 3 === 0) img = await load(svg); }
+        ok = !same(small(img), bare);
+      }
+      if (!ok) throw new Error("card text did not draw");
+    }
     const cv = document.createElement("canvas");
     cv.width = W; cv.height = h;
     cv.getContext("2d").drawImage(img, 0, 0, W, h);

@@ -24,8 +24,10 @@ Read it and answer with ONE JSON object and nothing else. No markdown, no explan
   "book": "DraftKings" | "FanDuel" | "Kalshi" | "other",
   "sport": "NFL" | "College Football" | "NBA" | "College Basketball" | "Other",
   "odds": "the odds or payout of the whole bet, copied exactly as the slip shows it: American (+150, -110), a multiplier (1.43x), decimal (2.50), a fraction (5/2) or a percent chance (62%). Empty if not shown",
-  "price_cents": number or null,   // Kalshi only: the price paid per contract in cents (1-99)
-  "stake": number or null,         // dollars risked, if shown
+  "price_cents": number or null,   // Kalshi single contract only: the price per contract in cents (1-99). null for a combo, and never the dollar cost
+  "stake": number or null,         // dollars risked: Wager, Stake, Bet Amount, or Cost on Kalshi
+  "payout": number or null,        // total dollars returned if it wins, stake included: Payout, Total Payout, Max Payout
+  "to_win": number or null,        // profit only if it wins, when the slip shows that instead: To Win, Winnings
   "legs": [
     {
       "kind": "team" | "player",
@@ -40,7 +42,7 @@ Read it and answer with ONE JSON object and nothing else. No markdown, no explan
   ]
 }
 
-Rules: one leg per selection on the slip, in the order shown. A single bet has exactly one leg. Copy names and numbers exactly as written; never guess a value that is not on the slip. Ignore balances, account names, bonus offers and promotions.`;
+Rules: one leg per selection on the slip, in the order shown. A single bet has exactly one leg. Copy names and numbers exactly as written; never guess a value that is not on the slip. Ignore balances, account names, bonus offers and promotions. On a Kalshi combo the per-leg multipliers (2.59x) are not the price of the whole bet: leave \"odds\" empty and fill stake (Cost) and payout (Max Payout).`;
 
 const str = (v, n) => (typeof v === "string" || typeof v === "number" ? String(v).replace(/\s+/g, " ").trim().slice(0, n) : "");
 const SPORTS = ["NFL", "College Football", "NBA", "College Basketball"];
@@ -102,21 +104,49 @@ export function shapeSlip(raw) {
   }).filter(Boolean);
   if (!legs.length) return null;
   const book = ["DraftKings", "FanDuel", "Kalshi"].find((b) => b.toLowerCase() === str(raw.book, 20).toLowerCase()) || "";
-  const odds = american(raw.odds) || (book === "Kalshi" || raw.price_cents ? centsToOdds(raw.price_cents) : "");
-  const stake = Number(raw.stake) > 0 && Number(raw.stake) < 1e6 ? Math.round(Number(raw.stake) * 100) / 100 : null;
+  // What the money says: cost and payout give the true price of the whole bet. Kalshi shows a combo
+  // only this way ($99.94 to pay $1,340.48 is 13.41x, +1241), so there the money always decides. On a
+  // sportsbook the printed odds come first and the money fills in when no odds were read.
+  const dollars = (v) => { const n = Number(String(v ?? "").replace(/[$,\s]/g, "")); return n > 0 && n < 1e8 ? n : 0; };
+  const stake0 = dollars(raw.stake), stake = stake0 && stake0 < 1e6 ? Math.round(stake0 * 100) / 100 : null;
+  const pay = dollars(raw.payout), win = dollars(raw.to_win);
+  const dec = stake && pay > stake ? pay / stake : stake && win ? 1 + win / stake : 0;
+  const fromMoney = dec ? decimalToOdds(dec) : "";
+  const cents = book === "Kalshi" || raw.price_cents ? centsToOdds(raw.price_cents) : "";
+  const printed = american(raw.odds);
+  // A Kalshi combo prints a multiplier beside each leg, never one for the whole bet: without the money, leave the odds blank.
+  const odds = book === "Kalshi" ? fromMoney || (legs.length === 1 ? printed || cents : "") : printed || fromMoney || cents;
+  const usedMoney = !!fromMoney && odds === fromMoney && printed !== fromMoney;
+  const usd = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const sports = [...new Set(legs.map((l) => l.sport).filter(Boolean))];
   const sport = sportOf(raw.sport) || sports[0] || "";
-  const shown = str(raw.odds, 16); // how the slip wrote it, when that isn't American odds (1.43x)
+  // How the slip showed the price, when that isn't American odds: "1.43x", or the money it was worked out from.
+  const shown = usedMoney ? `${usd(stake)} to pay ${usd(pay > stake ? pay : stake + win)}` : str(raw.odds, 16);
+  // Kalshi words a side as a yes/no question. Say it the way a bettor would:
+  // "Iowa to win" + ML is "Iowa ML"; "No · Texas wins by over 27.5 points" in Boise St. at Texas is "Boise St. +27.5".
+  const teamText = (l) => {
+    const raw0 = [l.selection, l.line].filter(Boolean).join(" ").replace(/\s+/g, " ").trim();
+    let m = raw0.match(/^(?:(yes|no)\b[\s\u00b7:,-]*)?(.+?) wins? by (?:over|more than) (\d+(?:\.\d+)?)(?: points?)?(?: \3)?$/i);
+    if (m) {
+      const no = (m[1] || "").toLowerCase() === "no", team = m[2].trim(), n = m[3];
+      if (!no) return `${team} -${n}`;
+      const sides = String(l.game || "").split(/\s+(?:at|vs\.?|v\.?|@)\s+/i).map((t) => t.trim()).filter(Boolean);
+      const other = sides.length === 2 ? sides.find((t) => t.toLowerCase() !== team.toLowerCase()) : "";
+      return other && sides.some((t) => t.toLowerCase() === team.toLowerCase()) ? `${other} +${n}` : raw0;
+    }
+    if ((m = raw0.match(/^(?:yes\b[\s\u00b7:,-]*)?(.+?) to win(?: ML)?$/i))) return m[1].trim() + " ML";
+    return raw0;
+  };
   const pickText = (l) => (l.kind === "player"
     ? [l.selection, l.side === "yes" ? "" : l.side === "under" ? "u" + l.line : "o" + l.line, l.market].filter(Boolean).join(" ")
-    : [l.selection, l.line].filter(Boolean).join(" "));
+    : teamText(l));
   // plain: every leg as one line of text with its sport, whatever the form (the Lucky 7 Ladder uses this).
   const base = { book, odds, ...(shown && odds && shown.replace(/[−–]/g, "-") !== odds ? { oddsShown: shown } : {}), stake, legs: legs.length,
     plain: legs.map((l) => ({ pick: pickText(l).slice(0, 80), sport: l.sport || sport || "" })) };
   // One team leg: the single-play form.
   if (legs.length === 1 && legs[0].kind === "team") {
     const l = legs[0];
-    return { ...base, form: "single", sport: sport || "Other", team: l.selection, line: l.line, matchup: l.game };
+    return { ...base, form: "single", sport: sport || "Other", team: /^ML$/i.test(l.line) ? l.selection.replace(/\s+to win$/i, "") : l.selection, line: l.line, matchup: l.game };
   }
   // Only player legs: the prop form (one leg is a straight prop, more is a prop parlay).
   if (legs.every((l) => l.kind === "player")) {

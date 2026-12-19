@@ -2,7 +2,7 @@ import { DurableObject } from "cloudflare:workers";
 import SEED from "./seed.json";
 import { adoptPost, postedStations, etDate, expoPick, expoResult, runScheduled, dishwasherGrade, dishwasherRecap, lineCook, gardeManger, prepPick, prepData, postStation, stationsFor, STATIONS, gradeReport, recordWith, plateQueue, platePost, plateSweep } from "./kitchen.js";
 import { fromOurWorkflow } from "./github.js";
-import { plateNow, hasPlateTicket, SAMPLE } from "./plate.js";
+import { plateNow, redrawPicks, hasPlateTicket, SAMPLE } from "./plate.js";
 
 const RESULTS = ["pending", "win", "loss", "push"];
 const str = (v, n) => (v == null ? "" : String(v)).trim().slice(0, n);
@@ -211,10 +211,23 @@ export default {
 
     // Draw now: POST /api/kitchen/plate draws whatever is waiting; /api/kitchen/draw-test is a dry
     // run that draws a sample and posts nothing. Kitchen login or this repo's manual GitHub check.
-    const pn = path.match(/^\/api\/kitchen\/(plate|draw-test|grade-now)$/);
+    const pn = path.match(/^\/api\/kitchen\/(plate|draw-test|grade-now|redraw)$/);
     if (pn && method === "POST") {
       if (!((await isAdmin(request, env)) || (await fromOurWorkflow(request, env)))) return json({ error: "Not allowed." }, 401);
       const t0 = Date.now();
+      // redraw?type=prop&station=expo: after a card design changes, redraw the open picks' posts
+      // that are already up in Discord and swap them in place.
+      if (pn[1] === "redraw") {
+        try {
+          const type = url.searchParams.get("type") || "", want = (url.searchParams.get("station") || "expo").split(",");
+          const jobs = [];
+          for (const p of (await book.list()).filter((x) => x.result === "pending" && (!type || x.type === type))) {
+            const up = (await postedStations(book, p.id)).filter((st) => want.includes(st));
+            if (up.length) jobs.push({ pick: (({ chef, ...rest }) => rest)(p), stations: up });
+          }
+          return json({ ok: true, redrawn: await redrawPicks(env, jobs), ms: Date.now() - t0 });
+        } catch (e) { return json({ ok: false, error: String((e && e.message) || e).slice(0, 300) }, 502); }
+      }
       // grade-now: the same grading pass the clock runs every hour, with a note on each open pick first.
       if (pn[1] === "grade-now") {
         try {
@@ -228,8 +241,11 @@ export default {
       catch (e) { return json({ ok: false, error: String((e && e.message) || e).slice(0, 300), ms: Date.now() - t0 }, 502); }
     }
 
-    // Everything below changes picks and needs the admin password.
-    if (!(await isAdmin(request, env))) return json({ error: "Not allowed." }, 401);
+    // Everything below changes picks and needs the admin password. The one exception is the site's
+    // own plating page, which may read a pick's prep and swap a card that is already posted.
+    const swapping = (method === "GET" && /^\/api\/picks\/[A-Za-z0-9_.-]{1,80}\/prep$/.test(path))
+      || (method === "POST" && /^\/api\/picks\/[A-Za-z0-9_.-]{1,80}\/post\/[a-z]+$/.test(path) && url.searchParams.get("edit") === "1");
+    if (!((await isAdmin(request, env)) || (swapping && (await hasPlateTicket(request, env))))) return json({ error: "Not allowed." }, 401);
 
     if (path === "/api/picks" && method === "POST") {
       const raw = await body(request);

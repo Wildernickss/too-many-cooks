@@ -48,6 +48,35 @@ export async function plateNow(env, items, launch = cloudBrowser) {
   return out;
 }
 
+// Runs in the page: redraw a pick's cards that are already up in Discord and swap them in place.
+const redrawAndSwap = async (pick, stations, ticket) => {
+  const h = { "x-plate-ticket": ticket }, base = "/api/picks/" + encodeURIComponent(pick.id), out = {};
+  const prep = await fetch(base + "/prep", { headers: h, cache: "no-store" }).then((r) => r.json()).catch(() => ({}));
+  for (const st of stations) {
+    try {
+      const blob = await TMCCards.render(st, st === "result" ? { pick, record: pick.rec } : { pick, data: prep.data });
+      out[st] = (await fetch(base + "/post/" + st + "?edit=1", { method: "POST", headers: { ...h, "content-type": "image/png" }, body: blob })).status;
+    } catch (e) { out[st] = String((e && e.message) || e).slice(0, 120); }
+  }
+  return out;
+};
+// jobs: [{ pick (with id), stations }]. Used after a card design changes, to bring posts already up into line.
+export async function redrawPicks(env, jobs, launch = cloudBrowser) {
+  if (!jobs.length) return [];
+  if (!env.BROWSER) throw new Error("No browser to draw with.");
+  const ticket = await plateTicket(env), out = [];
+  const browser = await launch(env.BROWSER);
+  try {
+    const page = await browser.newPage();
+    await page.goto((env.SITE_URL || SITE) + "/plate.html", { waitUntil: "load", timeout: 30000 });
+    await page.waitForFunction("window.TMCCards && typeof TMCCards.render === 'function'", { timeout: 15000 });
+    for (const j of jobs) out.push({ id: j.pick.id, pick: j.pick.team, swapped: await page.evaluate(redrawAndSwap, j.pick, j.stations, ticket).catch((e) => String((e && e.message) || e).slice(0, 200)) });
+  } finally {
+    await browser.close().catch(() => {});
+  }
+  return out;
+}
+
 // A dry run for checking the whole path without posting anywhere: draws a sample card and sends it
 // to a queue id that doesn't exist, so the site answers "gone" (404) after accepting the pass and the picture.
 export const SAMPLE = { id: "dry-run", station: "lineboard", card: { data: { stamp: "DRY RUN", rows: [{ league: "NBA", short: "AAA @ BBB", kickoff: "7:00 PM ET", mine: false, spread: { open: "BBB -2.5", now: "BBB -4.5", by: 2, toward: "BBB" }, total: { open: 220.5, now: 223.5, by: 3, up: true } }] } } };

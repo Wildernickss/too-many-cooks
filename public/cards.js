@@ -83,6 +83,17 @@ window.TMCCards = (() => {
   };
   const pepper = (px, py, on) =>
     `<g transform="translate(${px} ${py})"><path d="M6 10 C2 26 12 46 34 50 C24 40 22 26 24 12 Z" fill="${on ? C.cherry : "none"}" stroke="${on ? C.cherry2 : "#cfc8bd"}" stroke-width="3" stroke-linejoin="round"/><path d="M14 10 C14 4 20 2 24 4 L22 10" fill="${on ? C.win : "none"}" stroke="${on ? C.win : "#cfc8bd"}" stroke-width="3" stroke-linejoin="round"/></g>`;
+  // The Pastry Chef's meter is sweet, not spicy: a cupcake per unit (frosting, sprinkles, a cherry on top).
+  const cupcake = (px, py, on) => {
+    const line = on ? "#9d174d" : "#cfc8bd";
+    return `<g transform="translate(${px} ${py})">`
+      + `<path d="M9 31 L37 31 L33 52 L13 52 Z" fill="${on ? C.yolk : "none"}" stroke="${on ? "#b45309" : line}" stroke-width="3" stroke-linejoin="round"/>`
+      + (on ? `<path d="M18 33 L19.5 50 M28 33 L26.5 50" stroke="#b45309" stroke-width="2.5" stroke-linecap="round"/>` : "")
+      + `<path d="M6 31 C1 22 9 15 15 17 C14 8 27 4 31 12 C39 10 46 21 40 31 Z" fill="${on ? "#ff8fbf" : "none"}" stroke="${line}" stroke-width="3" stroke-linejoin="round"/>`
+      + (on ? `<path d="M14 24 l5 -2 M24 17 l4 3 M30 25 l5 -1" stroke="${C.paper}" stroke-width="3" stroke-linecap="round"/>` : "")
+      + `<circle cx="23" cy="5" r="5.5" fill="${on ? C.cherry : "none"}" stroke="${on ? C.cherry2 : line}" stroke-width="3"/>`
+      + `</g>`;
+  };
   const rnd = (seed) => () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   const seedOf = (s) => { let h = 7; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) % 2147483647; return h || 7; };
   const gameLine = (g) => g ? `${g.league} \u00b7 ${g.short} \u00b7 ${g.day.toUpperCase()} \u00b7 ${g.kickoff}` : "";
@@ -170,8 +181,9 @@ window.TMCCards = (() => {
     cy += 70;
     if (!multi) {
       const n = Math.min(5, Math.max(1, Math.round(Number(pick.units) || 1)));
-      content += T(inner, cy, "HEAT", { size: 26, fam: LF, wt: 900, ls: 3 });
-      for (let i = 0; i < 5; i++) content += pepper(inner + 90 + i * 50, cy - 40, i < n);
+      const sweet = pick.type === "prop"; // the pastry case counts units in cupcakes, everyone else in peppers
+      content += T(inner, cy, sweet ? "SUGAR" : "HEAT", { size: 26, fam: LF, wt: 900, ls: 3 });
+      for (let i = 0; i < 5; i++) content += sweet ? cupcake(inner + 122 + i * 54, cy - 44, i < n) : pepper(inner + 90 + i * 50, cy - 40, i < n);
       content += T(inner + innerW, cy, unitsText(pick.units), { size: 44, fam: LF, wt: 900, anchor: "end" });
     } else {
       content += T(inner, cy, "STAKE", { size: 26, fam: LF, wt: 900, ls: 3 }) + T(inner + 110, cy, unitsText(pick.units), { size: 34, fam: LF, wt: 900 });

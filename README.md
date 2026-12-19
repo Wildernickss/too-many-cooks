@@ -27,11 +27,23 @@ Each graded pick saves the all-time record as it stood (`rec`), so its card says
 
 To check the drawing by hand: Actions tab, "Plate the cards", Run workflow. It does a dry run that posts nothing, then draws whatever is waiting. It needs no secrets; the site checks a token GitHub signs for that workflow (`src/github.js`). GitHub's own schedule proved unreliable (it never fired), which is why the site draws the cards itself.
 
+## Quant Dashboard (Kitchen login only)
+
+`/quant` (`public/quant.html`, `public/quant.js`) is a research terminal for the kitchen: game analysis, props, a market scanner, a news feed, calculators, a simulated pick ledger and a log of research runs. The page itself is an empty shell; all of its data comes from `/api/quant/*` (`src/quant.js`), which needs the admin password.
+
+Runs and the ledger are kept as notes in the pick book. History is permanent: a run is written once, the list of runs only grows, and a ledger pick's play, book, price and stamp can never change (only its closing price and grade are filled in later). Until the first write the page shows the seed, `src/quant-seed.json` (the first run, Dec 19 2026).
+
+Writing: `PUT /api/quant/run/<id>` (id like `2026-12-19T11:12`) and `PUT /api/quant/ledger`, with the admin password or an `x-quant-key` header matching the optional `QUANT_KEY` secret. That key opens nothing else on the site.
+
+The ledger is simulated. No probability on the page is a model output unless a run supplies one; market numbers are sportsbook prices with the margin removed.
+
 ## Secrets (Cloudflare > Worker > Settings > Variables and Secrets)
 
 - `ADMIN_PASSWORD` — your Kitchen login password
 - `DISCORD_WEBHOOK_PASS`, `DISCORD_WEBHOOK_LINE`, `DISCORD_WEBHOOK_TAB` — Discord webhook URLs for #the-pass, #the-line, #the-tab
 - `DISCORD_WEBHOOK_LADDER` — webhook URL for #lucky-7-ladder. Without it the Kitchen still draws the ladder card to save; it just can't post it
+
+- `QUANT_KEY` — optional. Lets a research run store its results on the Quant Dashboard without the admin password
 
 A station with no webhook stays quiet.
 

@@ -5,6 +5,7 @@ import { fromOurWorkflow } from "./github.js";
 import { readSlip } from "./slip.js";
 import { plateNow, redrawPicks, hasPlateTicket, SAMPLE } from "./plate.js";
 import { getLadder, changeLadder } from "./ladder.js";
+import { quantApi } from "./quant.js";
 
 const RESULTS = ["pending", "win", "loss", "push"];
 const str = (v, n) => (v == null ? "" : String(v)).trim().slice(0, n);
@@ -191,6 +192,15 @@ export default {
       if (b && typeof b.password === "string" && (await sameSecret(b.password, env.ADMIN_PASSWORD))) return json({ ok: true });
       await new Promise((r) => setTimeout(r, 800));
       return json({ error: "Wrong password." }, 401);
+    }
+
+    // The Quant Dashboard (src/quant.js): research runs and the simulated ledger. Reading needs the
+    // Kitchen login; a research run may also write with the QUANT_KEY secret, which opens nothing else.
+    if (path.startsWith("/api/quant/")) {
+      const admin = await isAdmin(request, env);
+      const key = request.headers.get("x-quant-key") || "";
+      const canWrite = admin || (!!env.QUANT_KEY && !!key && (await sameSecret(key, env.QUANT_KEY)));
+      return quantApi({ path, method, request, book, json, admin, canWrite });
     }
 
     // The plating queue: scheduled posts waiting to be drawn as cards. The site draws them itself

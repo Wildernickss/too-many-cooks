@@ -107,10 +107,12 @@ export function shapeSlip(raw) {
   const sports = [...new Set(legs.map((l) => l.sport).filter(Boolean))];
   const sport = sportOf(raw.sport) || sports[0] || "";
   const shown = str(raw.odds, 16); // how the slip wrote it, when that isn't American odds (1.43x)
-  const base = { book, odds, ...(shown && odds && shown.replace(/[−–]/g, "-") !== odds ? { oddsShown: shown } : {}), stake, legs: legs.length };
   const pickText = (l) => (l.kind === "player"
     ? [l.selection, l.side === "yes" ? "" : l.side === "under" ? "u" + l.line : "o" + l.line, l.market].filter(Boolean).join(" ")
     : [l.selection, l.line].filter(Boolean).join(" "));
+  // plain: every leg as one line of text with its sport, whatever the form (the Lucky 7 Ladder uses this).
+  const base = { book, odds, ...(shown && odds && shown.replace(/[−–]/g, "-") !== odds ? { oddsShown: shown } : {}), stake, legs: legs.length,
+    plain: legs.map((l) => ({ pick: pickText(l).slice(0, 80), sport: l.sport || sport || "" })) };
   // One team leg: the single-play form.
   if (legs.length === 1 && legs[0].kind === "team") {
     const l = legs[0];

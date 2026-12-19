@@ -577,6 +577,11 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     <div class="acts"><button class="btn" type="button" id="ladGo">Start the ladder</button></div>
   </div>
   <div id="ladPlay" hidden>
+    <div style="margin:0 0 12px;padding:12px 14px;border:2px dashed var(--char);border-radius:12px;background:#fff">
+      <label for="ladSlipFile" class="btn ghost" id="ladSlipBtn" style="display:inline-block;cursor:pointer;margin:0;background:#fff;color:var(--char);box-shadow:inset 0 0 0 2px var(--char)">📷 Fill from a bet slip screenshot</label>
+      <input id="ladSlipFile" type="file" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden">
+      <p id="ladSlipMsg" style="margin:8px 0 0;font:400 13px/1.4 Rubik,sans-serif">Optional. Pick a screenshot of the slip and the legs and price fill in. Or type the play below.</p>
+    </div>
     <div class="f">
       <label class="full" for="l-legs"><span id="l-legsLbl">The play, one leg per line</span><textarea id="l-legs" rows="3" maxlength="400" placeholder="Miami (OH) -3.5 CBB&#10;South Carolina +13.5 CBB&#10;Iowa +18.5 CFB"></textarea></label>
       <label class="full" for="l-odds">Price for the whole play<input id="l-odds" maxlength="7" placeholder="-199"></label>
@@ -1108,6 +1113,24 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
   $("#newLad").addEventListener("click", async () => {
     $("#ladState").textContent = "Loading…"; ladDlg.showModal();
     try { const j = await api("/api/ladder"); lad = j.ladder; ladOn = !!j.connected; await ladDraw(); } catch (e) { $("#ladErr").textContent = e.message; }
+  });
+  // A slip screenshot fills the play: one line per leg with its league tag, and the price of the whole bet.
+  const LAD_TAG = { "NFL": "NFL", "NBA": "NBA", "College Football": "CFB", "College Basketball": "CBB" };
+  $("#ladSlipFile").addEventListener("change", async e => {
+    const file = e.target.files && e.target.files[0], msg = t => { $("#ladSlipMsg").textContent = t; };
+    if (!file) return;
+    msg("Reading the slip…"); $("#ladSlipBtn").style.opacity = ".5";
+    try {
+      const blob = await slipImage(file);
+      const r = await fetch("/api/slip", { method: "POST", headers: { "content-type": "image/jpeg", authorization: "Bearer " + token }, body: blob });
+      const j = await r.json().catch(() => ({})), s = j.slip;
+      if (!r.ok || !s || !(s.plain || []).length) { msg((j.error || "Couldn't read that screenshot.") + " You can still type the play in below."); return; }
+      $("#l-legs").value = s.plain.slice(0, 6).map(g => g.pick + (LAD_TAG[g.sport] ? " " + LAD_TAG[g.sport] : "")).join("\n");
+      $("#l-odds").value = s.odds || "";
+      const bits = [s.book, s.plain.length > 1 ? s.plain.length + " legs" : "", s.oddsShown ? s.oddsShown + " = " + s.odds : s.odds].filter(Boolean).join(" · ");
+      msg("Filled in from the slip" + (bits ? " (" + bits + ")" : "") + ". Check every leg and the price" + (s.odds ? "" : " (the slip's price didn't read, type it in)") + ", then save the play." + (s.plain.length > 6 ? " Only the first 6 legs fit." : ""));
+    } catch (err) { msg("Couldn't read that screenshot. You can still type the play in below."); }
+    finally { $("#ladSlipBtn").style.opacity = ""; e.target.value = ""; }
   });
   $("#ladForm").addEventListener("submit", e => e.preventDefault());
   $("#ladGo").addEventListener("click", () => ladDo({ action: "start", start: $("#l-start").value, free: $("#l-free").checked }));

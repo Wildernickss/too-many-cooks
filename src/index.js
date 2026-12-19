@@ -1,9 +1,10 @@
 import { DurableObject } from "cloudflare:workers";
 import SEED from "./seed.json";
-import { adoptPost, postedStations, etDate, expoPick, expoResult, runScheduled, dishwasherGrade, dishwasherRecap, lineCook, gardeManger, prepPick, prepData, postStation, stationsFor, STATIONS, gradeReport, recordWith, plateQueue, platePost, plateSweep } from "./kitchen.js";
+import { adoptPost, postedStations, etDate, expoPick, expoResult, runScheduled, dishwasherGrade, dishwasherRecap, lineCook, gardeManger, prepPick, prepData, postStation, stationsFor, STATIONS, gradeReport, recordWith, plateQueue, platePost, plateSweep, ladderConnected, postLadder } from "./kitchen.js";
 import { fromOurWorkflow } from "./github.js";
 import { readSlip } from "./slip.js";
 import { plateNow, redrawPicks, hasPlateTicket, SAMPLE } from "./plate.js";
+import { getLadder, changeLadder } from "./ladder.js";
 
 const RESULTS = ["pending", "win", "loss", "push"];
 const str = (v, n) => (v == null ? "" : String(v)).trim().slice(0, n);
@@ -247,6 +248,21 @@ export default {
     const swapping = (method === "GET" && /^\/api\/picks\/[A-Za-z0-9_.-]{1,80}\/prep$/.test(path))
       || (method === "POST" && /^\/api\/picks\/[A-Za-z0-9_.-]{1,80}\/post\/[a-z]+$/.test(path) && url.searchParams.get("edit") === "1");
     if (!((await isAdmin(request, env)) || (swapping && (await hasPlateTicket(request, env))))) return json({ error: "Not allowed." }, 401);
+
+    // The Lucky 7 Ladder (src/ladder.js): read it, change it, post its card to the ladder channel.
+    if (path === "/api/ladder" && method === "GET") return json({ ladder: await getLadder(book), connected: ladderConnected(env) });
+    if (path === "/api/ladder" && method === "POST") {
+      const out = await changeLadder(book, await body(request), etDate());
+      return out.error ? json({ error: out.error }, 400) : json({ ladder: out.ladder, connected: ladderConnected(env) });
+    }
+    if (path === "/api/ladder/post" && method === "POST") {
+      if (!ladderConnected(env)) return json({ error: "The ladder channel isn't connected yet. Add the DISCORD_WEBHOOK_LADDER secret in Cloudflare." }, 503);
+      const png = await request.arrayBuffer();
+      const b = new Uint8Array(png, 0, Math.min(8, png.byteLength));
+      if (png.byteLength > 8e6 || b[0] !== 0x89 || b[1] !== 0x50) return json({ error: "That isn't a PNG card." }, 400);
+      const ok = await postLadder(env, png).catch(() => false);
+      return json({ ok: !!ok }, ok ? 200 : 502);
+    }
 
     if (path === "/api/picks" && method === "POST") {
       const raw = await body(request);

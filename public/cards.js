@@ -4,6 +4,7 @@
    room to draw pictures, so the kitchen's own browser does the plating.)
 
    TMCCards.render(station, { pick, data, record }) -> Promise<Blob>   station: expo | butcher | garde | line | result
+   The Lucky 7 Ladder card is station ladder (data = the ladder).
    Scheduled posts use the same drawing: lineboard | prepsheet | recap (a GitHub job opens /plate.html and calls render).
    TMCCards.svg(station, ...) -> { svg, w, h } is the same card for the site itself to show.
 */
@@ -586,6 +587,74 @@ window.TMCCards = (() => {
     return { svg: svgDoc(H, s, C.mint), h: H };
   }
 
+  // LUCKY 7 LADDER: seven plays in a row, the whole roll riding on each. Play 1 at the bottom, cash out
+  // at the top. The play that is up next (or the one just graded) gets the big panel; the rest are thin rungs.
+  // d = { n, start, free, plays: [{ legs: [{ pick, sport }], odds, status: "next" | "hit" | "bust" }] }
+  const ladderMult = (odds) => { const n = Number(String(odds || "").replace("+", "")); return !n ? 1.5 : n > 0 ? 1 + n / 100 : 1 + 100 / -n; };
+  function ladderCard(d) {
+    const K = { rung: "#2b2723", edge: "#4b453e", dim: "#a39b8f", soft: "#d8d2c4", sub: "#5d574e", win: "#3ecf8e", winbg: "#17382b" };
+    const money = (n) => "$" + Math.round(n).toLocaleString("en-US");
+    const plays = (d.plays || []).slice(0, 7), start = Number(d.start) || 300;
+    const rungs = [start]; for (let i = 0; i < 7; i++) rungs.push(rungs[i] * ladderMult(plays[i] && plays[i].odds));
+    const bustAt = plays.findIndex((p) => p.status === "bust"), hits = plays.filter((p) => p.status === "hit").length, cashed = hits === 7;
+    let big = plays.findIndex((p) => p.status === "next"); if (big < 0) big = bustAt >= 0 ? bustAt : hits - 1;
+    const goal = start * Math.pow(1.5, 7), goalText = goal >= 1000 ? "$" + Math.floor(goal / 1000) + "K" : money(goal);
+    let s = "";
+    s += T(60, 150, "LUCKY", { size: 128, fam: LF, wt: 900, fill: C.paper, ls: -2 }) + T(60, 262, "LADDER", { size: 128, fam: LF, wt: 900, fill: C.mint, ls: -2 });
+    s += T(590, 290, "7", { size: 380, fam: LF, wt: 900, fill: C.yolk, ls: -10 });
+    s += T(64, 318, "7 plays. 7 days. 7 for 7 cashes.", { size: 33, wt: 800, fill: C.paper });
+    s += `<g transform="translate(${W - 176} 112) rotate(8)"><rect x="-116" y="-50" width="232" height="100" rx="14" fill="${C.cherry}"/><rect x="-106" y="-40" width="212" height="80" rx="8" fill="none" stroke="${C.paper}" stroke-width="3"/>`
+      + (d.free ? T(0, -2, "FREE", { size: 44, fam: LF, wt: 900, fill: C.paper, anchor: "middle", ls: 2 }) + T(0, 28, "LADDER #" + (d.n || 1), { size: 20, wt: 800, fill: C.paper, anchor: "middle", ls: 3 })
+        : T(0, -4, "LADDER", { size: 30, fam: LF, wt: 900, fill: C.paper, anchor: "middle", ls: 3 }) + T(0, 32, "#" + (d.n || 1), { size: 36, fam: LF, wt: 900, fill: C.paper, anchor: "middle" })) + `</g>`;
+    s += `<rect x="60" y="346" width="${W - 120}" height="92" rx="14" fill="${C.cherry}"/>` + T(92, 407, `${money(start)} INTO ${goalText}`, { size: 58, fam: LF, wt: 900, fill: C.paper, ls: -1 }) + T(W - 92, 404, "every play around -200", { size: 28, wt: 800, fill: C.paper, anchor: "end" });
+    const lx = 60, lw = W - 120, top = 470, gap = 9, R = lx + lw - 36;
+    const hs = []; for (let i = 0; i < 7; i++) hs.push(i === big && plays[i] ? Math.max(244, 120 + plays[i].legs.length * 60) : 64);
+    const base = top + 118 + hs.reduce((a, b) => a + b + gap, 0), H = base + 177;
+    s += `<rect x="${lx + 36}" y="${top + 40}" width="22" height="${base - top + 10}" rx="11" fill="${C.yolk}"/><rect x="${lx + lw - 58}" y="${top + 40}" width="22" height="${base - top + 10}" rx="11" fill="${C.yolk}"/>`;
+    const dead = bustAt >= 0;
+    s += `<rect x="${lx}" y="${top}" width="${lw}" height="104" rx="18" fill="${dead ? C.cherry : C.yolk}"/>`
+      + T(lx + 40, top + 68, dead ? `BUSTED ON PLAY ${bustAt + 1}` : cashed ? "CASHED \u00b7 7 FOR 7" : "CASH OUT \u00b7 7 FOR 7", { size: 40, fam: LF, wt: 900, fill: dead ? C.paper : C.char, ls: 1 })
+      + (dead ? T(lx + lw - 40, top + 70, `${hits} FOR 7`, { size: 52, fam: LF, wt: 900, fill: C.paper, anchor: "end" }) : T(lx + lw - 40, top + 76, money(rungs[7]), { size: 80, fam: LF, wt: 900, fill: C.char, anchor: "end", ls: -2 }));
+    let y = top + 118;
+    for (let i = 6; i >= 0; i--) {
+      const p = plays[i], h = hs[i], st = (p && p.status) || "", next = st === "next", hit = st === "hit", bust = st === "bust", mid = y + h / 2, isBig = i === big && !!p;
+      const lit = isBig, ink = lit ? C.char : C.paper, sub = lit ? K.sub : K.dim;
+      s += `<rect x="${lx}" y="${y}" width="${lw}" height="${h}" rx="16" fill="${lit ? C.paper : hit ? K.winbg : K.rung}" stroke="${lit ? (bust ? C.cherry : hit ? K.win : C.yolk) : hit ? K.win : K.edge}" stroke-width="${lit ? 8 : 3}"/>`;
+      const cf = hit ? (lit ? C.win : K.win) : bust || next ? C.cherry : C.char, mark = hit ? "\u2713" : bust ? "\u2715" : i + 1;
+      const legs = p ? p.legs : [], tag = legs.length > 1 ? ` \u00b7 ${legs.length}-LEG PARLAY` : "", label = `PLAY ${i + 1}` + (isBig ? tag : "");
+      const to = dead && i >= bustAt ? "" : money(rungs[i + 1]), from = dead && i > bustAt ? "" : money(rungs[i]) + " \u2192";
+      if (isBig) {
+        const tx = lx + 140;
+        s += `<circle cx="${lx + 74}" cy="${mid}" r="42" fill="${cf}"/>` + T(lx + 74, mid + 17, mark, { size: 50, fam: LF, wt: 900, fill: C.paper, anchor: "middle" });
+        s += T(tx, y + 50, label, { size: 24, wt: 800, fill: sub, ls: 2 });
+        const pill = next ? ["UP NEXT", C.yolk, C.char] : hit ? ["HIT", C.win, C.paper] : ["BUSTED", C.cherry, C.paper];
+        const px = tx + tw(label, 24, RB, 800, 2) + 22, pw = tw(pill[0], 20, RB, 800, 1.5) + 44;
+        s += `<rect x="${px}" y="${y + 24}" width="${pw}" height="36" rx="18" fill="${pill[1]}"/>` + T(px + pw / 2, y + 50, pill[0], { size: 20, wt: 800, fill: pill[2], anchor: "middle", ls: 1.5 });
+        legs.forEach((L, k) => {
+          const ly = y + (legs.length === 1 ? 148 : 112) + k * 60, sport = String(L.sport || "").toUpperCase(), room = R - 250 - tx - (sport ? tw(sport, 22, RB, 800, 2) + 14 : 0);
+          const z = fit(L.pick, room, 46, 28), t = clip(L.pick, room, z, LF, 900);
+          s += T(tx, ly, t, { size: z, fam: LF, wt: 900, fill: ink, ls: -0.5 });
+          if (sport) s += T(tx + tw(t, z, LF, 900, -0.5) + 14, ly - 3, sport, { size: 22, wt: 800, fill: sub, ls: 2 });
+        });
+        if (p.odds) s += `<rect x="${R - 160}" y="${y + 26}" width="160" height="64" rx="12" fill="${C.char}"/>` + T(R - 80, y + 73, p.odds, { size: 42, fam: LF, wt: 900, fill: C.yolk, anchor: "middle" });
+        if (bust) s += T(R, y + h - 34, "$0", { size: 84, fam: LF, wt: 900, fill: C.cherry, anchor: "end", ls: -2 }) + T(R, y + h - 112, money(rungs[i]) + " \u2192", { size: 30, wt: 800, fill: sub, anchor: "end" });
+        else s += T(R, y + h - 112, from, { size: 30, wt: 800, fill: sub, anchor: "end" }) + T(R, y + h - 34, to, { size: 84, fam: LF, wt: 900, fill: hit ? C.win : C.char, anchor: "end", ls: -2 });
+      } else {
+        s += `<circle cx="${lx + 62}" cy="${mid}" r="23" fill="${cf}" stroke="${hit || bust ? "none" : K.edge}" stroke-width="3"/>` + T(lx + 62, mid + 10, mark, { size: 28, fam: LF, wt: 900, fill: C.paper, anchor: "middle" });
+        s += T(lx + 116, mid + 8, label, { size: 21, wt: 800, fill: sub, ls: 2 });
+        const tx = lx + 116 + tw(label, 21, RB, 800, 2) + 20, said = p ? legs.map((L) => L.pick).join(" + ") : dead ? "" : "Pick drops game day";
+        s += T(tx, mid + 9, clip(said, R - 300 - tx, 24, LF, 900), { size: 24, fam: LF, wt: 900, fill: p ? C.paper : K.soft });
+        s += T(R, mid + 13, to, { size: 38, fam: LF, wt: 900, fill: hit ? K.win : C.mint, anchor: "end" });
+        if (to) s += T(R - 170, mid + 8, from, { size: 21, wt: 600, fill: sub, anchor: "end" });
+      }
+      y += h + gap;
+    }
+    s += T(lx + lw / 2, base + 34, `\u2191  START HERE WITH ${money(start)}  \u2191`, { size: 30, fam: LF, wt: 900, fill: C.yolk, anchor: "middle", ls: 2 });
+    s += T(60, H - 66, "Every ladder gets posted, cashed or busted.", { size: 23, wt: 600, fill: K.soft });
+    s += pan(84, H - 28, 0.2, C.paper) + T(110, H - 20, "TOO MANY COOKS", { size: 19, wt: 800, fill: C.paper, ls: 4 }) + T(W - 60, H - 20, "21+ \u00b7 entertainment only \u00b7 toomanycooks.xyz", { size: 19, wt: 600, fill: K.dim, anchor: "end" });
+    return { svg: svgDoc(H, s, C.char), h: H };
+  }
+
   // One place decides what every card looks like: Discord, the site and the scheduled posts all call this.
   function build(station, { pick, data, record } = {}) {
     const card = station === "expo" ? expoCard(pick, data)
@@ -595,7 +664,8 @@ window.TMCCards = (() => {
       : station === "result" ? resultCard(pick, record)
       : station === "lineboard" ? lineBoard(data)
       : station === "prepsheet" ? prepSheet(data)
-      : station === "recap" ? recapCard(data) : null;
+      : station === "recap" ? recapCard(data)
+      : station === "ladder" ? ladderCard(data) : null;
     if (!card) throw new Error("No card for " + station);
     return card;
   }

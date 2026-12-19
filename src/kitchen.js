@@ -16,7 +16,7 @@ export const LEAGUES = {
   cbb: { path: "basketball/mens-college-basketball", label: "CBB", spread: 2, total: 3, all: "groups=50&limit=400" },
 };
 
-const WEBHOOKS = { pass: "DISCORD_WEBHOOK_PASS", pastry: "DISCORD_WEBHOOK_PASTRY", smoker: "DISCORD_WEBHOOK_SMOKER", line: "DISCORD_WEBHOOK_LINE", tab: "DISCORD_WEBHOOK_TAB", garde: "DISCORD_WEBHOOK_GARDE" };
+const WEBHOOKS = { pass: "DISCORD_WEBHOOK_PASS", pastry: "DISCORD_WEBHOOK_PASTRY", smoker: "DISCORD_WEBHOOK_SMOKER", line: "DISCORD_WEBHOOK_LINE", tab: "DISCORD_WEBHOOK_TAB", garde: "DISCORD_WEBHOOK_GARDE", ladder: "DISCORD_WEBHOOK_LADDER" };
 // Each kind of pick has its own room: props in #the-pastry-case, long shots in #the-smoker, the rest at #the-pass.
 // A room with no webhook yet falls back to #the-pass.
 export function pickChannel(env, p) {
@@ -108,6 +108,10 @@ async function postImage(env, channel, username, png, content = "") {
   const r = await fetch(waitUrl(hook), { method: "POST", body: form });
   return sentId(r);
 }
+
+// The Lucky 7 Ladder card goes to its own channel (#lucky-7-ladder), a new post each time.
+export const ladderConnected = (env) => !!hookFor(env, "ladder");
+export const postLadder = (env, png) => postImage(env, "ladder", "Lucky 7 Ladder", png);
 
 // ---------- the plating queue ----------
 // The scheduled posts (line moves, the prep sheet, automatic grades, the daily tab) are drawn as the

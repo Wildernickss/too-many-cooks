@@ -31,9 +31,14 @@ To check the drawing by hand: Actions tab, "Plate the cards", Run workflow. It d
 
 - `ADMIN_PASSWORD` — your Kitchen login password
 - `DISCORD_WEBHOOK_PASS`, `DISCORD_WEBHOOK_LINE`, `DISCORD_WEBHOOK_TAB` — Discord webhook URLs for #the-pass, #the-line, #the-tab
+- `DISCORD_WEBHOOK_LADDER` — webhook URL for #lucky-7-ladder. Without it the Kitchen still draws the ladder card to save; it just can't post it
 
 A station with no webhook stays quiet.
 
 ## Brand kit
 
 Logo rules and every logo file are in `brand/`. Read `brand/README.md` before making any graphic: every pan has a handle, and logo files are built with `python3 brand/make.py`, never drawn by hand.
+
+## Lucky 7 Ladder
+
+A ladder challenge: seven plays in a row, the whole roll riding on each ($300 into about $5K at -200 a play). The Kitchen login has a **🪜 Lucky 7 Ladder** button: start a ladder, type the day's play (one leg per line, a league tag like `CBB` as the last word, and one price for the whole play), then mark it hit or busted. The card is drawn by `public/cards.js` (station `ladder`) and **Post to Discord** sends it to #lucky-7-ladder; **Save picture** keeps a copy for X. The dollar amounts on each rung come from the real prices. The ladder lives in `src/ladder.js`, apart from picks: its plays never count in the units record and are not shown on the public site.

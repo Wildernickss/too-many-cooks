@@ -309,8 +309,10 @@ export function tally(picks) {
   return t;
 }
 const fmtU = (n) => (n > 0 ? "+" : n < 0 ? "\u2212" : "") + Math.abs(Math.round(n * 10) / 10).toFixed(1);
-// One wording for a record, on the site, on the cards and in text: 3-1 (+2.0u)
-const rec = (t) => `${t.w}-${t.l}${t.p ? "-" + t.p : ""} (${fmtU(t.u)}u)`;
+// One wording for the running total, on the site, on the cards and in text: +2.0u. Units only
+// (owner's call, Dec 19): singles, props and parlays pay so differently that a win-loss count
+// means nothing across them, so no win-loss record is shown anywhere.
+const rec = (t) => `${fmtU(t.u)}u`;
 // The all-time record as it stood the moment a pick was graded. It is saved on the pick, so the
 // card in Discord and the card on the site always say the same thing.
 export const recordWith = (all, pick) => rec(tally(all.filter((x) => x.id !== pick.id && x.result !== "pending").concat(pick.result !== "pending" ? [pick] : [])));

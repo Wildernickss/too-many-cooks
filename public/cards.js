@@ -451,6 +451,9 @@ window.TMCCards = (() => {
     y += 70;
     s += T(580, y, (profit > 0 ? "+" : profit < 0 ? "\u2212" : "") + Math.abs(Math.round(profit * 10) / 10).toFixed(1) + "u", { size: 110, fam: LF, wt: 900, fill: th.ink, ls: -3 });
     if (pick.final) { y += 56; s += T(580, y, clip(`Final: ${pick.final}`, 560, 30), { size: 30, wt: 600, fill: C.mute }); }
+    // Units only. A pick graded before Dec 19 has "3-1 (+2.0u)" saved on it: show just the units.
+    const inParens = record && String(record).match(/\(([^)]+)\)/);
+    if (inParens) record = inParens[1];
     if (record) { y += 52; s += T(580, y, `ALL TIME  ${record}`, { size: 30, fam: LF, wt: 900 }); }
     s += checker(0, H - 46, W, 46, C.char, C.paper, 23);
     s += brand(60, H - 76) + T(W - 60, H - 76, "every result, win or loss \u00b7 toomanycooks.xyz", { size: 20, wt: 600, fill: C.char, anchor: "end", op: 0.75 });

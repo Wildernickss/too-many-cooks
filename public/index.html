@@ -416,23 +416,20 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
 <div class="band" aria-hidden="true"><div class="tr" id="tick"></div></div>
 
 <section id="board"><div class="wrap">
-  <div class="kick rv">RECORD + LIVE PICKS</div>
+  <div class="kick rv">UNITS + LIVE PICKS</div>
   <h2 class="sh rv" style="--d:1">The scoreboard</h2>
-  <p class="lead rv" style="--d:2">Our all-time record, next to what's live right now.</p>
+  <p class="lead rv" style="--d:2">Our all-time units, next to what's live right now.</p>
   <div class="boardg">
     <div class="label rv" id="record" aria-live="polite" style="--d:2">
       <h3>Pick Facts</h3>
       <div class="sv"><span>1 unit = 1 standard bet</span><span id="f-since">Opened 2026</span></div>
       <div class="ln big thick"><span>Net units</span><b id="f-u">0.0</b></div>
-      <div class="ln"><span>Record (W-L-P)</span><b id="f-rec">0-0</b></div>
-      <div class="meter" aria-hidden="true"><i id="f-bar"></i></div>
-      <div class="ln"><span>Hit rate</span><b id="f-pct">—</b></div>
       <div class="ln"><span>ROI</span><b id="f-roi">—</b></div>
       <div class="ln"><span>Graded picks</span><b id="f-n">0</b></div>
       <div class="ln"><span>This month</span><b id="f-m">0.0</b></div>
       <div class="ln"><span>This week</span><b id="f-w">0.0</b></div>
-      <div class="ln thick"><span>Chef's Specials</span><b id="f-s">0-0</b></div>
-      <div class="fine">Flat units: a win adds the units played, a loss takes them away, a push is zero. Parlays pay at their posted odds. Every win, loss and push counts. Nothing gets deleted.</div>
+      <div class="ln thick"><span>Chef's Specials</span><b id="f-s">0.0</b></div>
+      <div class="fine">Flat units: a win adds the units played, a loss takes them away, a push is zero. Parlays pay at their posted odds. We count units, not wins and losses, because a single play and a parlay pay very differently. Every result counts and nothing gets deleted.</div>
     </div>
     <div class="rv" style="--d:3">
       <div class="live">
@@ -657,14 +654,10 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     const g = picks.filter(p => p.result !== "pending");
     const t = tally(g), d = today();
     countTo($("#f-n"), t.n, v => String(Math.round(v)));
-    $("#f-rec").textContent = rec(t);
-    const pct = t.w + t.l ? t.w / (t.w + t.l) : 0;
-    $("#f-pct").textContent = t.w + t.l ? Math.round(pct * 100) + "%" : "—";
-    requestAnimationFrame(() => { $("#f-bar").style.width = (pct * 100) + "%"; });
     setNum("#f-u", t.u);
     setNum("#f-m", tally(g.filter(p => p.date >= d.slice(0, 8) + "01")).u);
     setNum("#f-w", tally(g.filter(p => p.date >= weekStart(d))).u);
-    $("#f-s").textContent = rec(tally(g.filter(p => p.type === "potd")));
+    setNum("#f-s", tally(g.filter(p => p.type === "potd")).u);
     const risked = g.filter(p => p.result !== "push").reduce((s, p) => s + Number(p.units || 0), 0);
     $("#f-roi").textContent = risked ? (t.u >= 0 ? "+" : "−") + Math.abs(Math.round(t.u / risked * 1000) / 10).toFixed(1) + "%" : "—";
     $("#f-roi").className = t.u > 0 ? "pos" : t.u < 0 ? "neg" : "";
@@ -676,7 +669,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     const todays = picks.filter(p => p.date === d);
     const open = token ? todays.filter(p => p.result === "pending").length : locked;
     const done = tally(todays.filter(p => p.result !== "pending"));
-    const rows = [["Open now", String(open)], ["Graded today", done.n ? rec(done) : "0"], ["Today", done.n ? fmtU(done.u) : "0.0"], ["All time", fmtU(tally(picks.filter(p => p.result !== "pending")).u)]];
+    const rows = [["Open now", String(open)], ["Graded today", String(done.n || 0)], ["Today", done.n ? fmtU(done.u) : "0.0"], ["All time", fmtU(tally(picks.filter(p => p.result !== "pending")).u)]];
     $("#felt").innerHTML = rows.map((r, i) => '<div class="r"><span>' + esc(r[0]) + '</span><span>' + [...r[1]].map((c, j) => '<i style="animation-delay:' + (i * .2 + j * .06) + 's">' + esc(c) + '</i>').join("") + '</span></div>').join("");
     $("#b-pill").classList.toggle("on", !!open);
     $("#b-pill span").textContent = open ? open + (open === 1 ? " open pick" : " open picks") : "No open picks";
@@ -728,7 +721,8 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     const rows = [...chefs, ""].map(c => {
       const mine = picks.filter(p => (p.chef || "") === c); if (!mine.length) return "";
       const n = r => mine.filter(p => p.result === r).length, u = mine.reduce((s, p) => s + (p.result === "pending" ? 0 : profit(p)), 0);
-      return '<div>' + esc(c || "Not tagged") + ': <b>' + n("win") + '-' + n("loss") + (n("push") ? '-' + n("push") : "") + '</b> · ' + esc(fmtU(u)) + 'u' + (n("pending") ? ' · ' + n("pending") + ' open' : "") + '</div>';
+      const graded = mine.length - n("pending");
+      return '<div>' + esc(c || "Not tagged") + ': <b>' + esc(fmtU(u)) + 'u</b> · ' + graded + ' graded' + (n("pending") ? ' · ' + n("pending") + ' open' : "") + '</div>';
     }).join("");
     box.innerHTML = '<div style="font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px;margin-bottom:4px">By chef (Kitchen login only)</div>' + (rows || "<div>No picks yet.</div>");
     box.hidden = false;

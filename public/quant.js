@@ -20,20 +20,21 @@ const saveWatch = () => { try { localStorage.setItem('tmc-quant-watch', JSON.str
 
 // ---------- market math ----------
 function market(g) {
-  const ml = (g.odds || []).filter(o => o.m === 'ml' && o.live);
-  const pairs = ml.filter(o => o.a[1] != null && o.h[1] != null).map(o => { const a = imp(o.a[1]), h = imp(o.h[1]); return { b: o.b, fa: a / (a + h), hold: a + h - 1 }; });
-  const out = { n: pairs.length, pairs, sides: {} };
-  if (pairs.length) { const fa = pairs.map(p => p.fa); out.fairA = fa.reduce((x, y) => x + y) / fa.length; out.loA = Math.min(...fa); out.hiA = Math.max(...fa); }
+  // Soccer is a three-way market (home, draw, away): only quotes that carry a draw price are used.
+  const ml = (g.odds || []).filter(o => o.m === 'ml' && o.live && (!g.three || o.d != null));
+  const pairs = ml.filter(o => o.a[1] != null && o.h[1] != null).map(o => { const a = imp(o.a[1]), h = imp(o.h[1]), d = o.d != null ? imp(o.d) : 0, t = a + h + d; return { b: o.b, fa: a / t, fh: h / t, fd: d / t, hold: t - 1 }; });
+  const out = { n: pairs.length, pairs, sides: {} }, mean = xs => xs.reduce((x, y) => x + y, 0) / xs.length;
+  if (pairs.length) { out.fairA = mean(pairs.map(p => p.fa)); out.fairH = mean(pairs.map(p => p.fh)); if (g.three) out.fairD = mean(pairs.map(p => p.fd)); }
   for (const k of ['a', 'h']) {
-    const qs = ml.filter(o => o[k][1] != null);
+    const qs = ml.filter(o => o[k][1] != null), fs = pairs.map(p => k === 'a' ? p.fa : p.fh);
     const best = qs.reduce((b, o) => !b || dec(o[k][1]) > dec(b[k][1]) ? o : b, null);
     const worst = qs.reduce((b, o) => !b || dec(o[k][1]) < dec(b[k][1]) ? o : b, null);
-    const fair = out.n ? (k === 'a' ? out.fairA : 1 - out.fairA) : null;
-    const lo = out.n ? (k === 'a' ? out.loA : 1 - out.hiA) : null, hi = out.n ? (k === 'a' ? out.hiA : 1 - out.loA) : null;
-    out.sides[k] = { name: k === 'a' ? g.away : g.home, best, worst, fair, lo, hi, be: best ? imp(best[k][1]) : null,
+    const fair = out.n ? (k === 'a' ? out.fairA : out.fairH) : null;
+    out.sides[k] = { name: k === 'a' ? g.away : g.home, best, worst, fair, lo: out.n ? Math.min(...fs) : null, hi: out.n ? Math.max(...fs) : null, be: best ? imp(best[k][1]) : null,
       edge: best && fair != null ? (fair - imp(best[k][1])) * 100 : null, gap: best && worst ? (imp(worst[k][1]) - imp(best[k][1])) * 100 : null, books: qs.length };
   }
-  out.fav = out.n ? (out.fairA >= .5 ? 'a' : 'h') : null;
+  if (g.three && out.n) { const qs = ml.filter(o => o.d != null), best = qs.reduce((b, o) => !b || dec(o.d) > dec(b.d) ? o : b, null), fs = pairs.map(p => p.fd); out.draw = { best, fair: out.fairD, lo: Math.min(...fs), hi: Math.max(...fs), be: imp(best.d), edge: (out.fairD - imp(best.d)) * 100 }; }
+  out.fav = out.n ? (out.fairA >= out.fairH ? 'a' : 'h') : null;
   return out;
 }
 function lineSpread(g, m) { // different numbers across live books for spread or total
@@ -111,17 +112,17 @@ const covTable = () => `<div class="scroll"><table><thead><tr><th>Sport</th><th>
 function probTable(g, mk) {
   const tp = g.third_party || [];
   return `<div class="scroll"><table><thead><tr><th>Side</th><th>Best price</th><th>Sportsbook implied</th><th>No-vig consensus</th><th>Uncertainty</th><th>Independent model</th><th>Third-party model</th><th>Edge vs consensus</th><th>Expected value</th></tr></thead><tbody>${['a', 'h'].map(k => {
-    const s = mk.sides[k], t = tp.map(m => `${pc((m.side === (k === 'a' ? 'away' : 'home') ? m.prob : 100 - m.prob) / 100)} ${e(m.name)}`).join(', ');
+    const s = mk.sides[k], t = tp.filter(m => m.side !== 'draw').map(m => `${pc((m.side === (k === 'a' ? 'away' : 'home') ? m.prob : 100 - m.prob) / 100)} ${e(m.name)}`).join(', ');
     const mp = g.model ? (g.model.side === (k === 'a' ? 'away' : 'home') ? g.model.prob : 1 - g.model.prob) : null;
     return `<tr><td><b>${e(s.name)}</b></td><td>${s.best ? `${am(s.best[k][1])} <span class="dimt">${e(s.best.b)}</span>` : 'n/a'}</td><td>${pc(s.be)}</td><td>${s.fair != null ? `${pc(s.fair)} <span class="dimt">fair ${am(toAm(s.fair))}</span>` : 'n/a'}</td><td>${s.fair != null ? (mk.n > 1 ? `${pc(s.lo)} to ${pc(s.hi)}, ${mk.n} books` : '1 book, no range') : 'n/a'}</td><td>${mp != null ? pc(mp) : '<span class="chip not_built">Not built</span>'}</td><td>${t || '<span class="dimt">None seen</span>'}</td><td class="${s.edge > 0 ? 'pos' : 'neg'}">${s.edge != null ? sg(s.edge) + ' pts' : 'n/a'}</td><td>${mp != null && s.best ? `<span class="${mp * dec(s.best[k][1]) - 1 > 0 ? 'pos' : 'neg'}">${sg((mp * dec(s.best[k][1]) - 1) * 100)}%</span>` : '<span class="dimt">Needs a model</span>'}</td></tr>`;
-  }).join('')}</tbody></table></div>`;
+  }).join('')}${mk.draw ? `<tr><td><b>Draw</b></td><td>${am(mk.draw.best.d)} <span class="dimt">${e(mk.draw.best.b)}</span></td><td>${pc(mk.draw.be)}</td><td>${pc(mk.draw.fair)} <span class="dimt">fair ${am(toAm(mk.draw.fair))}</span></td><td>${mk.n > 1 ? `${pc(mk.draw.lo)} to ${pc(mk.draw.hi)}, ${mk.n} books` : '1 book, no range'}</td><td><span class="chip not_built">Not built</span></td><td>${tp.filter(m => m.side === 'draw').map(m => `${m.prob}% ${e(m.name)}`).join(', ') || '<span class="dimt">None seen</span>'}</td><td class="${mk.draw.edge > 0 ? 'pos' : 'neg'}">${sg(mk.draw.edge)} pts</td><td><span class="dimt">Needs a model</span></td></tr>` : ''}</tbody></table></div>`;
 }
 function oddsTable(g) {
-  const L = { ml: 'Moneyline', sp: 'Spread', tot: 'Total', pm: 'Prediction market' }, f = (o, k) => o.m === 'pm' ? o[k] + '%' : `${o[k][0] != null ? (o.m === 'tot' ? (k === 'a' ? 'o' : 'u') + o[k][0] : (o[k][0] > 0 ? '+' : '') + o[k][0]) + ' ' : ''}${am(o[k][1])}`;
+  const L = { ml: 'Moneyline', sp: 'Spread', tot: 'Total', pm: 'Prediction market' }, f = (o, k) => o.m === 'pm' ? (o[k] != null ? o[k] + '%' : '') : `${o[k][0] != null ? (o.m === 'tot' ? (k === 'a' ? 'o' : 'u') + o[k][0] : (o[k][0] > 0 ? '+' : '') + o[k][0]) + ' ' : ''}${am(o[k][1])}`;
   if (!(g.odds || []).length) return '<p class="empty">No odds recorded this run.</p>';
-  return `<div class="scroll"><table><thead><tr><th>Market</th><th>Book</th><th>${e(g.away)} / Over</th><th>${e(g.home)} / Under</th><th>Hold</th><th>Read</th><th>Source</th></tr></thead><tbody>${g.odds.map(o => {
+  return `<div class="scroll"><table><thead><tr><th>Market</th><th>Book</th><th>${e(g.away)} / Over</th><th>${e(g.home)} / Under</th>${g.three ? '<th>Draw</th>' : ''}<th>Hold</th><th>Read</th><th>Source</th></tr></thead><tbody>${g.odds.map(o => {
     const two = o.m !== 'pm' && o.a[1] != null && o.h[1] != null;
-    return `<tr${o.live ? '' : ' class="dimt"'}><td>${L[o.m]}</td><td>${e(o.b)}</td><td>${f(o, 'a')}</td><td>${f(o, 'h')}</td><td>${two ? pc(imp(o.a[1]) + imp(o.h[1]) - 1) : ''}</td><td>${e(o.t)}${o.live ? '' : ' <span class="chip">Earlier quote</span>'}</td><td>${src(o.s)}</td></tr>`;
+    return `<tr${o.live ? '' : ' class="dimt"'}><td>${L[o.m]}</td><td>${e(o.b)}</td><td>${f(o, 'a')}</td><td>${f(o, 'h')}</td>${g.three ? `<td>${o.m === 'pm' ? (o.d != null ? o.d + '%' : '') : am(o.d)}</td>` : ''}<td>${two && !(g.three && o.m === 'ml' && o.d == null) ? pc(imp(o.a[1]) + imp(o.h[1]) + (o.d != null ? imp(o.d) : 0) - 1) : ''}</td><td>${e(o.t)}${o.live ? '' : ' <span class="chip">Earlier quote</span>'}</td><td>${src(o.s)}</td></tr>`;
   }).join('')}</tbody></table></div>`;
 }
 const handleTable = hs => !hs.length ? '<p class="empty">No handle figures published for this game.</p>' : `<div class="scroll"><table><thead><tr><th>Market</th><th>Side</th><th>Book</th><th>Money</th><th>Bets</th><th>Gap</th><th>Source</th></tr></thead><tbody>${hs.map(h => `<tr><td>${e(h.m)}</td><td><b>${e(h.side)}</b></td><td>${e(h.b)}</td><td>${h.money}%</td><td>${h.bets != null ? h.bets + '%' : 'n/a'}</td><td>${h.bets != null ? sg(h.money - h.bets, 0) : ''}</td><td>${src(h.s)}${h.note ? `<div class="dimt">${e(h.note)}</div>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
@@ -200,7 +201,7 @@ V.intel = () => {
   <ul class="items">${xs.map(i => `<li class="${e(i.tier)}"><b>${e(i.title)}</b>${e(i.body)}<div class="meta"><span class="chip ${e(i.tier)}">${TIERS[i.tier]}</span><span class="chip">${i.rel === 'med' ? 'Medium' : e(i.rel)} relevance</span><span>${e(i.sport)} · ${e(gname(i.game))}</span><span>${e(i.at)}</span>${src(i.s)}</div></li>`).join('')}</ul>${xs.length ? '' : '<p class="empty">No items match the filters.</p>'}`;
 };
 V.lab = () => {
-  const st = ledgerStats(S.ledger), tp = S.run.games.flatMap(g => (g.third_party || []).map(m => { const mk = market(g), k = m.side === 'away' ? 'a' : 'h'; return { g, m, fair: mk.n ? mk.sides[k].fair : null, name: mk.sides[k].name }; }));
+  const st = ledgerStats(S.ledger), tp = S.run.games.flatMap(g => (g.third_party || []).filter(m => m.side !== 'draw').map(m => { const mk = market(g), k = m.side === 'away' ? 'a' : 'h'; return { g, m, fair: mk.n ? mk.sides[k].fair : null, name: mk.sides[k].name }; }));
   return `<div class="card"><h2>Model registry</h2><p class="sub">Independent models owned by this system. Market-derived numbers never appear in this list.</p><p class="empty"><span class="chip not_built">Not built</span> No model exists. Building one needs the historical stats database, then a chronological out-of-sample backtest before any probability is shown as a model output.</p></div>
   <div class="grid2"><div class="card"><h2>Model accuracy</h2><p class="sub">Computed from graded ledger plays that carried a model probability.</p>${st.bn ? `<table><tbody><tr><td>Plays scored</td><td><b>${st.bn}</b></td></tr><tr><td>Brier score</td><td><b>${st.brier.toFixed(3)}</b></td></tr></tbody></table>` : '<p class="empty">No scored plays yet.</p>'}</div>
   <div class="card"><h2>Third-party models against the market</h2><p class="sub">Public models seen this run, as a benchmark. They are not ours.</p>${tp.length ? `<table><thead><tr><th>Game</th><th>Model</th><th>Side</th><th>Model</th><th>No-vig market</th><th>Difference</th></tr></thead><tbody>${tp.map(x => `<tr><td>${e(x.g.away)} at ${e(x.g.home)}</td><td>${e(x.m.name)}</td><td>${e(x.name)}</td><td>${x.m.prob}%</td><td>${pc(x.fair)}</td><td>${x.fair != null ? sg(x.m.prob - x.fair * 100) + ' pts' : ''}</td></tr>`).join('')}</tbody></table>` : '<p class="empty">None seen.</p>'}</div></div>`;

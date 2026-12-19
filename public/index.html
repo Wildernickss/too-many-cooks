@@ -1030,7 +1030,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.slip) { msg((j.error || "Couldn't read that screenshot.") + " You can still type the pick in below."); return; }
       applySlip(j.slip);
-      const s = j.slip, bits = [s.book, s.legs > 1 ? s.legs + " legs" : "", s.odds, s.stake ? "$" + s.stake + " on the slip" : ""].filter(Boolean).join(" · ");
+      const s = j.slip, bits = [s.book, s.legs > 1 ? s.legs + " legs" : "", s.oddsShown ? s.oddsShown + " = " + s.odds : s.odds, s.stake ? "$" + s.stake + " on the slip" : ""].filter(Boolean).join(" · ");
       msg("Filled in from the slip" + (bits ? " (" + bits + ")" : "") + ". Check every field and set the units before you send.");
     } catch (err) { msg("Couldn't read that screenshot. You can still type the pick in below."); }
     finally { $("#slipBtn").style.opacity = ""; e.target.value = ""; }

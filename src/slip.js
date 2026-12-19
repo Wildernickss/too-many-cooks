@@ -23,7 +23,7 @@ Read it and answer with ONE JSON object and nothing else. No markdown, no explan
 {
   "book": "DraftKings" | "FanDuel" | "Kalshi" | "other",
   "sport": "NFL" | "College Football" | "NBA" | "College Basketball" | "Other",
-  "odds": "total American odds of the whole bet with its sign, e.g. +150 or -110, or empty if not shown",
+  "odds": "the odds or payout of the whole bet, copied exactly as the slip shows it: American (+150, -110), a multiplier (1.43x), decimal (2.50), a fraction (5/2) or a percent chance (62%). Empty if not shown",
   "price_cents": number or null,   // Kalshi only: the price paid per contract in cents (1-99)
   "stake": number or null,         // dollars risked, if shown
   "legs": [
@@ -50,7 +50,25 @@ const sportOf = (v) => {
   if (/ncaab|ncaam|college basketball|cbb/.test(s)) return "College Basketball";
   return SPORTS.find((x) => x.toLowerCase() === s) || (s ? "Other" : "");
 };
-const american = (v) => { const m = str(v, 12).replace(/[−–]/g, "-").match(/[+-]\d{3,6}/); return m ? m[0] : ""; };
+// Decimal odds or a payout multiplier (1.43x means $1 returns $1.43) as American odds.
+export const decimalToOdds = (d) => {
+  d = Number(d);
+  if (!(d > 1.0001 && d < 100000)) return "";
+  return d >= 2 ? "+" + Math.round((d - 1) * 100) : "-" + Math.round(100 / (d - 1));
+};
+// Whatever way the slip shows its price, as American odds: +150, 1.43x, 2.50, 5/2, 62%, 62c.
+export const american = (v) => {
+  const s = str(v, 16).replace(/[−–]/g, "-").replace(/,/g, "").toLowerCase();
+  let m;
+  if ((m = s.match(/^[+-]\d{3,6}$/))) return m[0];
+  if ((m = s.match(/^(\d+(?:\.\d+)?)\s*x$/)) || (m = s.match(/^x\s*(\d+(?:\.\d+)?)$/))) return decimalToOdds(m[1]);
+  if ((m = s.match(/^(\d+)\s*\/\s*(\d+)$/)) && +m[2] > 0) return decimalToOdds(1 + m[1] / m[2]);
+  if ((m = s.match(/^(\d+(?:\.\d+)?)\s*(%|c|¢|cents?)$/))) return centsToOdds(m[1]);
+  if ((m = s.match(/^\d{1,3}\.\d{1,3}$/))) return decimalToOdds(m[0]);
+  if ((m = s.match(/[+-]\d{3,6}/))) return m[0]; // American odds inside other words
+  if ((m = s.match(/(\d+(?:\.\d+)?)\s*x\b/))) return decimalToOdds(m[1]);
+  return "";
+};
 // A Kalshi price is a probability in cents. 60c pays like -150, 25c like +300.
 export const centsToOdds = (c) => {
   const p = Number(c) / 100;
@@ -88,7 +106,8 @@ export function shapeSlip(raw) {
   const stake = Number(raw.stake) > 0 && Number(raw.stake) < 1e6 ? Math.round(Number(raw.stake) * 100) / 100 : null;
   const sports = [...new Set(legs.map((l) => l.sport).filter(Boolean))];
   const sport = sportOf(raw.sport) || sports[0] || "";
-  const base = { book, odds, stake, legs: legs.length };
+  const shown = str(raw.odds, 16); // how the slip wrote it, when that isn't American odds (1.43x)
+  const base = { book, odds, ...(shown && odds && shown.replace(/[−–]/g, "-") !== odds ? { oddsShown: shown } : {}), stake, legs: legs.length };
   const pickText = (l) => (l.kind === "player"
     ? [l.selection, l.side === "yes" ? "" : l.side === "under" ? "u" + l.line : "o" + l.line, l.market].filter(Boolean).join(" ")
     : [l.selection, l.line].filter(Boolean).join(" "));

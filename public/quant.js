@@ -159,7 +159,7 @@ V.games = () => {
   if (!gs.length) return chip + `<p class="empty">${S.saved ? 'No saved matchups. Open a game and choose Save matchup.' : 'No games match the filter.'}</p>`;
   const g = gs.find(x => x.id === S.sel) || gs[0], mk = market(g), F = g.factors || {}, m = g.matchup;
   const list = gs.map(x => `<button class="gbtn ${x.id === g.id ? 'on' : ''}" data-sel="${e(x.id)}"><span class="dimt">${e(x.sport)}${S.watch.has(x.id) ? ' · ★' : ''}</span><span class="dimt" style="float:right">${e(x.start.replace(/^Sat /, ''))}</span><b>${e(x.away)} at ${e(x.home)}</b><span class="chip ${e(x.verdict)}">${x.verdict === 'none' ? 'No view' : e(x.verdict)}</span></button>`).join('');
-  return chip + `<div class="md"><aside class="glist">${list}</aside><article>
+  return chip + `<div class="md"><div class="hs"><button class="hs-btn l" data-hs="-1" aria-label="Earlier games">‹</button><aside class="glist">${list}</aside><button class="hs-btn r" data-hs="1" aria-label="More games">›</button></div><article>
   <div class="art-head"><div><h1>${e(g.away)} at ${e(g.home)}</h1><div class="dimt">${e(g.sport)} · ${e(g.start)}${g.venue ? ' · ' + e(g.venue) : ''}</div></div><button class="star ${S.watch.has(g.id) ? 'on' : ''}" data-star="${e(g.id)}">${S.watch.has(g.id) ? '★ Saved' : '☆ Save matchup'}</button></div>
   ${matchupHtml(g)}
   <div class="card"><h2>Market check · <span class="chip ${e(g.verdict)}">${g.verdict === 'none' ? 'No view' : e(g.verdict)}</span></h2><p class="sub">${e(g.verdict_note || '')}${g.trigger ? ' ' + e(g.trigger) : ''}</p><h3>Probabilities, three sources kept apart</h3>${mk.sides.a.best || mk.sides.h.best ? probTable(g, mk) : '<p class="empty">No moneyline recorded.</p>'}</div>
@@ -247,7 +247,13 @@ function render() {
   $('view').innerHTML = V[r](); $('labStatic').hidden = r !== 'lab';
   document.querySelectorAll('details.game').forEach(d => { if (open.has(d.dataset.g)) d.open = true; });
   if (r === 'lab') calc();
+  hsInit(); document.querySelector('#nav a.on')?.scrollIntoView({ block: 'nearest', inline: 'center' }); document.querySelector('.gbtn.on')?.scrollIntoView({ block: 'nearest', inline: 'center' });
 }
+// Sideways scrollers (section tabs, the game list on a phone): show an arrow on the side that has more.
+const hsEl = w => w.querySelector('nav, .glist');
+function hsUpdate(w) { const s = hsEl(w), side = s.scrollWidth - s.clientWidth > 4; w.classList.toggle('can-l', side && s.scrollLeft > 4); w.classList.toggle('can-r', side && s.scrollLeft < s.scrollWidth - s.clientWidth - 4); }
+function hsInit() { document.querySelectorAll('.hs').forEach(w => { const s = hsEl(w); if (!s.dataset.hs) { s.dataset.hs = 1; s.addEventListener('scroll', () => hsUpdate(w), { passive: true }); } hsUpdate(w); }); }
+addEventListener('resize', hsInit);
 function calc() {
   const n = id => parseFloat($(id).value), bad = '<span class="dimt">Enter a price of +100 or more, or -100 or less.</span>', okp = a => !isNaN(a) && Math.abs(a) >= 100;
   const a1 = n('c1a'); $('c1o').innerHTML = okp(a1) ? `Decimal <b>${dec(a1).toFixed(3)}</b> · break-even <b>${pc(imp(a1), 2)}</b> · profit on 1 unit <b>${(dec(a1) - 1).toFixed(3)}u</b>` : bad;
@@ -270,6 +276,7 @@ async function loadRun(id) {
 }
 document.addEventListener('click', ev => {
   const s = ev.target.closest('[data-star]'); if (s) { ev.preventDefault(); const id = s.dataset.star; S.watch.has(id) ? S.watch.delete(id) : S.watch.add(id); saveWatch(); render(); return; }
+  const hb = ev.target.closest('[data-hs]'); if (hb) { const s = hsEl(hb.parentElement); s.scrollBy({ left: +hb.dataset.hs * s.clientWidth * .7, behavior: 'smooth' }); return; }
   const g = ev.target.closest('[data-sel]'); if (g) { S.sel = g.dataset.sel; render(); document.querySelector('article')?.scrollIntoView({ block: 'nearest' }); return; }
   const tg = ev.target.closest('[data-toggle]'); if (tg) { S[tg.dataset.toggle] = !S[tg.dataset.toggle]; render(); return; }
   const b = ev.target.closest('[data-set]'); if (b) { S[b.dataset.set] = b.dataset.v; render(); return; }

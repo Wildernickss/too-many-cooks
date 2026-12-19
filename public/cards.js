@@ -134,7 +134,7 @@ window.TMCCards = (() => {
     const g = data && data.found && data.game, kind = pick.type;
     const pit = kind === "longshot", pastry = kind === "prop", legs = pit ? pick.legs || [] : pastry ? pick.props || [] : [];
     const multi = pit || (pastry && legs.length > 1);
-    const theme = pit ? { bg: C.char, head: C.char, headInk: C.ember, accent: C.ember2, stampT: "LONG SHOT", who: "PITMASTER" }
+    const theme = pit ? { bg: C.char, head: C.char, headInk: C.ember, accent: C.ember2, stampT: "PARLAY", who: "PITMASTER" }
       : pastry ? { bg: C.blush, head: C.pink, headInk: C.paper, accent: C.pink2, stampT: multi ? "PROP PARLAY" : "PROP", who: "PASTRY CHEF" }
       : kind === "bonus" ? { bg: C.yolk, head: C.cobalt, headInk: C.paper, accent: C.cobalt, stampT: "SIDE DISH", who: "THE KITCHEN" }
       : { bg: C.mint, head: C.cherry, headInk: C.paper, accent: C.cherry, stampT: "CHEF'S SPECIAL", who: "THE KITCHEN" };
@@ -165,7 +165,7 @@ window.TMCCards = (() => {
       const sub = pastry ? [legs[0].team, pick.odds].filter(Boolean).join("  \u00b7  ") : pick.matchup || (g ? `${g.away.name} at ${g.home.name}` : "");
       if (sub) { cy += 52; content += T(inner, cy, clip(sub, innerW, 32), { size: 32, fill: C.mute }); }
     } else {
-      const title = pit ? (legs.length === 1 ? "LONG SHOT SINGLE" : `${legs.length}-LEG PARLAY`) : `${legs.length}-LEG PROP PARLAY`;
+      const title = pit ? (legs.length === 1 ? "SINGLE LEG" : `${legs.length}-LEG PARLAY`) : `${legs.length}-LEG PROP PARLAY`;
       cy += 92;
       content += T(inner, cy, String(pick.odds), { size: 104, fam: LF, wt: 900, fill: theme.accent, ls: -2 });
       content += T(inner + tw(pick.odds, 104, LF, 900) + 30, cy - 40, title, { size: fit(title, innerW - tw(pick.odds, 104, LF, 900) - 40, 34, 22), fam: LF, wt: 900 });

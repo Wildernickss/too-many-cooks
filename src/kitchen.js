@@ -344,12 +344,12 @@ export function expoPick(env, p) {
     const legs = (p.legs || []).map((l, i) => `${i + 1}. ${SPORT_ICON(l.sport)} **${l.pick}**${l.kind === "player" ? " _(player prop)_" : ""}${l.game ? ` · ${l.game}` : ""}`);
     return post(env, pickChannel(env, p), "Expo", {
       color: 0xff7a1a,
-      title: "ORDER UP: Pitmaster 🔥 (long shot)",
+      title: "ORDER UP: Pitmaster 🔥 (parlay)",
       description: `**${p.team} · ${p.odds}**\n${p.units}u to win **${payout(p)}u**\n\n${legs.join("\n")}` + (p.note ? `\n\n${p.note}` : ""),
       footer: { text: `Pitmaster · ${p.sport} · ${p.date} · Automated ticket` },
     });
   }
-  const title = { potd: "ORDER UP: Chef's Special", bonus: "ORDER UP: Side Dish", longshot: "ORDER UP: Pitmaster 🔥 (long shot)" }[p.type] || "ORDER UP";
+  const title = { potd: "ORDER UP: Chef's Special", bonus: "ORDER UP: Side Dish", longshot: "ORDER UP: Pitmaster 🔥 (parlay)" }[p.type] || "ORDER UP";
   return post(env, "pass", "Expo", {
     color: p.type === "longshot" ? 0xff7a1a : COLOR.expo,
     title,
@@ -380,7 +380,7 @@ export async function gradeReport(book) {
   const all = await book.list(), today = etDate(), out = [];
   for (const p of all.filter((x) => x.result === "pending")) {
     const row = { pick: pickText(p), date: p.date, sport: p.sport, type: p.type };
-    if (p.type === "longshot" || p.type === "prop" || !parseLine(p.line)) { out.push({ ...row, why: "graded by hand (prop, long shot or no line to grade)" }); continue; }
+    if (p.type === "longshot" || p.type === "prop" || !parseLine(p.line)) { out.push({ ...row, why: "graded by hand (prop, parlay or no line to grade)" }); continue; }
     if (!(p.date <= today && p.date >= addDays(today, -4))) { out.push({ ...row, why: "outside the grading window (today back four days): " + today }); continue; }
     const leagues = leaguesFor(p.sport);
     if (!leagues.length) { out.push({ ...row, why: "no league matches that sport" }); continue; }

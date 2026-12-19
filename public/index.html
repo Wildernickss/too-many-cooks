@@ -308,7 +308,10 @@ textarea{min-height:84px;resize:vertical}
 .grade input{border-radius:10px;flex:1 1 140px;cursor:text}
 fieldset{border:0;padding:0;margin:12px 0 0;min-width:0}
 fieldset[hidden]{display:none}
-/* the Pitmaster's smoker: the long-shot form */
+/* the slip box is white in every form, so its words stay dark even in the Pitmaster's dark form */
+dialog #slipBox{color:var(--char)}
+dialog #slipBox .btn.ghost{background:#fff;color:var(--char);box-shadow:inset 0 0 0 2px var(--char)}
+/* the Pitmaster's smoker: the parlay form */
 dialog.pit{background:var(--char);color:#fff4e6;border-color:#ff7a1a;max-width:min(620px,calc(100vw - 24px))}
 dialog.pit h3{color:#ff7a1a}
 dialog.pit h3 .smoke{display:inline-block;animation:smoke 2.4s ease-in-out infinite}
@@ -372,7 +375,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
 <div class="adminbar" id="adminbar"><div class="wrap">
   <span>Kitchen login: you see open picks and can post and grade.</span>
   <button type="button" id="newPick">Post a pick</button>
-  <button type="button" id="newLong">🔥 Post a long shot</button>
+  <button type="button" id="newLong">🔥 Post a parlay</button>
   <button type="button" id="newProp">🧁 Post a prop</button>
   <button type="button" id="logout">Log out</button>
 </div></div>
@@ -460,7 +463,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
   <div class="rooms">
     <a class="room pass rv" style="--d:1" href="https://whop.com/too-many-cooks" rel="noopener"><span class="fx"></span><span class="steamfx" aria-hidden="true"><i></i><i></i><i></i></span><span class="ic" aria-hidden="true">🛎️</span><div><h3>The Pass</h3><p>Single plays from the Executive Chefs, with units and the reasoning.</p></div><span class="tag2">VIP</span></a>
     <a class="room pastry rv" style="--d:2" href="https://whop.com/too-many-cooks" rel="noopener"><span class="fx"></span><span class="ic" aria-hidden="true">🧁</span><div><h3>The Pastry Case</h3><p>Player props and prop parlays from the Pastry Chef.</p></div><span class="tag2">VIP</span></a>
-    <a class="room smoker rv" style="--d:3" href="https://whop.com/too-many-cooks" rel="noopener"><span class="fx"><i class="flame" style="--x:4%;--w:70px;--h:120px;--t:1s"></i><i class="flame" style="--x:22%;--w:90px;--h:150px;--t:1.3s"></i><i class="flame" style="--x:44%;--w:70px;--h:110px;--t:.9s"></i><i class="flame" style="--x:62%;--w:100px;--h:160px;--t:1.2s"></i><i class="flame" style="--x:84%;--w:70px;--h:120px;--t:1.05s"></i></span><span class="ic" aria-hidden="true">🔥</span><div><h3>The Smoker</h3><p>Long shot parlays from the Pitmaster. Small stakes, big payouts.</p></div><span class="tag2">VIP</span></a>
+    <a class="room smoker rv" style="--d:3" href="https://whop.com/too-many-cooks" rel="noopener"><span class="fx"><i class="flame" style="--x:4%;--w:70px;--h:120px;--t:1s"></i><i class="flame" style="--x:22%;--w:90px;--h:150px;--t:1.3s"></i><i class="flame" style="--x:44%;--w:70px;--h:110px;--t:.9s"></i><i class="flame" style="--x:62%;--w:100px;--h:160px;--t:1.2s"></i><i class="flame" style="--x:84%;--w:70px;--h:120px;--t:1.05s"></i></span><span class="ic" aria-hidden="true">🔥</span><div><h3>The Smoker</h3><p>Parlays from the Pitmaster. Team sides and player props on one ticket.</p></div><span class="tag2">VIP</span></a>
     <a class="room tab rv" style="--d:4" href="https://discord.gg/sHBsBXfXXx" rel="noopener"><span class="fx"></span><span class="ic" aria-hidden="true">🧾</span><div><h3>The Tab</h3><p>Every result, graded and posted. Line moves and weather too.</p></div><span class="tag2 free">FREE</span></a>
   </div>
   <div class="brig" aria-label="The brigade"><div class="tr" id="brig"></div></div>
@@ -482,7 +485,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     <p>Get the full research behind every approved pick, not just a screenshot of a bet slip.</p>
     <ul>
       <li>Every pick the moment it's approved, with units and the reasoning</li>
-      <li>Single plays, props and long shots, each in its own room</li>
+      <li>Single plays, props and parlays, each in its own room</li>
       <li>VIP access is added when you join and removed if you cancel</li>
     </ul>
   </div>
@@ -520,7 +523,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
   </div>
   <div class="f">
     <label for="p-date">Date<input id="p-date" type="date" required></label>
-    <label for="p-type">Type<select id="p-type"><option value="potd">Chef's Special</option><option value="bonus">Side dish</option><option value="prop">Pastry Chef (prop)</option><option value="longshot">Pitmaster (long shot)</option></select></label>
+    <label for="p-type">Type<select id="p-type"><option value="potd">Chef's Special</option><option value="bonus">Side dish</option><option value="prop">Pastry Chef (prop)</option><option value="longshot">Pitmaster (parlay)</option></select></label>
   </div>
   <div class="f" style="margin-bottom:12px">
     <label class="full" for="p-chef">Chef posting<select id="p-chef" required><option value="">Who's posting?</option></select></label>
@@ -547,8 +550,8 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
   <fieldset id="pitFields" hidden disabled>
     <p class="pit-sub">Every leg on the ticket, one per row. Team sides and player props both work.</p>
     <div class="f">
-      <label for="x-units">Stake (units)<input id="x-units" type="number" min="0.1" max="10" step="0.1" value="0.5" required></label>
-      <label for="x-odds">Odds<input id="x-odds" maxlength="7" inputmode="numeric" placeholder="+5500" required></label>
+      <label for="x-units">Stake (units)<input id="x-units" type="number" min="0.1" max="10" step="0.1" value="1" required></label>
+      <label for="x-odds">Odds<input id="x-odds" maxlength="7" inputmode="numeric" placeholder="+450" required></label>
     </div>
     <ol class="legs" id="legs"></ol>
     <button type="button" class="addleg" id="addLeg">+ Add a leg</button>
@@ -631,7 +634,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     const words = ["No deleted losses", "Every pick tracked", "No majority, no pick", "One team, one decision", "Every result posted", "Fewer picks, better picks"];
     const run = words.map(w => "<span>" + esc(w.toUpperCase()) + "</span>").join("");
     $("#tick").innerHTML = run + run;
-    const crew = [["👨‍🍳", "Executive Chefs", "make the final call"], ["🍳", "Sous Chef", "runs the pass"], ["🫕", "Saucier", "quant models"], ["🔪", "Butcher", "injuries"], ["📈", "Line Cook", "the betting market"], ["🌦️", "Weather Manager", "weather, rest, travel"], ["🧁", "Pastry Chef", "player props"], ["🔥", "Pitmaster", "long shots"], ["🛎️", "Expo", "posts the picks"], ["🧽", "Dishwasher", "grades every result"]];
+    const crew = [["👨‍🍳", "Executive Chefs", "make the final call"], ["🍳", "Sous Chef", "runs the pass"], ["🫕", "Saucier", "quant models"], ["🔪", "Butcher", "injuries"], ["📈", "Line Cook", "the betting market"], ["🌦️", "Weather Manager", "weather, rest, travel"], ["🧁", "Pastry Chef", "player props"], ["🔥", "Pitmaster", "parlays"], ["🛎️", "Expo", "posts the picks"], ["🧽", "Dishwasher", "grades every result"]];
     const chips = crew.map(c => '<span class="chip"><em>' + c[0] + '</em>' + esc(c[1]) + ' <small>· ' + esc(c[2]) + '</small></span>').join("");
     $("#brig").innerHTML = chips + chips;
   }
@@ -704,7 +707,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     const word = { win: "Win", loss: "Loss", push: "Push", pending: "Open" }[p.result];
     const u = profit(p);
     const pastry = p.type === "prop" && p.props, multi = pastry && p.props.length > 1, pit = p.type === "longshot";
-    const kind = { potd: "Chef's Special", longshot: "Pitmaster · long shot", prop: "Pastry Chef · prop" }[p.type] || "Side dish";
+    const kind = { potd: "Chef's Special", longshot: "Pitmaster · parlay", prop: "Pastry Chef · prop" }[p.type] || "Side dish";
     let h = '<article class="tk' + (pit ? " pit" : pastry ? " pastry" : "") + '" style="--i:' + (ticket.i++ % 12) + '"><div class="meta"><span>' + esc(dateLabel(p.date)) + ' · ' + esc(p.sport) + '</span><span>' + kind + '</span></div>';
     h += '<div class="pk">' + (pastry && !multi ? esc(propText(p.props[0])) : esc(p.team) + (p.line ? " " + esc(showLine(p.line)) : "")) + '</div>';
     if (pastry && !multi && (p.props[0].team || p.odds)) h += '<div class="mu">' + esc([p.props[0].team, p.odds].filter(Boolean).join(" · ")) + '</div>';
@@ -846,9 +849,8 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
   function pitSum() {
     const n = [...$("#legs").querySelectorAll(".l-pick")].filter(i => i.value.trim()).length || $("#legs").children.length;
     const u = Number($("#x-units").value) || 0, o = odds();
-    const what = n === 1 ? "Long shot single" : n + "-leg parlay";
-    $("#pitSum").innerHTML = esc(what) + (o ? ' · +' + o : "") + (o && u ? ' · ' + u + 'u to win ' + (Math.round(u * o) / 100) + 'u' : "") +
-      (o && o < 5000 ? '<small>Heads up: under +5000. The Pitmaster usually cooks bigger.</small>' : "");
+    const what = n === 1 ? "Single leg" : n + "-leg parlay";
+    $("#pitSum").innerHTML = esc(what) + (o ? ' · +' + o : "") + (o && u ? ' · ' + u + 'u to win ' + (Math.round(u * o) / 100) + 'u' : "");
     $("#legs").querySelectorAll(".leg").forEach(li => { li.classList.toggle("player", li.querySelector(".l-kind").value === "player"); li.querySelector(".l-pick").placeholder = li.querySelector(".l-kind").value === "player" ? "Mike Evans o5.5 receptions" : "Bucs -3.5"; });
     $("#legs").querySelectorAll(".l-x").forEach(b => { b.disabled = $("#legs").children.length <= 1; });
   }
@@ -932,7 +934,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     $("#propFields").hidden = $("#propFields").disabled = !pastry;
     $("#pickTitle").innerHTML = pit ? '<span class="smoke">🔥</span> Fire up the smoker' : pastry ? '<span class="whisk">🧁</span> Pastry Chef: post a prop' : "Post a pick";
     $("#noteLbl").textContent = pit ? "Why it cashes" : pastry ? "Why it hits" : "Why we're on it";
-    $("#pickSend").textContent = pit ? "Send the long shot" : pastry ? "Send the prop" : "Send to the pass";
+    $("#pickSend").textContent = pit ? "Send the parlay" : pastry ? "Send the prop" : "Send to the pass";
     if (pit && !$("#legs").children.length) { addLeg(); addLeg(); }
     if (pastry && !$("#plegs").children.length) addPLeg();
     if (editing) { $("#pickTitle").textContent = "Edit the pick"; $("#pickSend").textContent = "Save changes"; }

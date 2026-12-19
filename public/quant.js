@@ -1,7 +1,7 @@
 // Too Many Cooks Quant Dashboard (public/quant.html). Kitchen login only: it reads the stored research
 // runs and the simulated ledger from /api/quant/* (src/quant.js) with the same admin password as the
 // main site. Every probability, edge and ledger figure is worked out here from that data.
-const S = { index: null, run: null, prev: null, ledger: null, sport: 'All', q: '', tier: 'All', rel: 'All', sort: 'edge', watch: new Set() };
+const S = { index: null, run: null, prev: null, ledger: null, sport: 'All', q: '', tier: 'All', rel: 'All', sort: 'edge', watch: new Set(), sel: null, saved: false, w: 25 };
 const $ = id => document.getElementById(id);
 const e = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const imp = a => a < 0 ? -a / (-a + 100) : 100 / (a + 100);
@@ -101,7 +101,7 @@ V.command = () => {
   return `<div class="strip"><div class="tile" style="border-left-color:var(--good)"><b>${c('qualified').length}</b><span>Qualified plays</span></div><div class="tile" style="border-left-color:var(--warn)"><b>${c('watch').length}</b><span>Watchlist</span></div><div class="tile" style="border-left-color:var(--bad)"><b>${c('rejected').length}</b><span>Rejected</span></div><div class="tile" style="border-left-color:var(--cobalt)"><b>${gs.filter(g => market(g).n).length}</b><span>Games priced</span></div><div class="tile"><b>${sg(st.units)}u</b><span>Simulated ledger</span></div></div>
   <div class="banner">${e(S.run.summary)}</div>
   <div class="grid2"><div class="card"><h2>Alerts since the previous run</h2><p class="sub">Fair probability moves of 3 points or more, line moves of 1 point or more, status changes, and new high-relevance official or credible news.</p>${al === null ? '<p class="empty">Needs two stored runs. This is the first one, so there is nothing to compare yet.</p>' : al.length ? `<ul class="items">${al.map(a => `<li class="watch">${e(a)}</li>`).join('')}</ul>` : '<p class="empty">No material changes.</p>'}</div>
-  <div class="card"><h2>Watchlist</h2><p class="sub">The run's own watch items, then games you starred on this device.</p><ul class="items">${c('watch').map(g => `<li class="watch"><b>${e(g.away)} at ${e(g.home)}, ${e(g.start)}</b>${e(g.verdict_note)}<div class="meta"><span class="chip">${e(g.trigger || '')}</span></div></li>`).join('')}${mine.map(g => `<li><b>${e(g.away)} at ${e(g.home)}</b>Starred by you.<div class="meta"><a href="#games">Open in Game Analysis</a></div></li>`).join('')}</ul>${c('watch').length + mine.length ? '' : '<p class="empty">Nothing on watch.</p>'}</div></div>
+  <div class="card"><h2>Watchlist</h2><p class="sub">The run's own watch items, then games you starred on this device.</p><ul class="items">${c('watch').map(g => `<li class="watch"><b>${e(g.away)} at ${e(g.home)}, ${e(g.start)}</b>${e(g.verdict_note)}<div class="meta"><span class="chip">${e(g.trigger || '')}</span></div></li>`).join('')}${mine.map(g => `<li><b>${e(g.away)} at ${e(g.home)}</b>Starred by you.<div class="meta"><a href="#games" data-sel="${e(g.id)}">Open in Game Analysis</a></div></li>`).join('')}</ul>${c('watch').length + mine.length ? '' : '<p class="empty">Nothing on watch.</p>'}</div></div>
   <div class="card"><h2>Closest prices to the bar</h2><p class="sub">Best available moneyline against the no-vig market consensus. A play needs ${S.index.threshold_pts} points and support beyond the market itself.</p>${scanTable(rows)}</div>
   <div class="grid2"><div class="card"><h2>Rejected</h2><ul class="items">${c('rejected').map(g => `<li class="rejected"><b>${e(g.away)} at ${e(g.home)}</b>${e(g.verdict_note)}</li>`).join('') || '<li>None.</li>'}</ul></div>
   <div class="card"><h2>Coverage</h2>${covTable()}</div></div>`;
@@ -125,22 +125,50 @@ function oddsTable(g) {
   }).join('')}</tbody></table></div>`;
 }
 const handleTable = hs => !hs.length ? '<p class="empty">No handle figures published for this game.</p>' : `<div class="scroll"><table><thead><tr><th>Market</th><th>Side</th><th>Book</th><th>Money</th><th>Bets</th><th>Gap</th><th>Source</th></tr></thead><tbody>${hs.map(h => `<tr><td>${e(h.m)}</td><td><b>${e(h.side)}</b></td><td>${e(h.b)}</td><td>${h.money}%</td><td>${h.bets != null ? h.bets + '%' : 'n/a'}</td><td>${h.bets != null ? sg(h.money - h.bets, 0) : ''}</td><td>${src(h.s)}${h.note ? `<div class="dimt">${e(h.note)}</div>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
-const NEED = ['Historical trends', 'Opponent-adjusted statistics', 'Advanced statistics'];
+const NEED = ['Opponent-adjusted statistics', 'Schedule strength', 'Advanced efficiency statistics'];
+// Scoring baseline (not a model): each team's scoring average is paired with the other team's
+// average allowed, for the season and for the recent games, then the two are blended by weight w.
+function baseline(g) {
+  const m = g.matchup; if (!m || !m.compare || !m.recent) return null;
+  const row = l => m.compare.find(c => c[0] === l), pf = row('Points'), pa = row('Points allowed'); if (!pf || !pa) return null;
+  const avg = (xs, i) => xs.reduce((s, x) => s + x[i], 0) / xs.length, ra = m.recent.a, rh = m.recent.h; if (!ra.length || !rh.length) return null;
+  const season = (pf[1] + pa[2]) / 2 - (pf[2] + pa[1]) / 2;
+  const recent = (avg(ra, 3) + avg(rh, 4)) / 2 - (avg(rh, 3) + avg(ra, 4)) / 2;
+  return { season, recent, at: w => season * (1 - w) + recent * w };
+}
+const by = (g, v) => Math.abs(v) < .05 ? 'Even' : `${e(v > 0 ? g.away : g.home)} by ${Math.abs(v).toFixed(1)}`;
+function marketSpread(g) { // median home line across current books
+  const v = (g.odds || []).filter(o => o.m === 'sp' && o.live && o.h[0] != null).map(o => o.h[0]).sort((a, b) => a - b);
+  return v.length ? v[Math.floor((v.length - 1) / 2)] : null;
+}
+function matchupHtml(g) {
+  const m = g.matchup; if (!m) return `<div class="card"><h2>Matchup research</h2><p class="empty">Not collected for this game in this run. Team comparison, game logs and player form need a stats snapshot.</p></div>`;
+  const duo = c => { const t = c[1] + c[2], w = t ? c[1] / t * 100 : 50; return `<div class="duo"><div class="duo-h"><b class="a">${c[1]}</b><span>${e(c[0])}</span><b class="h">${c[2]}</b></div><div class="duo-b"><i style="width:${w.toFixed(1)}%"></i><em></em></div></div>`; };
+  const log = (name, xs) => { const n = xs.length, w = xs.filter(x => x[2] === 'W').length, s = i => (xs.reduce((a, x) => a + x[i], 0) / n).toFixed(1); return `<div><b>${e(name)} · ${w} win${w === 1 ? '' : 's'} in ${n}</b><div class="dimt">${s(3)} scored · ${s(4)} allowed</div><table class="log"><tbody>${xs.map(x => `<tr><td class="dimt">${e(x[0])}</td><td>${e(x[1])}</td><td class="${x[2] === 'W' ? 'pos' : 'neg'}" style="text-align:right"><b>${e(x[2])} ${x[3]}–${x[4]}</b></td></tr>`).join('')}</tbody></table></div>`; };
+  const pl = (name, xs) => `<div><b class="${name === g.away ? 'ta' : 'th'}">${e(name)}</b>${xs.map(p => `<div class="pl"><b>${e(p[0])}</b> <span class="dimt">· ${p[1]} GP</span><div class="dimt">${e(p[2])}</div><div class="rec">Recent · ${e(p[3])}</div>${p[4] ? `<div><span class="chip watch">${e(p[4])}</span></div>` : ''}</div>`).join('')}</div>`;
+  const b = baseline(g), sp = marketSpread(g), w = S.w / 100;
+  return `<div class="card brief"><div class="brief-top"><span class="eyebrow">${e(g.sport)} · Matchup brief</span><span class="chip watch">Research only</span></div><h2 class="brief-h">${e(m.head)}</h2><p>${e(m.body)}</p><hr><b class="change">What could change the read</b><p>${e(m.change)}</p></div>
+  <div class="card"><h2>Team comparison</h2><p class="sub">Season, per game. Snapshot dated ${e(m.asof)}.</p><div class="duo-h" style="margin-bottom:4px"><b class="a">${e(g.away)}</b><span>Record</span><b class="h">${e(g.home)}</b></div>${m.records.map(x => `<div class="duo-h"><b class="a">${e(x[1])}</b><span>${e(x[0])}</span><b class="h">${e(x[2])}</b></div>`).join('')}<div style="margin-top:12px">${m.compare.map(duo).join('')}</div><p class="sub" style="margin:8px 0 0">Bars compare volume. Lower allowed values favor the defense.</p></div>
+  <div class="card"><h2>Last five available games</h2><p class="sub">Newest first. Scores show the named team first.${m.recent_note ? ' ' + e(m.recent_note) : ''}</p><div class="two">${log(g.away, m.recent.a)}${log(g.home, m.recent.h)}</div></div>
+  <div class="card"><h2>Player form</h2><p class="sub">Season averages per game. Recent covers the last ${m.window} appearances in the source. Check availability before using these figures.</p><div class="two">${pl(g.away, m.players.a)}${pl(g.home, m.players.h)}</div></div>
+  ${b ? `<div class="card"><h2>Does recent form change the outlook?</h2><p class="sub">Season averages suggest ${by(g, b.season)}. Using just the five games above gives ${by(g, b.recent)}.</p><div class="fw"><label for="fw">Recent form weight</label><b id="fwPct">${S.w}%</b></div><input type="range" id="fw" min="0" max="100" step="5" value="${S.w}" data-g="${e(g.id)}" style="width:100%;padding:0"><div class="fw-out" id="fwOut">${by(g, b.at(w))}</div><p class="sub" style="margin:6px 0 0">Scoring baseline only, not a model. Each team's scoring average is paired with the opponent's average allowed, then the two windows are blended. They overlap. No adjustment for schedule strength, injuries or venue. Not backtested, and it says nothing about how often a team wins or covers.${sp != null ? ` Market spread for comparison: ${e(g.home)} ${sp > 0 ? '+' : ''}${sp}.` : ''}</p></div>` : ''}`;
+}
 V.games = () => {
-  const gs = games(); if (!gs.length) return '<p class="empty">No games match the filter.</p>';
-  return gs.map(g => {
-    const mk = market(g), fv = mk.fav ? mk.sides[mk.fav] : null, F = g.factors || {};
-    return `<details class="game" data-g="${e(g.id)}"><summary><div><b>${e(g.away)} at ${e(g.home)}</b><small>${e(g.sport)} · ${e(g.start)}${g.venue ? ' · ' + e(g.venue) : ''}</small></div>
-    <div class="hide-s">${fv ? `<div class="track"><i style="width:${(fv.fair * 100).toFixed(1)}%"></i></div><small class="dimt">${e(fv.name)} ${pc(fv.fair)} no-vig</small>` : '<small class="dimt">Not priced</small>'}</div>
-    <span class="chip ${e(g.verdict)}">${g.verdict === 'none' ? 'No view' : e(g.verdict)}</span><button class="star ${S.watch.has(g.id) ? 'on' : ''}" data-star="${e(g.id)}" aria-label="Star this game" title="Add to my watchlist">★</button></summary>
-    <div class="body"><div class="dimt">${e(g.verdict_note || '')}${g.trigger ? ' ' + e(g.trigger) : ''}</div>
-    <div><h3>Probabilities, three sources kept apart</h3>${mk.sides.a.best || mk.sides.h.best ? probTable(g, mk) : '<p class="empty">No moneyline recorded.</p>'}</div>
-    <div><h3>Sportsbook comparison</h3>${oddsTable(g)}</div>
-    <div><h3>Line history</h3>${(g.history || []).length ? `<div class="grid2" style="margin:0">${g.history.map(h => `<div><div class="dimt">${e(h.m)} · ${src(h.s)}</div>${lineChart(h)}</div>`).join('')}</div>` : '<p class="empty">No earlier numbers recorded. History builds as runs accumulate.</p>'}</div>
-    <div><h3>Money handle</h3>${handleTable(g.handle || [])}</div>
-    <div><h3>Research</h3>${Object.keys(F).length ? Object.entries(F).map(([k, items]) => `<div style="margin-bottom:10px"><b>${e(k)}</b><ul class="items" style="margin-top:5px">${items.map(i => `<li class="${e(i.tier)}">${e(i.x)}<div class="meta"><span class="chip ${e(i.tier)}">${TIERS[i.tier]}</span>${src(i.s)}</div></li>`).join('')}</ul></div>`).join('') : '<p class="empty">Nothing collected for this game.</p>'}
-    <div class="dimt">Not collected: ${NEED.join(', ')}. These need the historical stats database listed under Agent Activity.</div></div></div></details>`;
-  }).join('');
+  let gs = games(); if (S.saved) gs = gs.filter(g => S.watch.has(g.id));
+  const chip = `<div class="filters"><button data-toggle="saved" class="${S.saved ? 'on' : ''}">Saved only</button><span class="dimt">${gs.length} game${gs.length === 1 ? '' : 's'} · ${gs.filter(g => g.matchup).length} with matchup research · ${gs.filter(g => g.verdict === 'qualified').length} qualified plays</span></div>`;
+  if (!gs.length) return chip + `<p class="empty">${S.saved ? 'No saved matchups. Open a game and choose Save matchup.' : 'No games match the filter.'}</p>`;
+  const g = gs.find(x => x.id === S.sel) || gs[0], mk = market(g), F = g.factors || {}, m = g.matchup;
+  const list = gs.map(x => `<button class="gbtn ${x.id === g.id ? 'on' : ''}" data-sel="${e(x.id)}"><span class="dimt">${e(x.sport)}${S.watch.has(x.id) ? ' · ★' : ''}</span><span class="dimt" style="float:right">${e(x.start.replace(/^Sat /, ''))}</span><b>${e(x.away)} at ${e(x.home)}</b><span class="chip ${e(x.verdict)}">${x.verdict === 'none' ? 'No view' : e(x.verdict)}</span></button>`).join('');
+  return chip + `<div class="md"><aside class="glist">${list}</aside><article>
+  <div class="art-head"><div><h1>${e(g.away)} at ${e(g.home)}</h1><div class="dimt">${e(g.sport)} · ${e(g.start)}${g.venue ? ' · ' + e(g.venue) : ''}</div></div><button class="star ${S.watch.has(g.id) ? 'on' : ''}" data-star="${e(g.id)}">${S.watch.has(g.id) ? '★ Saved' : '☆ Save matchup'}</button></div>
+  ${matchupHtml(g)}
+  <div class="card"><h2>Market check · <span class="chip ${e(g.verdict)}">${g.verdict === 'none' ? 'No view' : e(g.verdict)}</span></h2><p class="sub">${e(g.verdict_note || '')}${g.trigger ? ' ' + e(g.trigger) : ''}</p><h3>Probabilities, three sources kept apart</h3>${mk.sides.a.best || mk.sides.h.best ? probTable(g, mk) : '<p class="empty">No moneyline recorded.</p>'}</div>
+  <div class="card"><h2>Sportsbook comparison</h2>${oddsTable(g)}</div>
+  <div class="card"><h2>Line history</h2>${(g.history || []).length ? `<div class="two">${g.history.map(h => `<div><div class="dimt">${e(h.m)} · ${src(h.s)}</div>${lineChart(h)}</div>`).join('')}</div>` : '<p class="empty">No earlier numbers recorded. History builds as runs accumulate.</p>'}</div>
+  <div class="card"><h2>Money handle</h2>${handleTable(g.handle || [])}</div>
+  <div class="card"><h2>Research notes</h2>${Object.keys(F).length ? Object.entries(F).map(([k, items]) => `<div style="margin-bottom:10px"><b>${e(k)}</b><ul class="items" style="margin-top:5px">${items.map(i => `<li class="${e(i.tier)}">${e(i.x)}<div class="meta"><span class="chip ${e(i.tier)}">${TIERS[i.tier]}</span>${src(i.s)}</div></li>`).join('')}</ul></div>`).join('') : '<p class="empty">Nothing collected for this game.</p>'}</div>
+  <div class="card"><h2>Sources and gaps</h2><p class="sub">${m ? `Stats snapshot dated ${e(m.asof)}. Later games may be missing. ${e(m.gaps || '')}` : 'No stats snapshot for this game.'} ${e(S.run.read_note)} No live odds feed and no X feed.</p><p class="sub">Not collected: ${NEED.join(', ')}.</p>${m ? `<div>${src(m.s)}</div>` : ''}</div>
+  </article></div>`;
 };
 V.props = () => {
   const ps = S.run.props.filter(p => { const g = S.run.games.find(x => x.id === p.game); return (S.sport === 'All' || (g && g.sport === S.sport)) && hit(p.player, p.team, p.market, gname(p.game)); });
@@ -241,11 +269,18 @@ async function loadRun(id) {
   S.run = await api(runUrl(id)); S.prev = i > 0 ? await api(runUrl(S.index.runs[i - 1].id)).catch(() => null) : null; render();
 }
 document.addEventListener('click', ev => {
-  const s = ev.target.closest('[data-star]'); if (s) { ev.preventDefault(); const id = s.dataset.star; S.watch.has(id) ? S.watch.delete(id) : S.watch.add(id); saveWatch(); s.classList.toggle('on'); return; }
+  const s = ev.target.closest('[data-star]'); if (s) { ev.preventDefault(); const id = s.dataset.star; S.watch.has(id) ? S.watch.delete(id) : S.watch.add(id); saveWatch(); render(); return; }
+  const g = ev.target.closest('[data-sel]'); if (g) { S.sel = g.dataset.sel; render(); document.querySelector('article')?.scrollIntoView({ block: 'nearest' }); return; }
+  const tg = ev.target.closest('[data-toggle]'); if (tg) { S[tg.dataset.toggle] = !S[tg.dataset.toggle]; render(); return; }
   const b = ev.target.closest('[data-set]'); if (b) { S[b.dataset.set] = b.dataset.v; render(); return; }
   const t = ev.target.closest('th[data-sort]'); if (t) { S.sort = t.dataset.sort; render(); }
 });
 addEventListener('hashchange', render);
+document.addEventListener('input', ev => {
+  if (ev.target.id !== 'fw') return; S.w = +ev.target.value;
+  const g = S.run.games.find(x => x.id === ev.target.dataset.g), b = baseline(g);
+  $('fwPct').textContent = S.w + '%'; $('fwOut').innerHTML = by(g, b.at(S.w / 100));
+});
 $('q').addEventListener('input', ev => { S.q = ev.target.value.trim(); render(); });
 $('runPick').addEventListener('change', ev => loadRun(ev.target.value));
 ['c1a', 'c2a', 'c2b', 'c3p', 'c3a', 'c3u'].forEach(id => $(id).addEventListener('input', calc));

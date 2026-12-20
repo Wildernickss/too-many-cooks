@@ -231,12 +231,13 @@ export default {
       if (!((await isAdmin(request, env)) || (await fromOurWorkflow(request, env)))) return json({ error: "Not allowed." }, 401);
       const t0 = Date.now();
       // redraw?type=prop&station=expo: after a card design changes, redraw the open picks' posts
+      // (station=result redraws graded picks' result cards in #the-tab instead)
       // that are already up in Discord and swap them in place.
       if (pn[1] === "redraw") {
         try {
           const type = url.searchParams.get("type") || "", want = (url.searchParams.get("station") || "expo").split(",");
           const jobs = [];
-          for (const p of (await book.list()).filter((x) => x.result === "pending" && (!type || x.type === type))) {
+          for (const p of (await book.list()).filter((x) => (x.result === "pending" || want.includes("result")) && (!type || x.type === type))) {
             const up = (await postedStations(book, p.id)).filter((st) => want.includes(st));
             if (up.length) jobs.push({ pick: (({ chef, ...rest }) => rest)(p), stations: up });
           }

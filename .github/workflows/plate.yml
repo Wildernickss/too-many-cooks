@@ -9,6 +9,10 @@ on:
         description: "Redraw open picks already posted in Discord (pick type: prop, longshot, potd or bonus)"
         type: string
         default: ""
+      station:
+        description: "Which post to redraw: expo (open picks' tickets) or result (graded picks' result cards)"
+        type: string
+        default: "expo"
       clear_prep:
         description: "Delete the Butcher, Weather Manager and Line Cook posts of props and parlays (tickets stay)"
         type: boolean
@@ -33,7 +37,7 @@ jobs:
           TOKEN=$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=$SITE" | jq -r .value)
           if [ "${{ inputs.clear_prep }}" = "true" ]; then echo "clear prep: $(curl -sS -m 120 -X POST -H "Authorization: Bearer $TOKEN" "$SITE/api/kitchen/clear-prep")"; fi
           if [ "${{ inputs.grade }}" = "true" ]; then echo "grade now: $(curl -sS -m 120 -X POST -H "Authorization: Bearer $TOKEN" "$SITE/api/kitchen/grade-now")"; fi
-          if [ -n "${{ inputs.redraw }}" ]; then echo "redraw: $(curl -sS -m 120 -X POST -H "Authorization: Bearer $TOKEN" "$SITE/api/kitchen/redraw?type=${{ inputs.redraw }}&station=expo")"; fi
+          if [ -n "${{ inputs.redraw }}" ]; then echo "redraw: $(curl -sS -m 120 -X POST -H "Authorization: Bearer $TOKEN" "$SITE/api/kitchen/redraw?type=${{ inputs.redraw }}&station=${{ inputs.station }}")"; fi
           echo "dry run:  $(curl -sS -m 90 -X POST -H "Authorization: Bearer $TOKEN" "$SITE/api/kitchen/draw-test")"
           echo "waiting:  $(curl -sS -m 30 -H "Authorization: Bearer $TOKEN" "$SITE/api/kitchen/queue" | jq -c '[.items[] | {id, station}]')"
           echo "draw now: $(curl -sS -m 90 -X POST -H "Authorization: Bearer $TOKEN" "$SITE/api/kitchen/plate")"

@@ -1,6 +1,6 @@
 {
   "simulated": true,
-  "unit_note": "Flat 1 unit per play. No real money is placed by this system.",
+  "unit_note": "Units come from the factor scorecard (1u for 5-6, 2u for 7-8, 3u for 9+). No real money is placed by this system.",
   "days": [
     {
       "date": "2026-12-19",

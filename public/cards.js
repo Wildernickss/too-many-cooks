@@ -589,7 +589,7 @@ window.TMCCards = (() => {
     s += T(190, 104, "THE TAB", { size: 66, fam: LF, wt: 900, ls: -1 });
     s += T(192, 150, "yesterday's dishes, washed and counted", { size: 40, fam: DM, fill: C.cherry });
     s += T(W - 60, 150, String(d.day || "").toUpperCase(), { size: 22, wt: 700, anchor: "end", op: 0.75 });
-    const rowH = 66, th = 56 + rows.length * rowH + (d.more > 0 ? 44 : 0) + 30;
+    const two = rows.some((r) => r.game), rowH = two ? 84 : 66, th = 56 + rows.length * rowH + (d.more > 0 ? 44 : 0) + 30;
     let y = 196;
     s += ticket(68, y, 1064, th);
     y += 44;
@@ -600,7 +600,10 @@ window.TMCCards = (() => {
       const p = (r.profit > 0 ? "+" : r.profit < 0 ? "\u2212" : "") + Math.abs(r.profit).toFixed(1) + "u";
       s += T(W - 96, y + 38, p, { size: 34, fam: LF, wt: 900, fill: col[r.result] || C.mute, anchor: "end" });
       s += T(W - 290, y + 36, `${r.units}u`, { size: 24, wt: 600, fill: C.mute, anchor: "end" });
-      s += T(214, y + 36, clip(r.text, W - 290 - 214 - 90, 28, RB, 700), { size: 28, wt: 700 });
+      if (r.game) {
+        s += T(214, y + 28, clip(r.text, W - 290 - 214 - 90, 28, RB, 700), { size: 28, wt: 700 });
+        s += T(214, y + 60, clip(r.game, W - 290 - 214 - 90, 20, RB, 600), { size: 20, wt: 600, fill: C.mute });
+      } else s += T(214, y + 36, clip(r.text, W - 290 - 214 - 90, 28, RB, 700), { size: 28, wt: 700 });
       y += rowH;
     });
     if (d.more > 0) { s += T(214, y + 24, `and ${d.more} more`, { size: 24, wt: 600, fill: C.mute }); }

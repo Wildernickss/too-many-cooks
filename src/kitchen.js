@@ -481,6 +481,16 @@ export async function ladderToTab(env, book, ladder) {
   return sent;
 }
 
+// The game under each recap row (owner's call, Dec 20): the matchup box, unless the team box already
+// names it, plus a period tag ("1Q", "1P", "1st half"...) when the note is just that.
+const PERIOD = /^(?:[1-4](?:q|p|h)|(?:1st|2nd|3rd|4th) (?:quarter|period|half)|first (?:quarter|period|half))$/i;
+function recapGame(p) {
+  const m = String(p.matchup || "").trim(), note = String(p.note || "").trim();
+  const game = m && !String(p.team || "").toLowerCase().includes(m.toLowerCase()) ? m : "";
+  const per = PERIOD.test(note) ? note.toUpperCase().replace(/^([1-4])P$/, "$1P") : "";
+  return [game, per].filter(Boolean).join(" · ");
+}
+
 export async function dishwasherRecap(env, book) {
   const all = (await book.list()).filter((p) => p.result !== "pending");
   const today = etDate(), yday = addDays(today, -1);
@@ -488,7 +498,7 @@ export async function dishwasherRecap(env, book) {
   const y = all.filter((p) => p.date === yday);
   if (!y.length || (await book.metaGet("recap")) === today) return false; // nothing plated, or already posted
   // One set of rows and totals feeds the card and the text version.
-  const rows = y.slice(0, 12).map((p) => ({ result: p.result, text: pickText(p), units: p.units, profit: Math.round(profit(p) * 10) / 10 }));
+  const rows = y.slice(0, 12).map((p) => ({ result: p.result, text: pickText(p), game: recapGame(p), units: p.units, profit: Math.round(profit(p) * 10) / 10 }));
   const stats = [["Yesterday", rec(tally(y))], ["This week", rec(tally(since(weekStart(today))))], ["This month", rec(tally(since(today.slice(0, 8) + "01")))], ["All time", rec(tally(all))]];
   const day = dayFmt.format(new Date(yday + "T17:00:00Z"));
   await book.metaSet("recap", today);
@@ -499,7 +509,7 @@ export async function dishwasherRecap(env, book) {
     embed: {
       color: COLOR.dish,
       title: `The Tab: ${day}`,
-      description: rows.map((r) => `${{ win: "✅", loss: "❌", push: "➖" }[r.result]} ${r.text} (${r.units}u) ${fmtU(r.profit)}u`).join("\n") + (y.length > rows.length ? `\nand ${y.length - rows.length} more` : ""),
+      description: rows.map((r) => `${{ win: "✅", loss: "❌", push: "➖" }[r.result]} ${r.text}${r.game ? ` · ${r.game}` : ""} (${r.units}u) ${fmtU(r.profit)}u`).join("\n") + (y.length > rows.length ? `\nand ${y.length - rows.length} more` : ""),
       fields: stats.map(([name, value]) => ({ name, value, inline: true })),
       footer: { text: "Flat units. Win = +units, loss = -units, push = 0. Automated." },
     },

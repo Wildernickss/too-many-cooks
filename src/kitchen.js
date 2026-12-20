@@ -74,6 +74,25 @@ export async function adoptPost(env, book, pick, link) {
 export async function postedStations(book, pickId) {
   return (await book.metaList("m:" + pickId + ":")).map(({ k }) => k.split(":").pop());
 }
+// Take down the prep cards (Butcher, Weather Manager, Line Cook) of props and parlays in their rooms,
+// leaving the tickets. Only posts whose ids were kept (Dec 18 on) can be found; the rest are counted.
+export async function clearPrep(env, book) {
+  const out = { deleted: 0, gone: 0, failed: 0, untracked: [] };
+  for (const p of (await book.list()).filter((x) => x.type === "prop" || x.type === "longshot")) {
+    const kept = await book.metaList("m:" + p.id + ":");
+    const prep = kept.filter(({ k }) => ["butcher", "garde", "line"].includes(k.split(":").pop()));
+    if (!kept.length) out.untracked.push(pickText(p));
+    for (const { k, v } of prep) {
+      const was = JSON.parse(v || "null"), hook = was && hookFor(env, was.channel);
+      if (!hook || !/^\d{5,25}$/.test(String(was.id))) { out.failed++; continue; }
+      const u = new URL(hook);
+      u.pathname = u.pathname.replace(/\/$/, "") + "/messages/" + was.id;
+      const r = await fetch(u, { method: "DELETE" });
+      if (r.ok || r.status === 404) { await book.metaTake(k); r.ok ? out.deleted++ : out.gone++; } else out.failed++;
+    }
+  }
+  return out;
+}
 // Change a picture post in place: the new card replaces the old one.
 async function editImage(env, channel, messageId, png, content = "") {
   const hook = hookFor(env, channel);

@@ -126,6 +126,7 @@ function oddsTable(g) {
   }).join('')}</tbody></table></div>`;
 }
 const handleTable = hs => !hs.length ? '<p class="empty">No handle figures published for this game.</p>' : `<div class="scroll"><table><thead><tr><th>Market</th><th>Side</th><th>Book</th><th>Money</th><th>Bets</th><th>Gap</th><th>Source</th></tr></thead><tbody>${hs.map(h => `<tr><td>${e(h.m)}</td><td><b>${e(h.side)}</b></td><td>${e(h.b)}</td><td>${h.money}%</td><td>${h.bets != null ? h.bets + '%' : 'n/a'}</td><td>${h.bets != null ? sg(h.money - h.bets, 0) : ''}</td><td>${src(h.s)}${h.note ? `<div class="dimt">${e(h.note)}</div>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
+const xOn = () => { const d = (S.run.data_sources || []).find(x => /^X via/.test(x.name)); return d && (d.status === 'ok' || d.status === 'partial'); };
 const NEED = ['Opponent-adjusted statistics', 'Schedule strength', 'Advanced efficiency statistics'];
 // Scoring baseline (not a model): each team's scoring average is paired with the other team's
 // average allowed, for the season and for the recent games, then the two are blended by weight w.
@@ -175,9 +176,25 @@ function spreadHtml(g) {
   <p class="sub" style="margin:8px 0 0">Each number shows points above or below the spread after adding your line to the scoring margin. These overlapping samples are sensitivity checks, not win probabilities.</p>
   <p class="sub" style="margin:4px 0 0">${m.line_ref ? e(m.line_ref) + ' · ' : ''}Lines are snapshots. Editing the spread tests a scenario and leaves the original opinion intact.</p></div>`;
 }
-const HOWTO = `<details class="card howto"><summary><b>How to read the board</b></summary><ul class="sub" style="margin:8px 0 0;padding-left:18px">
-<li><b>Qualified</b> is the only call that means a play: the best price at a named book beats the no-vig consensus by the threshold, with support beyond the market.</li>
-<li><b>Lean</b> is a pregame opinion from the matchup research. It is not a play and is not in the ledger.</li>
+// Factor scorecard (owner's rule, Dec 20): a play qualifies on all the factors together, not price alone.
+const FACTORS = { price: 'Price vs consensus', line_move: 'Line movement', handle: 'Money handle', injury: 'Injuries and lineups', rest_travel: 'Rest and travel', matchup: 'Matchup stats vs line', ratings: 'Ratings and public models', form: 'Recent form', weather: 'Weather', sentiment: 'X and cappers' };
+const RULE_DEFAULT = 'Qualifies when the factor total is 5 or more, at least 3 different factors are positive, no factor is -2, price is not negative, and no material news is pending. 5-6 = 1u, 7-8 = 2u, 9+ = 3u.';
+function scoreCheck(sc) {
+  const f = sc.factors || [], tot = f.reduce((a, x) => a + (x.pts || 0), 0), pos = f.filter(x => x.pts > 0).length, worst = f.some(x => x.pts <= -2), pr = f.find(x => x.k === 'price');
+  const fails = []; if (tot < 5) fails.push(`total ${tot} is under 5`); if (pos < 3) fails.push(`${pos} positive factor${pos === 1 ? '' : 's'}, needs 3`); if (worst) fails.push('a factor is at -2'); if (pr && pr.pts < 0) fails.push('price is worse than consensus'); if (!pr) fails.push('no price factor');
+  return { tot, pos, fails, units: tot >= 9 ? 3 : tot >= 7 ? 2 : tot >= 5 ? 1 : 0 };
+}
+function scoreHtml(g) {
+  const sc = g.score; if (!sc || !(sc.factors || []).length) return `<div class="card"><h2>Factor scorecard</h2><p class="empty">Not scored in this run. Runs from Dec 20 7:12 AM on score every priced game.</p></div>`;
+  const c = scoreCheck(sc), q = g.verdict === 'qualified';
+  return `<div class="card"><div class="art-head" style="margin:0"><h2>Factor scorecard · ${e(sc.selection || '')}</h2>${q ? `<span class="chip qualified">Qualified · ${sc.units ?? c.units}u</span>` : callChip(callOf(g))}</div>
+  <p class="sub">Each factor scored -2 to +2 for this side, with its source. Total <b>${sg(c.tot, 0)}</b> from ${(sc.factors || []).length} factors, ${c.pos} positive.${!q && c.fails.length ? ' Not qualified: ' + c.fails.join('; ') + '.' : ''}</p>
+  <div class="scroll"><table><thead><tr><th>Factor</th><th>Score</th><th style="min-width:140px"></th><th>Why</th><th>Source</th></tr></thead><tbody>${sc.factors.map(x => `<tr><td><b>${e(FACTORS[x.k] || x.k)}</b></td><td class="${x.pts > 0 ? 'pos' : x.pts < 0 ? 'neg' : ''}"><b>${sg(x.pts, 0)}</b></td><td><div class="pts">${[-2, -1, 0, 1, 2].map(v => `<i class="${v === 0 ? 'z' : ''} ${(x.pts > 0 && v > 0 && v <= x.pts) ? 'p' : (x.pts < 0 && v < 0 && v >= x.pts) ? 'n' : ''}"></i>`).join('')}</div></td><td>${e(x.note)}</td><td>${x.s ? src(x.s) : ''}</td></tr>`).join('')}</tbody></table></div>
+  <p class="sub" style="margin:8px 0 0">${e(S.index.qualify_rule || RULE_DEFAULT)}</p></div>`;
+}
+const HOWTO = () => `<details class="card howto"><summary><b>How to read the board</b></summary><ul class="sub" style="margin:8px 0 0;padding-left:18px">
+<li><b>Qualified</b> is the only call that means a play. Every factor is scored for the side (price, line movement, money handle, injuries, rest, matchup stats, ratings, form, weather, X), and the play qualifies on all of them together: ${e(S.index ? (S.index.qualify_rule || RULE_DEFAULT) : RULE_DEFAULT)}</li>
+<li><b>Lean</b> is a factor total of 3-4: a side worth a look, not a play, not in the ledger.</li>
 <li><b>Watch</b> means something could change the call (a price, an injury, a lineup). <b>Pass</b> means no case on either side.</li>
 <li>The spread check and the recent form weight are scoring baselines, not models. They are not backtested.</li></ul></details>`;
 function matchupHtml(g) {
@@ -200,19 +217,20 @@ V.games = () => {
   const ord = { qualified: 0, lean: 1, watch: 2, pass: 3, none: 4 }; gs = [...gs].sort((a, b) => ord[callOf(a)] - ord[callOf(b)]);
   const day = (S.run.label || '').split(',')[0];
   const chip = `<div class="board-h"><div><h1 style="margin:0">${e(day)} board</h1><div class="dimt">${all.length} game${all.length === 1 ? '' : 's'} · ${all.filter(g => g.matchup).length} with matchup research · ${cnt('qualified')} qualified · run ${e(S.run.label)}</div></div></div>
-  <div class="filters">${['All', 'qualified', 'lean', 'watch', 'pass', 'saved'].map(k => `<button data-set="call" data-v="${k}" class="${S.call === k ? 'on' : ''}">${k === 'All' ? 'All' : k === 'saved' ? 'Saved' : CALLS[k]} <span class="dimt">${cnt(k)}</span></button>`).join('')}</div>${HOWTO}`;
+  <div class="filters">${['All', 'qualified', 'lean', 'watch', 'pass', 'saved'].map(k => `<button data-set="call" data-v="${k}" class="${S.call === k ? 'on' : ''}">${k === 'All' ? 'All' : k === 'saved' ? 'Saved' : CALLS[k]} <span class="dimt">${cnt(k)}</span></button>`).join('')}</div>${HOWTO()}`;
   if (!gs.length) return chip + `<p class="empty">${S.call === 'saved' ? 'No saved matchups. Open a game and choose Save matchup.' : 'No games in this group.'}</p>`;
   const g = gs.find(x => x.id === S.sel) || gs[0], mk = market(g), F = g.factors || {}, m = g.matchup;
-  const list = gs.map(x => { const st = sideTxt(x, x.matchup), sp = marketSpread(x); return `<button class="gbtn ${x.id === g.id ? 'on' : ''}" data-sel="${e(x.id)}">${callChip(callOf(x))}<span class="dimt" style="float:right">${e(x.start.replace(/^(Sat|Sun|Mon|Tue|Wed|Thu|Fri) /, ''))}</span><b>${e(x.away)} at ${e(x.home)}</b><span class="dimt">${e(x.sport)}${S.watch.has(x.id) ? ' · ★' : ''}${st ? ' · <span class="side">' + e(st) + '</span>' : sp != null ? ` · ${e(x.home)} ${lineTxt(sp)}` : ''}</span></button>`; }).join('');
+  const list = gs.map(x => { const st = (x.score && x.score.selection) || sideTxt(x, x.matchup), sp = marketSpread(x); return `<button class="gbtn ${x.id === g.id ? 'on' : ''}" data-sel="${e(x.id)}">${callChip(callOf(x))}${callOf(x) === 'qualified' && x.score ? ` <span class="chip qualified">${x.score.units ?? scoreCheck(x.score).units}u</span>` : ''}<span class="dimt" style="float:right">${e(x.start.replace(/^(Sat|Sun|Mon|Tue|Wed|Thu|Fri) /, ''))}</span><b>${e(x.away)} at ${e(x.home)}</b><span class="dimt">${e(x.sport)}${S.watch.has(x.id) ? ' · ★' : ''}${st ? ' · <span class="side">' + e(st) + '</span>' : sp != null ? ` · ${e(x.home)} ${lineTxt(sp)}` : ''}</span></button>`; }).join('');
   return chip + `<div class="md"><div class="hs"><button class="hs-btn l" data-hs="-1" aria-label="Earlier games">‹</button><aside class="glist">${list}</aside><button class="hs-btn r" data-hs="1" aria-label="More games">›</button></div><article>
   <div class="art-head"><div><h1>${e(g.away)} at ${e(g.home)}</h1><div class="dimt">${e(g.sport)} · ${e(g.start)}${g.venue ? ' · ' + e(g.venue) : ''}</div></div><button class="star ${S.watch.has(g.id) ? 'on' : ''}" data-star="${e(g.id)}">${S.watch.has(g.id) ? '★ Saved' : '☆ Save matchup'}</button></div>
+  ${scoreHtml(g)}
   ${matchupHtml(g)}
   <div class="card"><h2>Market check · <span class="chip ${e(g.verdict)}">${g.verdict === 'none' ? 'No view' : e(g.verdict)}</span></h2><p class="sub">${e(g.verdict_note || '')}${g.trigger ? ' ' + e(g.trigger) : ''}</p><h3>Probabilities, three sources kept apart</h3>${mk.sides.a.best || mk.sides.h.best ? probTable(g, mk) : '<p class="empty">No moneyline recorded.</p>'}</div>
   <div class="card"><h2>Sportsbook comparison</h2>${oddsTable(g)}</div>
   <div class="card"><h2>Line history</h2>${(g.history || []).length ? `<div class="two">${g.history.map(h => `<div><div class="dimt">${e(h.m)} · ${src(h.s)}</div>${lineChart(h)}</div>`).join('')}</div>` : '<p class="empty">No earlier numbers recorded. History builds as runs accumulate.</p>'}</div>
   <div class="card"><h2>Money handle</h2>${handleTable(g.handle || [])}</div>
   <div class="card"><h2>Research notes</h2>${Object.keys(F).length ? Object.entries(F).map(([k, items]) => `<div style="margin-bottom:10px"><b>${e(k)}</b><ul class="items" style="margin-top:5px">${items.map(i => `<li class="${e(i.tier)}">${e(i.x)}<div class="meta"><span class="chip ${e(i.tier)}">${TIERS[i.tier]}</span>${src(i.s)}</div></li>`).join('')}</ul></div>`).join('') : '<p class="empty">Nothing collected for this game.</p>'}</div>
-  <div class="card"><h2>Sources and gaps</h2><p class="sub">${m ? `Stats snapshot dated ${e(m.asof)}. Later games may be missing. ${e(m.gaps || '')}` : 'No stats snapshot for this game.'} ${e(S.run.read_note)} No live odds feed and no X feed.</p><p class="sub">Not collected: ${NEED.join(', ')}.</p>${m ? `<div>${src(m.s)}</div>` : ''}</div>
+  <div class="card"><h2>Sources and gaps</h2><p class="sub">${m ? `Stats snapshot dated ${e(m.asof)}. Later games may be missing. ${e(m.gaps || '')}` : 'No stats snapshot for this game.'} ${e(S.run.read_note)} No live odds feed.${xOn() ? ' X was read this run.' : ' X was not read this run.'}</p><p class="sub">Not collected: ${NEED.join(', ')}.</p>${m ? `<div>${src(m.s)}</div>` : ''}</div>
   </article></div>`;
 };
 V.props = () => {
@@ -241,7 +259,7 @@ V.intel = () => {
   const xs = S.run.intel.filter(i => (S.sport === 'All' || i.sport === S.sport) && (S.tier === 'All' || i.tier === S.tier) && (S.rel === 'All' || i.rel === S.rel) && hit(i.title, i.body, gname(i.game))).sort((a, b) => TIER_RANK[a.tier] - TIER_RANK[b.tier] || REL_RANK[a.rel] - REL_RANK[b.rel]);
   const btn = (k, v, l) => `<button data-set="${k}" data-v="${v}" class="${S[k] === v ? 'on' : ''}">${l}</button>`;
   return `<div class="filters"><span class="dimt">Reliability</span>${btn('tier', 'All', 'All')}${Object.entries(TIERS).map(([k, l]) => btn('tier', k, l)).join('')}<span class="dimt" style="margin-left:10px">Relevance</span>${['All', 'high', 'med', 'low'].map(r => btn('rel', r, r === 'All' ? 'All' : r === 'med' ? 'Medium' : r[0].toUpperCase() + r.slice(1))).join('')}</div>
-  <p class="sub">Sorted by reliability, then relevance. X is not connected, so no item here comes from X.</p>
+  <p class="sub">Sorted by reliability, then relevance. ${xOn() ? 'X was read this run through the owner\'s Chrome; capper picks are public sentiment, self-reported and unchecked.' : 'X was not read this run, so no item here comes from X.'}</p>
   <ul class="items">${xs.map(i => `<li class="${e(i.tier)}"><b>${e(i.title)}</b>${e(i.body)}<div class="meta"><span class="chip ${e(i.tier)}">${TIERS[i.tier]}</span><span class="chip">${i.rel === 'med' ? 'Medium' : e(i.rel)} relevance</span><span>${e(i.sport)} · ${e(gname(i.game))}</span><span>${e(i.at)}</span>${src(i.s)}</div></li>`).join('')}</ul>${xs.length ? '' : '<p class="empty">No items match the filters.</p>'}`;
 };
 V.lab = () => {
@@ -255,7 +273,7 @@ V.ledger = () => {
   return `<div class="banner" style="border-color:var(--cherry);background:#33201f"><span class="chip sim">Simulated</span> ${e(L.unit_note)} Rows are stamped before the game starts and never edited. Units only, no win-loss record.</div>
   <div class="strip"><div class="tile"><b>${sg(st.units)}u</b><span>Net units</span></div><div class="tile"><b>${st.n}</b><span>Graded</span></div><div class="tile"><b>${st.open}</b><span>Open</span></div><div class="tile"><b>${st.roi == null ? 'n/a' : sg(st.roi * 100) + '%'}</b><span>ROI</span></div><div class="tile"><b>${st.clv == null ? 'n/a' : sg(st.clv * 100) + '%'}</b><span>Closing line value</span></div><div class="tile"><b>${st.dd.toFixed(1)}u</b><span>Max drawdown</span></div></div>
   <div class="grid2"><div class="card"><h2>Cumulative units</h2>${curveChart(st.curve)}</div><div class="card"><h2>Calibration</h2><p class="sub">Predicted probability against how often those plays won, in 10-point buckets.</p>${calChart(st)}</div></div>
-  <div class="card"><h2>Plays</h2>${L.picks.length ? `<div class="scroll"><table><thead><tr><th>Stamped</th><th>Sport</th><th>Event</th><th>Selection</th><th>Book</th><th>Price</th><th>Model</th><th>Close</th><th>Closing line value</th><th>Result</th></tr></thead><tbody>${L.picks.filter(p => hit(p.event, p.selection, p.sport)).map(p => `<tr><td>${e(p.stamped_at)}</td><td>${e(p.sport)}</td><td>${e(p.event)}</td><td><b>${e(p.selection)}</b></td><td>${e(p.book)}</td><td>${am(p.price)}</td><td>${p.model_prob != null ? pc(p.model_prob) : 'n/a'}</td><td>${am(p.close_price)}</td><td>${p.close_price != null ? sg((dec(p.price) / dec(p.close_price) - 1) * 100) + '%' : ''}</td><td>${p.result ? e(p.result) : 'Open'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="empty">No plays have qualified yet.</p>'}</div>
+  <div class="card"><h2>Plays</h2>${L.picks.length ? `<div class="scroll"><table><thead><tr><th>Stamped</th><th>Sport</th><th>Event</th><th>Selection</th><th>Book</th><th>Price</th><th>Units</th><th>Score</th><th>Close</th><th>Closing line value</th><th>Result</th></tr></thead><tbody>${L.picks.filter(p => hit(p.event, p.selection, p.sport)).map(p => `<tr><td>${e(p.stamped_at)}</td><td>${e(p.sport)}</td><td>${e(p.event)}</td><td><b>${e(p.selection)}</b></td><td>${e(p.book)}</td><td>${am(p.price)}</td><td>${p.units ?? 1}u</td><td>${p.score_total != null ? sg(p.score_total, 0) : ''}</td><td>${am(p.close_price)}</td><td>${p.close_price != null ? sg((dec(p.price) / dec(p.close_price) - 1) * 100) + '%' : ''}</td><td>${p.result ? e(p.result) : 'Open'}</td></tr>`).join('')}</tbody></table></div>` : '<p class="empty">No plays have qualified yet.</p>'}</div>
   <div class="card"><h2>Day log</h2><table><thead><tr><th>Date</th><th>Run</th><th>Note</th></tr></thead><tbody>${L.days.map(d => `<tr><td>${e(d.date)}</td><td>${e(d.run_id)}</td><td>${e(d.note)}</td></tr>`).join('')}</tbody></table></div>`;
 };
 function nextRuns() {

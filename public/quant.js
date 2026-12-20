@@ -1,7 +1,7 @@
 // Too Many Cooks Quant Dashboard (public/quant.html). Kitchen login only: it reads the stored research
 // runs and the simulated ledger from /api/quant/* (src/quant.js) with the same admin password as the
 // main site. Every probability, edge and ledger figure is worked out here from that data.
-const S = { index: null, run: null, prev: null, ledger: null, sport: 'All', q: '', tier: 'All', rel: 'All', sort: 'edge', watch: new Set(), sel: null, saved: false, w: 25 };
+const S = { index: null, run: null, prev: null, ledger: null, sport: 'All', q: '', tier: 'All', rel: 'All', sort: 'edge', watch: new Set(), sel: null, saved: false, w: 25, call: 'All', spr: {} };
 const $ = id => document.getElementById(id);
 const e = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const imp = a => a < 0 ? -a / (-a + 100) : 100 / (a + 100);
@@ -142,24 +142,68 @@ function marketSpread(g) { // median home line across current books
   const v = (g.odds || []).filter(o => o.m === 'sp' && o.live && o.h[0] != null).map(o => o.h[0]).sort((a, b) => a - b);
   return v.length ? v[Math.floor((v.length - 1) / 2)] : null;
 }
+// The board call for a game (owner's ChatGPT draft, Dec 20): a matchup opinion (lean / watch / pass) when the
+// run wrote one, otherwise the market verdict. "Qualified" stays the only call that means a play.
+const CALLS = { qualified: 'Qualified', lean: 'Lean', watch: 'Watch', pass: 'Pass', none: 'No view' };
+const callOf = g => g.verdict === 'qualified' ? 'qualified' : (g.matchup && CALLS[g.matchup.call] && g.matchup.call) || (g.verdict === 'rejected' ? 'pass' : g.verdict === 'watch' ? 'watch' : 'none');
+const callChip = c => `<span class="chip ${c === 'pass' ? 'rejected' : c === 'lean' ? 'lean' : e(c)}">${CALLS[c]}</span>`;
+const sideName = (g, m) => m && (m.side_team === 'a' || m.side_team === 'h') ? (m.side_team === 'a' ? g.away : g.home) : null;
+const lineTxt = l => l == null || isNaN(l) ? '' : l === 0 ? 'pk' : (l > 0 ? '+' : '') + l;
+const sideTxt = (g, m) => { const n = sideName(g, m); return n ? `${n} ${lineTxt(m.line)}`.trim() : ''; };
+function coverWords(l) {
+  if (l == null || isNaN(l)) return '';
+  const whole = Math.abs(l % 1) < 1e-9;
+  if (l > 0) return `Can win outright or lose by up to ${whole ? l - 1 : Math.floor(l)}.${whole ? ` A ${l} point loss pushes.` : ''}`;
+  if (l < 0) return `Must win by ${whole ? -l + 1 : Math.ceil(-l)} or more.${whole ? ` A ${-l} point win pushes.` : ''}`;
+  return 'Must win outright. A tie pushes.';
+}
+// Spread check: each window's scoring margin for the chosen side, plus the line. Positive = covers in that sample.
+function spreadCheck(g, line) {
+  const m = g.matchup, b = baseline(g), k = m.side_team, f = v => k === 'a' ? v : -v, out = [];
+  if (b) { out.push(['Season', f(b.season) + line]); out.push(['Last five', f(b.recent) + line]); }
+  const v = m.venue; if (v && v.a && v.h) out.push(['Venue', f((v.a[0] + v.h[1]) / 2 - (v.h[0] + v.a[1]) / 2) + line]);
+  return out;
+}
+function spreadHtml(g) {
+  const m = g.matchup; if (!m || !sideName(g, m) || m.line == null) return '';
+  const line = S.spr[g.id] ?? m.line, rows = spreadCheck(g, line); if (!rows.length) return '';
+  const yes = rows.filter(r => r[1] > 0).length, name = sideName(g, m);
+  return `<div class="card" id="sprCard"><div class="art-head" style="margin:0"><h2>Does the case hold at your spread?</h2><button data-sprreset="${e(g.id)}">Reset</button></div>
+  <div class="fw"><label for="spr" class="eyebrow">${e(name)} spread</label><input id="spr" type="number" step="0.5" value="${line}" data-g="${e(g.id)}" style="width:90px"></div>
+  <p id="sprTxt"><b>${e(name)} ${lineTxt(line)}</b> · ${coverWords(line)} ${yes} of ${rows.length} comparison${rows.length === 1 ? '' : 's'} support${rows.length === 1 && yes === 1 ? 's' : ''} this side.</p>
+  <div class="strip" id="sprRows">${rows.map(r => `<div class="tile"><span>${r[0]}</span><b class="${r[1] > 0 ? 'pos' : r[1] < 0 ? 'neg' : ''}">${sg(r[1], 1)} pts</b></div>`).join('')}</div>
+  <p class="sub" style="margin:8px 0 0">Each number shows points above or below the spread after adding your line to the scoring margin. These overlapping samples are sensitivity checks, not win probabilities.</p>
+  <p class="sub" style="margin:4px 0 0">${m.line_ref ? e(m.line_ref) + ' · ' : ''}Lines are snapshots. Editing the spread tests a scenario and leaves the original opinion intact.</p></div>`;
+}
+const HOWTO = `<details class="card howto"><summary><b>How to read the board</b></summary><ul class="sub" style="margin:8px 0 0;padding-left:18px">
+<li><b>Qualified</b> is the only call that means a play: the best price at a named book beats the no-vig consensus by the threshold, with support beyond the market.</li>
+<li><b>Lean</b> is a pregame opinion from the matchup research. It is not a play and is not in the ledger.</li>
+<li><b>Watch</b> means something could change the call (a price, an injury, a lineup). <b>Pass</b> means no case on either side.</li>
+<li>The spread check and the recent form weight are scoring baselines, not models. They are not backtested.</li></ul></details>`;
 function matchupHtml(g) {
   const m = g.matchup; if (!m) return `<div class="card"><h2>Matchup research</h2><p class="empty">Not collected for this game in this run. Team comparison, game logs and player form need a stats snapshot.</p></div>`;
   const duo = c => { const t = c[1] + c[2], w = t ? c[1] / t * 100 : 50; return `<div class="duo"><div class="duo-h"><b class="a">${c[1]}</b><span>${e(c[0])}</span><b class="h">${c[2]}</b></div><div class="duo-b"><i style="width:${w.toFixed(1)}%"></i><em></em></div></div>`; };
   const log = (name, xs) => { const n = xs.length, w = xs.filter(x => x[2] === 'W').length, s = i => (xs.reduce((a, x) => a + x[i], 0) / n).toFixed(1); return `<div><b>${e(name)} · ${w} win${w === 1 ? '' : 's'} in ${n}</b><div class="dimt">${s(3)} scored · ${s(4)} allowed</div><table class="log"><tbody>${xs.map(x => `<tr><td class="dimt">${e(x[0])}</td><td>${e(x[1])}</td><td class="${x[2] === 'W' ? 'pos' : 'neg'}" style="text-align:right"><b>${e(x[2])} ${x[3]}–${x[4]}</b></td></tr>`).join('')}</tbody></table></div>`; };
   const pl = (name, xs) => `<div><b class="${name === g.away ? 'ta' : 'th'}">${e(name)}</b>${xs.map(p => `<div class="pl"><b>${e(p[0])}</b> <span class="dimt">· ${p[1]} GP</span><div class="dimt">${e(p[2])}</div><div class="rec">Recent · ${e(p[3])}</div>${p[4] ? `<div><span class="chip watch">${e(p[4])}</span></div>` : ''}</div>`).join('')}</div>`;
   const b = baseline(g), sp = marketSpread(g), w = S.w / 100;
-  return `<div class="card brief"><div class="brief-top"><span class="eyebrow">${e(g.sport)} · Matchup brief</span><span class="chip watch">Research only</span></div><h2 class="brief-h">${e(m.head)}</h2><p>${e(m.body)}</p><hr><b class="change">What could change the read</b><p>${e(m.change)}</p></div>
+  const side = sideTxt(g, m), c = callOf(g);
+  return `<div class="card brief"><div class="brief-top"><span class="eyebrow">${e(g.away)} at ${e(g.home)} · ${CALLS[c]}</span><span class="chip watch">${side ? 'Pregame opinion' : 'Research only'}</span></div><h2 class="brief-h">${side ? e(side) + ' · ' : ''}${e(m.head)}</h2><p>${e(m.body)}</p><hr><b class="change">${side ? 'What could beat this side' : 'What could change the read'}</b><p>${e(m.change)}</p></div>
+  ${spreadHtml(g)}
   <div class="card"><h2>Team comparison</h2><p class="sub">Season, per game. Snapshot dated ${e(m.asof)}.</p><div class="duo-h" style="margin-bottom:4px"><b class="a">${e(g.away)}</b><span>Record</span><b class="h">${e(g.home)}</b></div>${m.records.map(x => `<div class="duo-h"><b class="a">${e(x[1])}</b><span>${e(x[0])}</span><b class="h">${e(x[2])}</b></div>`).join('')}<div style="margin-top:12px">${m.compare.map(duo).join('')}</div><p class="sub" style="margin:8px 0 0">Bars compare volume. Lower allowed values favor the defense.</p></div>
   <div class="card"><h2>Last five available games</h2><p class="sub">Newest first. Scores show the named team first.${m.recent_note ? ' ' + e(m.recent_note) : ''}</p><div class="two">${log(g.away, m.recent.a)}${log(g.home, m.recent.h)}</div></div>
   <div class="card"><h2>Player form</h2><p class="sub">Season averages per game. Recent covers the last ${m.window} appearances in the source. Check availability before using these figures.</p><div class="two">${pl(g.away, m.players.a)}${pl(g.home, m.players.h)}</div></div>
   ${b ? `<div class="card"><h2>Does recent form change the outlook?</h2><p class="sub">Season averages suggest ${by(g, b.season)}. Using just the five games above gives ${by(g, b.recent)}.</p><div class="fw"><label for="fw">Recent form weight</label><b id="fwPct">${S.w}%</b></div><input type="range" id="fw" min="0" max="100" step="5" value="${S.w}" data-g="${e(g.id)}" style="width:100%;padding:0"><div class="fw-out" id="fwOut">${by(g, b.at(w))}</div><p class="sub" style="margin:6px 0 0">Scoring baseline only, not a model. Each team's scoring average is paired with the opponent's average allowed, then the two windows are blended. They overlap. No adjustment for schedule strength, injuries or venue. Not backtested, and it says nothing about how often a team wins or covers.${sp != null ? ` Market spread for comparison: ${e(g.home)} ${sp > 0 ? '+' : ''}${sp}.` : ''}</p></div>` : ''}`;
 }
 V.games = () => {
-  let gs = games(); if (S.saved) gs = gs.filter(g => S.watch.has(g.id));
-  const chip = `<div class="filters"><button data-toggle="saved" class="${S.saved ? 'on' : ''}">Saved only</button><span class="dimt">${gs.length} game${gs.length === 1 ? '' : 's'} · ${gs.filter(g => g.matchup).length} with matchup research · ${gs.filter(g => g.verdict === 'qualified').length} qualified plays</span></div>`;
-  if (!gs.length) return chip + `<p class="empty">${S.saved ? 'No saved matchups. Open a game and choose Save matchup.' : 'No games match the filter.'}</p>`;
+  const all = games(), cnt = k => k === 'saved' ? all.filter(g => S.watch.has(g.id)).length : k === 'All' ? all.length : all.filter(g => callOf(g) === k).length;
+  let gs = S.call === 'All' ? all : S.call === 'saved' ? all.filter(g => S.watch.has(g.id)) : all.filter(g => callOf(g) === S.call);
+  const ord = { qualified: 0, lean: 1, watch: 2, pass: 3, none: 4 }; gs = [...gs].sort((a, b) => ord[callOf(a)] - ord[callOf(b)]);
+  const day = (S.run.label || '').split(',')[0];
+  const chip = `<div class="board-h"><div><h1 style="margin:0">${e(day)} board</h1><div class="dimt">${all.length} game${all.length === 1 ? '' : 's'} · ${all.filter(g => g.matchup).length} with matchup research · ${cnt('qualified')} qualified · run ${e(S.run.label)}</div></div></div>
+  <div class="filters">${['All', 'qualified', 'lean', 'watch', 'pass', 'saved'].map(k => `<button data-set="call" data-v="${k}" class="${S.call === k ? 'on' : ''}">${k === 'All' ? 'All' : k === 'saved' ? 'Saved' : CALLS[k]} <span class="dimt">${cnt(k)}</span></button>`).join('')}</div>${HOWTO}`;
+  if (!gs.length) return chip + `<p class="empty">${S.call === 'saved' ? 'No saved matchups. Open a game and choose Save matchup.' : 'No games in this group.'}</p>`;
   const g = gs.find(x => x.id === S.sel) || gs[0], mk = market(g), F = g.factors || {}, m = g.matchup;
-  const list = gs.map(x => `<button class="gbtn ${x.id === g.id ? 'on' : ''}" data-sel="${e(x.id)}"><span class="dimt">${e(x.sport)}${S.watch.has(x.id) ? ' · ★' : ''}</span><span class="dimt" style="float:right">${e(x.start.replace(/^Sat /, ''))}</span><b>${e(x.away)} at ${e(x.home)}</b><span class="chip ${e(x.verdict)}">${x.verdict === 'none' ? 'No view' : e(x.verdict)}</span></button>`).join('');
+  const list = gs.map(x => { const st = sideTxt(x, x.matchup), sp = marketSpread(x); return `<button class="gbtn ${x.id === g.id ? 'on' : ''}" data-sel="${e(x.id)}">${callChip(callOf(x))}<span class="dimt" style="float:right">${e(x.start.replace(/^(Sat|Sun|Mon|Tue|Wed|Thu|Fri) /, ''))}</span><b>${e(x.away)} at ${e(x.home)}</b><span class="dimt">${e(x.sport)}${S.watch.has(x.id) ? ' · ★' : ''}${st ? ' · <span class="side">' + e(st) + '</span>' : sp != null ? ` · ${e(x.home)} ${lineTxt(sp)}` : ''}</span></button>`; }).join('');
   return chip + `<div class="md"><div class="hs"><button class="hs-btn l" data-hs="-1" aria-label="Earlier games">‹</button><aside class="glist">${list}</aside><button class="hs-btn r" data-hs="1" aria-label="More games">›</button></div><article>
   <div class="art-head"><div><h1>${e(g.away)} at ${e(g.home)}</h1><div class="dimt">${e(g.sport)} · ${e(g.start)}${g.venue ? ' · ' + e(g.venue) : ''}</div></div><button class="star ${S.watch.has(g.id) ? 'on' : ''}" data-star="${e(g.id)}">${S.watch.has(g.id) ? '★ Saved' : '☆ Save matchup'}</button></div>
   ${matchupHtml(g)}
@@ -279,12 +323,15 @@ document.addEventListener('click', ev => {
   const s = ev.target.closest('[data-star]'); if (s) { ev.preventDefault(); const id = s.dataset.star; S.watch.has(id) ? S.watch.delete(id) : S.watch.add(id); saveWatch(); render(); return; }
   const hb = ev.target.closest('[data-hs]'); if (hb) { const s = hsEl(hb.parentElement); s.scrollBy({ left: +hb.dataset.hs * s.clientWidth * .7, behavior: 'smooth' }); return; }
   const g = ev.target.closest('[data-sel]'); if (g) { S.sel = g.dataset.sel; render(); document.querySelector('article')?.scrollIntoView({ block: 'nearest' }); return; }
+  const rs = ev.target.closest('[data-sprreset]'); if (rs) { delete S.spr[rs.dataset.sprreset]; render(); return; }
   const tg = ev.target.closest('[data-toggle]'); if (tg) { S[tg.dataset.toggle] = !S[tg.dataset.toggle]; render(); return; }
   const b = ev.target.closest('[data-set]'); if (b) { S[b.dataset.set] = b.dataset.v; render(); return; }
   const t = ev.target.closest('th[data-sort]'); if (t) { S.sort = t.dataset.sort; render(); }
 });
 addEventListener('hashchange', render);
+function sprPaint(g) { const c = document.getElementById('sprCard'); if (!c) return; const t = document.createElement('div'); t.innerHTML = spreadHtml(g); const n = t.firstElementChild; ['sprTxt', 'sprRows'].forEach(id => c.querySelector('#' + id).replaceWith(n.querySelector('#' + id))); }
 document.addEventListener('input', ev => {
+  if (ev.target.id === 'spr') { const v = parseFloat(ev.target.value), g = S.run.games.find(x => x.id === ev.target.dataset.g); if (!isNaN(v) && Math.abs(v) <= 60) { S.spr[g.id] = v; sprPaint(g); } return; }
   if (ev.target.id !== 'fw') return; S.w = +ev.target.value;
   const g = S.run.games.find(x => x.id === ev.target.dataset.g), b = baseline(g);
   $('fwPct').textContent = S.w + '%'; $('fwOut').innerHTML = by(g, b.at(S.w / 100));

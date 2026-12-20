@@ -144,8 +144,9 @@ def chat_bg():
             else:
                 out += (f'<svg class="egg" style="left:{x + 6}px;top:{y + 10}px;transform:rotate({rot}deg)" viewBox="-30 -30 60 60">'
                         '<ellipse rx="26" ry="19" fill="#FFFDF8"/><circle cx="-2" cy="-2" r="9" fill="#FFC93C"/></svg>')
-    return page(430, 932, C["mint"], out,
-        ".hat{position:absolute;opacity:.55}.egg{position:absolute;width:56px;height:56px;opacity:.6}"
+    # Black (char) at the owner's request, Dec 20. Pans use paper ink on dark, per the brand kit.
+    return page(430, 932, C["char"], out,
+        f"body{{color:{C['paper']}}}.hat{{position:absolute;opacity:.2}}.egg{{position:absolute;width:56px;height:56px;opacity:.22}}"
         ".p{position:absolute;font-size:50px;opacity:.3}.p .pan{display:block}")
 
 

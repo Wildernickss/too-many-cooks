@@ -452,8 +452,10 @@ window.TMCCards = (() => {
   function resultCard(pick, record) {
     const r = pick.result;
     const th = r === "win" ? { bg: C.mint, ink: C.win, word: "CLEAN PLATE", line: "licked clean" } : r === "loss" ? { bg: "#ffd9de", ink: C.cherry, word: "SENT BACK", line: "back to the kitchen" } : { bg: C.line, ink: C.mute, word: "COMPED", line: "on the house" };
-    const profit = r === "win" ? (pick.type === "longshot" || (pick.type === "prop" && (pick.props || []).length > 1) ? payout(pick) : pick.units) : r === "loss" ? -pick.units : 0;
-    const what = pick.type === "prop" && pick.props ? (pick.props.length === 1 ? propText(pick.props[0]) : `${pick.props.length}-leg prop parlay ${pick.odds}`) : pick.type === "longshot" ? `${pick.team} ${pick.odds}` : `${pick.team}${pick.line ? " " + pick.line : ""}`;
+    // A Lucky 7 Ladder play: dollars, not units. pick.ladder = { n, play, from, to, hits }.
+    const lad = pick.type === "ladder" && pick.ladder;
+    const profit = lad ? 0 : r === "win" ? (pick.type === "longshot" || (pick.type === "prop" && (pick.props || []).length > 1) ? payout(pick) : pick.units) : r === "loss" ? -pick.units : 0;
+    const what = lad ? `Lucky 7 \u00b7 Play ${lad.play}` : pick.type === "prop" && pick.props ? (pick.props.length === 1 ? propText(pick.props[0]) : `${pick.props.length}-leg prop parlay ${pick.odds}`) : pick.type === "longshot" ? `${pick.team} ${pick.odds}` : `${pick.team}${pick.line ? " " + pick.line : ""}`;
     const H = 675;
     let s = "";
     // the plate
@@ -464,7 +466,8 @@ window.TMCCards = (() => {
     s += T(580, 150, "THE DISHWASHER", { size: 26, fam: LF, wt: 900, ls: 4, fill: C.char });
     s += T(580, 200, th.line, { size: 40, fam: DM, fill: th.ink });
     // A parlay lists its legs under the title, small, so the card says what cashed (or what didn't).
-    const legs = pick.type === "longshot" ? (pick.legs || []).map((l) => l.pick).filter(Boolean)
+    const legs = lad ? (pick.legs || []).map((l) => l.pick + (l.sport ? " \u00b7 " + l.sport : "")).filter(Boolean)
+      : pick.type === "longshot" ? (pick.legs || []).map((l) => l.pick).filter(Boolean)
       : pick.type === "prop" && (pick.props || []).length > 1 ? pick.props.map(propText) : [];
     const big = what.toUpperCase(), top = legs.length ? 48 : 64, bs = fit(big, 560, top, 36), bl = wrap(big, 560, bs, LF, 900, legs.length ? 1 : 2);
     let y = legs.length ? 252 : 270; bl.forEach((l) => { s += T(580, y, l, { size: bs, fam: LF, wt: 900, ls: -1 }); y += bs + 8; });
@@ -475,12 +478,16 @@ window.TMCCards = (() => {
       if (legs.length > max) { s += T(580, y, `+${legs.length - max + 1} more legs`, { size: ls, wt: 600, fill: C.mute }); y += step; }
       y += 66;
     } else y += 70;
-    s += T(580, y, (profit > 0 ? "+" : profit < 0 ? "\u2212" : "") + Math.abs(Math.round(profit * 10) / 10).toFixed(1) + "u", { size: legs.length ? 80 : 110, fam: LF, wt: 900, fill: th.ink, ls: -3 });
-    if (pick.final) { y += legs.length ? 44 : 56; s += T(580, y, clip(`Final: ${pick.final}`, 560, 30), { size: 30, wt: 600, fill: C.mute }); }
+    const money = (v) => "$" + Math.round(v).toLocaleString("en-US");
+    const bigTxt = lad ? (r === "win" ? `${money(lad.from)} \u2192 ${money(lad.to)}` : `${money(lad.from)} \u2192 $0`)
+      : (profit > 0 ? "+" : profit < 0 ? "\u2212" : "") + Math.abs(Math.round(profit * 10) / 10).toFixed(1) + "u";
+    s += T(580, y, bigTxt, { size: lad ? fit(bigTxt, 560, 80, 48) : legs.length ? 80 : 110, fam: LF, wt: 900, fill: th.ink, ls: -3 });
+    if (lad) { pick = { ...pick, final: pick.odds ? `Priced at ${pick.odds}` : "" }; record = r === "win" ? (lad.hits >= 7 ? `LADDER #${lad.n} \u00b7 7 FOR 7, CASHED` : `LADDER #${lad.n} \u00b7 ${lad.hits} FOR ${lad.hits}`) : `LADDER #${lad.n} \u00b7 BUSTED`; }
+    if (pick.final) { y += legs.length ? 44 : 56; s += T(580, y, clip(lad ? pick.final : `Final: ${pick.final}`, 560, 30), { size: 30, wt: 600, fill: C.mute }); }
     // Units only. A pick graded before Dec 19 has "3-1 (+2.0u)" saved on it: show just the units.
     const inParens = record && String(record).match(/\(([^)]+)\)/);
     if (inParens) record = inParens[1];
-    if (record) { y += legs.length ? 44 : 52; s += T(580, y, `ALL TIME  ${record}`, { size: 30, fam: LF, wt: 900 }); }
+    if (record) { y += legs.length ? 44 : 52; s += T(580, y, lad ? record : `ALL TIME  ${record}`, { size: 30, fam: LF, wt: 900 }); }
     s += checker(0, H - 46, W, 46, C.char, C.paper, 23);
     s += brand(60, H - 76) + T(W - 60, H - 76, "every result, win or loss \u00b7 toomanycooks.xyz", { size: 20, wt: 600, fill: C.char, anchor: "end", op: 0.75 });
     return { svg: svgDoc(H, s, th.bg), h: H };

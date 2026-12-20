@@ -451,6 +451,36 @@ export async function dishwasherGrade(env, book) {
   return out;
 }
 
+// The Lucky 7 Ladder in #the-tab: every graded play gets a Dishwasher card (Clean Plate on a hit,
+// Sent Back on a bust), the same as a pick. A ladder play is in dollars and never touches the units
+// record. Each play is sent once (kept as lad:tab:<ladder>:<play>), so this is safe to run again.
+const ladDec = (o) => { const n = Number(String(o).replace("+", "")); return n < 0 ? 1 + 100 / -n : 1 + n / 100; };
+export async function ladderToTab(env, book, ladder) {
+  if (!ladder || !Array.isArray(ladder.plays)) return 0;
+  let roll = ladder.start, hits = 0, sent = 0;
+  for (let i = 0; i < ladder.plays.length; i++) {
+    const p = ladder.plays[i];
+    if (p.status !== "hit" && p.status !== "bust") break;
+    const from = roll, to = Math.round(from * ladDec(p.odds));
+    if (p.status === "hit") { hits++; roll = to; }
+    const key = "lad:tab:" + ladder.n + ":" + (i + 1);
+    if (await book.metaGet(key)) { if (p.status === "bust") break; continue; }
+    const r = p.status === "hit" ? "win" : "loss";
+    const card = { pick: { id: "ladder-" + ladder.n + "-" + (i + 1), type: "ladder", result: r, odds: p.odds, legs: p.legs, date: p.date,
+      ladder: { n: ladder.n, play: i + 1, from: Math.round(from), to, hits } } };
+    const head = `Lucky 7 Ladder #${ladder.n} \u00b7 Play ${i + 1}`;
+    const word = r === "win" ? "CLEAN PLATE" : "SENT BACK", money = (v) => "$" + Math.round(v).toLocaleString("en-US");
+    const line = r === "win" ? `${money(from)} \u2192 ${money(to)}` : `${money(from)} \u2192 $0`;
+    if (await serve(env, book, {
+      channel: "tab", name: "Dishwasher", station: "result", card,
+      said: `**${word}** \u00b7 ${head} \u00b7 ${line}`,
+      embed: { color: r === "win" ? COLOR.win : COLOR.loss, title: `${word}: ${head}`, description: p.legs.map((l) => "\u2022 " + l.pick).join("\n") + `\n${line} at ${p.odds}`, footer: { text: "The Lucky 7 Ladder is tracked in dollars, not units." } },
+    })) { await book.metaSet(key, "1"); sent++; }
+    if (p.status === "bust") break;
+  }
+  return sent;
+}
+
 export async function dishwasherRecap(env, book) {
   const all = (await book.list()).filter((p) => p.result !== "pending");
   const today = etDate(), yday = addDays(today, -1);

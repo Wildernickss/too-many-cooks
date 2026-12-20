@@ -1,6 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
 import SEED from "./seed.json";
-import { adoptPost, postedStations, etDate, expoPick, expoResult, runScheduled, dishwasherGrade, dishwasherRecap, lineCook, gardeManger, prepPick, prepData, postStation, clearPrep, stationsFor, STATIONS, gradeReport, recordWith, plateQueue, platePost, plateSweep, ladderConnected, postLadder } from "./kitchen.js";
+import { adoptPost, postedStations, etDate, expoPick, expoResult, runScheduled, dishwasherGrade, dishwasherRecap, lineCook, gardeManger, prepPick, prepData, postStation, clearPrep, ladderToTab, stationsFor, STATIONS, gradeReport, recordWith, plateQueue, platePost, plateSweep, ladderConnected, postLadder } from "./kitchen.js";
 import { fromOurWorkflow } from "./github.js";
 import { readSlip } from "./slip.js";
 import { plateNow, redrawPicks, hasPlateTicket, SAMPLE } from "./plate.js";
@@ -226,7 +226,7 @@ export default {
 
     // Draw now: POST /api/kitchen/plate draws whatever is waiting; /api/kitchen/draw-test is a dry
     // run that draws a sample and posts nothing. Kitchen login or this repo's manual GitHub check.
-    const pn = path.match(/^\/api\/kitchen\/(plate|draw-test|grade-now|redraw|clear-prep)$/);
+    const pn = path.match(/^\/api\/kitchen\/(plate|draw-test|grade-now|redraw|clear-prep|ladder-tab|status)$/);
     if (pn && method === "POST") {
       if (!((await isAdmin(request, env)) || (await fromOurWorkflow(request, env)))) return json({ error: "Not allowed." }, 401);
       const t0 = Date.now();
@@ -244,6 +244,12 @@ export default {
           return json({ ok: true, redrawn: await redrawPicks(env, jobs), ms: Date.now() - t0 });
         } catch (e) { return json({ ok: false, error: String((e && e.message) || e).slice(0, 300) }, 502); }
       }
+      // ladder-tab: send any graded Lucky 7 play that isn't in #the-tab yet. status: when the morning tab last ran.
+      if (pn[1] === "ladder-tab") {
+        try { const n = await ladderToTab(env, book, await getLadder(book)); return json({ ok: true, sent: n, ms: Date.now() - t0 }); }
+        catch (e) { return json({ ok: false, error: String((e && e.message) || e).slice(0, 300) }, 502); }
+      }
+      if (pn[1] === "status") return json({ ok: true, recap: await book.metaGet("recap"), waiting: (await plateQueue(book)).map((q) => ({ id: q.id, station: q.station, at: new Date(q.at).toISOString() })) });
       // clear-prep: delete the Butcher, Weather Manager and Line Cook posts of props and parlays (tickets stay).
       if (pn[1] === "clear-prep") {
         try { return json({ ok: true, ...(await clearPrep(env, book)), ms: Date.now() - t0 }); }
@@ -272,6 +278,8 @@ export default {
     if (path === "/api/ladder" && method === "GET") return json({ ladder: await getLadder(book), connected: ladderConnected(env) });
     if (path === "/api/ladder" && method === "POST") {
       const out = await changeLadder(book, await body(request), etDate());
+      // A play graded hit or bust also goes to #the-tab as a result card (once per play).
+      if (!out.error && out.ladder) ctx.waitUntil(ladderToTab(env, book, out.ladder).then((n) => n && env.BROWSER && env.PLATING !== "off" ? plateQueue(book).then((q) => plateNow(env, q)) : 0).catch(() => {}));
       return out.error ? json({ error: out.error }, 400) : json({ ladder: out.ladder, connected: ladderConnected(env) });
     }
     if (path === "/api/ladder/post" && method === "POST") {

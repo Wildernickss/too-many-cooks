@@ -122,7 +122,36 @@ def invite():
         ".pc .bar{font-size:15px;letter-spacing:.1em;padding:7px 7px 7px 10px}.pc .sub{font-size:30px}")
 
 
+def chat_bg():
+    """iMessage chat background (430x932 drawn at 3x = 1290x2796).
+
+    Message bubbles sit on top of this, so it is a quiet pattern: faint hats, pans
+    (handles on, always) and eggs on mint. No words, nothing a bubble could half cover.
+    """
+    import random
+    r = random.Random(20)
+    out = ""
+    for row in range(9):
+        for col in range(4):
+            x = col * 108 + (54 if row % 2 else 0) + r.randint(-10, 10) - 10
+            y = row * 106 + r.randint(-10, 10) - 6
+            kind = (row * 3 + col) % 4
+            rot = r.randint(-22, 22)
+            if kind in (0, 2):
+                out += hat(x, y, r.randint(60, 78), rot, C["cherry"] if kind == 0 else C["char"])
+            elif kind == 1:
+                out += f'<div class="p" style="left:{x + 8}px;top:{y + 14}px;transform:rotate({rot // 2}deg)">{pan(ICON)}</div>'
+            else:
+                out += (f'<svg class="egg" style="left:{x + 6}px;top:{y + 10}px;transform:rotate({rot}deg)" viewBox="-30 -30 60 60">'
+                        '<ellipse rx="26" ry="19" fill="#FFFDF8"/><circle cx="-2" cy="-2" r="9" fill="#FFC93C"/></svg>')
+    return page(430, 932, C["mint"], out,
+        ".hat{position:absolute;opacity:.55}.egg{position:absolute;width:56px;height:56px;opacity:.6}"
+        ".p{position:absolute;font-size:50px;opacity:.3}.p .pan{display:block}")
+
+
 ASSETS = {
+    "imessage-background.png": (430, 932, chat_bg(), 3),
+    "imessage-icon.png": (512, 512, avatar(C["mint"], C["char"]), 2),
     "discord-invite.png": (1080, 1080, invite(), 2),
     # file: (width, height, html)
     "x-avatar.png": (512, 512, avatar(C["char"], C["paper"])),

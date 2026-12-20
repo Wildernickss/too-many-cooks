@@ -2,7 +2,16 @@
   "simulated": true,
   "unit_note": "Flat 1 unit per play. No real money is placed by this system.",
   "days": [
-    {"date": "2026-12-19", "run_id": "2026-12-19T09:00", "note": "No plays"}
+    {
+      "date": "2026-12-19",
+      "run_id": "2026-12-19T09:00",
+      "note": "No plays"
+    },
+    {
+      "date": "2026-12-20",
+      "run_id": "2026-12-20T07:12",
+      "note": "No plays"
+    }
   ],
   "picks": []
 }

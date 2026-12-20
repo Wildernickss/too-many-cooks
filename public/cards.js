@@ -101,7 +101,7 @@ window.TMCCards = (() => {
   const sign = (n) => (n > 0 ? "+" : "") + (Math.round(n * 10) / 10);
   const spr = (v) => (v == null ? "?" : v === 0 ? "PK" : sign(v));
   const unitsText = (u) => `${u} UNIT${Number(u) === 1 ? "" : "S"}`;
-  const payout = (p) => Math.round(p.units * Number(String(p.odds || "0").replace("+", ""))) / 100;
+  const payout = (p) => { const o = Number(String(p.odds || "0").replace("+", "")); return !o ? 0 : Math.round(p.units * (o > 0 ? o : 10000 / -o)) / 100; };
   const propText = (q) => q.player + " " + (q.side === "yes" ? q.market : (q.side === "over" ? "Over " : "Under ") + q.num + " " + q.market);
   const propMarket = (q) => (q.side === "yes" ? q.market : (q.side === "over" ? "OVER " : "UNDER ") + q.num + " " + q.market).toUpperCase();
 

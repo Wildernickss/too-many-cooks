@@ -36,7 +36,7 @@ function clean(d, old) {
       team: l && l.kind === "player" ? str(l.team, 40) : "",
     })).filter((l) => l.pick);
     odds = str(m.odds, 8).replace(/^(?=\d)/, "+");
-    if (!legs.length || !/^\+\d{3,6}$/.test(odds)) return null;
+    if (!legs.length || !/^[+-]\d{3,6}$/.test(odds)) return null; // any parlay price, plus or minus money
   }
   // Props (the Pastry Chef): one or more legs, each one player, one stat, over/under/yes.
   // One leg is a straight prop; two or more is a prop parlay, which needs its odds.
@@ -50,7 +50,7 @@ function clean(d, old) {
     });
     if (!props.length || props.some((q) => !q.player || !q.market || !q.side || (q.side !== "yes" && !/^\d+(\.\d)?$/.test(q.num)))) return null;
     podds = str(m.odds, 6);
-    if (props.length > 1 ? !/^\+\d{3,5}$/.test(podds) : podds && !/^[+-]\d{3,5}$/.test(podds)) return null;
+    if (props.length > 1 ? !/^[+-]\d{3,5}$/.test(podds) : podds && !/^[+-]\d{3,5}$/.test(podds)) return null;
   }
   const team = (props && (props.length === 1 ? props[0].player : props.length + "-leg prop parlay")) || str(m.team, 40) || (type === "longshot" ? (legs.length === 1 ? legs[0].pick.slice(0, 40) : legs.length + "-leg parlay") : "");
   if (!team) return null;

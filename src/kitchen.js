@@ -317,7 +317,7 @@ export function gradeAgainst(pick, e, side) {
 export const payout = (p) => {
   const o = Number(String(p.odds || "").replace("+", ""));
   const parlay = p.type === "longshot" || (p.type === "prop" && p.props && p.props.length > 1);
-  return parlay && o > 0 ? Math.round(p.units * o) / 100 : p.units;
+  return parlay && o ? Math.round(p.units * (o > 0 ? o : 10000 / -o)) / 100 : p.units; // minus money pays less than the stake
 };
 export const profit = (p) => (p.result === "win" ? payout(p) : p.result === "loss" ? -p.units : 0);
 

@@ -198,11 +198,12 @@ export default {
     }
 
     // The Quant Dashboard (src/quant.js): research runs and the simulated ledger. Reading needs the
-    // Kitchen login; a research run may also write with the QUANT_KEY secret, which opens nothing else.
+    // Kitchen login; a research run may also write with the QUANT_KEY secret, or as the repo's own
+    // "Quant runs" GitHub job (.github/workflows/quant.yml, OIDC, no secret), which opens nothing else.
     if (path.startsWith("/api/quant/")) {
       const admin = await isAdmin(request, env);
       const key = request.headers.get("x-quant-key") || "";
-      const canWrite = admin || (!!env.QUANT_KEY && !!key && (await sameSecret(key, env.QUANT_KEY)));
+      const canWrite = admin || (!!env.QUANT_KEY && !!key && (await sameSecret(key, env.QUANT_KEY))) || (await fromOurWorkflow(request, env, undefined, "quant.yml"));
       return quantApi({ path, method, request, book, json, admin, canWrite });
     }
 

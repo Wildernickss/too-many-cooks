@@ -1,0 +1,36 @@
+# Sends Quant Dashboard research runs to the site (toomanycooks.xyz/quant).
+# A scheduled research pass commits its run file (quant-runs/run-*.json, holding "id": "2026-12-20T07:12")
+# and the whole ledger (quant-runs/ledger.json) to main; this job sends every run the site doesn't have yet,
+# oldest first, then the ledger. Runs already stored answer 409 and are skipped; history is never overwritten.
+# No secrets: the job proves itself with a token GitHub signs for this workflow.
+name: Quant runs
+on:
+  push:
+    branches: [main]
+    paths: ["quant-runs/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITE: https://toomanycooks.xyz
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send runs, then the ledger
+        run: |
+          set -uo pipefail
+          TOKEN=$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=$SITE" | jq -r .value)
+          for f in $(ls quant-runs/run-*.json 2>/dev/null | sort); do
+            id=$(jq -r .id "$f")
+            code=$(curl -sS -m 60 -o /tmp/out -w '%{http_code}' -X PUT -H "Authorization: Bearer $TOKEN" -H 'content-type: application/json' --data-binary @"$f" "$SITE/api/quant/run/$id")
+            echo "run $id: $code $(head -c 300 /tmp/out)"
+          done
+          if [ -f quant-runs/ledger.json ]; then
+            code=$(curl -sS -m 60 -o /tmp/out -w '%{http_code}' -X PUT -H "Authorization: Bearer $TOKEN" -H 'content-type: application/json' --data-binary @quant-runs/ledger.json "$SITE/api/quant/ledger")
+            echo "ledger: $code $(head -c 300 /tmp/out)"
+            [ "$code" = "200" ] || exit 1
+          fi

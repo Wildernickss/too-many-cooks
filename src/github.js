@@ -5,7 +5,7 @@
 const ISSUER = "https://token.actions.githubusercontent.com";
 export const AUDIENCE = "https://toomanycooks.xyz";
 const REPO_ID = "1478484020"; // Wildernickss/too-many-cooks
-const WORKFLOW = "/.github/workflows/plate.yml@refs/heads/main";
+const workflowRef = (file) => "/.github/workflows/" + file + "@refs/heads/main";
 
 let keys = null, keysAt = 0;
 async function jwks(fresh, getKeys) {
@@ -23,8 +23,8 @@ const fetchKeys = async () => {
 const b64u = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
 const parse = (s) => JSON.parse(new TextDecoder().decode(b64u(s)));
 
-// True only for a token GitHub signed for this repo's plate workflow on main.
-export async function fromOurWorkflow(request, env = {}, getKeys = fetchKeys) {
+// True only for a token GitHub signed for this repo's given workflow (plate.yml by default) on main.
+export async function fromOurWorkflow(request, env = {}, getKeys = fetchKeys, file = "plate.yml") {
   const h = request.headers.get("authorization") || "";
   if (!h.startsWith("Bearer ")) return false;
   const parts = h.slice(7).split(".");
@@ -36,7 +36,7 @@ export async function fromOurWorkflow(request, env = {}, getKeys = fetchKeys) {
     if (c.iss !== ISSUER || c.aud !== AUDIENCE) return false;
     if (!(c.exp > now) || (c.nbf && c.nbf > now + 60)) return false;
     if (String(c.repository_id) !== String(env.GITHUB_REPO_ID || REPO_ID)) return false;
-    if (c.ref !== "refs/heads/main" || !String(c.job_workflow_ref || "").endsWith(WORKFLOW)) return false;
+    if (c.ref !== "refs/heads/main" || !String(c.job_workflow_ref || "").endsWith(workflowRef(file))) return false;
     let jwk = (await jwks(false, getKeys)).find((k) => k.kid === head.kid);
     if (!jwk) jwk = (await jwks(true, getKeys)).find((k) => k.kid === head.kid); // GitHub rotated its keys
     if (!jwk || jwk.kty !== "RSA") return false;

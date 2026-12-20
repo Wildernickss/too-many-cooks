@@ -916,7 +916,11 @@ export const STATIONS = {
 // Single plays are just the play: #the-pass gets the ticket and nothing else.
 // Props and long shots still get the injury, weather and line cards in their own rooms.
 export const isSinglePlay = (p) => !(p && (p.type === "prop" || p.type === "longshot"));
-export const stationsFor = (p) => (isSinglePlay(p) ? ["expo"] : ["expo", "butcher", "garde", "line"]);
+// Owner's call (Dec 19): props and parlays post the ticket only for now. Butcher, Weather Manager and
+// Line Cook cards are paused in #the-pastry-case and #the-smoker. Set to true to bring them back.
+export const PREP_CARDS = false;
+const ticketOnly = (p) => isSinglePlay(p) || !PREP_CARDS;
+export const stationsFor = (p) => (ticketOnly(p) ? ["expo"] : ["expo", "butcher", "garde", "line"]);
 
 // Post one station's part: the picture the site drew, or the text version.
 export async function postStation(env, book, station, pick, { png, data, all, edit } = {}) {
@@ -931,7 +935,7 @@ export async function postStation(env, book, station, pick, { png, data, all, ed
     if (!was || !png) return false;
     return editImage(env, was.channel || channel, was.id, png, said);
   }
-  if (isSinglePlay(pick) && station !== "expo" && station !== "result") return false; // no prep cards at #the-pass
+  if (ticketOnly(pick) && station !== "expo" && station !== "result") return false; // ticket only: no prep cards
   let sent;
   if (png) sent = await postImage(env, channel, st.name, png, said);
   else if (station === "expo") sent = await expoPick(env, pick);
@@ -946,7 +950,7 @@ export async function postStation(env, book, station, pick, { png, data, all, ed
 
 // The text path: each chef posts on his own, one after the other.
 export async function prepPick(env, book, pick) {
-  if (isSinglePlay(pick)) return { found: false }; // single plays are just the play
+  if (ticketOnly(pick)) return { found: false }; // ticket only: single plays always, props and parlays while paused
   const data = await prepData(book, pick);
   if (!data.found) return { found: false };
   for (const station of ["butcher", "garde", "line"]) {

@@ -313,11 +313,12 @@ export function gradeAgainst(pick, e, side) {
 
 // ---------- the record ----------
 
-// Flat units, except parlays (Pitmaster long shots, Pastry Chef prop parlays) pay at their odds.
+// Units are what was risked. A loss costs the units; a win pays what the odds pay: 5u at -200 wins
+// 2.5u, 2u at +150 wins 3u. That goes for singles as much as parlays. A pick with no odds on it
+// (singles posted before odds were asked for) still counts a win as its units.
 export const payout = (p) => {
   const o = Number(String(p.odds || "").replace("+", ""));
-  const parlay = p.type === "longshot" || (p.type === "prop" && p.props && p.props.length > 1);
-  return parlay && o ? Math.round(p.units * (o > 0 ? o : 10000 / -o)) / 100 : p.units; // minus money pays less than the stake
+  return o ? Math.round(p.units * (o > 0 ? o : 10000 / -o)) / 100 : p.units;
 };
 export const profit = (p) => (p.result === "win" ? payout(p) : p.result === "loss" ? -p.units : 0);
 
@@ -378,7 +379,7 @@ export function expoPick(env, p) {
   return post(env, "pass", "Expo", {
     color: p.type === "longshot" ? 0xff7a1a : COLOR.expo,
     title,
-    description: `**${pickText(p)}**  ·  ${p.units} unit${p.units === 1 ? "" : "s"}` + (p.matchup ? `\n${p.matchup}` : "") + (p.note ? `\n\n${p.note}` : ""),
+    description: `**${pickText(p)}**  ·  ${p.units} unit${p.units === 1 ? "" : "s"}` + (p.odds ? `  ·  ${p.odds} (to win ${payout(p)}u)` : "") + (p.matchup ? `\n${p.matchup}` : "") + (p.note ? `\n\n${p.note}` : ""),
     footer: { text: `${p.sport} · ${p.date} · Automated ticket` },
   });
 }

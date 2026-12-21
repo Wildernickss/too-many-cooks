@@ -52,6 +52,13 @@ function clean(d, old) {
     podds = str(m.odds, 6);
     if (props.length > 1 ? !/^[+-]\d{3,5}$/.test(podds) : podds && !/^[+-]\d{3,5}$/.test(podds)) return null;
   }
+  // Singles (Chef's Special, Side dish) carry the price they were bet at, so a win pays what it paid.
+  // Optional, because picks posted before the form asked for it have none.
+  let sodds = "";
+  if (type === "potd" || type === "bonus") {
+    sodds = str(m.odds, 6).replace(/\u2212/g, "-");
+    if (sodds && !(/^[+-]\d{3,5}$/.test(sodds) && Number(sodds.slice(1)) >= 100)) return null;
+  }
   const team = (props && (props.length === 1 ? props[0].player : props.length + "-leg prop parlay")) || str(m.team, 40) || (type === "longshot" ? (legs.length === 1 ? legs[0].pick.slice(0, 40) : legs.length + "-leg parlay") : "");
   if (!team) return null;
   const sports = [...new Set(legs.map((l) => l.sport))];
@@ -66,6 +73,7 @@ function clean(d, old) {
     note: str(m.note, 600),
     ...(type === "longshot" ? { legs, odds } : {}),
     ...(props ? { props, odds: podds } : {}),
+    ...(sodds ? { odds: sodds } : {}),
     ...(CHEFS.includes(m.chef) ? { chef: m.chef } : {}),
     result: RESULTS.includes(m.result) ? m.result : "pending",
     final: str(m.final, 40),

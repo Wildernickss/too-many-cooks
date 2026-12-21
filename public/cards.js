@@ -202,6 +202,8 @@ window.TMCCards = (() => {
       content += T(inner, cy, sweet ? "SUGAR" : "HEAT", { size: 26, fam: LF, wt: 900, ls: 3 });
       for (let i = 0; i < 5; i++) content += sweet ? cupcake(inner + 122 + i * 54, cy - 44, i < n) : pepper(inner + 90 + i * 50, cy - 40, i < n);
       content += T(inner + innerW, cy, unitsText(pick.units), { size: 44, fam: LF, wt: 900, anchor: "end" });
+      // the price it was bet at and what a win pays (the pastry ticket already prints its odds up top)
+      if (pick.odds && payout(pick)) content += T(inner + innerW, cy - 52, (pastry ? "" : pick.odds + "  \u00b7  ") + `TO WIN ${payout(pick)}U`, { size: 26, fam: LF, wt: 900, fill: theme.accent, anchor: "end", ls: 1 });
     } else {
       content += T(inner, cy, "STAKE", { size: 26, fam: LF, wt: 900, ls: 3 }) + T(inner + 110, cy, unitsText(pick.units), { size: 34, fam: LF, wt: 900 });
       content += T(inner + innerW, cy, `TO WIN ${payout(pick)}U`, { size: 40, fam: LF, wt: 900, fill: theme.accent, anchor: "end" });
@@ -454,7 +456,7 @@ window.TMCCards = (() => {
     const th = r === "win" ? { bg: C.mint, ink: C.win, word: "CLEAN PLATE", line: "licked clean" } : r === "loss" ? { bg: "#ffd9de", ink: C.cherry, word: "SENT BACK", line: "back to the kitchen" } : { bg: C.line, ink: C.mute, word: "COMPED", line: "on the house" };
     // A Lucky 7 Ladder play: dollars, not units. pick.ladder = { n, play, from, to, hits }.
     const lad = pick.type === "ladder" && pick.ladder;
-    const profit = lad ? 0 : r === "win" ? (pick.type === "longshot" || (pick.type === "prop" && (pick.props || []).length > 1) ? payout(pick) : pick.units) : r === "loss" ? -pick.units : 0;
+    const profit = lad ? 0 : r === "win" ? (payout(pick) || pick.units) : r === "loss" ? -pick.units : 0; // a win pays its odds; no odds on the pick, it pays its units
     const what = lad ? `Lucky 7 \u00b7 Play ${lad.play}` : pick.type === "prop" && pick.props ? (pick.props.length === 1 ? propText(pick.props[0]) : `${pick.props.length}-leg prop parlay ${pick.odds}`) : pick.type === "longshot" ? `${pick.team} ${pick.odds}` : `${pick.team}${pick.line ? " " + pick.line : ""}`;
     const H = 675;
     let s = "";

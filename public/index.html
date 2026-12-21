@@ -435,7 +435,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
       <div class="ln"><span>This month</span><b id="f-m">0.0</b></div>
       <div class="ln"><span>This week</span><b id="f-w">0.0</b></div>
       <div class="ln thick"><span>Chef's Specials</span><b id="f-s">0.0</b></div>
-      <div class="fine">Flat units: a win adds the units played, a loss takes them away, a push is zero. Parlays pay at their posted odds. We count units, not wins and losses, because a single play and a parlay pay very differently. Every result counts and nothing gets deleted.</div>
+      <div class="fine">Units are what we risk. A loss takes them away, a win adds what the odds paid (5 units at -200 wins 2.5), a push is zero. Singles posted before odds went on every ticket count a win as the units played. We count units, not wins and losses, because a single play and a parlay pay very differently. Every result counts and nothing gets deleted.</div>
     </div>
     <div class="rv" style="--d:3">
       <div class="live">
@@ -536,6 +536,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     <label for="p-units">Units<input id="p-units" type="number" min="0.5" max="10" step="0.5" value="2" required></label>
     <label for="p-team">Team or player<input id="p-team" maxlength="40" required placeholder="Colts"></label>
     <label for="p-line">Line<input id="p-line" maxlength="16" placeholder="+5.5, ML, o3.5 rec"></label>
+    <label class="full" for="p-odds">Odds<span class="sgn"><button type="button" class="sgnb" data-sign="p-odds" aria-label="Switch plus or minus odds">+/−</button><input id="p-odds" maxlength="6" inputmode="numeric" placeholder="-110"></span><small id="p-oddsSum" style="display:block;font-weight:400;font-size:13px;line-height:1.35;margin-top:4px">The price you bet it at. A win pays by the odds: 5 units at -200 wins 2.5.</small></label>
     <label class="full" for="p-mu">Matchup<input id="p-mu" maxlength="60" placeholder="Giants at Colts"></label>
   </fieldset>
   <fieldset id="propFields" hidden disabled>
@@ -618,7 +619,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
   const today = () => tzFmt.format(new Date());
   const addDays = (iso, n) => { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
   const weekStart = iso => addDays(iso, -((new Date(iso + "T12:00:00Z").getUTCDay() + 6) % 7));
-  const payout = p => { const o = Number(String(p.odds || "").replace("+", "")); const parlay = p.type === "longshot" || (p.type === "prop" && p.props && p.props.length > 1); return parlay && o ? Math.round(p.units * (o > 0 ? o : 10000 / -o)) / 100 : p.units; };
+  const payout = p => { const o = Number(String(p.odds || "").replace("+", "")); return o ? Math.round(p.units * (o > 0 ? o : 10000 / -o)) / 100 : p.units; };
   const profit = p => p.result === "win" ? payout(p) : p.result === "loss" ? -p.units : 0;
   const fmtU = n => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(Math.round(n * 10) / 10).toFixed(1);
   const propText = q => q.player + " " + (q.side === "yes" ? q.market : (q.side === "over" ? "Over " : "Under ") + q.num + " " + q.market);
@@ -766,7 +767,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     if (multi) h += '<ol class="tlegs">' + p.props.map(q => '<li>' + esc(propText(q)) + (q.team ? ' <small>· ' + esc(q.team) + '</small>' : "") + '</li>').join("") + '</ol>';
     if (p.matchup) h += '<div class="mu">' + esc(p.matchup) + '</div>';
     if (pit && p.legs && p.legs.length) h += '<ol class="tlegs">' + p.legs.map(l => '<li>' + esc(l.pick) + (l.kind === "player" ? ' <small>player prop</small>' : "") + (l.game ? ' <small>· ' + esc(l.game) + '</small>' : "") + '</li>').join("") + '</ol>';
-    h += '<div class="fin"><span class="u">' + esc(p.units) + 'u</span>' + ((pit || multi) && p.result === "pending" ? ' · to win ' + esc(payout(p)) + 'u' : "") + (p.result !== "pending" ? ' · <b class="' + (u > 0 ? "pos" : u < 0 ? "neg" : "") + '">' + esc(fmtU(u)) + '</b>' : "") + (p.final ? ' · ' + esc(p.final) : "") + '</div>';
+    h += '<div class="fin"><span class="u">' + esc(p.units) + 'u</span>' + (p.odds && p.result === "pending" ? ' · ' + (pit || multi ? "" : esc(p.odds) + ' · ') + 'to win ' + esc(payout(p)) + 'u' : "") + (p.result !== "pending" ? ' · <b class="' + (u > 0 ? "pos" : u < 0 ? "neg" : "") + '">' + esc(fmtU(u)) + '</b>' : "") + (p.final ? ' · ' + esc(p.final) : "") + '</div>';
     h += '<span class="stamp ' + esc(p.result) + '">' + esc(word) + '</span>';
     if (token && p.note) h += '<div class="mu" style="margin-top:6px">' + esc(p.note) + '</div>';
     if (token) h += '<div class="mu" style="margin-top:6px">Posted by <b>' + esc(p.chef || "nobody tagged") + '</b></div>';
@@ -901,6 +902,9 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     return li;
   }
   // Any parlay price: plus or minus money. A bare number is read as plus. Returns "+450", "-120" or "".
+  // A single's odds: a bare number is minus money (most singles are favorites or -110), +120 needs its plus.
+  const singleOdds = () => { const m = $("#p-odds").value.trim().replace(/\u2212/g, "-").match(/^([+-]?)(\d{3,5})$/); return m && Number(m[2]) >= 100 ? (m[1] || "-") + m[2] : ""; };
+  const singleSum = () => { const o = singleOdds(), u = Number($("#p-units").value), n = Number(o.replace("+", "")); $("#p-oddsSum").textContent = o && u > 0 ? u + "u at " + o + " wins " + (Math.round(u * (n > 0 ? n : 10000 / -n)) / 100) + "u. A loss costs " + u + "u." : "The price you bet it at. A win pays by the odds: 5 units at -200 wins 2.5."; };
   const odds = () => { const m = $("#x-odds").value.trim().replace(/\u2212/g, "-").match(/^([+-]?)(\d{3,6})$/); return m ? (m[1] || "+") + m[2] : ""; };
   const toWin = (u, o) => { const n = Number(o); return Math.round(u * (n > 0 ? n : 10000 / -n)) / 100; };
   function pitSum() {
@@ -1013,7 +1017,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     $("#pickForm").reset(); $("#legs").innerHTML = ""; $("#plegs").innerHTML = "";
     try { $("#p-chef").value = localStorage.getItem("tmc-chef") || ""; } catch (e) {} // this phone's usual chef
     $("#p-date").value = today(); $("#p-type").value = type; $("#pickErr").textContent = "";
-    setMode(type);
+    setMode(type); singleSum();
     pickDlg.showModal();
     ({ longshot: $("#x-odds"), prop: $("#plegs .q-player") }[type] || $("#p-team")).focus();
   }
@@ -1055,7 +1059,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
         li.querySelector(".q-num").value = q.num || "";
       });
     } else {
-      setOpt($("#p-sport"), p.sport); $("#p-units").value = p.units; $("#p-team").value = p.team || ""; $("#p-line").value = p.line || ""; $("#p-mu").value = p.matchup || "";
+      setOpt($("#p-sport"), p.sport); $("#p-units").value = p.units; $("#p-team").value = p.team || ""; $("#p-line").value = p.line || ""; $("#p-mu").value = p.matchup || ""; $("#p-odds").value = p.odds || ""; singleSum();
     }
   }
 
@@ -1190,6 +1194,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     box.dispatchEvent(new Event("input", { bubbles: true })); box.focus();
   });
   $("#x-odds").addEventListener("input", pitSum);
+  $("#p-odds").addEventListener("input", singleSum); $("#p-units").addEventListener("input", singleSum);
   $("#x-units").addEventListener("input", pitSum);
   $("#pickForm").addEventListener("submit", async e => {
     e.preventDefault();
@@ -1211,7 +1216,11 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
       if (!odds()) { $("#pickErr").textContent = "Add the parlay's odds in the Odds box at the top, like +450 or -120."; $("#x-odds").scrollIntoView({ block: "center" }); $("#x-odds").focus({ preventScroll: true }); return; }
       body = { date: $("#p-date").value, type: "longshot", units: Number($("#x-units").value), odds: odds(), legs, note: $("#p-note").value };
     } else {
-      body = { date: $("#p-date").value, type: $("#p-type").value, sport: $("#p-sport").value, units: Number($("#p-units").value), team: $("#p-team").value, line: $("#p-line").value, matchup: $("#p-mu").value, note: $("#p-note").value };
+      const so = singleOdds(), typed = $("#p-odds").value.trim();
+      // A new single needs its price. An old pick being fixed can stay without one.
+      const was = editing && picks.find(x => x.id === editing);
+      if (typed ? !so : !(was && !was.odds)) { $("#pickErr").textContent = typed ? "Odds look like -110 or +120." : "Add the odds you bet it at, like -110, so a win pays the right amount."; $("#p-odds").scrollIntoView({ block: "center" }); $("#p-odds").focus({ preventScroll: true }); return; }
+      body = { date: $("#p-date").value, type: $("#p-type").value, sport: $("#p-sport").value, units: Number($("#p-units").value), team: $("#p-team").value, line: $("#p-line").value, odds: so, matchup: $("#p-mu").value, note: $("#p-note").value };
     }
     body.chef = $("#p-chef").value;
     if (!body.chef) { $("#pickErr").textContent = "Pick which chef is posting."; return; }

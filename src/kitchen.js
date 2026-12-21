@@ -512,7 +512,7 @@ export async function dishwasherRecap(env, book) {
       title: `The Tab: ${day}`,
       description: rows.map((r) => `${{ win: "✅", loss: "❌", push: "➖" }[r.result]} ${r.text}${r.game ? ` · ${r.game}` : ""} (${r.units}u) ${fmtU(r.profit)}u`).join("\n") + (y.length > rows.length ? `\nand ${y.length - rows.length} more` : ""),
       fields: stats.map(([name, value]) => ({ name, value, inline: true })),
-      footer: { text: "Flat units. Win = +units, loss = -units, push = 0. Automated." },
+      footer: { text: "Units risked. A win pays its odds, a loss costs the units, a push is 0. Automated." },
     },
   });
 }

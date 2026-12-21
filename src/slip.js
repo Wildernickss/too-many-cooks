@@ -82,6 +82,17 @@ const lineOf = (v) => {
   if (/^(ml|moneyline|money line)$/i.test(s)) return "ML";
   return s;
 };
+// A player leg's line is only its number: "10+", "5.5". The reader sometimes writes the stat in here as
+// well ("10+ receiving yards"), which then showed up twice on the ticket, cut short ("o10+ receiving ya receiving yards").
+const propLine = (v) => {
+  const m = str(v, 60).replace(/[−–]/g, "-").match(/\d+(?:\.\d+)?\s*\+?/);
+  return m ? m[0].replace(/\s+/g, "") : "";
+};
+// A team leg whose pick already ends with its line ("Over 48.5" + "48.5") says the line once.
+const dropLine = (selection, line) => {
+  if (!line || selection.length <= line.length) return selection;
+  return selection.toLowerCase().endsWith(" " + line.toLowerCase()) ? selection.slice(0, -line.length).trim() : selection;
+};
 
 // Pull the first JSON object out of whatever the model wrote.
 export function parseReply(text) {
@@ -100,7 +111,8 @@ export function shapeSlip(raw) {
     const selection = str(l.selection, 60);
     if (!selection) return null;
     const side = ["over", "under", "yes"].includes(str(l.side, 8).toLowerCase()) ? str(l.side, 8).toLowerCase() : "";
-    return { kind, selection, line: lineOf(l.line), market: str(l.market, 40), side, team: str(l.team, 40), game: str(l.game, 60), sport: sportOf(l.sport) };
+    const line = kind === "player" ? propLine(l.line) : lineOf(l.line);
+    return { kind, selection: kind === "team" ? dropLine(selection, line) : selection, line, market: str(l.market, 40), side, team: str(l.team, 40), game: str(l.game, 60), sport: sportOf(l.sport) };
   }).filter(Boolean);
   if (!legs.length) return null;
   const book = ["DraftKings", "FanDuel", "Kalshi"].find((b) => b.toLowerCase() === str(raw.book, 20).toLowerCase()) || "";
@@ -138,7 +150,8 @@ export function shapeSlip(raw) {
     return raw0;
   };
   const pickText = (l) => (l.kind === "player"
-    ? [l.selection, l.side === "yes" ? "" : l.side === "under" ? "u" + l.line : "o" + l.line, l.market].filter(Boolean).join(" ")
+    // "10+" is already an over, so it reads "Noah Gray 10+ receiving yards"; a plain number gets o or u ("o5.5").
+    ? [l.selection, l.side === "yes" || !l.line ? "" : /\+$/.test(l.line) ? l.line : (l.side === "under" ? "u" : "o") + l.line, l.market].filter(Boolean).join(" ")
     : teamText(l));
   // plain: every leg as one line of text with its sport, whatever the form (the Lucky 7 Ladder uses this).
   const base = { book, odds, ...(shown && odds && shown.replace(/[−–]/g, "-") !== odds ? { oddsShown: shown } : {}), stake, legs: legs.length,

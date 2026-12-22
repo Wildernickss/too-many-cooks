@@ -100,6 +100,8 @@ window.TMCCards = (() => {
   const gameLine = (g) => g ? `${g.league} \u00b7 ${g.short} \u00b7 ${g.day.toUpperCase()} \u00b7 ${g.kickoff}` : "";
   const sign = (n) => (n > 0 ? "+" : "") + (Math.round(n * 10) / 10);
   const spr = (v) => (v == null ? "?" : v === 0 ? "PK" : sign(v));
+  // A quarter-unit play (0.25u) shows its result to the cent (\u22120.25u, not \u22120.3u); everything else keeps one decimal.
+  const dp = (u) => (Math.round(Number(u) * 100) % 10 ? 2 : 1);
   const unitsText = (u) => `${u} UNIT${Number(u) === 1 ? "" : "S"}`;
   const payout = (p) => { const o = Number(String(p.odds || "0").replace("+", "")); return !o ? 0 : Math.round(p.units * (o > 0 ? o : 10000 / -o)) / 100; };
   const propText = (q) => q.player + " " + (q.side === "yes" ? q.market : (q.side === "over" ? "Over " : "Under ") + q.num + " " + q.market);
@@ -482,7 +484,7 @@ window.TMCCards = (() => {
     } else y += 70;
     const money = (v) => "$" + Math.round(v).toLocaleString("en-US");
     const bigTxt = lad ? (r === "win" ? `${money(lad.from)} \u2192 ${money(lad.to)}` : `${money(lad.from)} \u2192 $0`)
-      : (profit > 0 ? "+" : profit < 0 ? "\u2212" : "") + Math.abs(Math.round(profit * 10) / 10).toFixed(1) + "u";
+      : (profit > 0 ? "+" : profit < 0 ? "\u2212" : "") + Math.abs(profit).toFixed(dp(pick.units)) + "u";
     s += T(580, y, bigTxt, { size: lad ? fit(bigTxt, 560, 80, 48) : legs.length ? 80 : 110, fam: LF, wt: 900, fill: th.ink, ls: -3 });
     if (lad) { pick = { ...pick, final: pick.odds ? `Priced at ${pick.odds}` : "" }; record = r === "win" ? (lad.hits >= 7 ? `LADDER #${lad.n} \u00b7 7 FOR 7, CASHED` : `LADDER #${lad.n} \u00b7 ${lad.hits} FOR ${lad.hits}`) : `LADDER #${lad.n} \u00b7 BUSTED`; }
     if (pick.final) { y += legs.length ? 44 : 56; s += T(580, y, clip(lad ? pick.final : `Final: ${pick.final}`, 560, 30), { size: 30, wt: 600, fill: C.mute }); }
@@ -599,7 +601,7 @@ window.TMCCards = (() => {
     rows.forEach((r, i) => {
       if (i) s += `<path d="M96 ${y - 6}H${W - 96}" stroke="${C.line}" stroke-width="3" stroke-dasharray="4 8"/>`;
       s += `<rect x="96" y="${y + 6}" width="96" height="38" rx="19" fill="${col[r.result] || C.mute}"/>` + T(144, y + 32, word[r.result] || "", { size: 18, wt: 800, fill: C.paper, anchor: "middle", ls: 1 });
-      const p = (r.profit > 0 ? "+" : r.profit < 0 ? "\u2212" : "") + Math.abs(r.profit).toFixed(1) + "u";
+      const p = (r.profit > 0 ? "+" : r.profit < 0 ? "\u2212" : "") + Math.abs(r.profit).toFixed(dp(r.units)) + "u";
       s += T(W - 96, y + 38, p, { size: 34, fam: LF, wt: 900, fill: col[r.result] || C.mute, anchor: "end" });
       s += T(W - 290, y + 36, `${r.units}u`, { size: 24, wt: 600, fill: C.mute, anchor: "end" });
       if (r.game) {

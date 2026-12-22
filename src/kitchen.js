@@ -499,7 +499,7 @@ export async function dishwasherRecap(env, book) {
   const y = all.filter((p) => p.date === yday);
   if (!y.length || (await book.metaGet("recap")) === today) return false; // nothing plated, or already posted
   // One set of rows and totals feeds the card and the text version.
-  const rows = y.slice(0, 12).map((p) => ({ result: p.result, text: pickText(p), game: recapGame(p), units: p.units, profit: Math.round(profit(p) * 10) / 10 }));
+  const rows = y.slice(0, 12).map((p) => ({ result: p.result, text: pickText(p), game: recapGame(p), units: p.units, profit: Math.round(profit(p) * (Math.round(p.units * 100) % 10 ? 100 : 10)) / (Math.round(p.units * 100) % 10 ? 100 : 10) }));
   const stats = [["Yesterday", rec(tally(y))], ["This week", rec(tally(since(weekStart(today))))], ["This month", rec(tally(since(today.slice(0, 8) + "01")))], ["All time", rec(tally(all))]];
   const day = dayFmt.format(new Date(yday + "T17:00:00Z"));
   await book.metaSet("recap", today);

@@ -1342,6 +1342,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
   renderAll();
   load();
   setInterval(() => { if (document.visibilityState === "visible") load(); }, 60000);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") load(); }); // back on the page: fresh grades right away
 }
 </script>
 </body>

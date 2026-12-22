@@ -130,7 +130,7 @@ async function postImage(env, channel, username, png, content = "") {
 
 // The Lucky 7 Ladder card goes to its own channel (#lucky-7-ladder), a new post each time.
 export const ladderConnected = (env) => !!hookFor(env, "ladder");
-export const postLadder = (env, png) => postImage(env, "ladder", "Lucky 7 Ladder", png);
+export const postLadder = (env, png) => postImage(env, "ladder", "The Ladder", png);
 
 // ---------- the plating queue ----------
 // The scheduled posts (line moves, the prep sheet, automatic grades, the daily tab) are drawn as the
@@ -468,14 +468,14 @@ export async function ladderToTab(env, book, ladder) {
     if (await book.metaGet(key)) { if (p.status === "bust") break; continue; }
     const r = p.status === "hit" ? "win" : "loss";
     const card = { pick: { id: "ladder-" + ladder.n + "-" + (i + 1), type: "ladder", result: r, odds: p.odds, legs: p.legs, date: p.date,
-      ladder: { n: ladder.n, play: i + 1, from: Math.round(from), to, hits } } };
-    const head = `Lucky 7 Ladder #${ladder.n} \u00b7 Play ${i + 1}`;
+      ladder: { n: ladder.n, len: ladder.len === 4 ? 4 : 7, play: i + 1, from: Math.round(from), to, hits } } };
+    const head = `${ladder.len === 4 ? "Lucky 4s" : "Lucky 7 Ladder"} #${ladder.n} \u00b7 Play ${i + 1}`;
     const word = r === "win" ? "CLEAN PLATE" : "SENT BACK", money = (v) => "$" + Math.round(v).toLocaleString("en-US");
     const line = r === "win" ? `${money(from)} \u2192 ${money(to)}` : `${money(from)} \u2192 $0`;
     if (await serve(env, book, {
       channel: "tab", name: "Dishwasher", station: "result", card,
       said: `**${word}** \u00b7 ${head} \u00b7 ${line}`,
-      embed: { color: r === "win" ? COLOR.win : COLOR.loss, title: `${word}: ${head}`, description: p.legs.map((l) => "\u2022 " + l.pick).join("\n") + `\n${line} at ${p.odds}`, footer: { text: "The Lucky 7 Ladder is tracked in dollars, not units." } },
+      embed: { color: r === "win" ? COLOR.win : COLOR.loss, title: `${word}: ${head}`, description: p.legs.map((l) => "\u2022 " + l.pick).join("\n") + `\n${line} at ${p.odds}`, footer: { text: "Ladders are tracked in dollars, not units." } },
     })) { await book.metaSet(key, "1"); sent++; }
     if (p.status === "bust") break;
   }

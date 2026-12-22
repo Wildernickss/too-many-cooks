@@ -21,7 +21,11 @@ export function parseLegs(text) {
 const cleanLegs = (legs) => (Array.isArray(legs) ? legs : []).map((l) => ({ pick: str(l && l.pick, 44), sport: SPORTS.test(str(l && l.sport, 4)) ? str(l.sport, 4).toUpperCase() : "" })).filter((l) => l.pick).slice(0, 6);
 export const cleanOdds = (v) => { const o = str(v, 7).replace(/\u2212/g, "-"); return /^[+-]\d{3,5}$/.test(o) && Number(o.slice(1)) >= 100 ? o : ""; };
 
-export const ladderDone = (l) => !!l && (l.plays.some((p) => p.status === "bust") || l.plays.filter((p) => p.status === "hit").length >= 7);
+// Two kinds: the Lucky 7 (7 plays, 7 days) and the Lucky 4s (4 plays, 4 days). A ladder saved before
+// Dec 22 has no length and is a Lucky 7.
+export const ladderLen = (l) => (l && l.len === 4 ? 4 : 7);
+export const ladderName = (l) => (ladderLen(l) === 4 ? "Lucky 4s" : "Lucky 7 Ladder");
+export const ladderDone = (l) => !!l && (l.plays.some((p) => p.status === "bust") || l.plays.filter((p) => p.status === "hit").length >= ladderLen(l));
 
 export async function getLadder(book) {
   try { return JSON.parse((await book.metaGet(KEY)) || "null"); } catch (e) { return null; }
@@ -34,12 +38,13 @@ export async function changeLadder(book, b, today) {
   const action = b && b.action;
   if (action === "start") {
     if (cur && !ladderDone(cur)) return { error: `Ladder #${cur.n} is still climbing. Finish it or scrap it first.` };
-    const start = Math.round(Number(b.start) || 300);
+    const len = Number(b.len) === 4 ? 4 : 7;
+    const start = Math.round(Number(b.start) || (len === 4 ? 1000 : 300));
     if (!(start >= 10 && start <= 100000)) return { error: "Start with a dollar amount between 10 and 100,000." };
     const n = (Number(await book.metaGet(COUNT)) || 0) + 1;
     if (cur) await book.metaSet("lad:old:" + String(cur.n).padStart(4, "0"), JSON.stringify(cur));
     await book.metaSet(COUNT, n);
-    return save({ n, start, free: !!b.free, plays: [], startedAt: today });
+    return save({ n, len, start, free: !!b.free, plays: [], startedAt: today });
   }
   if (!cur) return { error: "No ladder yet. Start one first." };
   if (action === "scrap") { // a trial run: remove it and give its number back

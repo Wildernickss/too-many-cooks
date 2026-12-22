@@ -381,7 +381,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
   <button type="button" id="newPick">Post a pick</button>
   <button type="button" id="newLong">🔥 Post a parlay</button>
   <button type="button" id="newProp">🧁 Post a prop</button>
-  <button type="button" id="newLad">🪜 Lucky 7 Ladder</button>
+  <button type="button" id="newLad">🪜 Ladders</button>
   <a href="/quant" style="font:600 15px Rubik,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--char);background:#fff;color:var(--char);text-decoration:none;display:inline-flex;align-items:center">📈 Quant Dashboard</a>
   <button type="button" id="logout">Log out</button>
 </div></div>
@@ -572,10 +572,11 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
 </form></dialog>
 
 <dialog id="ladDlg"><form id="ladForm">
-  <h3>🪜 Lucky 7 Ladder</h3>
+  <h3 id="ladTitle">🪜 Ladders</h3>
   <p id="ladState" style="margin:0 0 12px;font:600 15px/1.45 Rubik,sans-serif"></p>
   <div id="ladStart" hidden>
     <div class="f">
+      <label class="full" for="l-len">Which ladder<select id="l-len"><option value="7">Lucky 7: 7 plays, 7 days ($300 into $5K)</option><option value="4">Lucky 4s: 4 plays, 4 days ($1K into $5K)</option></select></label>
       <label for="l-start">Start with ($)<input id="l-start" type="number" min="10" max="100000" step="1" value="300"></label>
       <label for="l-free" style="display:flex;align-items:center;gap:8px;align-self:end;padding-bottom:10px"><input id="l-free" type="checkbox" checked style="width:auto;margin:0"> Free ladder</label>
     </div>
@@ -599,7 +600,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     <button class="btn ghost" type="button" data-lg="next" id="ladUngrade" hidden>Undo the grade</button>
   </div>
   <div id="ladCard" hidden style="margin-top:14px">
-    <img id="ladImg" alt="Lucky 7 Ladder card" style="display:block;width:100%;border-radius:12px;border:2px solid var(--char)">
+    <img id="ladImg" alt="Ladder card" style="display:block;width:100%;border-radius:12px;border:2px solid var(--char)">
     <p style="margin:8px 0 0;font:400 13px/1.4 Rubik,sans-serif">This is the card. Hold the picture to copy or save it for X, or use Save picture.</p>
     <div class="acts" style="justify-content:flex-start;flex-wrap:wrap;margin-top:10px">
       <button class="btn" type="button" id="ladPost">Post to Discord</button>
@@ -732,8 +733,9 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     if (token) h += '<div class="mu" style="padding:8px 10px 0;background:#fff">Posted by ' + esc(p.chef || "nobody tagged") + '</div>' + gradeBox(p);
     return h + '</article>';
   }
-  const ladAlt = l => { const last = l.plays[l.plays.length - 1], hits = l.plays.filter(p => p.status === "hit").length;
-    return "Lucky 7 Ladder #" + l.n + ": " + (!last ? "starting soon" : last.status === "bust" ? "busted on play " + l.plays.length : hits >= 7 ? "cashed, 7 for 7" : last.status === "next" ? "play " + l.plays.length + " is up: " + last.legs.map(g => g.pick).join(", ") + " at " + last.odds : hits + " for " + hits + " so far"); };
+  const ladN = l => (l && l.len === 4 ? 4 : 7), ladName = l => (ladN(l) === 4 ? "Lucky 4s" : "Lucky 7 Ladder");
+  const ladAlt = l => { const last = l.plays[l.plays.length - 1], hits = l.plays.filter(p => p.status === "hit").length, N = ladN(l);
+    return ladName(l) + " #" + l.n + ": " + (!last ? "starting soon" : last.status === "bust" ? "busted on play " + l.plays.length : hits >= N ? "cashed, " + N + " for " + N : last.status === "next" ? "play " + l.plays.length + " is up: " + last.legs.map(g => g.pick).join(", ") + " at " + last.odds : hits + " for " + hits + " so far"); };
   let ladCardKey = "", ladCardURL = "", ladCardAR = "1200/1500";
   async function drawLadderCard() {
     const el = document.querySelector("#tickets [data-lad]"); if (!el || !ladderNow) return;
@@ -1109,12 +1111,13 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
   $("#newPick").addEventListener("click", () => openPick("potd"));
   // ---- the Lucky 7 Ladder: start one, add the day's play, grade it, post the card ----
   const ladDlg = $("#ladDlg"); let lad = null, ladOn = false, ladUrl = "", ladPng = null;
-  const ladDone = l => !!l && (l.plays.some(p => p.status === "bust") || l.plays.filter(p => p.status === "hit").length >= 7);
+  const ladDone = l => !!l && (l.plays.some(p => p.status === "bust") || l.plays.filter(p => p.status === "hit").length >= ladN(l));
   async function ladDraw() {
     $("#ladErr").textContent = "";
     const l = lad, last = l && l.plays[l.plays.length - 1], done = ladDone(l), waiting = !!last && last.status === "next";
     $("#ladStart").hidden = !!l && !done;
-    $("#ladPlay").hidden = !l || done || l.plays.length >= 7 && !waiting;
+    $("#ladPlay").hidden = !l || done || l.plays.length >= ladN(l) && !waiting;
+    $("#ladTitle").textContent = "🪜 " + (l && !done ? ladName(l) : "Ladders");
     $("#ladGrade").hidden = !last;
     $("#ladUngrade").hidden = !last || waiting;
     document.querySelectorAll("#ladGrade [data-lg=hit],#ladGrade [data-lg=bust]").forEach(b => b.hidden = !waiting);
@@ -1124,19 +1127,19 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     $("#l-legsLbl").textContent = l && !done ? "Play " + (waiting ? l.plays.length : l.plays.length + 1) + ", one leg per line" : "The play, one leg per line";
     $("#ladSave").textContent = waiting ? "Save changes to this play" : "Add this play";
     const hits = l ? l.plays.filter(p => p.status === "hit").length : 0;
-    $("#ladState").textContent = !l ? "No ladder yet. Pick the starting amount and start Ladder #1."
-      : hits >= 7 ? "Ladder #" + l.n + " cashed, 7 for 7. Start the next one when you're ready."
-      : done ? "Ladder #" + l.n + " busted on Play " + l.plays.length + ". Start the next one when you're ready."
-      : waiting ? "Ladder #" + l.n + ": Play " + l.plays.length + " is up. Post the card, then mark it when the games end."
-      : !hits ? "Ladder #" + l.n + " is ready. Add Play 1."
-      : "Ladder #" + l.n + ": " + hits + " for " + hits + " so far. Add Play " + (l.plays.length + 1) + ".";
+    $("#ladState").textContent = !l ? "No ladder yet. Pick which ladder and the starting amount, then start it."
+      : hits >= ladN(l) ? ladName(l) + " #" + l.n + " cashed, " + ladN(l) + " for " + ladN(l) + ". Start the next one when you're ready."
+      : done ? ladName(l) + " #" + l.n + " busted on Play " + l.plays.length + ". Start the next one when you're ready."
+      : waiting ? ladName(l) + " #" + l.n + ": Play " + l.plays.length + " is up. Post the card, then mark it when the games end."
+      : !hits ? ladName(l) + " #" + l.n + " is ready. Add Play 1."
+      : ladName(l) + " #" + l.n + ": " + hits + " for " + hits + " so far. Add Play " + (l.plays.length + 1) + ".";
     $("#ladPost").textContent = ladOn ? "Post to Discord" : "Discord not connected yet"; $("#ladPost").disabled = !ladOn;
     $("#ladCard").hidden = !l;
     if (l) try {
       ladPng = await TMCCards.render("ladder", { data: l });
       if (ladUrl) URL.revokeObjectURL(ladUrl);
       ladUrl = URL.createObjectURL(ladPng); $("#ladImg").src = ladUrl; $("#ladDl").href = ladUrl;
-      $("#ladDl").download = "lucky-7-ladder-" + l.n + (l.plays.length ? "-play-" + l.plays.length : "") + ".png";
+      $("#ladDl").download = (ladN(l) === 4 ? "lucky-4s-" : "lucky-7-ladder-") + l.n + (l.plays.length ? "-play-" + l.plays.length : "") + ".png";
     } catch (e) { $("#ladErr").textContent = "Couldn't draw the card. Reload the page and try again."; }
   }
   async function ladDo(body) {
@@ -1168,7 +1171,8 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
   });
   $("#tickets").addEventListener("click", e => { if (e.target.closest("[data-openlad]")) $("#newLad").click(); });
   $("#ladForm").addEventListener("submit", e => e.preventDefault());
-  $("#ladGo").addEventListener("click", () => ladDo({ action: "start", start: $("#l-start").value, free: $("#l-free").checked }));
+  $("#l-len").addEventListener("change", e => { $("#l-start").value = e.target.value === "4" ? 1000 : 300; });
+  $("#ladGo").addEventListener("click", () => ladDo({ action: "start", len: $("#l-len").value, start: $("#l-start").value, free: $("#l-free").checked }));
   $("#ladSave").addEventListener("click", () => ladDo({ action: "play", text: $("#l-legs").value, odds: $("#l-odds").value }));
   $("#ladGrade").addEventListener("click", e => { const b = e.target.closest("button[data-lg]"); if (b) ladDo({ action: "grade", result: b.dataset.lg }); });
   $("#ladScrap").addEventListener("click", e => { const b = e.currentTarget; if (b.textContent !== "Sure? This removes it") { b.textContent = "Sure? This removes it"; return; } ladDo({ action: "scrap" }); });

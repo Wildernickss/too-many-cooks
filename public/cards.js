@@ -459,7 +459,7 @@ window.TMCCards = (() => {
     // A Lucky 7 Ladder play: dollars, not units. pick.ladder = { n, play, from, to, hits }.
     const lad = pick.type === "ladder" && pick.ladder;
     const profit = lad ? 0 : r === "win" ? (payout(pick) || pick.units) : r === "loss" ? -pick.units : 0; // a win pays its odds; no odds on the pick, it pays its units
-    const what = lad ? `Lucky 7 \u00b7 Play ${lad.play}` : pick.type === "prop" && pick.props ? (pick.props.length === 1 ? propText(pick.props[0]) : `${pick.props.length}-leg prop parlay ${pick.odds}`) : pick.type === "longshot" ? `${pick.team} ${pick.odds}` : `${pick.team}${pick.line ? " " + pick.line : ""}`;
+    const what = lad ? `${lad.len === 4 ? "Lucky 4s" : "Lucky 7"} \u00b7 Play ${lad.play}` : pick.type === "prop" && pick.props ? (pick.props.length === 1 ? propText(pick.props[0]) : `${pick.props.length}-leg prop parlay ${pick.odds}`) : pick.type === "longshot" ? `${pick.team} ${pick.odds}` : `${pick.team}${pick.line ? " " + pick.line : ""}`;
     const H = 675;
     let s = "";
     // the plate
@@ -486,7 +486,7 @@ window.TMCCards = (() => {
     const bigTxt = lad ? (r === "win" ? `${money(lad.from)} \u2192 ${money(lad.to)}` : `${money(lad.from)} \u2192 $0`)
       : (profit > 0 ? "+" : profit < 0 ? "\u2212" : "") + Math.abs(profit).toFixed(dp(pick.units)) + "u";
     s += T(580, y, bigTxt, { size: lad ? fit(bigTxt, 560, 80, 48) : legs.length ? 80 : 110, fam: LF, wt: 900, fill: th.ink, ls: -3 });
-    if (lad) { pick = { ...pick, final: pick.odds ? `Priced at ${pick.odds}` : "" }; record = r === "win" ? (lad.hits >= 7 ? `LADDER #${lad.n} \u00b7 7 FOR 7, CASHED` : `LADDER #${lad.n} \u00b7 ${lad.hits} FOR ${lad.hits}`) : `LADDER #${lad.n} \u00b7 BUSTED`; }
+    if (lad) { pick = { ...pick, final: pick.odds ? `Priced at ${pick.odds}` : "" }; const N = lad.len === 4 ? 4 : 7; record = r === "win" ? (lad.hits >= N ? `LADDER #${lad.n} \u00b7 ${N} FOR ${N}, CASHED` : `LADDER #${lad.n} \u00b7 ${lad.hits} FOR ${lad.hits}`) : `LADDER #${lad.n} \u00b7 BUSTED`; }
     if (pick.final) { y += legs.length ? 44 : 56; s += T(580, y, clip(lad ? pick.final : `Final: ${pick.final}`, 560, 30), { size: 30, wt: 600, fill: C.mute }); }
     // Units only. A pick graded before Dec 19 has "3-1 (+2.0u)" saved on it: show just the units.
     const inParens = record && String(record).match(/\(([^)]+)\)/);
@@ -633,29 +633,30 @@ window.TMCCards = (() => {
   function ladderCard(d) {
     const K = { rung: "#2b2723", edge: "#4b453e", dim: "#a39b8f", soft: "#d8d2c4", sub: "#5d574e", win: "#3ecf8e", winbg: "#17382b" };
     const money = (n) => "$" + Math.round(n).toLocaleString("en-US");
-    const plays = (d.plays || []).slice(0, 7), start = Number(d.start) || 300;
-    const rungs = [start]; for (let i = 0; i < 7; i++) rungs.push(rungs[i] * ladderMult(plays[i] && plays[i].odds));
-    const bustAt = plays.findIndex((p) => p.status === "bust"), hits = plays.filter((p) => p.status === "hit").length, cashed = hits === 7;
+    const N = d.len === 4 ? 4 : 7; // Lucky 7 (7 plays) or Lucky 4s (4 plays)
+    const plays = (d.plays || []).slice(0, N), start = Number(d.start) || (N === 4 ? 1000 : 300);
+    const rungs = [start]; for (let i = 0; i < N; i++) rungs.push(rungs[i] * ladderMult(plays[i] && plays[i].odds));
+    const bustAt = plays.findIndex((p) => p.status === "bust"), hits = plays.filter((p) => p.status === "hit").length, cashed = hits === N;
     let big = plays.findIndex((p) => p.status === "next"); if (big < 0) big = bustAt >= 0 ? bustAt : hits - 1;
-    const goal = start * Math.pow(1.5, 7), goalText = goal >= 1000 ? "$" + Math.floor(goal / 1000) + "K" : money(goal);
+    const goal = start * Math.pow(1.5, N), goalText = goal >= 1000 ? "$" + Math.floor(goal / 1000) + "K" : money(goal);
     let s = "";
     s += T(60, 150, "LUCKY", { size: 128, fam: LF, wt: 900, fill: C.paper, ls: -2 }) + T(60, 262, "LADDER", { size: 128, fam: LF, wt: 900, fill: C.mint, ls: -2 });
-    s += T(590, 290, "7", { size: 380, fam: LF, wt: 900, fill: C.yolk, ls: -10 });
-    s += T(64, 318, "7 plays. 7 days. 7 for 7 cashes.", { size: 33, wt: 800, fill: C.paper });
+    s += T(590, 290, String(N), { size: 380, fam: LF, wt: 900, fill: C.yolk, ls: -10 });
+    s += T(64, 318, `${N} plays. ${N} days. ${N} for ${N} cashes.`, { size: 33, wt: 800, fill: C.paper });
     s += `<g transform="translate(${W - 176} 112) rotate(8)"><rect x="-116" y="-50" width="232" height="100" rx="14" fill="${C.cherry}"/><rect x="-106" y="-40" width="212" height="80" rx="8" fill="none" stroke="${C.paper}" stroke-width="3"/>`
       + (d.free ? T(0, -2, "FREE", { size: 44, fam: LF, wt: 900, fill: C.paper, anchor: "middle", ls: 2 }) + T(0, 28, "LADDER #" + (d.n || 1), { size: 20, wt: 800, fill: C.paper, anchor: "middle", ls: 3 })
         : T(0, -4, "LADDER", { size: 30, fam: LF, wt: 900, fill: C.paper, anchor: "middle", ls: 3 }) + T(0, 32, "#" + (d.n || 1), { size: 36, fam: LF, wt: 900, fill: C.paper, anchor: "middle" })) + `</g>`;
     s += `<rect x="60" y="346" width="${W - 120}" height="92" rx="14" fill="${C.cherry}"/>` + T(92, 407, `${money(start)} INTO ${goalText}`, { size: 58, fam: LF, wt: 900, fill: C.paper, ls: -1 }) + T(W - 92, 404, "every play around -200", { size: 28, wt: 800, fill: C.paper, anchor: "end" });
     const lx = 60, lw = W - 120, top = 470, gap = 9, R = lx + lw - 36;
-    const hs = []; for (let i = 0; i < 7; i++) hs.push(i === big && plays[i] ? Math.max(244, 120 + plays[i].legs.length * 60) : 64);
+    const hs = []; for (let i = 0; i < N; i++) hs.push(i === big && plays[i] ? Math.max(244, 120 + plays[i].legs.length * 60) : 64);
     const base = top + 118 + hs.reduce((a, b) => a + b + gap, 0), H = base + 177;
     s += `<rect x="${lx + 36}" y="${top + 40}" width="22" height="${base - top + 10}" rx="11" fill="${C.yolk}"/><rect x="${lx + lw - 58}" y="${top + 40}" width="22" height="${base - top + 10}" rx="11" fill="${C.yolk}"/>`;
     const dead = bustAt >= 0;
     s += `<rect x="${lx}" y="${top}" width="${lw}" height="104" rx="18" fill="${dead ? C.cherry : C.yolk}"/>`
-      + T(lx + 40, top + 68, dead ? `BUSTED ON PLAY ${bustAt + 1}` : cashed ? "CASHED \u00b7 7 FOR 7" : "CASH OUT \u00b7 7 FOR 7", { size: 40, fam: LF, wt: 900, fill: dead ? C.paper : C.char, ls: 1 })
-      + (dead ? T(lx + lw - 40, top + 70, `${hits} FOR 7`, { size: 52, fam: LF, wt: 900, fill: C.paper, anchor: "end" }) : T(lx + lw - 40, top + 76, money(rungs[7]), { size: 80, fam: LF, wt: 900, fill: C.char, anchor: "end", ls: -2 }));
+      + T(lx + 40, top + 68, dead ? `BUSTED ON PLAY ${bustAt + 1}` : cashed ? `CASHED \u00b7 ${N} FOR ${N}` : `CASH OUT \u00b7 ${N} FOR ${N}`, { size: 40, fam: LF, wt: 900, fill: dead ? C.paper : C.char, ls: 1 })
+      + (dead ? T(lx + lw - 40, top + 70, `${hits} FOR ${N}`, { size: 52, fam: LF, wt: 900, fill: C.paper, anchor: "end" }) : T(lx + lw - 40, top + 76, money(rungs[N]), { size: 80, fam: LF, wt: 900, fill: C.char, anchor: "end", ls: -2 }));
     let y = top + 118;
-    for (let i = 6; i >= 0; i--) {
+    for (let i = N - 1; i >= 0; i--) {
       const p = plays[i], h = hs[i], st = (p && p.status) || "", next = st === "next", hit = st === "hit", bust = st === "bust", mid = y + h / 2, isBig = i === big && !!p;
       const lit = isBig, ink = lit ? C.char : C.paper, sub = lit ? K.sub : K.dim;
       s += `<rect x="${lx}" y="${y}" width="${lw}" height="${h}" rx="16" fill="${lit ? C.paper : hit ? K.winbg : K.rung}" stroke="${lit ? (bust ? C.cherry : hit ? K.win : C.yolk) : hit ? K.win : K.edge}" stroke-width="${lit ? 8 : 3}"/>`;

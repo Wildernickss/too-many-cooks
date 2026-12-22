@@ -16,7 +16,7 @@ export const LEAGUES = {
   cbb: { path: "basketball/mens-college-basketball", label: "CBB", spread: 2, total: 3, all: "groups=50&limit=400" },
 };
 
-const WEBHOOKS = { pass: "DISCORD_WEBHOOK_PASS", pastry: "DISCORD_WEBHOOK_PASTRY", smoker: "DISCORD_WEBHOOK_SMOKER", line: "DISCORD_WEBHOOK_LINE", tab: "DISCORD_WEBHOOK_TAB", garde: "DISCORD_WEBHOOK_GARDE", ladder: "DISCORD_WEBHOOK_LADDER" };
+const WEBHOOKS = { pass: "DISCORD_WEBHOOK_PASS", pastry: "DISCORD_WEBHOOK_PASTRY", smoker: "DISCORD_WEBHOOK_SMOKER", line: "DISCORD_WEBHOOK_LINE", tab: "DISCORD_WEBHOOK_TAB", garde: "DISCORD_WEBHOOK_GARDE", ladder: "DISCORD_WEBHOOK_LADDER", announce: "DISCORD_WEBHOOK_ANNOUNCE" };
 // Each kind of pick has its own room: props in #the-pastry-case, long shots in #the-smoker, the rest at #the-pass.
 // A room with no webhook yet falls back to #the-pass.
 export function pickChannel(env, p) {
@@ -131,6 +131,31 @@ async function postImage(env, channel, username, png, content = "") {
 // The Lucky 7 Ladder card goes to its own channel (#lucky-7-ladder), a new post each time.
 export const ladderConnected = (env) => !!hookFor(env, "ladder");
 export const postLadder = (env, png) => postImage(env, "ladder", "Lucky 4s", png);
+
+// #announcements: a post from X, pasted into the Kitchen login as a link (owner, Dec 22). Discord can't
+// read X by itself and every forwarding service charges, so the chef pastes the link and picks whether
+// it pings @everyone. Each X post goes up once (note "ann:<post id>").
+export const announceConnected = (env) => !!hookFor(env, "announce");
+export function tweetLink(v) {
+  const m = String(v || "").trim().match(/^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,15})\/status(?:es)?\/(\d{5,25})(?:[/?#].*)?$/i);
+  return m ? { id: m[2], url: `https://x.com/${m[1]}/status/${m[2]}` } : null;
+}
+export async function postAnnounce(env, book, link, { everyone = true, again = false } = {}) {
+  const hook = hookFor(env, "announce");
+  if (!hook) return { error: "The announcements channel isn't connected yet. Add the DISCORD_WEBHOOK_ANNOUNCE secret in Cloudflare.", status: 503 };
+  const t = tweetLink(link);
+  if (!t) return { error: "Paste the link to one post on X, like https://x.com/TooManyCooksBet/status/123…", status: 400 };
+  if (!again && (await book.metaGet("ann:" + t.id))) return { error: "That post is already in #announcements.", dup: true, status: 409 };
+  const r = await fetch(waitUrl(hook), {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ username: "Too Many Cooks on X", content: (everyone ? "@everyone " : "") + t.url, allowed_mentions: { parse: everyone ? ["everyone"] : [] } }),
+  });
+  const id = await sentId(r);
+  if (!id) return { error: "Discord didn't take the post. Try again.", status: 502 };
+  await book.metaSet("ann:" + t.id, id === true ? "1" : id);
+  return { ok: true, url: t.url };
+}
 
 // ---------- the plating queue ----------
 // The scheduled posts (line moves, the prep sheet, automatic grades, the daily tab) are drawn as the

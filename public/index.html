@@ -382,6 +382,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
   <button type="button" id="newLong">🔥 Post a parlay</button>
   <button type="button" id="newProp">🧁 Post a prop</button>
   <button type="button" id="newLad">🍀 Lucky 4s</button>
+  <button type="button" id="newAnn">📣 Post a tweet</button>
   <a href="/quant" style="font:600 15px Rubik,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--char);background:#fff;color:var(--char);text-decoration:none;display:inline-flex;align-items:center">📈 Quant Dashboard</a>
   <button type="button" id="logout">Log out</button>
 </div></div>
@@ -609,6 +610,17 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
   </div>
   <p class="err" id="ladErr"></p>
   <div class="acts"><button class="btn ghost" type="button" id="ladScrap" hidden>Scrap this ladder</button><button class="btn ghost" type="button" data-close>Close</button></div>
+</form></dialog>
+
+<dialog id="annDlg"><form id="annForm">
+  <h3>📣 Post a tweet</h3>
+  <p id="annState" style="margin:0 0 12px;font:400 15px/1.45 Rubik,sans-serif">Paste the link to a post on X. It goes to #announcements in Discord.</p>
+  <div class="f">
+    <label class="full" for="a-link">Link to the post<input id="a-link" inputmode="url" autocomplete="off" maxlength="300" placeholder="https://x.com/TooManyCooksBet/status/…"></label>
+    <label class="full" for="a-all" style="display:flex;align-items:center;gap:8px"><input id="a-all" type="checkbox" checked style="width:auto;margin:0"> Ping @everyone</label>
+  </div>
+  <p class="err" id="annErr"></p>
+  <div class="acts"><button class="btn ghost" type="button" data-close>Close</button><button class="btn" type="submit" id="annSend">Post to #announcements</button></div>
 </form></dialog>
 
 <script src="/cards.js" charset="utf-8"></script>
@@ -1181,6 +1193,27 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     const j = r ? await r.json().catch(() => ({})) : {};
     b.textContent = r && r.ok ? "Posted ✓" : "Post to Discord"; b.disabled = false;
     if (!(r && r.ok)) $("#ladErr").textContent = j.error || "Discord didn't take the post. Try again.";
+  });
+
+  // ---- #announcements: paste a post from X, it goes to Discord with or without an @everyone ping ----
+  let annAgain = "";
+  $("#newAnn").addEventListener("click", async () => {
+    $("#annErr").textContent = ""; $("#a-link").value = ""; $("#a-all").checked = true; annAgain = ""; $("#annSend").textContent = "Post to #announcements";
+    $("#annDlg").showModal(); $("#a-link").focus();
+    try { const j = await api("/api/announce"); if (!j.connected) $("#annErr").textContent = "Discord not connected yet: add the DISCORD_WEBHOOK_ANNOUNCE secret in Cloudflare."; } catch (e) { $("#annErr").textContent = e.message; }
+  });
+  $("#a-link").addEventListener("input", () => { annAgain = ""; $("#annSend").textContent = "Post to #announcements"; });
+  $("#annForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const b = $("#annSend"), link = $("#a-link").value.trim(); if (!link || b.disabled) return;
+    $("#annErr").textContent = ""; b.disabled = true; b.textContent = "Posting…";
+    const r = await fetch("/api/announce", { method: "POST", headers: { authorization: "Bearer " + token, "content-type": "application/json" }, body: JSON.stringify({ link, everyone: $("#a-all").checked, again: annAgain === link }), cache: "no-store" }).catch(() => null);
+    const j = r ? await r.json().catch(() => ({})) : {};
+    b.disabled = false;
+    if (r && r.ok) { b.textContent = "Posted ✓"; $("#a-link").value = ""; annAgain = ""; return; }
+    // Already posted once: the next press on the same link posts it again.
+    if (j.dup) { annAgain = link; b.textContent = "Post it again"; } else b.textContent = "Post to #announcements";
+    $("#annErr").textContent = j.error || "Discord didn't take the post. Try again.";
   });
 
   $("#newLong").addEventListener("click", () => openPick("longshot"));

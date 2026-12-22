@@ -1,6 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
 import SEED from "./seed.json";
-import { adoptPost, postedStations, etDate, expoPick, expoResult, runScheduled, dishwasherGrade, dishwasherRecap, lineCook, gardeManger, prepPick, prepData, postStation, clearPrep, ladderToTab, stationsFor, STATIONS, gradeReport, recordWith, plateQueue, platePost, plateSweep, ladderConnected, postLadder } from "./kitchen.js";
+import { adoptPost, postedStations, etDate, expoPick, expoResult, runScheduled, dishwasherGrade, dishwasherRecap, lineCook, gardeManger, prepPick, prepData, postStation, clearPrep, ladderToTab, stationsFor, STATIONS, gradeReport, recordWith, plateQueue, platePost, plateSweep, ladderConnected, postLadder, announceConnected, postAnnounce } from "./kitchen.js";
 import { fromOurWorkflow } from "./github.js";
 import { readSlip } from "./slip.js";
 import { plateNow, redrawPicks, hasPlateTicket, SAMPLE } from "./plate.js";
@@ -298,6 +298,14 @@ export default {
       if (png.byteLength > 8e6 || b[0] !== 0x89 || b[1] !== 0x50) return json({ error: "That isn't a PNG card." }, 400);
       const ok = await postLadder(env, png).catch(() => false);
       return json({ ok: !!ok }, ok ? 200 : 502);
+    }
+
+    // #announcements: a post from X, pasted as a link, goes up with or without an @everyone ping.
+    if (path === "/api/announce" && method === "GET") return json({ connected: announceConnected(env) });
+    if (path === "/api/announce" && method === "POST") {
+      const b = (await body(request)) || {};
+      const out = await postAnnounce(env, book, b.link, { everyone: b.everyone !== false, again: b.again === true });
+      return out.error ? json({ error: out.error, dup: !!out.dup }, out.status) : json(out);
     }
 
     if (path === "/api/picks" && method === "POST") {

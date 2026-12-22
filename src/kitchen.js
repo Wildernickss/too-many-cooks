@@ -130,7 +130,7 @@ async function postImage(env, channel, username, png, content = "") {
 
 // The Lucky 7 Ladder card goes to its own channel (#lucky-7-ladder), a new post each time.
 export const ladderConnected = (env) => !!hookFor(env, "ladder");
-export const postLadder = (env, png) => postImage(env, "ladder", "The Ladder", png);
+export const postLadder = (env, png) => postImage(env, "ladder", "Lucky 4s", png);
 
 // ---------- the plating queue ----------
 // The scheduled posts (line moves, the prep sheet, automatic grades, the daily tab) are drawn as the
@@ -464,10 +464,11 @@ export async function ladderToTab(env, book, ladder) {
     if (p.status !== "hit" && p.status !== "bust") break;
     const from = roll, to = Math.round(from * ladDec(p.odds));
     if (p.status === "hit") { hits++; roll = to; }
-    const key = "lad:tab:" + ladder.n + ":" + (i + 1);
+    // Lucky 4s keys are apart from the old Lucky 7 ones, so Lucky 4s #1 isn't mistaken for Lucky 7 #1.
+    const key = (ladder.len === 4 ? "lad:tab4:" : "lad:tab:") + ladder.n + ":" + (i + 1);
     if (await book.metaGet(key)) { if (p.status === "bust") break; continue; }
     const r = p.status === "hit" ? "win" : "loss";
-    const card = { pick: { id: "ladder-" + ladder.n + "-" + (i + 1), type: "ladder", result: r, odds: p.odds, legs: p.legs, date: p.date,
+    const card = { pick: { id: (ladder.len === 4 ? "lucky4s-" : "ladder-") + ladder.n + "-" + (i + 1), type: "ladder", result: r, odds: p.odds, legs: p.legs, date: p.date,
       ladder: { n: ladder.n, len: ladder.len === 4 ? 4 : 7, play: i + 1, from: Math.round(from), to, hits } } };
     const head = `${ladder.len === 4 ? "Lucky 4s" : "Lucky 7 Ladder"} #${ladder.n} \u00b7 Play ${i + 1}`;
     const word = r === "win" ? "CLEAN PLATE" : "SENT BACK", money = (v) => "$" + Math.round(v).toLocaleString("en-US");

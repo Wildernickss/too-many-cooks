@@ -5,7 +5,9 @@
 // picks and never touch the units record.
 const SPORTS = /^(CBB|CFB|NFL|NBA|NHL|MLB|WNBA|MLS|UFC|EPL|UCL|ATP|WTA|PGA|F1)$/i;
 const str = (v, n) => (v == null ? "" : String(v)).trim().slice(0, n);
-const KEY = "lad:cur", COUNT = "lad:n";
+const KEY = "lad:cur";
+// Each kind is numbered on its own: Lucky 4s #1, #2… (lad:n4); the retired Lucky 7 used lad:n.
+const countKey = (len) => (len === 4 ? "lad:n4" : "lad:n");
 
 // One leg per line: "Miami (OH) -3.5 CBB". A league tag as the last word becomes the small label.
 export function parseLegs(text) {
@@ -38,18 +40,18 @@ export async function changeLadder(book, b, today) {
   const action = b && b.action;
   if (action === "start") {
     if (cur && !ladderDone(cur)) return { error: `Ladder #${cur.n} is still climbing. Finish it or scrap it first.` };
-    const len = Number(b.len) === 4 ? 4 : 7;
+    const len = Number(b.len) === 7 ? 7 : 4; // the Lucky 4s is the ladder now (owner, Dec 22); 7 only if asked for
     const start = Math.round(Number(b.start) || (len === 4 ? 1000 : 300));
     if (!(start >= 10 && start <= 100000)) return { error: "Start with a dollar amount between 10 and 100,000." };
-    const n = (Number(await book.metaGet(COUNT)) || 0) + 1;
-    if (cur) await book.metaSet("lad:old:" + String(cur.n).padStart(4, "0"), JSON.stringify(cur));
+    const COUNT = countKey(len), n = (Number(await book.metaGet(COUNT)) || 0) + 1;
+    if (cur) await book.metaSet((ladderLen(cur) === 4 ? "lad:old4:" : "lad:old:") + String(cur.n).padStart(4, "0"), JSON.stringify(cur));
     await book.metaSet(COUNT, n);
     return save({ n, len, start, free: !!b.free, plays: [], startedAt: today });
   }
   if (!cur) return { error: "No ladder yet. Start one first." };
   if (action === "scrap") { // a trial run: remove it and give its number back
     await book.metaTake(KEY);
-    await book.metaSet(COUNT, Math.max(0, cur.n - 1));
+    await book.metaSet(countKey(ladderLen(cur)), Math.max(0, cur.n - 1));
     return { ladder: null };
   }
   if (action === "play") {

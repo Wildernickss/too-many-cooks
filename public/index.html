@@ -775,6 +775,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     return h + '</article>';
   }
   // Kitchen only: every chef's record, so each one answers for his own picks.
+  const chefOpen = new Set();
   function renderChefs() {
     const box = $("#chefTab");
     if (!token || !chefs.length) { box.hidden = true; return; }
@@ -782,10 +783,17 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
       const mine = picks.filter(p => (p.chef || "") === c); if (!mine.length) return "";
       const n = r => mine.filter(p => p.result === r).length, u = mine.reduce((s, p) => s + (p.result === "pending" ? 0 : profit(p)), 0);
       const graded = mine.length - n("pending");
-      return '<div>' + esc(c || "Not tagged") + ': <b>' + esc(fmtU(u)) + 'u</b> · ' + graded + ' graded' + (n("pending") ? ' · ' + n("pending") + ' open' : "") + '</div>';
+      // Click a name: his picks line by line, newest first.
+      const lines = mine.slice().sort((a, b) => (b.date + b.createdAt).localeCompare(a.date + a.createdAt)).map(p => {
+        const w = profit(p), what = p.type === "prop" && p.props && p.props.length === 1 ? propText(p.props[0]) : p.team + (p.line ? " " + showLine(p.line) : "");
+        const word = { win: "Win", loss: "Loss", push: "Push", pending: "Open" }[p.result];
+        return '<div>' + esc(dateLabel(p.date)) + ' · ' + esc(what) + ' · <b class="' + (p.result === "pending" ? "" : w > 0 ? "pos" : w < 0 ? "neg" : "") + '">' + word + (p.result === "pending" ? "" : " " + esc(fmtU(w)) + "u") + '</b></div>';
+      }).join("");
+      return '<details data-chef="' + esc(c) + '"' + (chefOpen.has(c) ? " open" : "") + '><summary style="cursor:pointer">' + esc(c || "Not tagged") + ': <b>' + esc(fmtU(u)) + 'u</b> · ' + graded + ' graded' + (n("pending") ? ' · ' + n("pending") + ' open' : "") + '</summary><div style="margin:2px 0 8px 16px;font-weight:400;font-size:13px">' + lines + '</div></details>';
     }).join("");
     box.innerHTML = '<div style="font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px;margin-bottom:4px">By chef (Kitchen login only)</div>' + (rows || "<div>No picks yet.</div>");
     box.hidden = false;
+    for (const d of box.querySelectorAll("details")) d.ontoggle = () => { d.open ? chefOpen.add(d.dataset.chef) : chefOpen.delete(d.dataset.chef); };
   }
   function renderResults() {
     renderChefs();

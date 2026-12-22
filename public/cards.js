@@ -636,10 +636,18 @@ window.TMCCards = (() => {
     const N = d.len === 4 ? 4 : 7; // Lucky 7 (7 plays) or Lucky 4s (4 plays)
     // Each ladder has its own colors. Lucky 7: char board, yolk 7, cherry ribbon. Lucky 4s: deep cobalt
     // board, mint 4, yolk ribbon, so the two never look alike in a feed.
-    const Z = N === 4
-      ? { bg: "#0c2370", l1: C.paper, l2: C.yolk, digit: C.mint, ribbon: C.yolk, rink: "#0c2370", stamp: C.paper, sink: C.cobalt, sline: C.cobalt, rail: C.mint, bar: C.mint, start: C.mint, amt: C.yolk }
-      : { bg: C.char, l1: C.paper, l2: C.mint, digit: C.yolk, ribbon: C.cherry, rink: C.paper, stamp: C.cherry, sink: C.paper, sline: C.paper, rail: C.yolk, bar: C.yolk, start: C.yolk, amt: C.mint };
-    if (N === 4) Object.assign(K, { rung: "#15308a", edge: "#2f52b5", dim: "#a9bdf0", soft: "#cfdbf7", winbg: "#0f4a43" });
+    const SCHEMES = {
+      char: { bg: C.char, l1: C.paper, l2: C.mint, digit: C.yolk, tag: C.paper, ribbon: C.cherry, rink: C.paper, stamp: C.cherry, sink: C.paper, sline: C.paper, rail: C.yolk, bar: C.yolk, bink: C.char, dead: C.cherry, start: C.yolk, amt: C.mint, foot: C.paper },
+      cobalt: { bg: "#0c2370", l1: C.paper, l2: C.yolk, digit: C.mint, tag: C.paper, ribbon: C.yolk, rink: "#0c2370", stamp: C.paper, sink: C.cobalt, sline: C.cobalt, rail: C.mint, bar: C.mint, bink: C.char, dead: C.cherry, start: C.mint, amt: C.yolk, foot: C.paper,
+        k: { rung: "#15308a", edge: "#2f52b5", dim: "#a9bdf0", soft: "#cfdbf7", winbg: "#0f4a43" } },
+      mint: { bg: C.mint, l1: C.char, l2: C.cherry, digit: C.char, tag: C.char, ribbon: C.char, rink: C.yolk, stamp: C.cherry, sink: C.paper, sline: C.paper, rail: C.char, bar: C.cherry, bink: C.paper, dead: C.char, start: C.char, amt: C.yolk, foot: C.char,
+        k: { rung: C.char, edge: "#3a3530", dim: "#b9b0a2", soft: "#e2dccf", winbg: "#14513a", fdim: "#2f5f52", fsoft: "#1e1b18" } },
+      cherry: { bg: "#b8001f", l1: C.paper, l2: C.yolk, digit: C.paper, tag: C.paper, ribbon: C.char, rink: C.yolk, stamp: C.yolk, sink: C.char, sline: C.char, rail: C.paper, bar: C.yolk, bink: C.char, dead: C.char, start: C.paper, amt: C.yolk, foot: C.paper,
+        k: { rung: "#8a0017", edge: "#d33a52", dim: "#ffc2cb", soft: "#ffe3e7", winbg: "#14513a" } },
+    };
+    // Each ladder has its own colors so the two never look alike in a feed. d.scheme can override.
+    const Z = SCHEMES[d.scheme] || (N === 4 ? SCHEMES.cherry : SCHEMES.char);
+    if (Z.k) Object.assign(K, Z.k);
     const plays = (d.plays || []).slice(0, N), start = Number(d.start) || (N === 4 ? 1000 : 300);
     const rungs = [start]; for (let i = 0; i < N; i++) rungs.push(rungs[i] * ladderMult(plays[i] && plays[i].odds));
     const bustAt = plays.findIndex((p) => p.status === "bust"), hits = plays.filter((p) => p.status === "hit").length, cashed = hits === N;
@@ -648,7 +656,7 @@ window.TMCCards = (() => {
     let s = "";
     s += T(60, 150, "LUCKY", { size: 128, fam: LF, wt: 900, fill: Z.l1, ls: -2 }) + T(60, 262, "LADDER", { size: 128, fam: LF, wt: 900, fill: Z.l2, ls: -2 });
     s += T(590, 290, String(N), { size: 380, fam: LF, wt: 900, fill: Z.digit, ls: -10 });
-    s += T(64, 318, `${N} plays. ${N} days. ${N} for ${N} cashes.`, { size: 33, wt: 800, fill: C.paper });
+    s += T(64, 318, `${N} plays. ${N} days. ${N} for ${N} cashes.`, { size: 33, wt: 800, fill: Z.tag });
     s += `<g transform="translate(${W - 176} 112) rotate(8)"><rect x="-116" y="-50" width="232" height="100" rx="14" fill="${Z.stamp}"/><rect x="-106" y="-40" width="212" height="80" rx="8" fill="none" stroke="${Z.sline}" stroke-width="3"/>`
       + (d.free ? T(0, -2, "FREE", { size: 44, fam: LF, wt: 900, fill: Z.sink, anchor: "middle", ls: 2 }) + T(0, 28, "LADDER #" + (d.n || 1), { size: 20, wt: 800, fill: Z.sink, anchor: "middle", ls: 3 })
         : T(0, -4, "LADDER", { size: 30, fam: LF, wt: 900, fill: Z.sink, anchor: "middle", ls: 3 }) + T(0, 32, "#" + (d.n || 1), { size: 36, fam: LF, wt: 900, fill: Z.sink, anchor: "middle" })) + `</g>`;
@@ -658,9 +666,9 @@ window.TMCCards = (() => {
     const base = top + 118 + hs.reduce((a, b) => a + b + gap, 0), H = base + 177;
     s += `<rect x="${lx + 36}" y="${top + 40}" width="22" height="${base - top + 10}" rx="11" fill="${Z.rail}"/><rect x="${lx + lw - 58}" y="${top + 40}" width="22" height="${base - top + 10}" rx="11" fill="${Z.rail}"/>`;
     const dead = bustAt >= 0;
-    s += `<rect x="${lx}" y="${top}" width="${lw}" height="104" rx="18" fill="${dead ? C.cherry : Z.bar}"/>`
-      + T(lx + 40, top + 68, dead ? `BUSTED ON PLAY ${bustAt + 1}` : cashed ? `CASHED \u00b7 ${N} FOR ${N}` : `CASH OUT \u00b7 ${N} FOR ${N}`, { size: 40, fam: LF, wt: 900, fill: dead ? C.paper : C.char, ls: 1 })
-      + (dead ? T(lx + lw - 40, top + 70, `${hits} FOR ${N}`, { size: 52, fam: LF, wt: 900, fill: C.paper, anchor: "end" }) : T(lx + lw - 40, top + 76, money(rungs[N]), { size: 80, fam: LF, wt: 900, fill: C.char, anchor: "end", ls: -2 }));
+    s += `<rect x="${lx}" y="${top}" width="${lw}" height="104" rx="18" fill="${dead ? Z.dead : Z.bar}"/>`
+      + T(lx + 40, top + 68, dead ? `BUSTED ON PLAY ${bustAt + 1}` : cashed ? `CASHED \u00b7 ${N} FOR ${N}` : `CASH OUT \u00b7 ${N} FOR ${N}`, { size: 40, fam: LF, wt: 900, fill: dead ? C.paper : Z.bink, ls: 1 })
+      + (dead ? T(lx + lw - 40, top + 70, `${hits} FOR ${N}`, { size: 52, fam: LF, wt: 900, fill: C.paper, anchor: "end" }) : T(lx + lw - 40, top + 76, money(rungs[N]), { size: 80, fam: LF, wt: 900, fill: Z.bink, anchor: "end", ls: -2 }));
     let y = top + 118;
     for (let i = N - 1; i >= 0; i--) {
       const p = plays[i], h = hs[i], st = (p && p.status) || "", next = st === "next", hit = st === "hit", bust = st === "bust", mid = y + h / 2, isBig = i === big && !!p;
@@ -696,8 +704,8 @@ window.TMCCards = (() => {
       y += h + gap;
     }
     s += T(lx + lw / 2, base + 34, `\u2191  START HERE WITH ${money(start)}  \u2191`, { size: 30, fam: LF, wt: 900, fill: Z.start, anchor: "middle", ls: 2 });
-    s += T(60, H - 66, "Every ladder gets posted, cashed or busted.", { size: 23, wt: 600, fill: K.soft });
-    s += pan(84, H - 28, 0.2, C.paper) + T(110, H - 20, "TOO MANY COOKS", { size: 19, wt: 800, fill: C.paper, ls: 4 }) + T(W - 60, H - 20, "21+ \u00b7 entertainment only \u00b7 toomanycooks.xyz", { size: 19, wt: 600, fill: K.dim, anchor: "end" });
+    s += T(60, H - 66, "Every ladder gets posted, cashed or busted.", { size: 23, wt: 600, fill: K.fsoft || K.soft });
+    s += pan(84, H - 28, 0.2, Z.foot) + T(110, H - 20, "TOO MANY COOKS", { size: 19, wt: 800, fill: Z.foot, ls: 4 }) + T(W - 60, H - 20, "21+ \u00b7 entertainment only \u00b7 toomanycooks.xyz", { size: 19, wt: 600, fill: K.fdim || K.dim, anchor: "end" });
     return { svg: svgDoc(H, s, Z.bg), h: H };
   }
 

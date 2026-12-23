@@ -1,0 +1,5172 @@
+{
+ "id": "2026-12-22T23:12",
+ "date": "2026-12-22",
+ "label": "Tue Dec 22, 11:12 PM ET",
+ "kind": "Scheduled",
+ "status": "ok",
+ "read_note": "Run started 11:12 PM ET (Tue). Every game on today's slate had started by then (latest listed starts: Mavericks-Warriors 10:30 PM, Sharks-Kraken 9:40 PM, La Salle-BYU 9:00 PM), so nothing was re-priced or re-scored: all of today's games are carried from the 4:12 PM run with verdict 'none'. Web page reads were unavailable this run (fetch permission requests timed out for ESPN and CBS), so late-night tips (e.g. games in Hawaii) could not be checked. Grading pass (run at or after 11 PM): the ledger holds no picks, so there was nothing to grade. Not a Sunday or month-end, so no weekly or monthly review.",
+ "summary": "No plays: every game on the Dec 22 slate had started before this 11:12 PM run, and the ledger has no open picks to grade.",
+ "coverage": [
+  {
+   "sport": "NFL",
+   "slate": 0,
+   "priced": 0,
+   "note": "[23:12] No NFL games Tuesday Dec 22 (next: Thu Dec 24)."
+  },
+  {
+   "sport": "CFB",
+   "slate": 2,
+   "priced": 2,
+   "note": "[23:12] All games had started by 11:12 PM ET; carried from the 4:12 PM run, not re-priced. Puerto Rico Bowl (1:30 PM) already played; Cure Bowl (5 PM) and Independence Bowl (8:30 PM) remain. Independence Bowl adds VSiN/Oddspedia/FanDuel detail; no live board re-read."
+  },
+  {
+   "sport": "NBA",
+   "slate": 3,
+   "priced": 3,
+   "note": "[23:12] All games had started by 11:12 PM ET; carried from the 4:12 PM run, not re-priced. Raptors-Wizards, Pistons-Thunder, Mavericks-Warriors. DraftKings (ESPN, 7:20 AM) carried; Pistons-Thunder injury list refreshed (TeamRankings, SportBusy). No multi-book spread board."
+  },
+  {
+   "sport": "NHL",
+   "slate": 11,
+   "priced": 11,
+   "note": "[23:12] All games had started by 11:12 PM ET; carried from the 4:12 PM run, not re-priced. 11 games. FantasyData lines unchanged (book unnamed); exchange totals carried from Covers. No sportsbook prices; 3-sportsbook requirement NOT met."
+  },
+  {
+   "sport": "CBB",
+   "slate": 86,
+   "priced": 19,
+   "note": "[23:12] All games had started by 11:12 PM ET; carried from the 4:12 PM run, not re-priced. Slate about 86 games (Sports Media Watch; CBS board lists about 100 Dec 22 rows incl. non-D-I). 22 games that tipped before 4:12 PM removed from this run. 19 remaining games priced at named books (Fanatics, FanDuel, theScore Bet, Caesars, DraftKings via BettorsInsider; SportsLine BetMGM/Caesars/DK/FD carried from 7:20 AM). All BettorsInsider prices carry the Mon Dec 21 5:45 PM block stamp; 8 newly added games come from a tool summary of the page. No BartTorvik/KenPom projections reachable. 5 of them at one book (theScore Bet) only."
+  },
+  {
+   "sport": "EPL",
+   "slate": 0,
+   "priced": 0,
+   "note": "[23:12] No EPL fixture listed for Dec 22; next listed Sat Dec 26."
+  },
+  {
+   "sport": "La Liga",
+   "slate": 0,
+   "priced": 0,
+   "note": "[23:12] No La Liga fixture listed after Mon Dec 21 in December."
+  }
+ ],
+ "data_sources": [
+  {
+   "name": "X via Claude in Chrome",
+   "status": "not_connected",
+   "note": "No Claude in Chrome tools in this scheduled cloud session."
+  },
+  {
+   "name": "Sports data tool (schedules, scores)",
+   "status": "unavailable",
+   "note": "No sports data tool in this session."
+  },
+  {
+   "name": "Web search of published odds pages",
+   "status": "partial",
+   "note": "Read this run: BettorsInsider NCAAB, CBS CBB board, FantasyData NHL, TeamRankings and SportBusy (Pistons-Thunder), Legz, VSiN, Oddspedia and FanDuel Research (Independence Bowl). Carried: SportsLine, ESPN, VegasInsider, Covers from earlier runs."
+  },
+  {
+   "name": "Betting splits",
+   "status": "failed",
+   "note": "DK Network link was a Dec 15 article; no Dec 22 splits found."
+  },
+  {
+   "name": "BartTorvik T-Rank",
+   "status": "failed",
+   "note": "Fetch not permitted this run."
+  },
+  {
+   "name": "Dashboard artifact files",
+   "status": "partial",
+   "note": "index.json read; publish refused (see errors)."
+  },
+  {
+   "name": "Independent probability model",
+   "status": "not_built",
+   "note": "No model exists; the scorecard is a factor checklist."
+  }
+ ],
+ "errors": [
+  "[23:12] ESPN and CBS scoreboard fetches failed: the page-fetch permission request was not answered in time (unattended run). No pages were read this run.",
+  "[23:12] Artifact catch-up note: runs 2026-12-20T11:12 through 2026-12-22T16:12 exist on the website (repo quant-runs/) but not in the artifact; per run rules only this run's file, index.json and ledger.json were published to the artifact.",
+  "[16:12] DK Network NHL splits link resolved to a Dec 15 article; no Dec 22 splits.",
+  "[16:12] CBS story on Pistons suspensions was from Apr 2025; disregarded.",
+  "[16:12] BettorsInsider games after the first 15 read only through a tool summary of the page; numbers cross-checked against the CBS board where possible.",
+  "[carried] Covers odds boards, ESPN NHL, BartTorvik, DK Network blocked at 7:12 AM as well.",
+  "[16:12] Dashboard artifact not updated: the Artifact tool refuses a files-only publish unless index.html is republished, which the run rules forbid. Run sent to the website only; the artifact still ends at the 2026-12-20T07:38 run."
+ ],
+ "missing": [
+  "[23:12] Final scores for Dec 22 not read (no open picks needed them).",
+  "[23:12] Late tips after 11:12 PM ET (if any, e.g. Hawaii) not checked: scoreboard pages unreachable.",
+  "[23:12] X/Twitter not read (no Claude in Chrome in this scheduled cloud session).",
+  "[23:12] Wed Dec 23 slate not researched (outside this run's 'today' scope); the 7:12 AM run should cover it.",
+  "[23:12] CBB 15-game minimum not freshly met: the 19 priced games are carried from the 4:12 PM run, all had tipped.",
+  "X/Twitter not read (no Claude in Chrome in this scheduled cloud session).",
+  "CBB: live (today-stamped) named-book prices, BartTorvik/KenPom/BPI projections, injuries, splits; matchup objects.",
+  "NHL: sportsbook moneylines from DraftKings, FanDuel, BetMGM, Caesars; goalie confirmations.",
+  "NBA: current DraftKings/FanDuel spreads after the move toward -1.5; betting splits; Duren status conflict.",
+  "Bowls: live board, splits.",
+  "Props not read."
+ ],
+ "sources": {
+  "sl_cbb": {
+   "n": "SportsLine NCAAB odds (spread by book: BetMGM, Caesars, DraftKings, FanDuel; cards with opens), read Dec 22 ~7:20 AM ET, no page timestamp",
+   "u": "https://www.sportsline.com/ncaab/odds"
+  },
+  "smw_cbb": {
+   "n": "Sports Media Watch men's college basketball TV schedule ('Today 87 games')",
+   "u": "https://www.sportsmediawatch.com/tv-schedules/college-sports/college-basketball-tv-schedule-men/"
+  },
+  "fox_cbb": {
+   "n": "FOX Sports college basketball schedule, Tue Dec 22 table (odds column, book unnamed; stored copy Dec 21 6:09 PM ET)",
+   "u": "https://www.foxsports.com/college-basketball/schedule"
+  },
+  "nb_b1g": {
+   "n": "NewsBreak Big Ten TV schedule Dec 22 (published Dec 21 6:54 PM ET)",
+   "u": "https://www.newsbreak.com/iheartsports-399562707/5084049503309-big-ten-basketball-tv-schedule-december-22"
+  },
+  "op_nova": {
+   "n": "Oddspedia Villanova vs Providence (Betway, Bwin; decimal odds)",
+   "u": "https://oddspedia.com/basketball/villanova-providence-298719.md"
+  },
+  "sb_nova": {
+   "n": "SportBusy Providence at Villanova (book unnamed; open and current)",
+   "u": "https://www.sportbusy.com/games/ncaam/14502692-providence-friars-at-villanova-wildcats-2026-12-22/"
+  },
+  "rw_cbb": {
+   "n": "RotoWire CBB best bets Tue Dec 22 (Steve Peralta; KenPom-cited ranks)",
+   "u": "https://www.rotowire.com/cbasketball/article/best-college-basketball-bets-today-picks-odds-predictions-for-tuesday-december-22-152861"
+  },
+  "bn_ucla": {
+   "n": "Bleacher Nation UCLA vs UC Riverside preview (DataSkrive; book unnamed), Dec 21",
+   "u": "https://www.bleachernation.com/picks/2026/12/21/ucla-vs-uc-riverside-prediction-expert-picks-odds-stats-and-best-bets-tuesday-december-22-2026/"
+  },
+  "espn_nba": {
+   "n": "ESPN NBA odds, Tuesday Dec 22 (odds by DraftKings), read ~7:20 AM ET",
+   "u": "https://espn.com/nba/odds"
+  },
+  "cbs_nba": {
+   "n": "CBS Sports NBA odds Tue Dec 22 (book IDs only; model-extracted summary)",
+   "u": "https://cbssports.com/nba/odds"
+  },
+  "sm_nba": {
+   "n": "Sports Mole NBA picks for every game, Tue 22 Dec 2026 (published 4:17 AM ET)",
+   "u": "https://www.sportsmole.co.uk/basketball/preview-index/nba-picks-today-best-bets-and-predictions-for-every-game--tuesday-22-december-2026_611629.html"
+  },
+  "dim_nba": {
+   "n": "Dimers NBA best bets Dec 22 2026 (model win %; updated 6:13 AM ET)",
+   "u": "https://www.dimers.com/nba/news/nba-best-bets-12-22-2026-ac"
+  },
+  "bn_torwas": {
+   "n": "Bleacher Nation Wizards vs Raptors preview (DataSkrive; book unnamed)",
+   "u": "https://www.bleachernation.com/picks/2026/12/22/wizards-vs-raptors-prediction-expert-picks-odds-stats-and-best-bets-tuesday-december-22-2026/"
+  },
+  "dfo_1222": {
+   "n": "Daily Faceoff NHL schedule Dec 22 (stored copy Dec 21 11:15 PM ET)",
+   "u": "https://www.dailyfaceoff.com/nhl-daily-schedule/2026-12-22"
+  },
+  "fdata_nhl": {
+   "n": "FantasyData NHL implied totals Dec 22 (table empty in stored copy)",
+   "u": "https://fantasydata.com/nhl/vegas-implied-team-totals?date=2026-12-22"
+  },
+  "rx_njnyr": {
+   "n": "TheRX Devils vs Rangers (odds via BetOnline), Dec 21 12:34 PM ET",
+   "u": "https://www.therx.com/nhl/devils-rangers-prediction-dec22-2026/58046/"
+  },
+  "bn_njnyr": {
+   "n": "Bleacher Nation Devils vs Rangers (book unnamed), Dec 22 1:25 AM ET",
+   "u": "https://www.bleachernation.com/picks/2026/12/22/devils-vs-rangers-nhl-best-bets-odds-prediction-and-pick-dec-22/"
+  },
+  "bn_bosnyi": {
+   "n": "Bleacher Nation Islanders vs Bruins (book unnamed), Dec 22 1:25 AM ET",
+   "u": "https://www.bleachernation.com/picks/2026/12/22/islanders-vs-bruins-nhl-best-bets-odds-prediction-and-pick-dec-22/"
+  },
+  "pp_bosnyi": {
+   "n": "Picks & Parlays Bruins at Islanders (injuries, goalies), Dec 22 1:00 AM ET",
+   "u": "https://picksandparlays.net/free-picks/nhl/boston-bruins-at-new-york-islanders-predictions-and-picks-for-tuesday-december-22-2026"
+  },
+  "vi_bowls": {
+   "n": "VegasInsider bowl odds by book (stored copy Dec 22 4:23 AM ET, 'Updated on 12/22/26')",
+   "u": "https://www.vegasinsider.com/college-football/college-football-bowl-odds-2026/"
+  },
+  "sbd_bowls": {
+   "n": "Sports Betting Dime opening bowl odds (Dec 6-9; book unnamed)",
+   "u": "https://www.sportsbettingdime.com/news/college-football/opening-bowl-game-odds-lines-predictions-2026-27/"
+  },
+  "archyde_uw": {
+   "n": "Archyde rewrite of FOX Sports: Washington 9.5-pt favorite (DraftKings), Dec 22",
+   "u": "https://www.archyde.com/washington-9-5-point-favorite-arizona-state-today-per-foxsports/"
+  },
+  "yahoo_bowls": {
+   "n": "Yahoo Sports bowl schedule odds (as of Dec 7)",
+   "u": "https://sports.yahoo.com/college-football/betting/article/2026-27-college-football-bowl-schedule-odds-spreads-for-every-game-160311502.html"
+  },
+  "cov_cure": {
+   "n": "Covers Toledo vs Georgia Southern Cure Bowl preview (updated Dec 21 8:31 AM ET; model-extracted summary)",
+   "u": "https://www.covers.com/ncaaf/toledo-vs-georgia-southern-prediction-picks-dec-22-2026"
+  },
+  "cov_bowls": {
+   "n": "Covers bowl game odds hub (Kalshi prices; updated Dec 17)",
+   "u": "https://www.covers.com/ncaaf/bowl-game-odds"
+  },
+  "fwp_liga": {
+   "n": "Football Web Pages La Liga December fixtures (stored copy Dec 21)",
+   "u": "https://www.footballwebpages.co.uk/spanish-la-liga/fixtures-results/december"
+  },
+  "si_epl": {
+   "n": "SI Premier League 2026-27 Christmas schedule (first fixture Sat Dec 26)",
+   "u": "https://www.si.com/soccer/full-premier-league-2026-27-christmas-schedule"
+  },
+  "ledger": {
+   "n": "Quant Dashboard ledger",
+   "u": "https://claude.ai/artifact/5z67PnYxRauf78Zq2ze9no"
+  },
+  "bi_cbb": {
+   "n": "BettorsInsider NCAAB odds (Fanatics, Caesars, FanDuel, theScore Bet, BetRivers); tables 'Updated 5:45 PM ET, Mon, Dec 21', stored copy Dec 22 04:18 UTC",
+   "u": "https://bettorsinsider.com/odds/ncaab/"
+  },
+  "cov_nhl": {
+   "n": "Covers NHL odds (Novig, Polymarket, ProphetX, OG/Crypto.com; decimal odds), stored copy Dec 22 01:56 UTC",
+   "u": "https://www.covers.com/sport/hockey/nhl/odds"
+  },
+  "fdata_nhl2": {
+   "n": "FantasyData NHL Vegas implied team totals Dec 22 (book unnamed; stored copy 7:48 AM ET)",
+   "u": "https://fantasydata.com/nhl/vegas-implied-team-totals?date=2026-12-22"
+  },
+  "rx_prb": {
+   "n": "TheRX Delaware vs Miami (OH) Puerto Rico Bowl preview (odds: Bovada), published Dec 19",
+   "u": "https://www.therx.com/college-football/delaware-miami-oh-puerto-rico-bowl-2026/57932/"
+  },
+  "fd_prb": {
+   "n": "FanDuel Research Puerto Rico Bowl odds (FanDuel Sportsbook; numberFire win prob), published Dec 3",
+   "u": "https://fanduel.com/research/miami-oh-vs-delaware-puerto-rico-bowl-college-football-odds-picks-best-bets-for-12-22-2026"
+  },
+  "vsin_prb": {
+   "n": "VSiN Delaware vs Miami (OH) prediction (Circa line as of Dec 19 12:30 PM PT), modified Dec 20",
+   "u": "https://vsin.com/college-football/delaware-vs-miami-oh-prediction-puerto-rico-bowl-december-22-2026/"
+  },
+  "op_prb": {
+   "n": "Oddspedia Puerto Rico Bowl odds and prediction (book unnamed), modified Dec 18",
+   "u": "https://oddspedia.com/insights/college-football/puerto-rico-bowl-odds.md"
+  },
+  "op_okc": {
+   "n": "Oddspedia Thunder vs Pistons (22Bet moneyline table; records, last 5), read Dec 22",
+   "u": "https://oddspedia.com/ca/basketball/oklahoma-city-thunder-detroit-pistons-276179"
+  },
+  "legz_okc": {
+   "n": "Legz Pistons v Thunder best odds (PointsBet, Unibet), stored copy Dec 22 11:23 UTC",
+   "u": "https://www.legz.com.au/nba/matches/5700/detroit-pistons-v-oklahoma-city-thunder"
+  },
+  "bi_cbb2": {
+   "n": "BettorsInsider NCAAB odds (Fanatics, Caesars, FanDuel, DraftKings, theScore Bet); games after the first 15 read from a tool summary of the page, not verbatim; block stamp Mon Dec 21 5:45 PM ET",
+   "u": "https://bettorsinsider.com/odds/ncaab/"
+  },
+  "cbs_cbb": {
+   "n": "CBS Sports college basketball odds board (book unnamed), read Dec 22 ~12:22 PM ET",
+   "u": "https://www.cbssports.com/college-basketball/odds/"
+  },
+  "tr_okc": {
+   "n": "TeamRankings Pistons at Thunder injury report (stored copy Dec 22 8:59 AM ET; table partly from tool summary)",
+   "u": "https://www.teamrankings.com/nba/matchup/pistons-thunder-2026-12-22/injuries"
+  },
+  "sb_okc": {
+   "n": "SportBusy Pistons at Thunder game page (odds cache, book unnamed)",
+   "u": "https://www.sportbusy.com/games/nba/14330440-detroit-pistons-at-oklahoma-city-thunder-2026-12-22/"
+  },
+  "vsin_ib": {
+   "n": "VSiN, Arizona State vs Washington prediction (Zachary Cohen, Dec 21 9 PM ET; Circa as of Dec 20)",
+   "u": "https://vsin.com/college-football/arizona-state-vs-washington-prediction-independence-bowl-december-22-2026/"
+  },
+  "op_ib": {
+   "n": "Oddspedia Independence Bowl odds and prediction (Chris Roberts, updated Dec 18)",
+   "u": "https://oddspedia.com/insights/college-football/independence-bowl-odds"
+  },
+  "fd_ib": {
+   "n": "FanDuel Research Independence Bowl preview (FanDuel Sportsbook odds; numberFire win probability)",
+   "u": "https://www.fanduel.com/research/washington-vs-arizona-state-independence-bowl-college-football-odds-picks-best-bets-for-12-22-2026"
+  }
+ },
+ "games": [
+  {
+   "id": "nba-tor-was",
+   "sport": "NBA",
+   "away": "Raptors",
+   "home": "Wizards",
+   "start": "Tue 7:00 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      1.5,
+      -117
+     ],
+     "h": [
+      -1.5,
+      -103
+     ],
+     "t": "Dec 22 ~7:20 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      221.5,
+      -108
+     ],
+     "h": [
+      221.5,
+      -112
+     ],
+     "t": "Dec 22 ~7:20 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      -105
+     ],
+     "h": [
+      null,
+      -112
+     ],
+     "t": "Dec 22 ~7:20 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    }
+   ],
+   "handle": [],
+   "odds_note": "One named book (DraftKings via ESPN). CBS shows book IDs only; Covers, SportsLine, Action Network unreachable this run.",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Pass: score 0 on Raptors ML (ratings +1, injury -1). Scottie Barnes out, Jakob Poeltl questionable. Sources disagree on the favorite (Bleacher Nation Wizards -1.5; Dimers lists Raptors -1.5).",
+   "history": [
+    {
+     "m": "Total (ESPN unlabeled earlier figure)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Earlier (unlabeled)",
+       "v": 218.5
+      },
+      {
+       "t": "Dec 22 ~7:20 AM",
+       "v": 221.5
+      }
+     ]
+    }
+   ],
+   "third_party": [
+    {
+     "name": "Dimers model",
+     "side": "away",
+     "prob": 52.8,
+     "s": "dim_nba"
+    }
+   ],
+   "factors": {
+    "Injuries": [
+     {
+      "x": "Raptors: Scottie Barnes out again (right knee); Jakob Poeltl questionable (oblique).",
+      "tier": "credible",
+      "s": "sm_nba"
+     }
+    ],
+    "Season stats": [
+     {
+      "x": "Raptors 12-16, +0.8 net per 100; won two straight. Wizards 10-19, -6.7 per 100, 5-8 home; interim coach Adam Caporn.",
+      "tier": "analysis",
+      "s": "sm_nba"
+     },
+     {
+      "x": "ATS: Wizards 14-14-0, Raptors 15-12-0. Wizards 108.8 ppg (27th), allow 115.2; Raptors 111.9 ppg, allow 111.5 (12th).",
+      "tier": "analysis",
+      "s": "bn_torwas"
+     }
+    ]
+   },
+   "score": {
+    "side": "a",
+    "market": "ml",
+    "selection": "Raptors ML",
+    "line": null,
+    "factors": [
+     {
+      "k": "ratings",
+      "pts": 1,
+      "note": "Dimers 52.8% Raptors vs DraftKings no-vig 49.2% (+3.6 pct pts).",
+      "s": "dim_nba"
+     },
+     {
+      "k": "injury",
+      "pts": -1,
+      "note": "Scottie Barnes out; Poeltl questionable.",
+      "s": "sm_nba"
+     }
+    ],
+    "total": 0,
+    "units": 0
+   }
+  },
+  {
+   "id": "nba-det-okc",
+   "sport": "NBA",
+   "away": "Pistons",
+   "home": "Thunder",
+   "start": "Tue 8:00 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      2.5,
+      -111
+     ],
+     "h": [
+      -2.5,
+      -109
+     ],
+     "t": "Dec 22 ~7:20 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      218.5,
+      -111
+     ],
+     "h": [
+      218.5,
+      -109
+     ],
+     "t": "Dec 22 ~7:20 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      111
+     ],
+     "h": [
+      null,
+      -131
+     ],
+     "t": "Dec 22 ~7:20 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "22Bet",
+     "m": "ml",
+     "a": [
+      null,
+      128
+     ],
+     "h": [
+      null,
+      -112
+     ],
+     "t": "Oddspedia, read Dec 22 ~11:45 AM ET (no page timestamp)",
+     "live": true,
+     "s": "op_okc"
+    },
+    {
+     "b": "PointsBet / Unibet (best-odds block)",
+     "m": "ml",
+     "a": [
+      null,
+      116
+     ],
+     "h": [
+      null,
+      -130
+     ],
+     "t": "Legz stored copy Dec 22 6:23 AM ET (OKC 1.77 PointsBet, DET 2.16 Unibet)",
+     "live": true,
+     "s": "legz_okc"
+    }
+   ],
+   "handle": [],
+   "odds_note": "One named book (DraftKings via ESPN). CBS shows book IDs only; Covers, SportsLine, Action Network unreachable this run.",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Pass: score +2 (ratings +1, form +1, injury now 0 after the fuller Thunder injury list). Unnamed boards show the line at -1.5; Duren status conflicts between sources.",
+   "history": [
+    {
+     "m": "Total (ESPN unlabeled earlier figure)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Earlier (unlabeled)",
+       "v": 217.5
+      },
+      {
+       "t": "Dec 22 ~7:20 AM",
+       "v": 218.5
+      }
+     ]
+    }
+   ],
+   "third_party": [
+    {
+     "name": "Dimers model",
+     "side": "home",
+     "prob": 59.3,
+     "s": "dim_nba"
+    }
+   ],
+   "factors": {
+    "Injuries": [
+     {
+      "x": "Pistons: Cade Cunningham out (knee), Taurean Prince out (knee), Jalen Duren day-to-day (hamstring) on TeamRankings but listed out on SportBusy. Thunder: Chet Holmgren, Jalen Williams, Alex Caruso, Cason Wallace, Thomas Sorber out; Ajay Mitchell out for season; Jaylin Williams day-to-day (back).",
+      "tier": "credible",
+      "s": "tr_okc"
+     }
+    ],
+    "Season stats": [
+     {
+      "x": "Pistons 16-12 (9-5 road, lost 4 of last 5). Thunder 15-13 (8-4 home, +6.3 at home); beat Atlanta 120-110 last game.",
+      "tier": "analysis",
+      "s": "sm_nba"
+     },
+     {
+      "x": "Oddspedia: OKC 8-4 home, last five W W W L W; DET 9-5 away, last five L L L W L. Legz: OKC 113.3 scored / 110.7 allowed; DET 111.0 / 107.3.",
+      "tier": "analysis",
+      "s": "op_okc"
+     }
+    ],
+    "Market": [
+     {
+      "x": "Moneyline: DraftKings OKC -131; 22Bet OKC -112 (Oddspedia table; a later part of that page showed FanDuel -120, unverified). No-vig consensus OKC about 54.7%.",
+      "tier": "credible",
+      "s": "op_okc"
+     },
+     {
+      "x": "Unnamed-book boards now show Thunder -1.5: TeamRankings OKC -1.5, total 219.5; SportBusy cache OKC -1.5 (+104), ML -110/+110, total 218.5, with opener OKC -1.5 / ML -115. DraftKings -2.5 (7:20 AM) not re-read.",
+      "tier": "credible",
+      "s": "sb_okc"
+     }
+    ]
+   },
+   "score": {
+    "side": "h",
+    "market": "sp",
+    "selection": "Thunder -2.5",
+    "line": -2.5,
+    "factors": [
+     {
+      "k": "ratings",
+      "pts": 1,
+      "note": "Dimers 59.3% Thunder vs DraftKings no-vig 54.5% (+4.8 pct pts).",
+      "s": "dim_nba"
+     },
+     {
+      "k": "form",
+      "pts": 1,
+      "note": "Pistons lost 4 of last 5; Thunder 8-4 at home.",
+      "s": "sm_nba"
+     },
+     {
+      "k": "injury",
+      "pts": 0,
+      "note": "Both sides heavily depleted: OKC without Holmgren, Jalen Williams, Caruso, Wallace and Mitchell; Detroit without Cunningham and Prince, Duren uncertain. No clear edge (was +1 at 11:12).",
+      "s": "tr_okc"
+     }
+    ],
+    "total": 2,
+    "units": 0
+   }
+  },
+  {
+   "id": "nba-dal-gsw",
+   "sport": "NBA",
+   "away": "Mavericks",
+   "home": "Warriors",
+   "start": "Tue 10:30 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      3.5,
+      -111
+     ],
+     "h": [
+      -3.5,
+      -109
+     ],
+     "t": "Dec 22 ~7:20 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      227.5,
+      -108
+     ],
+     "h": [
+      227.5,
+      -112
+     ],
+     "t": "Dec 22 ~7:20 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      130
+     ],
+     "h": [
+      null,
+      -155
+     ],
+     "t": "Dec 22 ~7:20 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    }
+   ],
+   "handle": [],
+   "odds_note": "One named book (DraftKings via ESPN). CBS shows book IDs only; Covers, SportsLine, Action Network unreachable this run.",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Lean (not a play): score +3 on Warriors -3.5 (injury +1, ratings +1, matchup +1). Draymond Green questionable; even if he plays this stays a lean.",
+   "history": [
+    {
+     "m": "Total (ESPN unlabeled earlier figure)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Earlier (unlabeled)",
+       "v": 225.5
+      },
+      {
+       "t": "Dec 22 ~7:20 AM",
+       "v": 227.5
+      }
+     ]
+    }
+   ],
+   "third_party": [
+    {
+     "name": "Dimers model",
+     "side": "home",
+     "prob": 63.1,
+     "s": "dim_nba"
+    }
+   ],
+   "factors": {
+    "Injuries": [
+     {
+      "x": "Mavericks: Kyrie Irving out (left knee), P.J. Washington out (finger). Warriors: Draymond Green questionable (abdominal).",
+      "tier": "credible",
+      "s": "sm_nba"
+     }
+    ],
+    "Season stats": [
+     {
+      "x": "Mavericks 16-11 (6-6 road, losing those by 4.8); Cooper Flagg 32.4 ppg over last five. Warriors 15-13, 10-2 at Chase Center winning by 12.5; Curry 28.9 ppg.",
+      "tier": "analysis",
+      "s": "sm_nba"
+     }
+    ]
+   },
+   "score": {
+    "side": "h",
+    "market": "sp",
+    "selection": "Warriors -3.5",
+    "line": -3.5,
+    "factors": [
+     {
+      "k": "injury",
+      "pts": 1,
+      "note": "Dallas without Irving and Washington; Green questionable for Golden State.",
+      "s": "sm_nba"
+     },
+     {
+      "k": "ratings",
+      "pts": 1,
+      "note": "Dimers 63.1% Warriors vs DraftKings no-vig 58.3% (+4.8 pct pts).",
+      "s": "dim_nba"
+     },
+     {
+      "k": "matchup",
+      "pts": 1,
+      "note": "Venue: Warriors +12.5 at home vs Mavericks -4.8 on the road (season records only otherwise).",
+      "s": "sm_nba"
+     }
+    ],
+    "total": 3,
+    "units": 0
+   }
+  },
+  {
+   "id": "nhl-stl-tb",
+   "sport": "NHL",
+   "away": "Blues",
+   "home": "Lightning",
+   "start": "Tue 7:00 PM ET",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Not priced: no named-book odds page for this game was reachable this run.",
+   "odds": [
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      198
+     ],
+     "h": [
+      null,
+      -236
+     ],
+     "t": "FantasyData stored copy Dec 22 7:48 AM ET (book unnamed)",
+     "live": true,
+     "s": "fdata_nhl2"
+    },
+    {
+     "b": "Novig (exchange/prediction market)",
+     "m": "tot",
+     "a": [
+      6.5,
+      117
+     ],
+     "h": [
+      6.5,
+      -125
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    },
+    {
+     "b": "Polymarket (exchange/prediction market)",
+     "m": "tot",
+     "a": [
+      6.5,
+      105
+     ],
+     "h": [
+      6.5,
+      -137
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    },
+    {
+     "b": "ProphetX (exchange/prediction market)",
+     "m": "tot",
+     "a": [
+      6.0,
+      -122
+     ],
+     "h": [
+      6.0,
+      -120
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    },
+    {
+     "b": "OG",
+     "m": "tot",
+     "a": [
+      6.5,
+      108
+     ],
+     "h": [
+      6.5,
+      -137
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    }
+   ],
+   "history": [],
+   "handle": [],
+   "factors": {
+    "Schedule": [
+     {
+      "x": "On the Dec 22 slate per Daily Faceoff and FantasyData.",
+      "tier": "credible",
+      "s": "dfo_1222"
+     }
+    ]
+   },
+   "odds_note": "Totals at 4 named venues via Covers (Novig, Polymarket, ProphetX are exchanges/prediction markets; OG = Crypto.com, identical). Moneyline only from FantasyData (book unnamed). DraftKings/FanDuel/BetMGM/Caesars not reachable (SportsBookReview blocked; Covers showed none)."
+  },
+  {
+   "id": "nhl-tor-det",
+   "sport": "NHL",
+   "away": "Maple Leafs",
+   "home": "Red Wings",
+   "start": "Tue 7:00 PM ET",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Not priced: no named-book odds page for this game was reachable this run.",
+   "odds": [
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      130
+     ],
+     "h": [
+      null,
+      -152
+     ],
+     "t": "FantasyData stored copy Dec 22 7:48 AM ET (book unnamed)",
+     "live": true,
+     "s": "fdata_nhl2"
+    },
+    {
+     "b": "Novig (exchange/prediction market)",
+     "m": "tot",
+     "a": [
+      5.5,
+      -127
+     ],
+     "h": [
+      5.5,
+      113
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    },
+    {
+     "b": "Polymarket (exchange/prediction market)",
+     "m": "tot",
+     "a": [
+      5.5,
+      -143
+     ],
+     "h": [
+      5.5,
+      101
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    },
+    {
+     "b": "ProphetX (exchange/prediction market)",
+     "m": "tot",
+     "a": [
+      6.0,
+      -119
+     ],
+     "h": [
+      6.0,
+      -133
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    },
+    {
+     "b": "OG",
+     "m": "tot",
+     "a": [
+      5.5,
+      -133
+     ],
+     "h": [
+      5.5,
+      104
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    }
+   ],
+   "history": [],
+   "handle": [],
+   "factors": {
+    "Schedule": [
+     {
+      "x": "On the Dec 22 slate per Daily Faceoff and FantasyData.",
+      "tier": "credible",
+      "s": "dfo_1222"
+     }
+    ]
+   },
+   "odds_note": "Totals at 4 named venues via Covers (Novig, Polymarket, ProphetX are exchanges/prediction markets; OG = Crypto.com, identical). Moneyline only from FantasyData (book unnamed). DraftKings/FanDuel/BetMGM/Caesars not reachable (SportsBookReview blocked; Covers showed none)."
+  },
+  {
+   "id": "nhl-buf-pit",
+   "sport": "NHL",
+   "away": "Sabres",
+   "home": "Penguins",
+   "start": "Tue 7:00 PM ET",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Not priced: no named-book odds page for this game was reachable this run.",
+   "odds": [
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      -119
+     ],
+     "h": [
+      null,
+      101
+     ],
+     "t": "FantasyData stored copy Dec 22 7:48 AM ET (book unnamed)",
+     "live": true,
+     "s": "fdata_nhl2"
+    },
+    {
+     "b": "Novig (exchange/prediction market)",
+     "m": "tot",
+     "a": [
+      6.5,
+      -118
+     ],
+     "h": [
+      6.5,
+      113
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    },
+    {
+     "b": "Polymarket (exchange/prediction market)",
+     "m": "tot",
+     "a": [
+      6.5,
+      -132
+     ],
+     "h": [
+      6.5,
+      101
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    },
+    {
+     "b": "ProphetX (exchange/prediction market)",
+     "m": "tot",
+     "a": [
+      6.5,
+      -123
+     ],
+     "h": [
+      6.5,
+      110
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    },
+    {
+     "b": "OG",
+     "m": "tot",
+     "a": [
+      6.5,
+      -127
+     ],
+     "h": [
+      6.5,
+      100
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    }
+   ],
+   "history": [],
+   "handle": [],
+   "factors": {
+    "Schedule": [
+     {
+      "x": "On the Dec 22 slate per Daily Faceoff and FantasyData.",
+      "tier": "credible",
+      "s": "dfo_1222"
+     }
+    ]
+   },
+   "odds_note": "Totals at 4 named venues via Covers (Novig, Polymarket, ProphetX are exchanges/prediction markets; OG = Crypto.com, identical). Moneyline only from FantasyData (book unnamed). DraftKings/FanDuel/BetMGM/Caesars not reachable (SportsBookReview blocked; Covers showed none)."
+  },
+  {
+   "id": "nhl-mtl-cbj",
+   "sport": "NHL",
+   "away": "Canadiens",
+   "home": "Blue Jackets",
+   "start": "Tue 7:00 PM ET",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Not priced: no named-book odds page for this game was reachable this run.",
+   "odds": [
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      -164
+     ],
+     "h": [
+      null,
+      140
+     ],
+     "t": "FantasyData stored copy Dec 22 7:48 AM ET (book unnamed)",
+     "live": true,
+     "s": "fdata_nhl2"
+    },
+    {
+     "b": "Novig (exchange/prediction market)",
+     "m": "tot",
+     "a": [
+      6.5,
+      113
+     ],
+     "h": [
+      6.5,
+      -122
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    },
+    {
+     "b": "Polymarket (exchange/prediction market)",
+     "m": "tot",
+     "a": [
+      6.5,
+      105
+     ],
+     "h": [
+      6.5,
+      -137
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    },
+    {
+     "b": "ProphetX (exchange/prediction market)",
+     "m": "tot",
+     "a": [
+      6.0,
+      -120
+     ],
+     "h": [
+      6.0,
+      -132
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    },
+    {
+     "b": "OG",
+     "m": "tot",
+     "a": [
+      6.5,
+      108
+     ],
+     "h": [
+      6.5,
+      -137
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    }
+   ],
+   "history": [],
+   "handle": [],
+   "factors": {
+    "Schedule": [
+     {
+      "x": "On the Dec 22 slate per Daily Faceoff and FantasyData.",
+      "tier": "credible",
+      "s": "dfo_1222"
+     }
+    ]
+   },
+   "odds_note": "Totals at 4 named venues via Covers (Novig, Polymarket, ProphetX are exchanges/prediction markets; OG = Crypto.com, identical). Moneyline only from FantasyData (book unnamed). DraftKings/FanDuel/BetMGM/Caesars not reachable (SportsBookReview blocked; Covers showed none)."
+  },
+  {
+   "id": "nhl-wpg-nsh",
+   "sport": "NHL",
+   "away": "Jets",
+   "home": "Predators",
+   "start": "Tue 8:00 PM ET",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Not priced: no named-book odds page for this game was reachable this run.",
+   "odds": [
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      130
+     ],
+     "h": [
+      null,
+      -152
+     ],
+     "t": "FantasyData stored copy Dec 22 7:48 AM ET (book unnamed)",
+     "live": true,
+     "s": "fdata_nhl2"
+    },
+    {
+     "b": "Novig (exchange/prediction market)",
+     "m": "tot",
+     "a": [
+      6.5,
+      117
+     ],
+     "h": [
+      6.5,
+      -127
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    },
+    {
+     "b": "Polymarket (exchange/prediction market)",
+     "m": "tot",
+     "a": [
+      5.5,
+      -143
+     ],
+     "h": [
+      5.5,
+      105
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    },
+    {
+     "b": "ProphetX (exchange/prediction market)",
+     "m": "tot",
+     "a": [
+      6.0,
+      -125
+     ],
+     "h": [
+      6.0,
+      -127
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    },
+    {
+     "b": "OG",
+     "m": "tot",
+     "a": [
+      5.5,
+      -137
+     ],
+     "h": [
+      5.5,
+      113
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    }
+   ],
+   "history": [],
+   "handle": [],
+   "factors": {
+    "Schedule": [
+     {
+      "x": "On the Dec 22 slate per Daily Faceoff and FantasyData.",
+      "tier": "credible",
+      "s": "dfo_1222"
+     }
+    ]
+   },
+   "odds_note": "Totals at 4 named venues via Covers (Novig, Polymarket, ProphetX are exchanges/prediction markets; OG = Crypto.com, identical). Moneyline only from FantasyData (book unnamed). DraftKings/FanDuel/BetMGM/Caesars not reachable (SportsBookReview blocked; Covers showed none)."
+  },
+  {
+   "id": "nhl-la-min",
+   "sport": "NHL",
+   "away": "Kings",
+   "home": "Wild",
+   "start": "Tue 8:00 PM ET",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Not priced: no named-book odds page for this game was reachable this run.",
+   "odds": [
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      164
+     ],
+     "h": [
+      null,
+      -192
+     ],
+     "t": "FantasyData stored copy Dec 22 7:48 AM ET (book unnamed)",
+     "live": true,
+     "s": "fdata_nhl2"
+    },
+    {
+     "b": "Polymarket (exchange/prediction market)",
+     "m": "tot",
+     "a": [
+      5.5,
+      -137
+     ],
+     "h": [
+      5.5,
+      105
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    },
+    {
+     "b": "ProphetX (exchange/prediction market)",
+     "m": "tot",
+     "a": [
+      6.0,
+      -120
+     ],
+     "h": [
+      6.0,
+      -130
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    },
+    {
+     "b": "OG",
+     "m": "tot",
+     "a": [
+      5.5,
+      -133
+     ],
+     "h": [
+      5.5,
+      104
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    }
+   ],
+   "history": [],
+   "handle": [],
+   "factors": {
+    "Schedule": [
+     {
+      "x": "On the Dec 22 slate per Daily Faceoff and FantasyData.",
+      "tier": "credible",
+      "s": "dfo_1222"
+     }
+    ]
+   },
+   "odds_note": "Totals at 3 named venues via Covers (Novig, Polymarket, ProphetX are exchanges/prediction markets; OG = Crypto.com, identical). Moneyline only from FantasyData (book unnamed). DraftKings/FanDuel/BetMGM/Caesars not reachable (SportsBookReview blocked; Covers showed none)."
+  },
+  {
+   "id": "nhl-cgy-dal",
+   "sport": "NHL",
+   "away": "Flames",
+   "home": "Stars",
+   "start": "Tue 8:00 PM ET",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Not priced: no named-book odds page for this game was reachable this run.",
+   "odds": [
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      199
+     ],
+     "h": [
+      null,
+      -238
+     ],
+     "t": "FantasyData stored copy Dec 22 7:48 AM ET (book unnamed)",
+     "live": true,
+     "s": "fdata_nhl2"
+    },
+    {
+     "b": "Novig (exchange/prediction market)",
+     "m": "tot",
+     "a": [
+      5.5,
+      -111
+     ],
+     "h": [
+      5.5,
+      106
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    },
+    {
+     "b": "Polymarket (exchange/prediction market)",
+     "m": "tot",
+     "a": [
+      5.5,
+      -127
+     ],
+     "h": [
+      5.5,
+      -108
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    },
+    {
+     "b": "ProphetX (exchange/prediction market)",
+     "m": "tot",
+     "a": [
+      5.5,
+      -109
+     ],
+     "h": [
+      5.5,
+      100
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    },
+    {
+     "b": "OG",
+     "m": "tot",
+     "a": [
+      5.5,
+      -116
+     ],
+     "h": [
+      5.5,
+      -104
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    }
+   ],
+   "history": [],
+   "handle": [],
+   "factors": {
+    "Schedule": [
+     {
+      "x": "On the Dec 22 slate per Daily Faceoff and FantasyData.",
+      "tier": "credible",
+      "s": "dfo_1222"
+     }
+    ]
+   },
+   "odds_note": "Totals at 4 named venues via Covers (Novig, Polymarket, ProphetX are exchanges/prediction markets; OG = Crypto.com, identical). Moneyline only from FantasyData (book unnamed). DraftKings/FanDuel/BetMGM/Caesars not reachable (SportsBookReview blocked; Covers showed none)."
+  },
+  {
+   "id": "nhl-vgk-ana",
+   "sport": "NHL",
+   "away": "Golden Knights",
+   "home": "Ducks",
+   "start": "Tue 9:30 PM ET",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Not priced: no named-book odds page for this game was reachable this run.",
+   "odds": [
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      -118
+     ],
+     "h": [
+      null,
+      -101
+     ],
+     "t": "FantasyData stored copy Dec 22 7:48 AM ET (book unnamed)",
+     "live": true,
+     "s": "fdata_nhl2"
+    },
+    {
+     "b": "Novig (exchange/prediction market)",
+     "m": "tot",
+     "a": [
+      6.5,
+      -118
+     ],
+     "h": [
+      6.5,
+      108
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    },
+    {
+     "b": "Polymarket (exchange/prediction market)",
+     "m": "tot",
+     "a": [
+      6.5,
+      -137
+     ],
+     "h": [
+      6.5,
+      -103
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    },
+    {
+     "b": "OG",
+     "m": "tot",
+     "a": [
+      6.5,
+      -127
+     ],
+     "h": [
+      6.5,
+      100
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    }
+   ],
+   "history": [],
+   "handle": [],
+   "factors": {
+    "Schedule": [
+     {
+      "x": "On the Dec 22 slate per Daily Faceoff and FantasyData.",
+      "tier": "credible",
+      "s": "dfo_1222"
+     }
+    ]
+   },
+   "odds_note": "Totals at 3 named venues via Covers (Novig, Polymarket, ProphetX are exchanges/prediction markets; OG = Crypto.com, identical). Moneyline only from FantasyData (book unnamed). DraftKings/FanDuel/BetMGM/Caesars not reachable (SportsBookReview blocked; Covers showed none)."
+  },
+  {
+   "id": "nhl-sj-sea",
+   "sport": "NHL",
+   "away": "Sharks",
+   "home": "Kraken",
+   "start": "Tue 9:40 PM ET",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Not priced: no named-book odds page for this game was reachable this run.",
+   "odds": [
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      -125
+     ],
+     "h": [
+      null,
+      106
+     ],
+     "t": "FantasyData stored copy Dec 22 7:48 AM ET (book unnamed)",
+     "live": true,
+     "s": "fdata_nhl2"
+    },
+    {
+     "b": "Novig (exchange/prediction market)",
+     "m": "tot",
+     "a": [
+      6.5,
+      -118
+     ],
+     "h": [
+      6.5,
+      115
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    },
+    {
+     "b": "Polymarket (exchange/prediction market)",
+     "m": "tot",
+     "a": [
+      6.5,
+      -132
+     ],
+     "h": [
+      6.5,
+      -103
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    },
+    {
+     "b": "OG",
+     "m": "tot",
+     "a": [
+      6.5,
+      -127
+     ],
+     "h": [
+      6.5,
+      100
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    }
+   ],
+   "history": [],
+   "handle": [],
+   "factors": {
+    "Schedule": [
+     {
+      "x": "On the Dec 22 slate per Daily Faceoff and FantasyData.",
+      "tier": "credible",
+      "s": "dfo_1222"
+     }
+    ]
+   },
+   "odds_note": "Totals at 3 named venues via Covers (Novig, Polymarket, ProphetX are exchanges/prediction markets; OG = Crypto.com, identical). Moneyline only from FantasyData (book unnamed). DraftKings/FanDuel/BetMGM/Caesars not reachable (SportsBookReview blocked; Covers showed none)."
+  },
+  {
+   "id": "nhl-nj-nyr",
+   "sport": "NHL",
+   "away": "Devils",
+   "home": "Rangers",
+   "start": "Tue 7:00 PM ET",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Pass: score +2 on Devils ML (form +1, matchup +1). One named book (BetOnline, Dec 21); goalies unconfirmed.",
+   "odds": [
+    {
+     "b": "BetOnline",
+     "m": "ml",
+     "a": [
+      null,
+      -170
+     ],
+     "h": [
+      null,
+      149
+     ],
+     "t": "Dec 21 12:34 PM ET (TheRX)",
+     "live": false,
+     "s": "rx_njnyr"
+    },
+    {
+     "b": "BetOnline",
+     "m": "sp",
+     "a": [
+      -1.5,
+      null
+     ],
+     "h": [
+      1.5,
+      null
+     ],
+     "t": "Dec 21 12:34 PM ET (TheRX)",
+     "live": false,
+     "s": "rx_njnyr"
+    },
+    {
+     "b": "BetOnline",
+     "m": "tot",
+     "a": [
+      6.5,
+      null
+     ],
+     "h": [
+      6.5,
+      null
+     ],
+     "t": "Dec 21 12:34 PM ET (TheRX)",
+     "live": false,
+     "s": "rx_njnyr"
+    },
+    {
+     "b": "Bleacher Nation (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      -164
+     ],
+     "h": [
+      null,
+      136
+     ],
+     "t": "Dec 22 1:25 AM ET",
+     "live": true,
+     "s": "bn_njnyr"
+    },
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      -160
+     ],
+     "h": [
+      null,
+      136
+     ],
+     "t": "FantasyData stored copy Dec 22 7:48 AM ET (book unnamed)",
+     "live": true,
+     "s": "fdata_nhl2"
+    },
+    {
+     "b": "Novig (exchange/prediction market)",
+     "m": "tot",
+     "a": [
+      6.5,
+      -104
+     ],
+     "h": [
+      6.5,
+      100
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    },
+    {
+     "b": "Polymarket (exchange/prediction market)",
+     "m": "tot",
+     "a": [
+      6.5,
+      -116
+     ],
+     "h": [
+      6.5,
+      -111
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    },
+    {
+     "b": "ProphetX (exchange/prediction market)",
+     "m": "tot",
+     "a": [
+      6.5,
+      -104
+     ],
+     "h": [
+      6.5,
+      -103
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    },
+    {
+     "b": "OG",
+     "m": "tot",
+     "a": [
+      6.5,
+      -112
+     ],
+     "h": [
+      6.5,
+      -122
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    }
+   ],
+   "history": [
+    {
+     "m": "Devils ML",
+     "s": "rx_njnyr",
+     "pts": [
+      {
+       "t": "Dec 21 12:34 PM (BetOnline)",
+       "v": -170
+      },
+      {
+       "t": "Dec 22 1:25 AM (unnamed)",
+       "v": -164
+      }
+     ]
+    }
+   ],
+   "handle": [],
+   "factors": {
+    "Goalies": [
+     {
+      "x": "Starters unconfirmed. NJ options Connor Hellebuyck (16-3-0, 2.28, .912) and Jake Allen; NYR Dylan Garand (2.75, .901) and Joonas Korpisalo.",
+      "tier": "analysis",
+      "s": "rx_njnyr"
+     }
+    ],
+    "Season stats": [
+     {
+      "x": "NJ 27-10-0, 4.00 GF / 2.78 GA, 11-5-0 away, 8-2-0 last 10. NYR 18-16-3, 2.78 GF / 3.16 GA, 12-6-1 home, 4-4-2 last 10, lost three straight.",
+      "tier": "analysis",
+      "s": "rx_njnyr"
+     },
+     {
+      "x": "Bleacher Nation 'computer' projects 6.4 total goals (Under 6.5 lean).",
+      "tier": "analysis",
+      "s": "bn_njnyr"
+     }
+    ]
+   },
+   "score": {
+    "side": "a",
+    "market": "ml",
+    "selection": "Devils ML",
+    "line": null,
+    "factors": [
+     {
+      "k": "form",
+      "pts": 1,
+      "note": "Devils 8-2-0 last 10; Rangers lost three straight (4-4-2 last 10).",
+      "s": "rx_njnyr"
+     },
+     {
+      "k": "matchup",
+      "pts": 1,
+      "note": "Goal differential per game: NJ +1.22 vs NYR -0.38.",
+      "s": "rx_njnyr"
+     }
+    ],
+    "total": 2,
+    "units": 0
+   },
+   "odds_note": "Totals at 4 named venues via Covers (Novig, Polymarket, ProphetX are exchanges/prediction markets; OG = Crypto.com, identical). Moneyline only from FantasyData (book unnamed). DraftKings/FanDuel/BetMGM/Caesars not reachable (SportsBookReview blocked; Covers showed none)."
+  },
+  {
+   "id": "nhl-bos-nyi",
+   "sport": "NHL",
+   "away": "Bruins",
+   "home": "Islanders",
+   "start": "Tue 7:00 PM ET",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Watch: score +1 on Islanders ML (form +1). No named-book price; Ilya Sorokin questionable after leaving Sunday's game.",
+   "odds": [
+    {
+     "b": "Bleacher Nation (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      -110
+     ],
+     "h": [
+      null,
+      -110
+     ],
+     "t": "Dec 22 1:25 AM ET",
+     "live": true,
+     "s": "bn_bosnyi"
+    },
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      -113
+     ],
+     "h": [
+      null,
+      -105
+     ],
+     "t": "FantasyData stored copy Dec 22 7:48 AM ET (book unnamed)",
+     "live": true,
+     "s": "fdata_nhl2"
+    },
+    {
+     "b": "Novig (exchange/prediction market)",
+     "m": "tot",
+     "a": [
+      6.5,
+      111
+     ],
+     "h": [
+      6.5,
+      -114
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    },
+    {
+     "b": "Polymarket (exchange/prediction market)",
+     "m": "tot",
+     "a": [
+      6.5,
+      -103
+     ],
+     "h": [
+      6.5,
+      -127
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    },
+    {
+     "b": "ProphetX (exchange/prediction market)",
+     "m": "tot",
+     "a": [
+      6.0,
+      -139
+     ],
+     "h": [
+      6.0,
+      -115
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    },
+    {
+     "b": "OG",
+     "m": "tot",
+     "a": [
+      6.5,
+      100
+     ],
+     "h": [
+      6.5,
+      -122
+     ],
+     "t": "Covers stored copy Dec 21 8:56 PM ET (decimal odds converted)",
+     "live": false,
+     "s": "cov_nhl"
+    }
+   ],
+   "history": [],
+   "handle": [],
+   "factors": {
+    "Injuries": [
+     {
+      "x": "BOS out: Will Borgen, Hampus Lindholm, Nikita Zadorov, Elias Lindholm. NYI: Sorokin questionable; out Mitchell Chaffee, Bo Horvat, Ryan Pulock, Anthony Duclair.",
+      "tier": "analysis",
+      "s": "pp_bosnyi"
+     }
+    ],
+    "Season stats": [
+     {
+      "x": "BOS 19-16-1, 3.33 GF / 3.17 GA, lost 3 straight and 5 of 6. NYI 17-12-7, 2.86 GF / 2.81 GA, won 3 of 4.",
+      "tier": "analysis",
+      "s": "pp_bosnyi"
+     }
+    ]
+   },
+   "score": {
+    "side": "h",
+    "market": "ml",
+    "selection": "Islanders ML",
+    "line": null,
+    "factors": [
+     {
+      "k": "form",
+      "pts": 1,
+      "note": "Islanders won 3 of 4; Bruins lost 5 of 6.",
+      "s": "pp_bosnyi"
+     }
+    ],
+    "total": 1,
+    "units": 0
+   },
+   "odds_note": "Totals at 4 named venues via Covers (Novig, Polymarket, ProphetX are exchanges/prediction markets; OG = Crypto.com, identical). Moneyline only from FantasyData (book unnamed). DraftKings/FanDuel/BetMGM/Caesars not reachable (SportsBookReview blocked; Covers showed none)."
+  },
+  {
+   "id": "cfb-asu-uw",
+   "sport": "CFB",
+   "away": "Arizona State",
+   "home": "Washington",
+   "start": "Tue 8:30 PM ET",
+   "venue": "Independence Stadium, Shreveport (Independence Bowl)",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Pass: score +2 on Washington -9.5 (line_move +2, injury +1, price -1). The 5-point move already happened; price is negative so it can't qualify. 4:12 PM: VSiN reports Circa back to -8.5 (unconfirmed by a live board); numberFire 66.9% Washington is below a -9.5 cover threshold, so no ratings point added.",
+   "odds": [
+    {
+     "b": "bet365",
+     "m": "sp",
+     "a": [
+      9.5,
+      -109
+     ],
+     "h": [
+      -9.5,
+      -111
+     ],
+     "t": "Dec 22 4:23 AM ET (VegasInsider stored copy, 'Updated on 12/22/26')",
+     "live": true,
+     "s": "vi_bowls"
+    },
+    {
+     "b": "bet365",
+     "m": "tot",
+     "a": [
+      49.5,
+      -109
+     ],
+     "h": [
+      49.5,
+      -111
+     ],
+     "t": "Dec 22 4:23 AM ET (VegasInsider stored copy, 'Updated on 12/22/26')",
+     "live": true,
+     "s": "vi_bowls"
+    },
+    {
+     "b": "bet365",
+     "m": "ml",
+     "a": [
+      null,
+      275
+     ],
+     "h": [
+      null,
+      -350
+     ],
+     "t": "Dec 22 4:23 AM ET (VegasInsider stored copy, 'Updated on 12/22/26')",
+     "live": true,
+     "s": "vi_bowls"
+    },
+    {
+     "b": "BetMGM",
+     "m": "sp",
+     "a": [
+      9.5,
+      -108
+     ],
+     "h": [
+      -9.5,
+      -110
+     ],
+     "t": "Dec 22 4:23 AM ET (VegasInsider stored copy, 'Updated on 12/22/26')",
+     "live": true,
+     "s": "vi_bowls"
+    },
+    {
+     "b": "BetMGM",
+     "m": "tot",
+     "a": [
+      49.5,
+      -108
+     ],
+     "h": [
+      49.5,
+      -110
+     ],
+     "t": "Dec 22 4:23 AM ET (VegasInsider stored copy, 'Updated on 12/22/26')",
+     "live": true,
+     "s": "vi_bowls"
+    },
+    {
+     "b": "BetMGM",
+     "m": "ml",
+     "a": [
+      null,
+      275
+     ],
+     "h": [
+      null,
+      -350
+     ],
+     "t": "Dec 22 4:23 AM ET (VegasInsider stored copy, 'Updated on 12/22/26')",
+     "live": true,
+     "s": "vi_bowls"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      9.5,
+      -108
+     ],
+     "h": [
+      -9.5,
+      -112
+     ],
+     "t": "Dec 22 4:23 AM ET (VegasInsider stored copy, 'Updated on 12/22/26')",
+     "live": true,
+     "s": "vi_bowls"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      49.5,
+      -108
+     ],
+     "h": [
+      49.5,
+      -112
+     ],
+     "t": "Dec 22 4:23 AM ET (VegasInsider stored copy, 'Updated on 12/22/26')",
+     "live": true,
+     "s": "vi_bowls"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      280
+     ],
+     "h": [
+      null,
+      -355
+     ],
+     "t": "Dec 22 4:23 AM ET (VegasInsider stored copy, 'Updated on 12/22/26')",
+     "live": true,
+     "s": "vi_bowls"
+    },
+    {
+     "b": "Caesars",
+     "m": "sp",
+     "a": [
+      9.5,
+      -110
+     ],
+     "h": [
+      -9.5,
+      -109
+     ],
+     "t": "Dec 22 4:23 AM ET (VegasInsider stored copy, 'Updated on 12/22/26')",
+     "live": true,
+     "s": "vi_bowls"
+    },
+    {
+     "b": "Caesars",
+     "m": "tot",
+     "a": [
+      49.5,
+      -114
+     ],
+     "h": [
+      49.5,
+      -106
+     ],
+     "t": "Dec 22 4:23 AM ET (VegasInsider stored copy, 'Updated on 12/22/26')",
+     "live": true,
+     "s": "vi_bowls"
+    },
+    {
+     "b": "Caesars",
+     "m": "ml",
+     "a": [
+      null,
+      275
+     ],
+     "h": [
+      null,
+      -345
+     ],
+     "t": "Dec 22 4:23 AM ET (VegasInsider stored copy, 'Updated on 12/22/26')",
+     "live": true,
+     "s": "vi_bowls"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      9.5,
+      -110
+     ],
+     "h": [
+      -9.5,
+      -110
+     ],
+     "t": "Dec 22 4:23 AM ET (VegasInsider stored copy, 'Updated on 12/22/26')",
+     "live": true,
+     "s": "vi_bowls"
+    },
+    {
+     "b": "FanDuel",
+     "m": "tot",
+     "a": [
+      49.5,
+      -110
+     ],
+     "h": [
+      49.5,
+      -110
+     ],
+     "t": "Dec 22 4:23 AM ET (VegasInsider stored copy, 'Updated on 12/22/26')",
+     "live": true,
+     "s": "vi_bowls"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      265
+     ],
+     "h": [
+      null,
+      -335
+     ],
+     "t": "Dec 22 4:23 AM ET (VegasInsider stored copy, 'Updated on 12/22/26')",
+     "live": true,
+     "s": "vi_bowls"
+    },
+    {
+     "b": "Fanatics",
+     "m": "sp",
+     "a": [
+      9.5,
+      -110
+     ],
+     "h": [
+      -9.5,
+      -110
+     ],
+     "t": "Dec 22 4:23 AM ET (VegasInsider stored copy, 'Updated on 12/22/26')",
+     "live": true,
+     "s": "vi_bowls"
+    },
+    {
+     "b": "Fanatics",
+     "m": "tot",
+     "a": [
+      49.5,
+      -110
+     ],
+     "h": [
+      49.5,
+      -110
+     ],
+     "t": "Dec 22 4:23 AM ET (VegasInsider stored copy, 'Updated on 12/22/26')",
+     "live": true,
+     "s": "vi_bowls"
+    },
+    {
+     "b": "Fanatics",
+     "m": "ml",
+     "a": [
+      null,
+      275
+     ],
+     "h": [
+      null,
+      -350
+     ],
+     "t": "Dec 22 4:23 AM ET (VegasInsider stored copy, 'Updated on 12/22/26')",
+     "live": true,
+     "s": "vi_bowls"
+    }
+   ],
+   "handle": [],
+   "history": [
+    {
+     "m": "Spread, Washington",
+     "s": "vi_bowls",
+     "pts": [
+      {
+       "t": "Open (VegasInsider)",
+       "v": -4.5
+      },
+      {
+       "t": "Dec 7 (Yahoo)",
+       "v": -3.5
+      },
+      {
+       "t": "Dec 22 AM",
+       "v": -9.5
+      }
+     ]
+    },
+    {
+     "m": "Total",
+     "s": "vi_bowls",
+     "pts": [
+      {
+       "t": "Open (VegasInsider)",
+       "v": 49.5
+      },
+      {
+       "t": "Dec 22 AM",
+       "v": 49.5
+      }
+     ]
+    }
+   ],
+   "factors": {
+    "Opt-outs": [
+     {
+      "x": "Arizona State WR Omarion Miller opted out and WR Reed Harris is leaving for the NFL (combined 131 catches, 1,857 yards, 16 TD). Washington near full strength with QB Demond Williams Jr.",
+      "tier": "credible",
+      "s": "archyde_uw"
+     }
+    ],
+    "Season stats": [
+     {
+      "x": "Washington 8-4 (won 5 of last 6); Arizona State 6-6.",
+      "tier": "credible",
+      "s": "archyde_uw"
+     }
+    ],
+    "Weather": [
+     {
+      "x": "Not read for this run.",
+      "tier": "analysis",
+      "s": "vi_bowls"
+     }
+    ],
+    "Market": [
+     {
+      "x": "VSiN (Dec 21): opened Washington -4.5, rose to 9.5, back to 8.5 at Circa per the writer (table still shows 9.5). VSiN pick: ASU +9.5 (1.5u) and ASU ML +275. Oddspedia (Dec 18): pick ASU +6.5, projected 27-20 Washington. numberFire: Washington 66.9%.",
+      "tier": "analysis",
+      "s": "vsin_ib"
+     }
+    ]
+   },
+   "score": {
+    "side": "h",
+    "market": "sp",
+    "selection": "Washington -9.5",
+    "line": -9.5,
+    "factors": [
+     {
+      "k": "price",
+      "pts": -1,
+      "note": "Best Washington -9.5 at -110 (FanDuel/Fanatics/Caesars -109) vs 6-book consensus no-vig 50.4% (edge about -1.9 pct pts). Kalshi -104 not counted (prediction market).",
+      "s": "vi_bowls"
+     },
+     {
+      "k": "line_move",
+      "pts": 2,
+      "note": "Opened Washington -4.5, now -9.5 at every listed book.",
+      "s": "vi_bowls"
+     },
+     {
+      "k": "injury",
+      "pts": 1,
+      "note": "ASU without its top two receivers (opt-out, NFL departure); UW near full strength.",
+      "s": "archyde_uw"
+     }
+    ],
+    "total": 2,
+    "units": 0
+   },
+   "odds_note": "6 named books via VegasInsider (bet365, BetMGM, DraftKings, Caesars, FanDuel, Fanatics); Kalshi listed but not a sportsbook.",
+   "third_party": [
+    {
+     "name": "numberFire (FanDuel Research)",
+     "side": "home",
+     "prob": 66.9,
+     "s": "fd_ib"
+    }
+   ]
+  },
+  {
+   "id": "cfb-tol-gaso",
+   "sport": "CFB",
+   "away": "Toledo",
+   "home": "Georgia Southern",
+   "start": "Tue 5:00 PM ET",
+   "venue": "Acrisure Bounce House, Orlando (Cure Bowl)",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Lean (not a play): score +3 on Georgia Southern -11 (line_move +2, injury +1). Only one named book (BetMGM ML); Toledo's starting QB not settled.",
+   "odds": [
+    {
+     "b": "BetMGM",
+     "m": "ml",
+     "a": [
+      null,
+      null
+     ],
+     "h": [
+      null,
+      -450
+     ],
+     "t": "Dec 21 8:31 AM ET (Covers)",
+     "live": false,
+     "s": "cov_cure"
+    },
+    {
+     "b": "Covers (book unnamed)",
+     "m": "sp",
+     "a": [
+      11,
+      null
+     ],
+     "h": [
+      -11,
+      null
+     ],
+     "t": "Dec 21 8:31 AM ET",
+     "live": false,
+     "s": "cov_cure"
+    },
+    {
+     "b": "Covers (book unnamed)",
+     "m": "tot",
+     "a": [
+      53.5,
+      -110
+     ],
+     "h": [
+      53.5,
+      -110
+     ],
+     "t": "Dec 21 8:31 AM ET",
+     "live": false,
+     "s": "cov_cure"
+    }
+   ],
+   "history": [
+    {
+     "m": "Spread, Georgia Southern",
+     "s": "yahoo_bowls",
+     "pts": [
+      {
+       "t": "Opening table (SBD, Dec 6-9)",
+       "v": -6.5
+      },
+      {
+       "t": "Dec 7 (Yahoo)",
+       "v": -6.5
+      },
+      {
+       "t": "Dec 21 (Covers)",
+       "v": -11
+      }
+     ]
+    }
+   ],
+   "handle": [],
+   "factors": {
+    "Roster": [
+     {
+      "x": "Toledo QB John Alan Richter in the transfer portal; Khamoni Robinson or redshirt freshman Walter Moses likely to start. Toledo OC Cris Reisert leaving for Georgia Tech.",
+      "tier": "credible",
+      "s": "cov_cure"
+     }
+    ],
+    "Season stats": [
+     {
+      "x": "Georgia Southern 9-4 (described as 12-1 ATS); Toledo 11-2.",
+      "tier": "analysis",
+      "s": "cov_cure"
+     }
+    ],
+    "Weather": [
+     {
+      "x": "Forecast 10-11 mph sustained wind, not seen as a factor.",
+      "tier": "analysis",
+      "s": "cov_cure"
+     }
+    ]
+   },
+   "score": {
+    "side": "h",
+    "market": "sp",
+    "selection": "Georgia Southern -11",
+    "line": -11,
+    "factors": [
+     {
+      "k": "line_move",
+      "pts": 2,
+      "note": "-6.5 in early-December tables to -11 on Dec 21.",
+      "s": "cov_cure"
+     },
+     {
+      "k": "injury",
+      "pts": 1,
+      "note": "Toledo's starting QB in the portal and OC departing.",
+      "s": "cov_cure"
+     }
+    ],
+    "total": 3,
+    "units": 0
+   },
+   "odds_note": "Covers page read via model-extracted summary; Kalshi 78%/23% on the Covers hub not counted."
+  },
+  {
+   "id": "cbb-ull-lsu",
+   "sport": "CBB",
+   "away": "Louisiana",
+   "home": "LSU",
+   "start": "Tue 6:00 PM ET",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Not scored: only FOX Sports' odds column (no sportsbook named, no prices) was readable.",
+   "odds": [
+    {
+     "b": "FOX Sports odds column (book unnamed)",
+     "m": "sp",
+     "a": [
+      28.5,
+      null
+     ],
+     "h": [
+      -28.5,
+      null
+     ],
+     "t": "FOX stored copy Dec 21 6:09 PM ET",
+     "live": false,
+     "s": "fox_cbb"
+    }
+   ],
+   "history": [],
+   "handle": [],
+   "factors": {
+    "Schedule": [
+     {
+      "x": "6:00 PM, SEC Network (Sports Media Watch, ET).",
+      "tier": "credible",
+      "s": "smw_cbb"
+     }
+    ]
+   },
+   "odds_note": "Line only, book unnamed; not counted as priced."
+  },
+  {
+   "id": "cbb-oak-msu",
+   "sport": "CBB",
+   "away": "Oakland",
+   "home": "Michigan State",
+   "start": "Tue 6:00 PM ET",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Not scored: only FOX Sports' odds column (no sportsbook named, no prices) was readable.",
+   "odds": [
+    {
+     "b": "FOX Sports odds column (book unnamed)",
+     "m": "sp",
+     "a": [
+      26.5,
+      null
+     ],
+     "h": [
+      -26.5,
+      null
+     ],
+     "t": "FOX stored copy Dec 21 6:09 PM ET",
+     "live": false,
+     "s": "fox_cbb"
+    }
+   ],
+   "history": [],
+   "handle": [],
+   "factors": {
+    "Schedule": [
+     {
+      "x": "6:00 PM, BTN (Sports Media Watch, ET).",
+      "tier": "credible",
+      "s": "smw_cbb"
+     }
+    ]
+   },
+   "odds_note": "Line only, book unnamed; not counted as priced."
+  },
+  {
+   "id": "cbb-inst-ku",
+   "sport": "CBB",
+   "away": "Indiana State",
+   "home": "Kansas",
+   "start": "Tue 6:00 PM ET",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Not scored: only FOX Sports' odds column (no sportsbook named, no prices) was readable.",
+   "odds": [
+    {
+     "b": "FOX Sports odds column (book unnamed)",
+     "m": "sp",
+     "a": [
+      30.5,
+      null
+     ],
+     "h": [
+      -30.5,
+      null
+     ],
+     "t": "FOX stored copy Dec 21 6:09 PM ET",
+     "live": false,
+     "s": "fox_cbb"
+    }
+   ],
+   "history": [],
+   "handle": [],
+   "factors": {
+    "Schedule": [
+     {
+      "x": "6:00 PM, ESPN2 (Sports Media Watch, ET).",
+      "tier": "credible",
+      "s": "smw_cbb"
+     }
+    ]
+   },
+   "odds_note": "Line only, book unnamed; not counted as priced."
+  },
+  {
+   "id": "cbb-crei-xav",
+   "sport": "CBB",
+   "away": "Creighton",
+   "home": "Xavier",
+   "start": "Tue 8:30 PM ET",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Not scored: spread spread 3.5-4.5 across books with no ratings, injuries or splits sourced; KenPom-cited ranks (RotoWire) carried.",
+   "odds": [
+    {
+     "b": "FOX Sports odds column (book unnamed)",
+     "m": "sp",
+     "a": [
+      4.5,
+      null
+     ],
+     "h": [
+      -4.5,
+      null
+     ],
+     "t": "FOX stored copy Dec 21 6:09 PM ET",
+     "live": false,
+     "s": "fox_cbb"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      3.5,
+      -108
+     ],
+     "h": [
+      -3.5,
+      -112
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      159.5,
+      -110
+     ],
+     "h": [
+      159.5,
+      -110
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      157
+     ],
+     "h": [
+      null,
+      -191
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "Fanatics",
+     "m": "sp",
+     "a": [
+      4.5,
+      -115
+     ],
+     "h": [
+      -4.5,
+      -105
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "Fanatics",
+     "m": "tot",
+     "a": [
+      158.5,
+      -110
+     ],
+     "h": [
+      158.5,
+      -110
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "Fanatics",
+     "m": "ml",
+     "a": [
+      null,
+      155
+     ],
+     "h": [
+      null,
+      -190
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      4.5,
+      -110
+     ],
+     "h": [
+      -4.5,
+      -110
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "FanDuel",
+     "m": "tot",
+     "a": [
+      158.5,
+      -115
+     ],
+     "h": [
+      158.5,
+      -105
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      158
+     ],
+     "h": [
+      null,
+      -188
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "theScore Bet",
+     "m": "sp",
+     "a": [
+      3.5,
+      -105
+     ],
+     "h": [
+      -3.5,
+      -115
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "theScore Bet",
+     "m": "tot",
+     "a": [
+      159.5,
+      -110
+     ],
+     "h": [
+      159.5,
+      -110
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    }
+   ],
+   "history": [],
+   "handle": [],
+   "factors": {
+    "Schedule": [
+     {
+      "x": "8:30 PM, FS1 (Sports Media Watch, ET).",
+      "tier": "credible",
+      "s": "smw_cbb"
+     }
+    ],
+    "Season stats": [
+     {
+      "x": "KenPom-cited (RotoWire): adj. offense Creighton 34th, Xavier 87th; adj. defense Xavier 47th, Creighton 51st; schedule strength Creighton 23rd, Xavier 148th. RotoWire pick: Creighton +4.5.",
+      "tier": "analysis",
+      "s": "rw_cbb"
+     }
+    ]
+   },
+   "odds_note": "Named books via BettorsInsider (tool summary part of page, Mon Dec 21 5:45 PM block); CBS board Xavier -4.5 (-102), ML -182/+155."
+  },
+  {
+   "id": "cbb-prov-nova",
+   "sport": "CBB",
+   "away": "Providence",
+   "home": "Villanova",
+   "start": "Tue 6:30 PM ET",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Pass: score +2 on Villanova -2.5 (line_move +1, matchup +1). Only one book prices the spread, so no multi-book consensus for the price factor; no ratings, injuries or splits read.",
+   "odds": [
+    {
+     "b": "Betway",
+     "m": "sp",
+     "a": [
+      2.5,
+      -120
+     ],
+     "h": [
+      -2.5,
+      100
+     ],
+     "t": "Dec 22 AM (Oddspedia, no page timestamp)",
+     "live": true,
+     "s": "op_nova"
+    },
+    {
+     "b": "Betway",
+     "m": "tot",
+     "a": [
+      145.5,
+      -110
+     ],
+     "h": [
+      145.5,
+      null
+     ],
+     "t": "Dec 22 AM (Oddspedia)",
+     "live": true,
+     "s": "op_nova"
+    },
+    {
+     "b": "Bwin",
+     "m": "tot",
+     "a": [
+      145.5,
+      null
+     ],
+     "h": [
+      145.5,
+      -105
+     ],
+     "t": "Dec 22 AM (Oddspedia)",
+     "live": true,
+     "s": "op_nova"
+    },
+    {
+     "b": "Betway",
+     "m": "ml",
+     "a": [
+      null,
+      110
+     ],
+     "h": [
+      null,
+      null
+     ],
+     "t": "Dec 22 AM (Oddspedia)",
+     "live": true,
+     "s": "op_nova"
+    },
+    {
+     "b": "Bwin",
+     "m": "ml",
+     "a": [
+      null,
+      null
+     ],
+     "h": [
+      null,
+      -128
+     ],
+     "t": "Dec 22 AM (Oddspedia)",
+     "live": true,
+     "s": "op_nova"
+    },
+    {
+     "b": "SportBusy (book unnamed)",
+     "m": "sp",
+     "a": [
+      2.5,
+      100
+     ],
+     "h": [
+      -2.5,
+      100
+     ],
+     "t": "Dec 22 AM",
+     "live": true,
+     "s": "sb_nova"
+    },
+    {
+     "b": "SportBusy (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      128
+     ],
+     "h": [
+      null,
+      -128
+     ],
+     "t": "Dec 22 AM",
+     "live": true,
+     "s": "sb_nova"
+    }
+   ],
+   "history": [
+    {
+     "m": "Spread, Villanova (SportBusy, book unnamed)",
+     "s": "sb_nova",
+     "pts": [
+      {
+       "t": "Open",
+       "v": -1
+      },
+      {
+       "t": "Dec 22 AM",
+       "v": -2.5
+      }
+     ]
+    },
+    {
+     "m": "Total (SportBusy)",
+     "s": "sb_nova",
+     "pts": [
+      {
+       "t": "Open",
+       "v": 141.5
+      },
+      {
+       "t": "Dec 22 AM",
+       "v": 144
+      }
+     ]
+    }
+   ],
+   "handle": [],
+   "factors": {
+    "Season stats": [
+     {
+      "x": "Providence 8-5 (1-3 away, lost last game); Villanova 8-4 (5-0 home, lost last game).",
+      "tier": "credible",
+      "s": "sb_nova"
+     },
+     {
+      "x": "KenPom-cited (RotoWire): Providence adj. offense 130th, 3P% 30 (297th), 1-5 in quality-win chances; Villanova holds opponents under 44% on 2s (11th). RotoWire pick: Villanova -1.5.",
+      "tier": "analysis",
+      "s": "rw_cbb"
+     }
+    ]
+   },
+   "score": {
+    "side": "h",
+    "market": "sp",
+    "selection": "Villanova -2.5",
+    "line": -2.5,
+    "factors": [
+     {
+      "k": "line_move",
+      "pts": 1,
+      "note": "Opened Villanova -1 (SportBusy, book unnamed), now -2.5; FOX column showed -1.5 on Dec 21.",
+      "s": "sb_nova"
+     },
+     {
+      "k": "matchup",
+      "pts": 1,
+      "note": "Villanova 5-0 at home; Providence 1-3 away (records only, no margins sourced).",
+      "s": "sb_nova"
+     }
+    ],
+    "total": 2,
+    "units": 0
+   },
+   "odds_note": "Named books: Betway and Bwin (decimal converted to American). FanDuel/DraftKings/BetMGM not shown."
+  },
+  {
+   "id": "cbb-port-lbsu",
+   "sport": "CBB",
+   "away": "Portland",
+   "home": "Long Beach State",
+   "start": "Tue 5:00 PM ET",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Pass: score -1 on Portland +1.5 (price -1). Only price and line movement could be sourced (Dec 21 evening snapshot); no ratings (BartTorvik/KenPom not reachable), injuries, splits or team stats.",
+   "odds": [
+    {
+     "b": "Fanatics",
+     "m": "sp",
+     "a": [
+      2,
+      -110
+     ],
+     "h": [
+      -2,
+      -110
+     ],
+     "t": "BettorsInsider table updated Mon Dec 21 5:45 PM ET (stored copy Dec 22 04:18 UTC)",
+     "live": false,
+     "s": "bi_cbb"
+    },
+    {
+     "b": "Fanatics",
+     "m": "tot",
+     "a": [
+      147,
+      -110
+     ],
+     "h": [
+      147,
+      -110
+     ],
+     "t": "BettorsInsider table updated Mon Dec 21 5:45 PM ET (stored copy Dec 22 04:18 UTC)",
+     "live": false,
+     "s": "bi_cbb"
+    },
+    {
+     "b": "Fanatics",
+     "m": "ml",
+     "a": [
+      null,
+      110
+     ],
+     "h": [
+      null,
+      -130
+     ],
+     "t": "BettorsInsider table updated Mon Dec 21 5:45 PM ET (stored copy Dec 22 04:18 UTC)",
+     "live": false,
+     "s": "bi_cbb"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      1.5,
+      -110
+     ],
+     "h": [
+      -1.5,
+      -110
+     ],
+     "t": "BettorsInsider table updated Mon Dec 21 5:45 PM ET (stored copy Dec 22 04:18 UTC)",
+     "live": false,
+     "s": "bi_cbb"
+    },
+    {
+     "b": "FanDuel",
+     "m": "tot",
+     "a": [
+      146.5,
+      -110
+     ],
+     "h": [
+      146.5,
+      -110
+     ],
+     "t": "BettorsInsider table updated Mon Dec 21 5:45 PM ET (stored copy Dec 22 04:18 UTC)",
+     "live": false,
+     "s": "bi_cbb"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      102
+     ],
+     "h": [
+      null,
+      -122
+     ],
+     "t": "BettorsInsider table updated Mon Dec 21 5:45 PM ET (stored copy Dec 22 04:18 UTC)",
+     "live": false,
+     "s": "bi_cbb"
+    },
+    {
+     "b": "theScore Bet",
+     "m": "sp",
+     "a": [
+      1.5,
+      -105
+     ],
+     "h": [
+      -1.5,
+      -115
+     ],
+     "t": "BettorsInsider table updated Mon Dec 21 5:45 PM ET (stored copy Dec 22 04:18 UTC)",
+     "live": false,
+     "s": "bi_cbb"
+    },
+    {
+     "b": "theScore Bet",
+     "m": "tot",
+     "a": [
+      147.5,
+      -110
+     ],
+     "h": [
+      147.5,
+      -110
+     ],
+     "t": "BettorsInsider table updated Mon Dec 21 5:45 PM ET (stored copy Dec 22 04:18 UTC)",
+     "live": false,
+     "s": "bi_cbb"
+    }
+   ],
+   "history": [
+    {
+     "m": "Spread, Long Beach State (BettorsInsider line-move note)",
+     "s": "bi_cbb",
+     "pts": [
+      {
+       "t": "Earlier Mon Dec 21 snapshot",
+       "v": -1.5
+      },
+      {
+       "t": "Mon Dec 21 5:45 PM",
+       "v": -1.5
+      }
+     ]
+    },
+    {
+     "m": "Total (BettorsInsider line-move note)",
+     "s": "bi_cbb",
+     "pts": [
+      {
+       "t": "Earlier Mon Dec 21 snapshot",
+       "v": 146.5
+      },
+      {
+       "t": "Mon Dec 21 5:45 PM",
+       "v": 147
+      }
+     ]
+    }
+   ],
+   "handle": [],
+   "factors": {
+    "Market": [
+     {
+      "x": "BettorsInsider (Mon Dec 21 5:45 PM): Long Beach State spread moved -1.5 -> -1.5; total 146.5 -> 147. Books: Fanatics, FanDuel, theScore Bet.",
+      "tier": "credible",
+      "s": "bi_cbb"
+     }
+    ]
+   },
+   "score": {
+    "side": "a",
+    "market": "sp",
+    "selection": "Portland +1.5",
+    "line": 1.5,
+    "factors": [
+     {
+      "k": "price",
+      "pts": -1,
+      "note": "Best Portland +1.5 at theScore Bet -105 vs 2-book no-vig consensus 49.5% at that line (edge -1.8 pct pts). Prices from the Mon Dec 21 5:45 PM snapshot, not a live read.",
+      "s": "bi_cbb"
+     }
+    ],
+    "total": -1,
+    "units": 0
+   },
+   "odds_note": "Named books via BettorsInsider stored copy (Mon Dec 21 5:45 PM ET table); no live read today."
+  },
+  {
+   "id": "cbb-buff-uri",
+   "sport": "CBB",
+   "away": "Buffalo",
+   "home": "Rhode Island",
+   "start": "Tue 6:00 PM ET",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Pass: score -1 on Rhode Island -7.5 (price -1). Only price and line movement could be sourced (Dec 21 evening snapshot); no ratings (BartTorvik/KenPom not reachable), injuries, splits or team stats.",
+   "odds": [
+    {
+     "b": "Fanatics",
+     "m": "sp",
+     "a": [
+      7.5,
+      -115
+     ],
+     "h": [
+      -7.5,
+      -105
+     ],
+     "t": "BettorsInsider table updated Mon Dec 21 5:45 PM ET (stored copy Dec 22 04:18 UTC)",
+     "live": false,
+     "s": "bi_cbb"
+    },
+    {
+     "b": "Fanatics",
+     "m": "tot",
+     "a": [
+      143.5,
+      -110
+     ],
+     "h": [
+      143.5,
+      -110
+     ],
+     "t": "BettorsInsider table updated Mon Dec 21 5:45 PM ET (stored copy Dec 22 04:18 UTC)",
+     "live": false,
+     "s": "bi_cbb"
+    },
+    {
+     "b": "Fanatics",
+     "m": "ml",
+     "a": [
+      null,
+      240
+     ],
+     "h": [
+      null,
+      -300
+     ],
+     "t": "BettorsInsider table updated Mon Dec 21 5:45 PM ET (stored copy Dec 22 04:18 UTC)",
+     "live": false,
+     "s": "bi_cbb"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      6.5,
+      -102
+     ],
+     "h": [
+      -6.5,
+      -120
+     ],
+     "t": "BettorsInsider table updated Mon Dec 21 5:45 PM ET (stored copy Dec 22 04:18 UTC)",
+     "live": false,
+     "s": "bi_cbb"
+    },
+    {
+     "b": "FanDuel",
+     "m": "tot",
+     "a": [
+      142.5,
+      -115
+     ],
+     "h": [
+      142.5,
+      -105
+     ],
+     "t": "BettorsInsider table updated Mon Dec 21 5:45 PM ET (stored copy Dec 22 04:18 UTC)",
+     "live": false,
+     "s": "bi_cbb"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      240
+     ],
+     "h": [
+      null,
+      -295
+     ],
+     "t": "BettorsInsider table updated Mon Dec 21 5:45 PM ET (stored copy Dec 22 04:18 UTC)",
+     "live": false,
+     "s": "bi_cbb"
+    },
+    {
+     "b": "theScore Bet",
+     "m": "sp",
+     "a": [
+      7.5,
+      -115
+     ],
+     "h": [
+      -7.5,
+      -105
+     ],
+     "t": "BettorsInsider table updated Mon Dec 21 5:45 PM ET (stored copy Dec 22 04:18 UTC)",
+     "live": false,
+     "s": "bi_cbb"
+    },
+    {
+     "b": "theScore Bet",
+     "m": "tot",
+     "a": [
+      143.5,
+      -110
+     ],
+     "h": [
+      143.5,
+      -110
+     ],
+     "t": "BettorsInsider table updated Mon Dec 21 5:45 PM ET (stored copy Dec 22 04:18 UTC)",
+     "live": false,
+     "s": "bi_cbb"
+    }
+   ],
+   "history": [
+    {
+     "m": "Spread, Rhode Island (BettorsInsider line-move note)",
+     "s": "bi_cbb",
+     "pts": [
+      {
+       "t": "Earlier Mon Dec 21 snapshot",
+       "v": -7.5
+      },
+      {
+       "t": "Mon Dec 21 5:45 PM",
+       "v": -7.5
+      }
+     ]
+    },
+    {
+     "m": "Total (BettorsInsider line-move note)",
+     "s": "bi_cbb",
+     "pts": [
+      {
+       "t": "Earlier Mon Dec 21 snapshot",
+       "v": 143.5
+      },
+      {
+       "t": "Mon Dec 21 5:45 PM",
+       "v": 143.5
+      }
+     ]
+    }
+   ],
+   "handle": [],
+   "factors": {
+    "Market": [
+     {
+      "x": "BettorsInsider (Mon Dec 21 5:45 PM): Rhode Island spread moved -7.5 -> -7.5; total 143.5 -> 143.5. Books: Fanatics, FanDuel, theScore Bet.",
+      "tier": "credible",
+      "s": "bi_cbb"
+     }
+    ]
+   },
+   "score": {
+    "side": "h",
+    "market": "sp",
+    "selection": "Rhode Island -7.5",
+    "line": -7.5,
+    "factors": [
+     {
+      "k": "price",
+      "pts": -1,
+      "note": "Best Rhode Island -7.5 at Fanatics/theScore Bet -105 vs 2-book no-vig consensus 48.9% at that line (edge -2.3 pct pts). Prices from the Mon Dec 21 5:45 PM snapshot, not a live read.",
+      "s": "bi_cbb"
+     }
+    ],
+    "total": -1,
+    "units": 0
+   },
+   "odds_note": "Named books via BettorsInsider stored copy (Mon Dec 21 5:45 PM ET table); no live read today."
+  },
+  {
+   "id": "cbb-neu-cal",
+   "sport": "CBB",
+   "away": "Northeastern",
+   "home": "California",
+   "start": "Tue 6:00 PM ET",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Priced at named books (BettorsInsider, Dec 21 evening snapshot) but too few books on one line to build a consensus; not scored.",
+   "odds": [
+    {
+     "b": "Fanatics",
+     "m": "sp",
+     "a": [
+      16,
+      -110
+     ],
+     "h": [
+      -16,
+      -110
+     ],
+     "t": "BettorsInsider table updated Mon Dec 21 5:45 PM ET (stored copy Dec 22 04:18 UTC)",
+     "live": false,
+     "s": "bi_cbb"
+    },
+    {
+     "b": "Fanatics",
+     "m": "tot",
+     "a": [
+      154,
+      -110
+     ],
+     "h": [
+      154,
+      -110
+     ],
+     "t": "BettorsInsider table updated Mon Dec 21 5:45 PM ET (stored copy Dec 22 04:18 UTC)",
+     "live": false,
+     "s": "bi_cbb"
+    },
+    {
+     "b": "Fanatics",
+     "m": "ml",
+     "a": [
+      null,
+      900
+     ],
+     "h": [
+      null,
+      -1500
+     ],
+     "t": "BettorsInsider table updated Mon Dec 21 5:45 PM ET (stored copy Dec 22 04:18 UTC)",
+     "live": false,
+     "s": "bi_cbb"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      15.5,
+      -102
+     ],
+     "h": [
+      -15.5,
+      -120
+     ],
+     "t": "BettorsInsider table updated Mon Dec 21 5:45 PM ET (stored copy Dec 22 04:18 UTC)",
+     "live": false,
+     "s": "bi_cbb"
+    },
+    {
+     "b": "FanDuel",
+     "m": "tot",
+     "a": [
+      153.5,
+      -115
+     ],
+     "h": [
+      153.5,
+      -105
+     ],
+     "t": "BettorsInsider table updated Mon Dec 21 5:45 PM ET (stored copy Dec 22 04:18 UTC)",
+     "live": false,
+     "s": "bi_cbb"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      1060
+     ],
+     "h": [
+      null,
+      -2000
+     ],
+     "t": "BettorsInsider table updated Mon Dec 21 5:45 PM ET (stored copy Dec 22 04:18 UTC)",
+     "live": false,
+     "s": "bi_cbb"
+    },
+    {
+     "b": "theScore Bet",
+     "m": "sp",
+     "a": [
+      16.5,
+      -115
+     ],
+     "h": [
+      -16.5,
+      -105
+     ],
+     "t": "BettorsInsider table updated Mon Dec 21 5:45 PM ET (stored copy Dec 22 04:18 UTC)",
+     "live": false,
+     "s": "bi_cbb"
+    },
+    {
+     "b": "theScore Bet",
+     "m": "tot",
+     "a": [
+      153.5,
+      -115
+     ],
+     "h": [
+      153.5,
+      -105
+     ],
+     "t": "BettorsInsider table updated Mon Dec 21 5:45 PM ET (stored copy Dec 22 04:18 UTC)",
+     "live": false,
+     "s": "bi_cbb"
+    }
+   ],
+   "history": [
+    {
+     "m": "Spread, California (BettorsInsider line-move note)",
+     "s": "bi_cbb",
+     "pts": [
+      {
+       "t": "Earlier Mon Dec 21 snapshot",
+       "v": -17.5
+      },
+      {
+       "t": "Mon Dec 21 5:45 PM",
+       "v": -16
+      }
+     ]
+    },
+    {
+     "m": "Total (BettorsInsider line-move note)",
+     "s": "bi_cbb",
+     "pts": [
+      {
+       "t": "Earlier Mon Dec 21 snapshot",
+       "v": 152.5
+      },
+      {
+       "t": "Mon Dec 21 5:45 PM",
+       "v": 153.5
+      }
+     ]
+    }
+   ],
+   "handle": [],
+   "factors": {
+    "Market": [
+     {
+      "x": "BettorsInsider (Mon Dec 21 5:45 PM): California spread moved -17.5 -> -16; total 152.5 -> 153.5. Books: Fanatics, FanDuel, theScore Bet.",
+      "tier": "credible",
+      "s": "bi_cbb"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cbb-ncat-char",
+   "sport": "CBB",
+   "away": "North Carolina A&T",
+   "home": "Charlotte",
+   "start": "Tue 6:00 PM ET",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Priced at named books (BettorsInsider, Dec 21 evening snapshot) but too few books on one line to build a consensus; not scored.",
+   "odds": [
+    {
+     "b": "Fanatics",
+     "m": "sp",
+     "a": [
+      16,
+      -105
+     ],
+     "h": [
+      -16,
+      -115
+     ],
+     "t": "BettorsInsider table updated Mon Dec 21 5:45 PM ET (stored copy Dec 22 04:18 UTC)",
+     "live": false,
+     "s": "bi_cbb"
+    },
+    {
+     "b": "Fanatics",
+     "m": "tot",
+     "a": [
+      143,
+      -110
+     ],
+     "h": [
+      143,
+      -110
+     ],
+     "t": "BettorsInsider table updated Mon Dec 21 5:45 PM ET (stored copy Dec 22 04:18 UTC)",
+     "live": false,
+     "s": "bi_cbb"
+    },
+    {
+     "b": "Fanatics",
+     "m": "ml",
+     "a": [
+      null,
+      1100
+     ],
+     "h": [
+      null,
+      -2000
+     ],
+     "t": "BettorsInsider table updated Mon Dec 21 5:45 PM ET (stored copy Dec 22 04:18 UTC)",
+     "live": false,
+     "s": "bi_cbb"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      15.5,
+      -102
+     ],
+     "h": [
+      -15.5,
+      -120
+     ],
+     "t": "BettorsInsider table updated Mon Dec 21 5:45 PM ET (stored copy Dec 22 04:18 UTC)",
+     "live": false,
+     "s": "bi_cbb"
+    },
+    {
+     "b": "FanDuel",
+     "m": "tot",
+     "a": [
+      142.5,
+      -115
+     ],
+     "h": [
+      142.5,
+      -105
+     ],
+     "t": "BettorsInsider table updated Mon Dec 21 5:45 PM ET (stored copy Dec 22 04:18 UTC)",
+     "live": false,
+     "s": "bi_cbb"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      1060
+     ],
+     "h": [
+      null,
+      -2000
+     ],
+     "t": "BettorsInsider table updated Mon Dec 21 5:45 PM ET (stored copy Dec 22 04:18 UTC)",
+     "live": false,
+     "s": "bi_cbb"
+    },
+    {
+     "b": "theScore Bet",
+     "m": "sp",
+     "a": [
+      16.5,
+      -115
+     ],
+     "h": [
+      -16.5,
+      -105
+     ],
+     "t": "BettorsInsider table updated Mon Dec 21 5:45 PM ET (stored copy Dec 22 04:18 UTC)",
+     "live": false,
+     "s": "bi_cbb"
+    }
+   ],
+   "history": [
+    {
+     "m": "Spread, Charlotte (BettorsInsider line-move note)",
+     "s": "bi_cbb",
+     "pts": [
+      {
+       "t": "Earlier Mon Dec 21 snapshot",
+       "v": -16.5
+      },
+      {
+       "t": "Mon Dec 21 5:45 PM",
+       "v": -16
+      }
+     ]
+    },
+    {
+     "m": "Total (BettorsInsider line-move note)",
+     "s": "bi_cbb",
+     "pts": [
+      {
+       "t": "Earlier Mon Dec 21 snapshot",
+       "v": 142.5
+      },
+      {
+       "t": "Mon Dec 21 5:45 PM",
+       "v": 142.5
+      }
+     ]
+    }
+   ],
+   "handle": [],
+   "factors": {
+    "Market": [
+     {
+      "x": "BettorsInsider (Mon Dec 21 5:45 PM): Charlotte spread moved -16.5 -> -16; total 142.5 -> 142.5. Books: Fanatics, FanDuel, theScore Bet.",
+      "tier": "credible",
+      "s": "bi_cbb"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cbb-wyo-lmu",
+   "sport": "CBB",
+   "away": "Wyoming",
+   "home": "Loyola Marymount",
+   "start": "Tue 6:00 PM ET",
+   "odds": [
+    {
+     "b": "Fanatics",
+     "m": "sp",
+     "a": [
+      -7,
+      -105
+     ],
+     "h": [
+      7,
+      -115
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "Fanatics",
+     "m": "tot",
+     "a": [
+      141,
+      -110
+     ],
+     "h": [
+      141,
+      -110
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "Fanatics",
+     "m": "ml",
+     "a": [
+      null,
+      -280
+     ],
+     "h": [
+      null,
+      225
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      -7.5,
+      -102
+     ],
+     "h": [
+      7.5,
+      -120
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "FanDuel",
+     "m": "tot",
+     "a": [
+      140.5,
+      -115
+     ],
+     "h": [
+      140.5,
+      -105
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      -285
+     ],
+     "h": [
+      null,
+      230
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "theScore Bet",
+     "m": "sp",
+     "a": [
+      -6.5,
+      -120
+     ],
+     "h": [
+      6.5,
+      100
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "theScore Bet",
+     "m": "tot",
+     "a": [
+      140.5,
+      -110
+     ],
+     "h": [
+      140.5,
+      -110
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    }
+   ],
+   "history": [],
+   "handle": [],
+   "factors": {
+    "Market": [
+     {
+      "x": "CBS board (unnamed book): Wyoming -6.5 (-114), ML -275 / +239.",
+      "tier": "credible",
+      "s": "cbs_cbb"
+     }
+    ]
+   },
+   "odds_note": "Named-book prices from the part of the BettorsInsider page read through a tool summary (not verbatim), Mon Dec 21 5:45 PM block stamp; cross-checked against the CBS board where shown.",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Not scored: price only (multi-book spread within 1 pt, no ratings, injuries, splits or form sourced this run)."
+  },
+  {
+   "id": "cbb-wcu-wof",
+   "sport": "CBB",
+   "away": "Western Carolina",
+   "home": "Wofford",
+   "start": "Tue 6:00 PM ET",
+   "odds": [
+    {
+     "b": "Fanatics",
+     "m": "sp",
+     "a": [
+      1,
+      -110
+     ],
+     "h": [
+      -1,
+      -110
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "Fanatics",
+     "m": "tot",
+     "a": [
+      150,
+      -110
+     ],
+     "h": [
+      150,
+      -110
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "Fanatics",
+     "m": "ml",
+     "a": [
+      null,
+      -105
+     ],
+     "h": [
+      null,
+      -115
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      -1.5,
+      -105
+     ],
+     "h": [
+      1.5,
+      -115
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "FanDuel",
+     "m": "tot",
+     "a": [
+      149.5,
+      -115
+     ],
+     "h": [
+      149.5,
+      -105
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      -115
+     ],
+     "h": [
+      null,
+      -104
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "theScore Bet",
+     "m": "sp",
+     "a": [
+      -1.5,
+      100
+     ],
+     "h": [
+      1.5,
+      -120
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "theScore Bet",
+     "m": "tot",
+     "a": [
+      149.5,
+      -110
+     ],
+     "h": [
+      149.5,
+      -110
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    }
+   ],
+   "history": [],
+   "handle": [],
+   "factors": {
+    "Market": [
+     {
+      "x": "CBS board (unnamed book): ML -108 / -108, total 150.5-151.5.",
+      "tier": "credible",
+      "s": "cbs_cbb"
+     }
+    ]
+   },
+   "odds_note": "Named-book prices from the part of the BettorsInsider page read through a tool summary (not verbatim), Mon Dec 21 5:45 PM block stamp; cross-checked against the CBS board where shown.",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Not scored: price only (multi-book spread within 1 pt, no ratings, injuries, splits or form sourced this run)."
+  },
+  {
+   "id": "cbb-cmu-ark",
+   "sport": "CBB",
+   "away": "Central Michigan",
+   "home": "Arkansas",
+   "start": "Tue 7:00 PM ET",
+   "odds": [
+    {
+     "b": "Fanatics",
+     "m": "sp",
+     "a": [
+      29,
+      -110
+     ],
+     "h": [
+      -29,
+      -110
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "Fanatics",
+     "m": "tot",
+     "a": [
+      154.5,
+      -110
+     ],
+     "h": [
+      154.5,
+      -110
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "Fanatics",
+     "m": "ml",
+     "a": [
+      null,
+      6000
+     ],
+     "h": [
+      null,
+      -20000
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      28.5,
+      -104
+     ],
+     "h": [
+      -28.5,
+      -118
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "FanDuel",
+     "m": "tot",
+     "a": [
+      154.5,
+      -110
+     ],
+     "h": [
+      154.5,
+      -110
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      3500
+     ],
+     "h": [
+      null,
+      -50000
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "theScore Bet",
+     "m": "sp",
+     "a": [
+      29.5,
+      -120
+     ],
+     "h": [
+      -29.5,
+      100
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "theScore Bet",
+     "m": "tot",
+     "a": [
+      155.5,
+      -110
+     ],
+     "h": [
+      155.5,
+      -110
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    }
+   ],
+   "history": [],
+   "handle": [],
+   "factors": {
+    "Market": [
+     {
+      "x": "CBS board (unnamed book): Arkansas -28.5 (-112), total 155.5.",
+      "tier": "credible",
+      "s": "cbs_cbb"
+     }
+    ]
+   },
+   "odds_note": "Named-book prices from the part of the BettorsInsider page read through a tool summary (not verbatim), Mon Dec 21 5:45 PM block stamp; cross-checked against the CBS board where shown.",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Not scored: price only (multi-book spread within 1 pt, no ratings, injuries, splits or form sourced this run)."
+  },
+  {
+   "id": "cbb-usf-chas",
+   "sport": "CBB",
+   "away": "South Florida",
+   "home": "Charleston",
+   "start": "Tue 7:00 PM ET",
+   "odds": [
+    {
+     "b": "Fanatics",
+     "m": "sp",
+     "a": [
+      -2,
+      -110
+     ],
+     "h": [
+      2,
+      -110
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "Fanatics",
+     "m": "tot",
+     "a": [
+      172,
+      -110
+     ],
+     "h": [
+      172,
+      -110
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "Fanatics",
+     "m": "ml",
+     "a": [
+      null,
+      -130
+     ],
+     "h": [
+      null,
+      110
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      -2.5,
+      -102
+     ],
+     "h": [
+      2.5,
+      -120
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "FanDuel",
+     "m": "tot",
+     "a": [
+      171.5,
+      -115
+     ],
+     "h": [
+      171.5,
+      -105
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      -128
+     ],
+     "h": [
+      null,
+      106
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "theScore Bet",
+     "m": "sp",
+     "a": [
+      -1.5,
+      -115
+     ],
+     "h": [
+      1.5,
+      -105
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "theScore Bet",
+     "m": "tot",
+     "a": [
+      172.5,
+      -110
+     ],
+     "h": [
+      172.5,
+      -110
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    }
+   ],
+   "history": [],
+   "handle": [],
+   "factors": {
+    "Market": [
+     {
+      "x": "CBS board (unnamed book): USF -2.5 (-114), ML -149 / +127, total 171.5-172.5.",
+      "tier": "credible",
+      "s": "cbs_cbb"
+     }
+    ]
+   },
+   "odds_note": "Named-book prices from the part of the BettorsInsider page read through a tool summary (not verbatim), Mon Dec 21 5:45 PM block stamp; cross-checked against the CBS board where shown.",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Not scored: price only (multi-book spread within 1 pt, no ratings, injuries, splits or form sourced this run)."
+  },
+  {
+   "id": "cbb-sju-psu",
+   "sport": "CBB",
+   "away": "Saint Joseph's",
+   "home": "Penn State",
+   "start": "Tue 7:00 PM ET",
+   "odds": [
+    {
+     "b": "Fanatics",
+     "m": "sp",
+     "a": [
+      1,
+      -115
+     ],
+     "h": [
+      -1,
+      -105
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "Fanatics",
+     "m": "tot",
+     "a": [
+      149,
+      -110
+     ],
+     "h": [
+      149,
+      -110
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "Fanatics",
+     "m": "ml",
+     "a": [
+      null,
+      -110
+     ],
+     "h": [
+      null,
+      -110
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      1.5,
+      -122
+     ],
+     "h": [
+      -1.5,
+      100
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "FanDuel",
+     "m": "tot",
+     "a": [
+      148.5,
+      -115
+     ],
+     "h": [
+      148.5,
+      -105
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      -108
+     ],
+     "h": [
+      null,
+      -111
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "theScore Bet",
+     "m": "sp",
+     "a": [
+      1.5,
+      -120
+     ],
+     "h": [
+      -1.5,
+      100
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "theScore Bet",
+     "m": "tot",
+     "a": [
+      149.5,
+      -110
+     ],
+     "h": [
+      149.5,
+      -110
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    }
+   ],
+   "history": [],
+   "handle": [],
+   "factors": {
+    "Market": [
+     {
+      "x": "CBS board (unnamed book): Saint Joseph's -1.5 (+100), ML -113 / -104.",
+      "tier": "credible",
+      "s": "cbs_cbb"
+     }
+    ]
+   },
+   "odds_note": "Named-book prices from the part of the BettorsInsider page read through a tool summary (not verbatim), Mon Dec 21 5:45 PM block stamp; cross-checked against the CBS board where shown.",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Not scored: price only (multi-book spread within 1 pt, no ratings, injuries, splits or form sourced this run)."
+  },
+  {
+   "id": "cbb-tem-prin",
+   "sport": "CBB",
+   "away": "Temple",
+   "home": "Princeton",
+   "start": "Tue 7:00 PM ET",
+   "odds": [
+    {
+     "b": "Fanatics",
+     "m": "sp",
+     "a": [
+      1,
+      -115
+     ],
+     "h": [
+      -1,
+      -105
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "Fanatics",
+     "m": "tot",
+     "a": [
+      145,
+      -110
+     ],
+     "h": [
+      145,
+      -110
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "Fanatics",
+     "m": "ml",
+     "a": [
+      null,
+      -110
+     ],
+     "h": [
+      null,
+      -110
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      1.5,
+      -120
+     ],
+     "h": [
+      -1.5,
+      -102
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "FanDuel",
+     "m": "tot",
+     "a": [
+      145.5,
+      -115
+     ],
+     "h": [
+      145.5,
+      -105
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      -108
+     ],
+     "h": [
+      null,
+      -111
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "theScore Bet",
+     "m": "sp",
+     "a": [
+      1.5,
+      -115
+     ],
+     "h": [
+      -1.5,
+      -105
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "theScore Bet",
+     "m": "tot",
+     "a": [
+      145.5,
+      -110
+     ],
+     "h": [
+      145.5,
+      -110
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    }
+   ],
+   "history": [],
+   "handle": [],
+   "factors": {
+    "Market": [
+     {
+      "x": "CBS board (unnamed book): Temple +1.5 (-122), ML -108 / -108.",
+      "tier": "credible",
+      "s": "cbs_cbb"
+     }
+    ]
+   },
+   "odds_note": "Named-book prices from the part of the BettorsInsider page read through a tool summary (not verbatim), Mon Dec 21 5:45 PM block stamp; cross-checked against the CBS board where shown.",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Not scored: price only (multi-book spread within 1 pt, no ratings, injuries, splits or form sourced this run)."
+  },
+  {
+   "id": "cbb-okla-smu",
+   "sport": "CBB",
+   "away": "Oklahoma",
+   "home": "SMU",
+   "start": "Tue 8:30 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      2.5,
+      -105
+     ],
+     "h": [
+      -2.5,
+      -116
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      147.5,
+      -105
+     ],
+     "h": [
+      147.5,
+      -115
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      129
+     ],
+     "h": [
+      null,
+      -156
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "Fanatics",
+     "m": "sp",
+     "a": [
+      3,
+      -115
+     ],
+     "h": [
+      -3,
+      -105
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "Fanatics",
+     "m": "tot",
+     "a": [
+      146,
+      -110
+     ],
+     "h": [
+      146,
+      -110
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "Fanatics",
+     "m": "ml",
+     "a": [
+      null,
+      125
+     ],
+     "h": [
+      null,
+      -150
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      2.5,
+      -105
+     ],
+     "h": [
+      -2.5,
+      -115
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "FanDuel",
+     "m": "tot",
+     "a": [
+      145.5,
+      -115
+     ],
+     "h": [
+      145.5,
+      -105
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      122
+     ],
+     "h": [
+      null,
+      -146
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "theScore Bet",
+     "m": "sp",
+     "a": [
+      2.5,
+      -105
+     ],
+     "h": [
+      -2.5,
+      -115
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "theScore Bet",
+     "m": "tot",
+     "a": [
+      146.5,
+      -115
+     ],
+     "h": [
+      146.5,
+      -105
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    }
+   ],
+   "history": [],
+   "handle": [],
+   "factors": {
+    "Market": [
+     {
+      "x": "CBS board (unnamed book): SMU -3.5 (-106), ML -160 / +138, total 145.5.",
+      "tier": "credible",
+      "s": "cbs_cbb"
+     }
+    ]
+   },
+   "odds_note": "Named-book prices from the part of the BettorsInsider page read through a tool summary (not verbatim), Mon Dec 21 5:45 PM block stamp; cross-checked against the CBS board where shown.",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Not scored: price only (multi-book spread within 1 pt, no ratings, injuries, splits or form sourced this run)."
+  },
+  {
+   "id": "cbb-las-byu",
+   "sport": "CBB",
+   "away": "La Salle",
+   "home": "BYU",
+   "start": "Tue 9:00 PM ET",
+   "odds": [
+    {
+     "b": "Fanatics",
+     "m": "sp",
+     "a": [
+      28,
+      -115
+     ],
+     "h": [
+      -28,
+      -105
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "Fanatics",
+     "m": "tot",
+     "a": [
+      160.5,
+      -110
+     ],
+     "h": [
+      160.5,
+      -110
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "Fanatics",
+     "m": "ml",
+     "a": [
+      null,
+      5000
+     ],
+     "h": [
+      null,
+      -20000
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "Caesars",
+     "m": "sp",
+     "a": [
+      27.5,
+      -110
+     ],
+     "h": [
+      -27.5,
+      -110
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "Caesars",
+     "m": "tot",
+     "a": [
+      160.5,
+      -110
+     ],
+     "h": [
+      160.5,
+      -110
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      27.5,
+      -105
+     ],
+     "h": [
+      -27.5,
+      -115
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "FanDuel",
+     "m": "tot",
+     "a": [
+      160.5,
+      -110
+     ],
+     "h": [
+      160.5,
+      -110
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      3500
+     ],
+     "h": [
+      null,
+      -30000
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "theScore Bet",
+     "m": "sp",
+     "a": [
+      27.5,
+      -105
+     ],
+     "h": [
+      -27.5,
+      -115
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "theScore Bet",
+     "m": "tot",
+     "a": [
+      160.5,
+      -110
+     ],
+     "h": [
+      160.5,
+      -110
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    }
+   ],
+   "history": [],
+   "handle": [],
+   "factors": {
+    "Market": [
+     {
+      "x": "CBS board (unnamed book): BYU -27.5 (-106), total 160.5-161.5.",
+      "tier": "credible",
+      "s": "cbs_cbb"
+     }
+    ]
+   },
+   "odds_note": "Named-book prices from the part of the BettorsInsider page read through a tool summary (not verbatim), Mon Dec 21 5:45 PM block stamp; cross-checked against the CBS board where shown.",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Not scored: price only (multi-book spread within 1 pt, no ratings, injuries, splits or form sourced this run)."
+  },
+  {
+   "id": "cbb-sam-chat",
+   "sport": "CBB",
+   "away": "Samford",
+   "home": "Chattanooga",
+   "start": "Tue 7:00 PM ET",
+   "odds": [
+    {
+     "b": "theScore Bet",
+     "m": "sp",
+     "a": [
+      4.5,
+      -110
+     ],
+     "h": [
+      -4.5,
+      -110
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "theScore Bet",
+     "m": "tot",
+     "a": [
+      148.5,
+      -110
+     ],
+     "h": [
+      148.5,
+      -110
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    }
+   ],
+   "history": [],
+   "handle": [],
+   "factors": {},
+   "odds_note": "One named book only (theScore Bet via BettorsInsider tool summary, Mon Dec 21 5:45 PM block); CBS unnamed board broadly matches.",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Not scored: one book, no other factors sourced."
+  },
+  {
+   "id": "cbb-siu-drake",
+   "sport": "CBB",
+   "away": "Southern Illinois",
+   "home": "Drake",
+   "start": "Tue 7:00 PM ET",
+   "odds": [
+    {
+     "b": "theScore Bet",
+     "m": "sp",
+     "a": [
+      4.5,
+      -115
+     ],
+     "h": [
+      -4.5,
+      -105
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "theScore Bet",
+     "m": "tot",
+     "a": [
+      144.5,
+      -105
+     ],
+     "h": [
+      144.5,
+      -115
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    }
+   ],
+   "history": [],
+   "handle": [],
+   "factors": {},
+   "odds_note": "One named book only (theScore Bet via BettorsInsider tool summary, Mon Dec 21 5:45 PM block); CBS unnamed board broadly matches.",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Not scored: one book, no other factors sourced."
+  },
+  {
+   "id": "cbb-furm-etsu",
+   "sport": "CBB",
+   "away": "Furman",
+   "home": "East Tennessee State",
+   "start": "Tue 7:00 PM ET",
+   "odds": [
+    {
+     "b": "theScore Bet",
+     "m": "sp",
+     "a": [
+      1.5,
+      -120
+     ],
+     "h": [
+      -1.5,
+      100
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "theScore Bet",
+     "m": "tot",
+     "a": [
+      145.5,
+      -115
+     ],
+     "h": [
+      145.5,
+      -105
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    }
+   ],
+   "history": [],
+   "handle": [],
+   "factors": {},
+   "odds_note": "One named book only (theScore Bet via BettorsInsider tool summary, Mon Dec 21 5:45 PM block); CBS unnamed board broadly matches.",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Not scored: one book, no other factors sourced."
+  },
+  {
+   "id": "cbb-ucsb-fres",
+   "sport": "CBB",
+   "away": "UC Santa Barbara",
+   "home": "Fresno State",
+   "start": "Tue 7:00 PM ET",
+   "odds": [
+    {
+     "b": "theScore Bet",
+     "m": "sp",
+     "a": [
+      -7.5,
+      100
+     ],
+     "h": [
+      7.5,
+      -120
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "theScore Bet",
+     "m": "tot",
+     "a": [
+      143.5,
+      -110
+     ],
+     "h": [
+      143.5,
+      -110
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    }
+   ],
+   "history": [],
+   "handle": [],
+   "factors": {},
+   "odds_note": "One named book only (theScore Bet via BettorsInsider tool summary, Mon Dec 21 5:45 PM block); CBS unnamed board broadly matches.",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Not scored: one book, no other factors sourced."
+  },
+  {
+   "id": "cbb-wrst-mioh",
+   "sport": "CBB",
+   "away": "Wright State",
+   "home": "Miami (OH)",
+   "start": "Tue 7:00 PM ET",
+   "odds": [
+    {
+     "b": "theScore Bet",
+     "m": "sp",
+     "a": [
+      4.5,
+      100
+     ],
+     "h": [
+      -4.5,
+      -120
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    },
+    {
+     "b": "theScore Bet",
+     "m": "tot",
+     "a": [
+      157.5,
+      -115
+     ],
+     "h": [
+      157.5,
+      -105
+     ],
+     "t": "Dec 22 ~4:20 PM ET read (BettorsInsider stored copy; block stamp Mon Dec 21 5:45 PM ET)",
+     "live": false,
+     "s": "bi_cbb2"
+    }
+   ],
+   "history": [],
+   "handle": [],
+   "factors": {},
+   "odds_note": "One named book only (theScore Bet via BettorsInsider tool summary, Mon Dec 21 5:45 PM block); CBS unnamed board broadly matches.",
+   "verdict": "none",
+   "verdict_note": "Started before this 11:12 PM run; carried from the 4:12 PM run, no play possible. Earlier read: Not scored: one book, no other factors sourced."
+  }
+ ],
+ "props": [],
+ "intel": [
+  {
+   "title": "No plays this run",
+   "body": "Nothing reached the 5-point rule. Thunder -2.5 drops to +2 (injury factor now even: OKC lists Holmgren, Jalen Williams, Caruso, Wallace out). Washington -9.5 stays +2 with negative price. Newly priced CBB games are price-only.",
+   "tier": "analysis",
+   "rel": "high",
+   "sport": null,
+   "game": null,
+   "at": "Dec 22 4:12 PM",
+   "s": "ledger"
+  },
+  {
+   "title": "Thunder injury list longer than the morning read",
+   "body": "TeamRankings and SportBusy list Chet Holmgren, Jalen Williams, Alex Caruso, Cason Wallace, Thomas Sorber out and Ajay Mitchell out for season; Jaylin Williams day-to-day. Pistons: Cunningham and Prince out, Duren day-to-day or out (sources conflict). Unnamed boards show OKC -1.5.",
+   "tier": "credible",
+   "rel": "med",
+   "sport": "NBA",
+   "game": "nba-det-okc",
+   "at": "Dec 22",
+   "s": "tr_okc"
+  },
+  {
+   "title": "Independence Bowl: line came back from -9.5",
+   "body": "VSiN: opened Washington -4.5, peaked 9.5, back to 8.5 at Circa (writer). VSiN takes ASU +9.5 and ASU ML +275; Oddspedia ASU +6.5, projected 27-20; numberFire Washington 66.9%. ASU without Reed Harris and Omarion Miller.",
+   "tier": "analysis",
+   "rel": "med",
+   "sport": "CFB",
+   "game": "cfb-asu-uw",
+   "at": "Dec 21",
+   "s": "vsin_ib"
+  },
+  {
+   "title": "NHL: only exchange prices reachable",
+   "body": "Covers showed Novig, Polymarket, ProphetX and OG/Crypto.com totals for all 11 games; FantasyData gives an unnamed-book moneyline. No sportsbook (DraftKings, FanDuel, BetMGM, Caesars) prices could be read. Islanders goalie for tonight still unconfirmed (search turned up only December 2025 stories).",
+   "tier": "analysis",
+   "rel": "med",
+   "sport": "NHL",
+   "game": null,
+   "at": "Dec 22 AM",
+   "s": "cov_nhl"
+  },
+  {
+   "title": "Pistons without Cunningham and Duren at OKC",
+   "body": "Cade Cunningham (knee) and Jalen Duren (hamstring) out; Thunder lost Ajay Mitchell for the season. DraftKings OKC -2.5 / -131.",
+   "tier": "credible",
+   "rel": "high",
+   "sport": "NBA",
+   "game": "nba-det-okc",
+   "at": "Dec 22 AM",
+   "s": "sm_nba"
+  },
+  {
+   "title": "Mavericks without Irving and P.J. Washington; Green questionable",
+   "body": "Kyrie Irving (knee) and P.J. Washington (finger) out for Dallas; Draymond Green questionable (abdominal). DraftKings GSW -3.5 / -155.",
+   "tier": "credible",
+   "rel": "high",
+   "sport": "NBA",
+   "game": "nba-dal-gsw",
+   "at": "Dec 22 AM",
+   "s": "sm_nba"
+  },
+  {
+   "title": "Raptors: Barnes out, Poeltl questionable",
+   "body": "Scottie Barnes out again (knee); Jakob Poeltl questionable (oblique).",
+   "tier": "credible",
+   "rel": "med",
+   "sport": "NBA",
+   "game": "nba-tor-was",
+   "at": "Dec 22 AM",
+   "s": "sm_nba"
+  },
+  {
+   "title": "Sorokin questionable for Islanders",
+   "body": "Ilya Sorokin left Sunday's game injured; Varlamov relieved. Tuesday starter not stated.",
+   "tier": "analysis",
+   "rel": "med",
+   "sport": "NHL",
+   "game": "nhl-bos-nyi",
+   "at": "Dec 22 1:00 AM",
+   "s": "pp_bosnyi"
+  },
+  {
+   "title": "Independence Bowl line moved 5 points to Washington",
+   "body": "Washington opened -4.5 and is -9.5 at six books; Arizona State WRs Omarion Miller (opt-out) and Reed Harris (NFL) are out.",
+   "tier": "credible",
+   "rel": "high",
+   "sport": "CFB",
+   "game": "cfb-asu-uw",
+   "at": "Dec 22 AM",
+   "s": "vi_bowls"
+  },
+  {
+   "title": "Toledo QB in the portal before the Cure Bowl",
+   "body": "John Alan Richter entered the portal; OC Cris Reisert to Georgia Tech. Line moved from -6.5 to -11 Georgia Southern.",
+   "tier": "credible",
+   "rel": "high",
+   "sport": "CFB",
+   "game": "cfb-tol-gaso",
+   "at": "Dec 21 8:31 AM",
+   "s": "cov_cure"
+  },
+  {
+   "title": "Devils goalie unconfirmed",
+   "body": "TheRX: no starting goalie confirmed for NJ or NYR.",
+   "tier": "analysis",
+   "rel": "med",
+   "sport": "NHL",
+   "game": "nhl-nj-nyr",
+   "at": "Dec 21 12:34 PM",
+   "s": "rx_njnyr"
+  }
+ ]
+}

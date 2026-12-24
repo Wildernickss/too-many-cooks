@@ -160,9 +160,15 @@ window.TMCCards = (() => {
     const tx = 90, tw0 = 1020, inner = tx + 56, innerW = tw0 - 112;
     let body = "", y = 0;
     // header band
+    // The chef who posted it signs the ticket (owner's call, Dec 24): "CHEF NAME" on a single play,
+    // "PASTRY CHEF · NAME" / "PITMASTER · NAME" in the other rooms. A pick nobody was tagged on keeps the station name.
+    const chefName = String(pick.chef || "").trim().toUpperCase();
+    const who = !chefName ? theme.who : pit || pastry ? theme.who + " \u00b7 " + chefName : "CHEF " + chefName;
+    const whoMax = innerW - tw("ORDER UP", 66, LF, 900, 1) - 36;
+    let whoS = chefName ? 26 : 22; while (whoS > 14 && tw(who, whoS, RB, 800, 3) > whoMax) whoS -= 1;
     const head = (top) => `<rect x="${tx}" y="${top}" width="${tw0}" height="104" fill="${theme.head}"/>` +
       T(inner, top + 72, "ORDER UP", { size: 66, fam: LF, wt: 900, fill: theme.headInk, ls: 1 }) +
-      T(tx + tw0 - 56, top + 46, theme.who, { size: 22, fam: RB, wt: 800, fill: theme.headInk, anchor: "end", ls: 3, op: 0.9 }) +
+      T(tx + tw0 - 56, top + 46, who, { size: whoS, fam: RB, wt: 800, fill: theme.headInk, anchor: "end", ls: 3, op: chefName ? 1 : 0.9 }) +
       T(tx + tw0 - 56, top + 80, pit ? "fresh off the smoker" : pastry ? "fresh from the pastry case" : "hot off the pass", { size: 30, fam: DM, fill: theme.headInk, anchor: "end" });
     const meta = g ? gameLine(g) : `${String(pick.sport || "").toUpperCase()} \u00b7 ${pick.date}`;
     let content = "", cy = 0; // content measured from ticket top + 104

@@ -6,7 +6,11 @@ on:
   workflow_dispatch:
     inputs:
       redraw:
-        description: "Redraw open picks already posted in Discord (pick type: prop, longshot, potd or bonus)"
+        description: "Redraw open picks already posted in Discord (pick type: prop, longshot, potd, bonus or all)"
+        type: string
+        default: ""
+      date:
+        description: "Only redraw picks from this day (YYYY-MM-DD). Blank = every day"
         type: string
         default: ""
       station:
@@ -43,7 +47,7 @@ jobs:
           if [ "${{ inputs.ladder_tab }}" = "true" ]; then echo "ladder tab: $(curl -sS -m 60 -X POST -H "Authorization: Bearer $TOKEN" "$SITE/api/kitchen/ladder-tab")"; fi
           if [ "${{ inputs.clear_prep }}" = "true" ]; then echo "clear prep: $(curl -sS -m 120 -X POST -H "Authorization: Bearer $TOKEN" "$SITE/api/kitchen/clear-prep")"; fi
           if [ "${{ inputs.grade }}" = "true" ]; then echo "grade now: $(curl -sS -m 120 -X POST -H "Authorization: Bearer $TOKEN" "$SITE/api/kitchen/grade-now")"; fi
-          if [ -n "${{ inputs.redraw }}" ]; then echo "redraw: $(curl -sS -m 120 -X POST -H "Authorization: Bearer $TOKEN" "$SITE/api/kitchen/redraw?type=${{ inputs.redraw }}&station=${{ inputs.station }}")"; fi
+          if [ -n "${{ inputs.redraw }}" ]; then echo "redraw: $(curl -sS -m 120 -X POST -H "Authorization: Bearer $TOKEN" "$SITE/api/kitchen/redraw?type=${{ inputs.redraw }}&station=${{ inputs.station }}&date=${{ inputs.date }}")"; fi
           echo "dry run:  $(curl -sS -m 90 -X POST -H "Authorization: Bearer $TOKEN" "$SITE/api/kitchen/draw-test")"
           echo "waiting:  $(curl -sS -m 30 -H "Authorization: Bearer $TOKEN" "$SITE/api/kitchen/queue" | jq -c '[.items[] | {id, station}]')"
           echo "draw now: $(curl -sS -m 90 -X POST -H "Authorization: Bearer $TOKEN" "$SITE/api/kitchen/plate")"

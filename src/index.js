@@ -11,7 +11,8 @@ const RESULTS = ["pending", "win", "loss", "push"];
 const str = (v, n) => (v == null ? "" : String(v)).trim().slice(0, n);
 
 // The Executive Chefs (the Discord role, Dec 18 2026). Every pick is tagged with the chef who posted it,
-// chosen from this list on the pick form. Private: only the Kitchen login sees it. Keep it in step
+// chosen from this list on the pick form. Since Dec 24 the chef signs the pick ticket in Discord (the
+// VIP rooms); the public site and the result cards still never carry it. Keep it in step
 // with the Executive Chef role in Discord when someone joins or leaves.
 export const CHEFS = ["Wildernickss", "acandrew77", "chewy", "Cryptocowboy", "Ctbro93", "fitzcarlton1993", "Skillz25", "Smacked247", "stanielnotdaniel69", "Spoonie Luv"];
 const publicPick = ({ chef, ...p }) => p; // what the public sees: no chef
@@ -244,11 +245,12 @@ export default {
       // that are already up in Discord and swap them in place.
       if (pn[1] === "redraw") {
         try {
-          const type = url.searchParams.get("type") || "", want = (url.searchParams.get("station") || "expo").split(",");
+          // type=all takes every pick type; date=YYYY-MM-DD keeps it to one day's picks.
+          const type = (url.searchParams.get("type") || "").replace(/^all$/, ""), day = url.searchParams.get("date") || "", want = (url.searchParams.get("station") || "expo").split(",");
           const jobs = [];
-          for (const p of (await book.list()).filter((x) => (x.result === "pending" || want.includes("result")) && (!type || x.type === type))) {
+          for (const p of (await book.list()).filter((x) => (x.result === "pending" || want.includes("result")) && (!type || x.type === type) && (!day || x.date === day))) {
             const up = (await postedStations(book, p.id)).filter((st) => want.includes(st));
-            if (up.length) jobs.push({ pick: (({ chef, ...rest }) => rest)(p), stations: up });
+            if (up.length) jobs.push({ pick: p, stations: up }); // the ticket carries the chef; the result card never draws him
           }
           return json({ ok: true, redrawn: await redrawPicks(env, jobs), ms: Date.now() - t0 });
         } catch (e) { return json({ ok: false, error: String((e && e.message) || e).slice(0, 300) }, 502); }

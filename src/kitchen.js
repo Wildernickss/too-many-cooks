@@ -378,6 +378,8 @@ function weekStart(iso) {
 
 const SPORT_ICON = (s) => (/football|nfl|cfb/i.test(s) ? "🏈" : /basketball|nba|cbb/i.test(s) ? "🏀" : /nhl|hockey/i.test(s) ? "🏒" : /mlb|baseball/i.test(s) ? "⚾" : /soccer/i.test(s) ? "⚽" : "🎯");
 
+// The chef who posted the pick signs its ticket in Discord (owner's call, Dec 24).
+const byChef = (p) => (p.chef ? `Chef ${p.chef} · ` : "");
 export function expoPick(env, p) {
   if (p.type === "prop" && p.props) {
     const one = p.props.length === 1, q = p.props[0];
@@ -388,7 +390,7 @@ export function expoPick(env, p) {
         ? `**${propText(q)}**${p.odds ? `  ·  ${p.odds}` : ""}\n${p.units} unit${p.units === 1 ? "" : "s"}${q.team ? ` · ${q.team}` : ""}`
         : `**${p.props.length}-leg prop parlay · ${p.odds}**\n${p.units}u to win **${payout(p)}u**\n\n` + p.props.map((x, i) => `${i + 1}. ${SPORT_ICON(p.sport)} **${propText(x)}**${x.team ? ` · ${x.team}` : ""}`).join("\n"))
         + (p.note ? `\n\n${p.note}` : ""),
-      footer: { text: `Pastry Chef · ${p.sport} · ${p.date} · Automated ticket` },
+      footer: { text: `${byChef(p)}Pastry Chef · ${p.sport} · ${p.date} · Automated ticket` },
     });
   }
   if (p.type === "longshot") {
@@ -397,7 +399,7 @@ export function expoPick(env, p) {
       color: 0xff7a1a,
       title: "ORDER UP: Pitmaster 🔥 (parlay)",
       description: `**${p.team} · ${p.odds}**\n${p.units}u to win **${payout(p)}u**\n\n${legs.join("\n")}` + (p.note ? `\n\n${p.note}` : ""),
-      footer: { text: `Pitmaster · ${p.sport} · ${p.date} · Automated ticket` },
+      footer: { text: `${byChef(p)}Pitmaster · ${p.sport} · ${p.date} · Automated ticket` },
     });
   }
   const title = { potd: "ORDER UP: Chef's Special", bonus: "ORDER UP: Side Dish", longshot: "ORDER UP: Pitmaster 🔥 (parlay)" }[p.type] || "ORDER UP";
@@ -405,7 +407,7 @@ export function expoPick(env, p) {
     color: p.type === "longshot" ? 0xff7a1a : COLOR.expo,
     title,
     description: `**${pickText(p)}**  ·  ${p.units} unit${p.units === 1 ? "" : "s"}` + (p.odds ? `  ·  ${p.odds} (to win ${payout(p)}u)` : "") + (p.matchup ? `\n${p.matchup}` : "") + (p.note ? `\n\n${p.note}` : ""),
-    footer: { text: `${p.sport} · ${p.date} · Automated ticket` },
+    footer: { text: `${byChef(p)}${p.sport} · ${p.date} · Automated ticket` },
   });
 }
 
@@ -1013,7 +1015,7 @@ export async function postStation(env, book, station, pick, { png, data, all, ed
   const st = STATIONS[station];
   if (!st) return false;
   const channel = station === "result" ? st.channel : pickChannel(env, pick);
-  const said = station === "expo" ? `**ORDER UP** · ${pickText(pick)} · ${pick.units}u`
+  const said = station === "expo" ? `**ORDER UP** · ${pickText(pick)} · ${pick.units}u` + (pick.chef ? ` · Chef ${pick.chef}` : "")
     : station === "result" ? resultSaid(pick) : "";
   // A pick was edited on the site: redraw the same Discord post in place. Only posts we kept the id of.
   if (edit) {

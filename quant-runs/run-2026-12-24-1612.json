@@ -1,0 +1,2675 @@
+{
+ "id": "2026-12-24T16:12",
+ "date": "2026-12-24",
+ "label": "Thu Dec 24, 4:12 PM ET",
+ "kind": "Scheduled",
+ "status": "ok",
+ "read_note": "Run started 4:12 PM ET Thursday (Christmas Eve). New Mexico Bowl kicked off 2:30 PM ET (no score read). Remaining: Hawaii Bowl (7:00 PM), Texans at Eagles (8:15 PM). New this run: Fox Sports money and bet splits for all three Texans-Eagles markets, statz.ai six-book Hawaii Bowl board (UNLV -2.5) and model, official Eagles injury page. VegasInsider refresh blocked; no X read.",
+ "summary": "No plays: the Under 35.5 in Texans-Eagles drops to +2 on new Fox splits (public on the Under, money leaning Over), UNLV -2.5 drops to +2 as today's boards conflict, and Texans -6.5 stays +2.",
+ "coverage": [
+  {
+   "sport": "NFL",
+   "slate": 1,
+   "priced": 1,
+   "note": "Texans at Eagles. Seven-book VegasInsider board (~11:30 AM ET, carried; refresh blocked) plus Fox (book unnamed) with full money/bet splits."
+  },
+  {
+   "sport": "CFB",
+   "slate": 2,
+   "priced": 2,
+   "note": "New Mexico Bowl kicked off 2:30 PM ET (not re-scored). Hawaii Bowl: statz.ai six named books today (UNLV -2.5, copy ~7:14 AM ET) vs TheSpread -3 (book unnamed, 9:10 AM)."
+  },
+  {
+   "sport": "NBA",
+   "slate": 0,
+   "priced": 0,
+   "note": "No games Dec 24; five games Fri Dec 25 (Squawka, DirecTV)."
+  },
+  {
+   "sport": "NHL",
+   "slate": 0,
+   "priced": 0,
+   "note": "Holiday break; no games Dec 24 (DirecTV, DK Network)."
+  },
+  {
+   "sport": "CBB",
+   "slate": 0,
+   "priced": 0,
+   "note": "No Division I games Dec 24 (carried from earlier runs today: CBS week-of-Dec-21 schedule summary, DK Network). Minimum met only because the slate is empty."
+  },
+  {
+   "sport": "EPL",
+   "slate": 0,
+   "priced": 0,
+   "note": "No fixture Dec 24 (none in DK Network/DirecTV listings); Boxing Day fixtures Sat Dec 26."
+  },
+  {
+   "sport": "La Liga",
+   "slate": 0,
+   "priced": 0,
+   "note": "No fixture Dec 24 (none in DK Network/DirecTV listings)."
+  }
+ ],
+ "data_sources": [
+  {
+   "name": "X via Claude in Chrome",
+   "status": "not_connected",
+   "note": "No Claude in Chrome tools in this scheduled cloud session."
+  },
+  {
+   "name": "Sports data tool (schedules, scores)",
+   "status": "unavailable",
+   "note": "No sports data tool in this session."
+  },
+  {
+   "name": "Live sportsbook boards",
+   "status": "partial",
+   "note": "VegasInsider refresh blocked this run (fetch permission unanswered); statz.ai six-book Hawaii board and Fox NFL lines read."
+  },
+  {
+   "name": "Betting splits",
+   "status": "partial",
+   "note": "Fox money and bet % for all three Texans-Eagles markets (split source unnamed); TheSpread bet % for the Hawaii Bowl. No DraftKings/VSiN splits."
+  },
+  {
+   "name": "Injury reports",
+   "status": "ok",
+   "note": "Inquirer (Eagles final), Athlon/Yahoo (Texans final)."
+  },
+  {
+   "name": "CBS CBB schedule",
+   "status": "ok",
+   "note": "Week of Dec 21: no games Dec 22-27 (summary of fetched page)."
+  },
+  {
+   "name": "BartTorvik T-Rank",
+   "status": "not_needed",
+   "note": "No CBB games today."
+  },
+  {
+   "name": "Dashboard artifact files",
+   "status": "ok",
+   "note": "index.json, ledger.json and the 11:12 AM run read."
+  },
+  {
+   "name": "Independent probability model",
+   "status": "not_built",
+   "note": "No model exists; the scorecard is a factor checklist."
+  }
+ ],
+ "errors": [
+  "[16:12] VegasInsider Texans-Eagles page: fetch permission request not answered in time (unattended run).",
+  "[16:12] Pickswise Hawaii Bowl page shows conflicting UNLV lines (-2.5 and -5.5/-6 widgets); not used.",
+  "[16:12] SI \"Vegas public\" splits article is from Dec 2025; not used.",
+  "[16:12] Fox New Mexico Bowl page copy was pre-game; no score.",
+  "[11:12] Action Network (NFL and New Mexico Bowl pages): client error.",
+  "[11:12] Bleeding Green Nation, Washington City Paper, Legion Report: automated fetching disallowed.",
+  "[11:12] Covers TNF odds page stale (updated Dec 18); not used.",
+  "[11:12] TheLines Dec 24 page is a 2025 article; not used."
+ ],
+ "missing": [
+  "[16:12] Live or final New Mexico Bowl score.",
+  "[16:12] Named-book prices for either remaining game read after ~11:30 AM ET; inactives (released ~90 min before kickoff) not yet out.",
+  "[16:12] Which book the Fox splits come from; DraftKings/VSiN splits.",
+  "[16:12] Fresh Philadelphia weather forecast (7:12 forecast carried).",
+  "[16:12] X/Twitter not read (no Claude in Chrome in this scheduled cloud session).",
+  "[11:12] Full last-five game logs for all teams.",
+  "[11:12] Verbatim scoreboard confirmation of the empty CBB slate (CBS result came from a page summary)."
+ ],
+ "sources": {
+  "fox_wk16": {
+   "n": "Fox Sports NFL Week 16 odds (bet365, as of Dec 23)",
+   "u": "https://www.foxsports.com/stories/nfl/2026-nfl-odds-week-16-lines-spreads-results-all-16-games"
+  },
+  "ot_houphi": {
+   "n": "OddsTrader Texans-Eagles preview (7-book board checked Dec 22 12:09 AM ET; NWS weather)",
+   "u": "https://www.oddstrader.com/betting/houston-is-winless-vs-phily-texans-eagles-odds-expect-history-to-be-made/"
+  },
+  "cp_houphi": {
+   "n": "ClutchPoints Texans-Eagles (DraftKings, Dec 23 6:27 PM ET)",
+   "u": "https://clutchpoints.com/betting/texans-vs-eagles-prediction-odds-pick-for-christmas-eve-thursday-night-football-2026"
+  },
+  "si_houphi": {
+   "n": "SI Texans-Eagles preview (DraftKings, Dec 21)",
+   "u": "https://www.si.com/betting/texans-vs-eagles-prediction-odds-spread-injuries-trends-for-christmas-eve-in-nfl-week-16-2026"
+  },
+  "cbs_houphi": {
+   "n": "CBS Sports TNF preview (Dec 23 3:57 PM ET)",
+   "u": "https://www.cbssports.com/betting/news/thursday-night-football-prediction-odds-time-eagles-texans-expert-picks/"
+  },
+  "dimers_houphi": {
+   "n": "Dimers Texans-Eagles model (updated Dec 23 4:39 PM ET; bet365 widget)",
+   "u": "https://www.dimers.com/nfl/predictions/2026_16_phi_hou"
+  },
+  "covers_houphi": {
+   "n": "Covers Texans-Eagles early leans (updated Dec 21)",
+   "u": "https://www.covers.com/nfl/texans-vs-eagles-prediction-picks-odds-early-leans-week-16-2026"
+  },
+  "pv_houphi": {
+   "n": "PhillyVoice Texans-Eagles odds (lines as of Dec 21)",
+   "u": "https://www.phillyvoice.com/eagles-texans-week-16-odds-moneylines-preview-tanner-mckee-cj-stroud-christmas-eve-nfl/"
+  },
+  "gsp_hawaii": {
+   "n": "Guaranteed Sport Picks Hawaii Bowl 2026 (Action Network 6-book feed, Dec 23 10:45 PM ET)",
+   "u": "https://guaranteedsportpicks.com/insights/hawaii-bowl-2026"
+  },
+  "cbs_bowls": {
+   "n": "CBS Sports 2026-27 bowl odds (FanDuel; Dec 12)",
+   "u": "https://www.cbssports.com/college-football/news/college-football-bowl-games-odds-2026-27/"
+  },
+  "vsin_nmb": {
+   "n": "VSiN Wyoming-Tulane (Circa, Dec 22 2:00 PM ET)",
+   "u": "https://vsin.com/college-football/wyoming-vs-tulane-prediction-new-mexico-bowl-december-24-2026/"
+  },
+  "fd_nmb": {
+   "n": "FanDuel Research Wyoming-Tulane (Dec 7; numberFire)",
+   "u": "https://www.fanduel.com/research/wyoming-vs-tulane-new-mexico-bowl-college-football-odds-picks-best-bets-for-12-24-2026"
+  },
+  "odp_nmb": {
+   "n": "Oddspedia New Mexico Bowl (Dec 18, book unnamed)",
+   "u": "https://oddspedia.com/insights/college-football/new-mexico-bowl-odds"
+  },
+  "abqj_nmb": {
+   "n": "Albuquerque Journal: portal activity (Dec 19)",
+   "u": "https://www.abqjournal.com/sports/portal-activity-seems-to-favor-tulane/3184155"
+  },
+  "dk_tv": {
+   "n": "DK Network holiday-week sports on TV (Dec 21)",
+   "u": "https://dknetwork.draftkings.com/2026/12/21/holiday-week-2026-sports-on-tv-what-to-watch-and-when/"
+  },
+  "dtv_tv": {
+   "n": "DirecTV Christmas week sports schedule",
+   "u": "https://www.directv.com/insider/christmas-week-sports/"
+  },
+  "uh_hawaii": {
+   "n": "UH News: 2026 Hawaii Bowl Dec 24",
+   "u": "https://www.hawaii.edu/news/2026/06/03/2026-sheraton-hawaii-bowl-december-24/"
+  },
+  "squawka_nba": {
+   "n": "Squawka NBA Christmas games 2026",
+   "u": "https://www.squawka.com/ca/news/nba/nba-christmas-games-2026/"
+  },
+  "ledger": {
+   "n": "Dashboard ledger",
+   "u": "https://claude.ai/artifact/5z67PnYxRauf78Zq2ze9no"
+  },
+  "vi_houphi": {
+   "n": "VegasInsider Texans-Eagles matchup odds (7 books + Kalshi, read Dec 24)",
+   "u": "https://www.vegasinsider.com/nfl/matchups/eagles-vs-texans/"
+  },
+  "ts_houphi": {
+   "n": "TheSpread TNF Texans-Eagles preview and public betting (Dec 24 8:37 AM ET)",
+   "u": "https://www.thespread.com/nfl-articles/texans-vs-eagles-odds-preview-december-24-2026/"
+  },
+  "bi_houphi": {
+   "n": "Bettors Insider Texans-Eagles line move (8-book table, Dec 23 10:30 AM ET)",
+   "u": "https://bettorsinsider.com/nfl/2026/12/23/texans-eagles-line-falls-to-seven-mckee-starts/"
+  },
+  "inq_inj": {
+   "n": "Philadelphia Inquirer Eagles final injury report (Dec 23 4:19 PM ET)",
+   "u": "https://www.inquirer.com/eagles/nfl-week-16-injury-report-texans-saquon-barkley-dallas-goedert-20261223.html"
+  },
+  "athlon_hou": {
+   "n": "Athlon/Yahoo Texans final Week 16 injury report (Dec 24)",
+   "u": "https://sports.yahoo.com/nfl/articles/texans-final-week-16-injury-102053580.html"
+  },
+  "fdr_houphi": {
+   "n": "FanDuel Research Texans-Eagles best bets and props (Dec 24 10:40 AM ET)",
+   "u": "https://www.fanduel.com/research/texans-vs-eagles-prediction-4-best-bets-nfl-odds-picks-and-nfl-props-for-christmas-eve"
+  },
+  "ts_nmb": {
+   "n": "TheSpread New Mexico Bowl preview (Dec 24 8:12 AM ET; book unnamed)",
+   "u": "https://www.thespread.com/ncaaf-articles/wyoming-vs-tulane-betting-preview-december-24-2026/"
+  },
+  "fox_nmb": {
+   "n": "Fox Sports Wyoming-Tulane odds tab (page Dec 23 7:23 PM ET; book and split source unnamed)",
+   "u": "https://www.foxsports.com/college-football/new-mexico-bowl-wyoming-cowboys-vs-tulane-green-wave-dec-24-2026-game-boxscore-44467?tab=odds"
+  },
+  "covers_nmb": {
+   "n": "Covers Wyoming-Tulane prediction (updated Dec 23 11:00 AM ET)",
+   "u": "https://www.covers.com/ncaaf/wyoming-vs-tulane-prediction-picks-odds-dec-24-2026"
+  },
+  "ts_hawaii": {
+   "n": "TheSpread Hawaii Bowl preview (Dec 24 9:10 AM ET; book unnamed)",
+   "u": "https://www.thespread.com/ncaaf-articles/san-diego-state-vs-unlv-odds-preview-december-24-2026/"
+  },
+  "vsin_hawaii": {
+   "n": "VSiN SDSU-UNLV prediction (Dec 23 7:50 PM ET; book unnamed)",
+   "u": "https://vsin.com/college-football/san-diego-state-vs-unlv-prediction-hawaii-bowl-december-24-2026/"
+  },
+  "cbs_cbb": {
+   "n": "CBS Sports college basketball schedule, week of Dec 21",
+   "u": "https://www.cbssports.com/college-basketball/schedule/ALL/20261221/"
+  },
+  "fox_houphi": {
+   "n": "Fox Sports Texans-Eagles odds tab with bet/money splits (stored copy Dec 24 ~9:18 AM ET; book and split source unnamed)",
+   "u": "https://www.foxsports.com/nfl/week-16-houston-texans-vs-philadelphia-eagles-dec-24-2026-game-boxscore-11114"
+  },
+  "eagles_inj": {
+   "n": "PhiladelphiaEagles.com Texans vs Eagles injury report (Dec 23 4:02 PM)",
+   "u": "https://www.philadelphiaeagles.com/news/texans-vs-eagles-injury-report-2026-week-16-christmas-eve"
+  },
+  "deadspin_houphi": {
+   "n": "Deadspin Texans-Eagles prediction markets (Dec 22; platform unnamed)",
+   "u": "https://deadspin.com/prediction-markets/trending/nfl/houston-texans-v-philadelphia-eagles-predictions-12-24-2026/"
+  },
+  "statz_hawaii": {
+   "n": "statz.ai SDSU-UNLV prediction and six-book odds (updated Dec 24; copy ~7:14 AM ET)",
+   "u": "https://statz.ai/college-football/news/san-diego-state-vs-unlv-prediction-picks-odds-december-24-2026"
+  },
+  "odp_hawaii": {
+   "n": "Oddspedia Hawaii Bowl odds (Dec 18, book unnamed)",
+   "u": "https://oddspedia.com/insights/college-football/hawaii-bowl-odds"
+  }
+ },
+ "games": [
+  {
+   "id": "cfb-nmb-wyo-tul",
+   "sport": "CFB",
+   "away": "Wyoming",
+   "home": "Tulane",
+   "start": "Thu 2:30 PM ET, New Mexico Bowl (University Stadium, Albuquerque; ESPN)",
+   "odds": [
+    {
+     "b": "TheSpread (book unnamed)",
+     "m": "sp",
+     "a": [
+      -1,
+      -103
+     ],
+     "h": [
+      1,
+      -117
+     ],
+     "t": "Dec 24 8:12 AM ET",
+     "live": true,
+     "s": "ts_nmb"
+    },
+    {
+     "b": "TheSpread (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      -110
+     ],
+     "h": [
+      null,
+      -110
+     ],
+     "t": "Dec 24 8:12 AM ET",
+     "live": true,
+     "s": "ts_nmb"
+    },
+    {
+     "b": "TheSpread (book unnamed)",
+     "m": "tot",
+     "a": [
+      46,
+      -108
+     ],
+     "h": [
+      46,
+      -112
+     ],
+     "t": "Dec 24 8:12 AM ET",
+     "live": true,
+     "s": "ts_nmb"
+    },
+    {
+     "b": "Fox Sports (book unnamed)",
+     "m": "sp",
+     "a": [
+      -1.5,
+      -126
+     ],
+     "h": [
+      1.5,
+      103
+     ],
+     "t": "Dec 23 evening",
+     "live": false,
+     "s": "fox_nmb"
+    },
+    {
+     "b": "Fox Sports (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      -126
+     ],
+     "h": [
+      null,
+      103
+     ],
+     "t": "Dec 23 evening",
+     "live": false,
+     "s": "fox_nmb"
+    },
+    {
+     "b": "Fox Sports (book unnamed)",
+     "m": "tot",
+     "a": [
+      46.5,
+      -110
+     ],
+     "h": [
+      46.5,
+      -112
+     ],
+     "t": "Dec 23 evening",
+     "live": false,
+     "s": "fox_nmb"
+    },
+    {
+     "b": "Covers (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      -125
+     ],
+     "h": [
+      null,
+      105
+     ],
+     "t": "Dec 23 11:00 AM ET",
+     "live": false,
+     "s": "covers_nmb"
+    },
+    {
+     "b": "Covers (book unnamed)",
+     "m": "tot",
+     "a": [
+      46.5,
+      -108
+     ],
+     "h": [
+      46.5,
+      -110
+     ],
+     "t": "Dec 23 11:00 AM ET",
+     "live": false,
+     "s": "covers_nmb"
+    },
+    {
+     "b": "Circa",
+     "m": "sp",
+     "a": [
+      -1,
+      -110
+     ],
+     "h": [
+      1,
+      -110
+     ],
+     "t": "Dec 22 2:00 PM ET (VSiN)",
+     "live": false,
+     "s": "vsin_nmb"
+    },
+    {
+     "b": "Circa",
+     "m": "ml",
+     "a": [
+      null,
+      null
+     ],
+     "h": [
+      null,
+      110
+     ],
+     "t": "Dec 22 2:00 PM ET (VSiN)",
+     "live": false,
+     "s": "vsin_nmb"
+    },
+    {
+     "b": "Circa",
+     "m": "tot",
+     "a": [
+      46,
+      -110
+     ],
+     "h": [
+      46,
+      -110
+     ],
+     "t": "Dec 22 2:00 PM ET (VSiN)",
+     "live": false,
+     "s": "vsin_nmb"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      -1.5,
+      -116
+     ],
+     "h": [
+      1.5,
+      -104
+     ],
+     "t": "Undated (FanDuel Research page, published Dec 7)",
+     "live": false,
+     "s": "fd_nmb"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      -126
+     ],
+     "h": [
+      null,
+      105
+     ],
+     "t": "Undated (FanDuel Research page, published Dec 7)",
+     "live": false,
+     "s": "fd_nmb"
+    },
+    {
+     "b": "FanDuel",
+     "m": "tot",
+     "a": [
+      46.5,
+      -110
+     ],
+     "h": [
+      46.5,
+      -110
+     ],
+     "t": "Undated (FanDuel Research page, published Dec 7)",
+     "live": false,
+     "s": "fd_nmb"
+    },
+    {
+     "b": "Oddspedia (book unnamed)",
+     "m": "sp",
+     "a": [
+      -2.5,
+      -109
+     ],
+     "h": [
+      2.5,
+      111
+     ],
+     "t": "Dec 18",
+     "live": false,
+     "s": "odp_nmb"
+    },
+    {
+     "b": "Oddspedia (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      -131
+     ],
+     "h": [
+      null,
+      111
+     ],
+     "t": "Dec 18",
+     "live": false,
+     "s": "odp_nmb"
+    },
+    {
+     "b": "Oddspedia (book unnamed)",
+     "m": "tot",
+     "a": [
+      45.5,
+      -107
+     ],
+     "h": [
+      45.5,
+      -113
+     ],
+     "t": "Dec 18",
+     "live": false,
+     "s": "odp_nmb"
+    }
+   ],
+   "handle": [
+    {
+     "b": "Fox Sports (source unnamed)",
+     "m": "Spread",
+     "side": "Wyoming -1.5",
+     "money": 62,
+     "bets": 51,
+     "s": "fox_nmb",
+     "t": "Dec 23 evening"
+    },
+    {
+     "b": "Fox Sports (source unnamed)",
+     "m": "Moneyline",
+     "side": "Wyoming",
+     "money": 63,
+     "bets": 75,
+     "s": "fox_nmb",
+     "t": "Dec 23 evening"
+    },
+    {
+     "b": "Fox Sports (source unnamed)",
+     "m": "Total",
+     "side": "Under 46.5",
+     "money": 73,
+     "bets": 70,
+     "s": "fox_nmb",
+     "t": "Dec 23 evening"
+    },
+    {
+     "b": "TheSpread chart (book unnamed; tickets or money not stated)",
+     "m": "Spread",
+     "side": "Tulane +1",
+     "money": null,
+     "bets": 52,
+     "s": "ts_nmb",
+     "t": "Dec 24 8:12 AM ET"
+    }
+   ],
+   "odds_note": "Today: Wyoming -1 (-103), ML pick'em -110/-110, total 46 (TheSpread, book unnamed). Opened Wyoming -3, ML -163, total 45.5 (TheSpread). No named-book board read today.",
+   "history": [
+    {
+     "m": "Spread, Wyoming (mixed books)",
+     "s": "vsin_nmb",
+     "pts": [
+      {
+       "t": "Dec 18-19 (Oddspedia/ABQ Journal)",
+       "v": -2.5
+      },
+      {
+       "t": "Dec 22 Circa",
+       "v": -1
+      }
+     ]
+    },
+    {
+     "m": "Spread, Wyoming (TheSpread)",
+     "s": "ts_nmb",
+     "pts": [
+      {
+       "t": "Open",
+       "v": -3
+      },
+      {
+       "t": "Dec 24 8:12 AM",
+       "v": -1
+      }
+     ]
+    }
+   ],
+   "third_party": [
+    {
+     "name": "numberFire (via FanDuel Research, Dec 7)",
+     "side": "away",
+     "prob": 61.8,
+     "s": "fd_nmb"
+    }
+   ],
+   "factors": {
+    "Opt-outs": [
+     {
+      "x": "Coach Jay Sawvel: 15 Wyoming players entering the portal will not play, incl. RB Samuel Harris (605 yds), DE Esaia Bogar (5.5 sacks), LB Gary Rutherford, S Jaden DaCosta, S Brooklyn Cheek. QB Tyler Hughes expected back after missing 3 games.",
+      "tier": "credible",
+      "s": "abqj_nmb"
+     },
+     {
+      "x": "Tulane: 4-5 portal announcements incl. QB Kadin Semonza (backup) and edge Warren Roberts Jr.; Trace Johnson starts at QB. VSiN: Tulane in better shape on opt-outs.",
+      "tier": "credible",
+      "s": "abqj_nmb"
+     }
+    ],
+    "Season stats": [
+     {
+      "x": "Wyoming 7-5: 20.9 PPG, 20.9 allowed. Tulane 6-6: 21.8 PPG, 28.2 allowed, 415.7 yards allowed, 212.9 rush yards allowed per game.",
+      "tier": "credible",
+      "s": "fd_nmb"
+     }
+    ],
+    "Quarterback": [
+     {
+      "x": "Wyoming QB Tyler Hughes (forearm fracture, missed last three games) expected back per TheSpread; Covers (Dec 23) still lists him injured. Tulane QB Trace Johnson re-signed for 2027 (On3 via Fox).",
+      "tier": "credible",
+      "s": "ts_nmb"
+     }
+    ]
+   },
+   "matchup": {
+    "s": "fd_nmb",
+    "asof": "Dec 7 (FanDuel), Dec 18-19 (Oddspedia/ABQ Journal)",
+    "window": "2026 season",
+    "head": "Wyoming's season edge vs its opt-out list",
+    "body": "Season margins favor Wyoming (0.0 vs -6.4), but 15 Wyoming players, including its top rusher and sack leader, will not play, and the line has dropped from -2.5 to -1.",
+    "change": "11:12: ML now pick'em (from Wyoming -163 open); money 62% on Wyoming spread vs 51% of bets (Fox, source unnamed).",
+    "records": [
+     [
+      "Season",
+      "7-5",
+      "6-6"
+     ]
+    ],
+    "compare": [
+     [
+      "Points",
+      20.9,
+      21.8,
+      0
+     ],
+     [
+      "Points allowed",
+      20.9,
+      28.2,
+      1
+     ]
+    ],
+    "gaps": "No recent-game log, yardage for Wyoming, or splits.",
+    "call": "pass"
+   },
+   "score": {
+    "side": "a",
+    "market": "sp",
+    "selection": "Wyoming -1",
+    "line": -1,
+    "factors": [
+     {
+      "k": "ratings",
+      "pts": 2,
+      "note": "numberFire 61.8% Wyoming vs FanDuel no-vig ~53%; but published Dec 7, before the opt-out news.",
+      "s": "fd_nmb"
+     },
+     {
+      "k": "matchup",
+      "pts": 1,
+      "note": "Season margin gap 6.4 points vs a 1-point line (season baseline only).",
+      "s": "fd_nmb"
+     },
+     {
+      "k": "injury",
+      "pts": -2,
+      "note": "15 Wyoming portal opt-outs incl. leading rusher and sack leader (coach confirmed).",
+      "s": "abqj_nmb"
+     },
+     {
+      "k": "line_move",
+      "pts": -1,
+      "note": "Opened Wyoming -3 (ML -163), now -1 (ML -110): away from Wyoming.",
+      "s": "ts_nmb"
+     },
+     {
+      "k": "handle",
+      "pts": 1,
+      "note": "Spread money 62% vs bets 51% on Wyoming (Fox; split source unnamed).",
+      "s": "fox_nmb"
+     }
+    ],
+    "total": 1,
+    "units": 0
+   },
+   "verdict": "rejected",
+   "verdict_note": "Game kicked off 2:30 PM ET, before this run; not re-scored (scorecard carried from 11:12 for reference). No live or final score read."
+  },
+  {
+   "id": "cfb-hb-sdsu-unlv",
+   "sport": "CFB",
+   "away": "San Diego State",
+   "home": "UNLV",
+   "start": "Thu 7:00 PM ET, Hawaii Bowl (Clarence T.C. Ching Complex, Honolulu; ESPN)",
+   "odds": [
+    {
+     "b": "BetRivers",
+     "m": "sp",
+     "a": [
+      2.5,
+      null
+     ],
+     "h": [
+      -2.5,
+      null
+     ],
+     "t": "Dec 24 ~7:14 AM ET (statz.ai stored copy)",
+     "live": true,
+     "s": "statz_hawaii"
+    },
+    {
+     "b": "Fanatics",
+     "m": "sp",
+     "a": [
+      2.5,
+      null
+     ],
+     "h": [
+      -2.5,
+      null
+     ],
+     "t": "Dec 24 ~7:14 AM ET (statz.ai stored copy)",
+     "live": true,
+     "s": "statz_hawaii"
+    },
+    {
+     "b": "Caesars",
+     "m": "sp",
+     "a": [
+      2.5,
+      null
+     ],
+     "h": [
+      -2.5,
+      null
+     ],
+     "t": "Dec 24 ~7:14 AM ET (statz.ai stored copy)",
+     "live": true,
+     "s": "statz_hawaii"
+    },
+    {
+     "b": "BetMGM",
+     "m": "sp",
+     "a": [
+      2.5,
+      null
+     ],
+     "h": [
+      -2.5,
+      null
+     ],
+     "t": "Dec 24 ~7:14 AM ET (statz.ai stored copy)",
+     "live": true,
+     "s": "statz_hawaii"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      2.5,
+      null
+     ],
+     "h": [
+      -2.5,
+      null
+     ],
+     "t": "Dec 24 ~7:14 AM ET (statz.ai stored copy)",
+     "live": true,
+     "s": "statz_hawaii"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      2.5,
+      null
+     ],
+     "h": [
+      -2.5,
+      null
+     ],
+     "t": "Dec 24 ~7:14 AM ET (statz.ai stored copy)",
+     "live": true,
+     "s": "statz_hawaii"
+    },
+    {
+     "b": "BetRivers",
+     "m": "tot",
+     "a": [
+      50.5,
+      null
+     ],
+     "h": [
+      50.5,
+      null
+     ],
+     "t": "Dec 24 ~7:14 AM ET (statz.ai stored copy)",
+     "live": true,
+     "s": "statz_hawaii"
+    },
+    {
+     "b": "BetMGM",
+     "m": "tot",
+     "a": [
+      50.5,
+      null
+     ],
+     "h": [
+      50.5,
+      null
+     ],
+     "t": "Dec 24 ~7:14 AM ET (statz.ai stored copy)",
+     "live": true,
+     "s": "statz_hawaii"
+    },
+    {
+     "b": "FanDuel",
+     "m": "tot",
+     "a": [
+      50.5,
+      null
+     ],
+     "h": [
+      50.5,
+      null
+     ],
+     "t": "Dec 24 ~7:14 AM ET (statz.ai stored copy)",
+     "live": true,
+     "s": "statz_hawaii"
+    },
+    {
+     "b": "Fanatics",
+     "m": "tot",
+     "a": [
+      51,
+      null
+     ],
+     "h": [
+      51,
+      null
+     ],
+     "t": "Dec 24 ~7:14 AM ET (statz.ai stored copy)",
+     "live": true,
+     "s": "statz_hawaii"
+    },
+    {
+     "b": "Caesars",
+     "m": "tot",
+     "a": [
+      51,
+      null
+     ],
+     "h": [
+      51,
+      null
+     ],
+     "t": "Dec 24 ~7:14 AM ET (statz.ai stored copy)",
+     "live": true,
+     "s": "statz_hawaii"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      51.5,
+      null
+     ],
+     "h": [
+      51.5,
+      null
+     ],
+     "t": "Dec 24 ~7:14 AM ET (statz.ai stored copy)",
+     "live": true,
+     "s": "statz_hawaii"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      110
+     ],
+     "h": [
+      null,
+      -130
+     ],
+     "t": "Dec 24 ~7:14 AM ET (statz.ai stored copy); decimal 2.10/1.77 converted",
+     "live": true,
+     "s": "statz_hawaii"
+    },
+    {
+     "b": "TheSpread (book unnamed)",
+     "m": "sp",
+     "a": [
+      3,
+      -105
+     ],
+     "h": [
+      -3,
+      -115
+     ],
+     "t": "Dec 24 9:10 AM ET",
+     "live": true,
+     "s": "ts_hawaii"
+    },
+    {
+     "b": "TheSpread (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      140
+     ],
+     "h": [
+      null,
+      -165
+     ],
+     "t": "Dec 24 9:10 AM ET",
+     "live": true,
+     "s": "ts_hawaii"
+    },
+    {
+     "b": "TheSpread (book unnamed)",
+     "m": "tot",
+     "a": [
+      51,
+      -112
+     ],
+     "h": [
+      51,
+      -108
+     ],
+     "t": "Dec 24 9:10 AM ET",
+     "live": true,
+     "s": "ts_hawaii"
+    },
+    {
+     "b": "VSiN (book unnamed)",
+     "m": "sp",
+     "a": [
+      2.5,
+      -108
+     ],
+     "h": [
+      -2.5,
+      -112
+     ],
+     "t": "Dec 23 7:50 PM ET",
+     "live": false,
+     "s": "vsin_hawaii"
+    },
+    {
+     "b": "VSiN (book unnamed)",
+     "m": "tot",
+     "a": [
+      51.5,
+      100
+     ],
+     "h": [
+      51.5,
+      -120
+     ],
+     "t": "Dec 23 7:50 PM ET",
+     "live": false,
+     "s": "vsin_hawaii"
+    },
+    {
+     "b": "BetMGM",
+     "m": "sp",
+     "a": [
+      3,
+      null
+     ],
+     "h": [
+      -3,
+      -110
+     ],
+     "t": "Dec 23 10:45 PM ET (Action Network feed via GSP)",
+     "live": false,
+     "s": "gsp_hawaii"
+    },
+    {
+     "b": "BetMGM",
+     "m": "ml",
+     "a": [
+      null,
+      130
+     ],
+     "h": [
+      null,
+      -155
+     ],
+     "t": "Dec 23 10:45 PM ET (Action Network feed via GSP)",
+     "live": false,
+     "s": "gsp_hawaii"
+    },
+    {
+     "b": "BetMGM",
+     "m": "tot",
+     "a": [
+      50.5,
+      -118
+     ],
+     "h": [
+      50.5,
+      -102
+     ],
+     "t": "Dec 23 10:45 PM ET (Action Network feed via GSP)",
+     "live": false,
+     "s": "gsp_hawaii"
+    },
+    {
+     "b": "bet365",
+     "m": "sp",
+     "a": [
+      3.5,
+      null
+     ],
+     "h": [
+      -3.5,
+      100
+     ],
+     "t": "Dec 23 10:45 PM ET (Action Network feed via GSP)",
+     "live": false,
+     "s": "gsp_hawaii"
+    },
+    {
+     "b": "bet365",
+     "m": "ml",
+     "a": [
+      null,
+      129
+     ],
+     "h": [
+      null,
+      -154
+     ],
+     "t": "Dec 23 10:45 PM ET (Action Network feed via GSP)",
+     "live": false,
+     "s": "gsp_hawaii"
+    },
+    {
+     "b": "bet365",
+     "m": "tot",
+     "a": [
+      51.5,
+      -105
+     ],
+     "h": [
+      51.5,
+      -115
+     ],
+     "t": "Dec 23 10:45 PM ET (Action Network feed via GSP)",
+     "live": false,
+     "s": "gsp_hawaii"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      3,
+      null
+     ],
+     "h": [
+      -3,
+      -108
+     ],
+     "t": "Dec 23 10:45 PM ET (Action Network feed via GSP)",
+     "live": false,
+     "s": "gsp_hawaii"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      130
+     ],
+     "h": [
+      null,
+      -155
+     ],
+     "t": "Dec 23 10:45 PM ET (Action Network feed via GSP)",
+     "live": false,
+     "s": "gsp_hawaii"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      50.5,
+      -118
+     ],
+     "h": [
+      50.5,
+      -102
+     ],
+     "t": "Dec 23 10:45 PM ET (Action Network feed via GSP)",
+     "live": false,
+     "s": "gsp_hawaii"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      2.5,
+      null
+     ],
+     "h": [
+      -2.5,
+      -124
+     ],
+     "t": "Dec 23 10:45 PM ET (Action Network feed via GSP)",
+     "live": false,
+     "s": "gsp_hawaii"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      128
+     ],
+     "h": [
+      null,
+      -154
+     ],
+     "t": "Dec 23 10:45 PM ET (Action Network feed via GSP)",
+     "live": false,
+     "s": "gsp_hawaii"
+    },
+    {
+     "b": "FanDuel",
+     "m": "tot",
+     "a": [
+      50.5,
+      -115
+     ],
+     "h": [
+      50.5,
+      -105
+     ],
+     "t": "Dec 23 10:45 PM ET (Action Network feed via GSP)",
+     "live": false,
+     "s": "gsp_hawaii"
+    },
+    {
+     "b": "Fanatics",
+     "m": "sp",
+     "a": [
+      3,
+      null
+     ],
+     "h": [
+      -3,
+      -110
+     ],
+     "t": "Dec 23 10:45 PM ET (Action Network feed via GSP)",
+     "live": false,
+     "s": "gsp_hawaii"
+    },
+    {
+     "b": "Fanatics",
+     "m": "ml",
+     "a": [
+      null,
+      130
+     ],
+     "h": [
+      null,
+      -155
+     ],
+     "t": "Dec 23 10:45 PM ET (Action Network feed via GSP)",
+     "live": false,
+     "s": "gsp_hawaii"
+    },
+    {
+     "b": "Fanatics",
+     "m": "tot",
+     "a": [
+      51.5,
+      -105
+     ],
+     "h": [
+      51.5,
+      -115
+     ],
+     "t": "Dec 23 10:45 PM ET (Action Network feed via GSP)",
+     "live": false,
+     "s": "gsp_hawaii"
+    },
+    {
+     "b": "Caesars",
+     "m": "sp",
+     "a": [
+      3,
+      null
+     ],
+     "h": [
+      -3,
+      -106
+     ],
+     "t": "Dec 23 10:45 PM ET (Action Network feed via GSP)",
+     "live": false,
+     "s": "gsp_hawaii"
+    },
+    {
+     "b": "Caesars",
+     "m": "ml",
+     "a": [
+      null,
+      129
+     ],
+     "h": [
+      null,
+      -152
+     ],
+     "t": "Dec 23 10:45 PM ET (Action Network feed via GSP)",
+     "live": false,
+     "s": "gsp_hawaii"
+    },
+    {
+     "b": "Caesars",
+     "m": "tot",
+     "a": [
+      51,
+      -112
+     ],
+     "h": [
+      51,
+      -108
+     ],
+     "t": "Dec 23 10:45 PM ET (Action Network feed via GSP)",
+     "live": false,
+     "s": "gsp_hawaii"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      2.5,
+      null
+     ],
+     "h": [
+      -2.5,
+      null
+     ],
+     "t": "Dec 12 (CBS, side not stated; matches open)",
+     "live": false,
+     "s": "cbs_bowls"
+    }
+   ],
+   "handle": [
+    {
+     "b": "TheSpread chart (book unnamed; tickets or money not stated)",
+     "m": "Spread",
+     "side": "UNLV -3",
+     "money": null,
+     "bets": 67,
+     "s": "ts_hawaii",
+     "t": "Dec 24 9:10 AM ET"
+    }
+   ],
+   "odds_note": "Conflicting same-day reads: statz.ai (copy ~7:14 AM ET) shows UNLV -2.5 at six named books, DK ML -130/+110, totals 50.5-51.5; TheSpread 9:10 AM ET shows UNLV -3 (-115), ML -165 (book unnamed). Named six-book board Dec 23 10:45 PM ET had -3 at four books. No fresh named-book read after 9:10 AM.",
+   "history": [
+    {
+     "m": "Spread, UNLV",
+     "s": "gsp_hawaii",
+     "pts": [
+      {
+       "t": "Open",
+       "v": -2.5
+      },
+      {
+       "t": "Dec 23 10:45 PM (4 of 6 books)",
+       "v": -3
+      }
+     ]
+    },
+    {
+     "m": "Total",
+     "s": "gsp_hawaii",
+     "pts": [
+      {
+       "t": "Open",
+       "v": 52.5
+      },
+      {
+       "t": "Dec 23 10:45 PM",
+       "v": 50.5
+      }
+     ]
+    },
+    {
+     "m": "Moneyline, UNLV (DraftKings)",
+     "s": "gsp_hawaii",
+     "pts": [
+      {
+       "t": "Open",
+       "v": -130
+      },
+      {
+       "t": "Dec 23 10:45 PM",
+       "v": -155
+      }
+     ]
+    },
+    {
+     "m": "Spread price, UNLV -3 (TheSpread)",
+     "s": "ts_hawaii",
+     "pts": [
+      {
+       "t": "Open",
+       "v": -103
+      },
+      {
+       "t": "Dec 24 9:10 AM",
+       "v": -115
+      }
+     ]
+    }
+   ],
+   "third_party": [
+    {
+     "name": "ESPN FPI (via GSP)",
+     "side": "home",
+     "prob": 56.2,
+     "s": "gsp_hawaii"
+    },
+    {
+     "name": "statz.ai model",
+     "side": "home",
+     "prob": 54,
+     "margin": 2,
+     "s": "statz_hawaii"
+    }
+   ],
+   "factors": {
+    "Personnel": [
+     {
+      "x": "SDSU: leading WR Jaylon Hawkins (33-560), WR Jordan Napier, TE Jackson Ford, S Jelani McLaughlin in portal, not expected to play; S Josh Hunter, WR Bert Emanuel Jr. injured. Redshirt freshman Stone Saunders expected at QB (WJOX). UNLV: EDGE Elias Rudolph in portal; S Tre Fulton, WR DeAngelo Irvin out; Jackson Arnold starts. No draft or coaching opt-outs.",
+      "tier": "credible",
+      "s": "gsp_hawaii"
+     }
+    ],
+    "Weather": [
+     {
+      "x": "NWS: 80 degrees, mostly sunny, ENE wind near 16 mph.",
+      "tier": "credible",
+      "s": "gsp_hawaii"
+     }
+    ],
+    "Season stats": [
+     {
+      "x": "SDSU 6-7: 24.7 PPG, 30.0 allowed, 326.5 YPG, 415.8 allowed. UNLV 8-4: 26.2 PPG, 23.7 allowed, 372.8 YPG, 377.8 allowed.",
+      "tier": "credible",
+      "s": "gsp_hawaii"
+     }
+    ]
+   },
+   "matchup": {
+    "s": "gsp_hawaii",
+    "asof": "Dec 23 (GSP, ESPN stats)",
+    "window": "2026 season",
+    "head": "UNLV's Arnold-led offense vs a thinned SDSU receiving corps",
+    "body": "UNLV outscores opponents by 2.5 a game; SDSU is outscored by 5.3, a 7.8-point season gap against a 3-point line. UNLV is 4-1 in its last five (last: 31-24 over Northern Illinois); SDSU 3-2 (last: 26-20 over Washington State). Arnold: 2,370 yds, 20 TD, 7 INT; Saunders: 1,206 yds, 4 TD, 7 INT.",
+    "change": "16:12: statz.ai six-book board shows UNLV -2.5 (vs -3 last night), model UNLV -2 / 54%; direction of the line is now unclear.",
+    "records": [
+     [
+      "Season",
+      "6-7",
+      "8-4"
+     ]
+    ],
+    "compare": [
+     [
+      "Points",
+      24.7,
+      26.2,
+      0
+     ],
+     [
+      "Points allowed",
+      30.0,
+      23.7,
+      1
+     ],
+     [
+      "Total yards",
+      326.5,
+      372.8,
+      0
+     ],
+     [
+      "Total yards allowed",
+      415.8,
+      377.8,
+      1
+     ]
+    ],
+    "players": {
+     "a": [
+      [
+       "Stone Saunders",
+       null,
+       "95/190, 1,206 yds, 4 TD, 7 INT",
+       null
+      ],
+      [
+       "Javion Kinnard",
+       null,
+       "154-930, 6 TD",
+       null
+      ]
+     ],
+     "h": [
+      [
+       "Jackson Arnold",
+       null,
+       "179/305, 2,370 yds, 20 TD, 7 INT",
+       null
+      ],
+      [
+       "Jai'Den Thomas",
+       null,
+       "186-858, 8 TD",
+       null
+      ],
+      [
+       "Kayden McGee",
+       null,
+       "26-609, 7 TD",
+       null
+      ]
+     ]
+    },
+    "gaps": "Full five-game logs and venue splits not on page (neutral site anyway). No splits.",
+    "call": "pass",
+    "line": -2.5,
+    "line_ref": "DraftKings/FanDuel/BetMGM/Caesars/Fanatics/BetRivers \u00b7 Dec 24 ~7:14 AM ET (statz.ai)"
+   },
+   "score": {
+    "side": "h",
+    "market": "sp",
+    "selection": "UNLV -2.5",
+    "line": -2.5,
+    "factors": [
+     {
+      "k": "price",
+      "pts": 0,
+      "note": "Best UNLV number -2.5 (-124 FanDuel) vs consensus -3 (-106 to -110): within 1 point.",
+      "s": "gsp_hawaii"
+     },
+     {
+      "k": "line_move",
+      "pts": 0,
+      "note": "Opened -2.5, -3 at 4 of 6 books Dec 23 night (GSP), but statz.ai shows -2.5 at six books today while TheSpread shows -3 (-115): no clear move.",
+      "s": "statz_hawaii"
+     },
+     {
+      "k": "matchup",
+      "pts": 1,
+      "note": "Season scoring margin gap 7.8 points vs a 2.5-3 point line; season baseline only (no last-five margins), so +1.",
+      "s": "gsp_hawaii"
+     },
+     {
+      "k": "injury",
+      "pts": 1,
+      "note": "SDSU loses its leading receiver, TE and a safety to the portal plus two injured starters, with a freshman QB; UNLV loses an edge rusher and two injured starters.",
+      "s": "gsp_hawaii"
+     },
+     {
+      "k": "form",
+      "pts": 1,
+      "note": "UNLV 4-1 last five vs SDSU 3-2.",
+      "s": "gsp_hawaii"
+     },
+     {
+      "k": "ratings",
+      "pts": 0,
+      "note": "ESPN FPI 56.2% and statz.ai 54% / UNLV -2 vs market ~57-58% no-vig and -2.5: within 5 points, slightly below market.",
+      "s": "gsp_hawaii"
+     },
+     {
+      "k": "handle",
+      "pts": -1,
+      "note": "67% of an unlabeled public split on UNLV with no money-percent edge shown (TheSpread).",
+      "s": "ts_hawaii"
+     }
+    ],
+    "total": 2,
+    "units": 0
+   },
+   "verdict": "rejected",
+   "verdict_note": "Pass: UNLV -2.5 now scores +2 (injury, matchup, form +1; handle -1; line_move drops to 0 as today's boards conflict, -2.5 at six books vs -3 at TheSpread; price and ratings 0)."
+  },
+  {
+   "id": "nfl-hou-phi",
+   "sport": "NFL",
+   "away": "Texans",
+   "home": "Eagles",
+   "start": "Thu 8:15 PM ET (Lincoln Financial Field; Prime Video)",
+   "odds": [
+    {
+     "b": "bet365",
+     "m": "sp",
+     "a": [
+      -6.5,
+      -116
+     ],
+     "h": [
+      6.5,
+      -104
+     ],
+     "t": "Dec 24 ~11:30 AM ET read (VegasInsider)",
+     "live": true,
+     "s": "vi_houphi"
+    },
+    {
+     "b": "bet365",
+     "m": "ml",
+     "a": [
+      null,
+      -320
+     ],
+     "h": [
+      null,
+      260
+     ],
+     "t": "Dec 24 ~11:30 AM ET read (VegasInsider)",
+     "live": true,
+     "s": "vi_houphi"
+    },
+    {
+     "b": "bet365",
+     "m": "tot",
+     "a": [
+      35.5,
+      -111
+     ],
+     "h": [
+      35.5,
+      -109
+     ],
+     "t": "Dec 24 ~11:30 AM ET read (VegasInsider)",
+     "live": true,
+     "s": "vi_houphi"
+    },
+    {
+     "b": "BetMGM",
+     "m": "sp",
+     "a": [
+      -6.5,
+      -112
+     ],
+     "h": [
+      6.5,
+      -105
+     ],
+     "t": "Dec 24 ~11:30 AM ET read (VegasInsider)",
+     "live": true,
+     "s": "vi_houphi"
+    },
+    {
+     "b": "BetMGM",
+     "m": "ml",
+     "a": [
+      null,
+      -325
+     ],
+     "h": [
+      null,
+      260
+     ],
+     "t": "Dec 24 ~11:30 AM ET read (VegasInsider)",
+     "live": true,
+     "s": "vi_houphi"
+    },
+    {
+     "b": "BetMGM",
+     "m": "tot",
+     "a": [
+      35.5,
+      -110
+     ],
+     "h": [
+      35.5,
+      -108
+     ],
+     "t": "Dec 24 ~11:30 AM ET read (VegasInsider)",
+     "live": true,
+     "s": "vi_houphi"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      -6.5,
+      -113
+     ],
+     "h": [
+      6.5,
+      -106
+     ],
+     "t": "Dec 24 ~11:30 AM ET read (VegasInsider)",
+     "live": true,
+     "s": "vi_houphi"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      -325
+     ],
+     "h": [
+      null,
+      263
+     ],
+     "t": "Dec 24 ~11:30 AM ET read (VegasInsider)",
+     "live": true,
+     "s": "vi_houphi"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      35.5,
+      -114
+     ],
+     "h": [
+      35.5,
+      -105
+     ],
+     "t": "Dec 24 ~11:30 AM ET read (VegasInsider)",
+     "live": true,
+     "s": "vi_houphi"
+    },
+    {
+     "b": "Caesars",
+     "m": "sp",
+     "a": [
+      -6.5,
+      -114
+     ],
+     "h": [
+      6.5,
+      -105
+     ],
+     "t": "Dec 24 ~11:30 AM ET read (VegasInsider)",
+     "live": true,
+     "s": "vi_houphi"
+    },
+    {
+     "b": "Caesars",
+     "m": "ml",
+     "a": [
+      null,
+      -320
+     ],
+     "h": [
+      null,
+      255
+     ],
+     "t": "Dec 24 ~11:30 AM ET read (VegasInsider)",
+     "live": true,
+     "s": "vi_houphi"
+    },
+    {
+     "b": "Caesars",
+     "m": "tot",
+     "a": [
+      35.5,
+      -114
+     ],
+     "h": [
+      35.5,
+      -106
+     ],
+     "t": "Dec 24 ~11:30 AM ET read (VegasInsider)",
+     "live": true,
+     "s": "vi_houphi"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      -6.5,
+      -116
+     ],
+     "h": [
+      6.5,
+      -104
+     ],
+     "t": "Dec 24 ~11:30 AM ET read (VegasInsider)",
+     "live": true,
+     "s": "vi_houphi"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      -330
+     ],
+     "h": [
+      null,
+      265
+     ],
+     "t": "Dec 24 ~11:30 AM ET read (VegasInsider)",
+     "live": true,
+     "s": "vi_houphi"
+    },
+    {
+     "b": "FanDuel",
+     "m": "tot",
+     "a": [
+      35.5,
+      -110
+     ],
+     "h": [
+      35.5,
+      -110
+     ],
+     "t": "Dec 24 ~11:30 AM ET read (VegasInsider)",
+     "live": true,
+     "s": "vi_houphi"
+    },
+    {
+     "b": "Hard Rock",
+     "m": "sp",
+     "a": [
+      -6.5,
+      -115
+     ],
+     "h": [
+      6.5,
+      -105
+     ],
+     "t": "Dec 24 ~11:30 AM ET read (VegasInsider)",
+     "live": true,
+     "s": "vi_houphi"
+    },
+    {
+     "b": "Hard Rock",
+     "m": "ml",
+     "a": [
+      null,
+      -350
+     ],
+     "h": [
+      null,
+      260
+     ],
+     "t": "Dec 24 ~11:30 AM ET read (VegasInsider)",
+     "live": true,
+     "s": "vi_houphi"
+    },
+    {
+     "b": "Hard Rock",
+     "m": "tot",
+     "a": [
+      36,
+      -105
+     ],
+     "h": [
+      36,
+      -115
+     ],
+     "t": "Dec 24 ~11:30 AM ET read (VegasInsider)",
+     "live": true,
+     "s": "vi_houphi"
+    },
+    {
+     "b": "Fanatics",
+     "m": "sp",
+     "a": [
+      -6.5,
+      -115
+     ],
+     "h": [
+      6.5,
+      -105
+     ],
+     "t": "Dec 24 ~11:30 AM ET read (VegasInsider)",
+     "live": true,
+     "s": "vi_houphi"
+    },
+    {
+     "b": "Fanatics",
+     "m": "ml",
+     "a": [
+      null,
+      -330
+     ],
+     "h": [
+      null,
+      260
+     ],
+     "t": "Dec 24 ~11:30 AM ET read (VegasInsider)",
+     "live": true,
+     "s": "vi_houphi"
+    },
+    {
+     "b": "Fanatics",
+     "m": "tot",
+     "a": [
+      35.5,
+      -110
+     ],
+     "h": [
+      35.5,
+      -110
+     ],
+     "t": "Dec 24 ~11:30 AM ET read (VegasInsider)",
+     "live": true,
+     "s": "vi_houphi"
+    },
+    {
+     "b": "Kalshi (prediction market)",
+     "m": "sp",
+     "a": [
+      -6.5,
+      -108
+     ],
+     "h": [
+      6.5,
+      104
+     ],
+     "t": "Dec 24 ~11:30 AM ET read (VegasInsider)",
+     "live": true,
+     "s": "vi_houphi"
+    },
+    {
+     "b": "Kalshi (prediction market)",
+     "m": "tot",
+     "a": [
+      35.5,
+      -104
+     ],
+     "h": [
+      35.5,
+      -100
+     ],
+     "t": "Dec 24 ~11:30 AM ET read (VegasInsider)",
+     "live": true,
+     "s": "vi_houphi"
+    },
+    {
+     "b": "Fox Sports (book unnamed)",
+     "m": "sp",
+     "a": [
+      -7,
+      null
+     ],
+     "h": [
+      7,
+      null
+     ],
+     "t": "Dec 24 ~9:18 AM ET (stored copy)",
+     "live": true,
+     "s": "fox_houphi"
+    },
+    {
+     "b": "Fox Sports (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      -346
+     ],
+     "h": [
+      null,
+      277
+     ],
+     "t": "Dec 24 ~9:18 AM ET (stored copy)",
+     "live": true,
+     "s": "fox_houphi"
+    },
+    {
+     "b": "Fox Sports (book unnamed)",
+     "m": "tot",
+     "a": [
+      35.5,
+      -113
+     ],
+     "h": [
+      35.5,
+      -107
+     ],
+     "t": "Dec 24 ~9:18 AM ET (stored copy)",
+     "live": true,
+     "s": "fox_houphi"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      -7,
+      -113
+     ],
+     "h": [
+      7,
+      -106
+     ],
+     "t": "Dec 23 ~6:27 PM ET (ClutchPoints)",
+     "live": false,
+     "s": "cp_houphi"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      -359
+     ],
+     "h": [
+      null,
+      288
+     ],
+     "t": "Dec 23 ~6:27 PM ET (ClutchPoints)",
+     "live": false,
+     "s": "cp_houphi"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      35.5,
+      -112
+     ],
+     "h": [
+      35.5,
+      -107
+     ],
+     "t": "Dec 23 ~6:27 PM ET (ClutchPoints)",
+     "live": false,
+     "s": "cp_houphi"
+    },
+    {
+     "b": "bet365",
+     "m": "sp",
+     "a": [
+      -7.5,
+      null
+     ],
+     "h": [
+      7.5,
+      null
+     ],
+     "t": "As of Dec 23 (Fox Sports)",
+     "live": false,
+     "s": "fox_wk16"
+    },
+    {
+     "b": "bet365",
+     "m": "ml",
+     "a": [
+      null,
+      -370
+     ],
+     "h": [
+      null,
+      290
+     ],
+     "t": "As of Dec 23 (Fox Sports)",
+     "live": false,
+     "s": "fox_wk16"
+    },
+    {
+     "b": "bet365",
+     "m": "tot",
+     "a": [
+      36.5,
+      null
+     ],
+     "h": [
+      36.5,
+      null
+     ],
+     "t": "As of Dec 23 (Fox Sports)",
+     "live": false,
+     "s": "fox_wk16"
+    },
+    {
+     "b": "bet365",
+     "m": "tot",
+     "a": [
+      35.5,
+      -113
+     ],
+     "h": [
+      35.5,
+      -107
+     ],
+     "t": "Dimers widget, undated (page updated Dec 23 4:39 PM ET)",
+     "live": false,
+     "s": "dimers_houphi"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      -7,
+      -108
+     ],
+     "h": [
+      7,
+      -112
+     ],
+     "t": "Dec 22 12:09 AM ET (OddsTrader)",
+     "live": false,
+     "s": "ot_houphi"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      -370
+     ],
+     "h": [
+      null,
+      295
+     ],
+     "t": "Dec 22 12:09 AM ET (OddsTrader)",
+     "live": false,
+     "s": "ot_houphi"
+    },
+    {
+     "b": "FanDuel",
+     "m": "tot",
+     "a": [
+      37.5,
+      null
+     ],
+     "h": [
+      37.5,
+      null
+     ],
+     "t": "Dec 22 12:09 AM ET (OddsTrader)",
+     "live": false,
+     "s": "ot_houphi"
+    },
+    {
+     "b": "BetMGM",
+     "m": "sp",
+     "a": [
+      -7,
+      -110
+     ],
+     "h": [
+      7,
+      -108
+     ],
+     "t": "Dec 22 12:09 AM ET (OddsTrader)",
+     "live": false,
+     "s": "ot_houphi"
+    },
+    {
+     "b": "BetMGM",
+     "m": "ml",
+     "a": [
+      null,
+      -350
+     ],
+     "h": [
+      null,
+      280
+     ],
+     "t": "Dec 22 12:09 AM ET (OddsTrader)",
+     "live": false,
+     "s": "ot_houphi"
+    },
+    {
+     "b": "BetMGM",
+     "m": "tot",
+     "a": [
+      37,
+      null
+     ],
+     "h": [
+      37,
+      null
+     ],
+     "t": "Dec 22 12:09 AM ET (OddsTrader)",
+     "live": false,
+     "s": "ot_houphi"
+    },
+    {
+     "b": "Caesars",
+     "m": "sp",
+     "a": [
+      -7,
+      -105
+     ],
+     "h": [
+      7,
+      -114
+     ],
+     "t": "Dec 22 12:09 AM ET (OddsTrader)",
+     "live": false,
+     "s": "ot_houphi"
+    },
+    {
+     "b": "Caesars",
+     "m": "ml",
+     "a": [
+      null,
+      -360
+     ],
+     "h": [
+      null,
+      285
+     ],
+     "t": "Dec 22 12:09 AM ET (OddsTrader)",
+     "live": false,
+     "s": "ot_houphi"
+    },
+    {
+     "b": "Caesars",
+     "m": "tot",
+     "a": [
+      37,
+      null
+     ],
+     "h": [
+      37,
+      null
+     ],
+     "t": "Dec 22 12:09 AM ET (OddsTrader)",
+     "live": false,
+     "s": "ot_houphi"
+    },
+    {
+     "b": "Fanatics",
+     "m": "sp",
+     "a": [
+      -7,
+      -110
+     ],
+     "h": [
+      7,
+      -110
+     ],
+     "t": "Dec 22 12:09 AM ET (OddsTrader)",
+     "live": false,
+     "s": "ot_houphi"
+    },
+    {
+     "b": "Fanatics",
+     "m": "ml",
+     "a": [
+      null,
+      -350
+     ],
+     "h": [
+      null,
+      275
+     ],
+     "t": "Dec 22 12:09 AM ET (OddsTrader)",
+     "live": false,
+     "s": "ot_houphi"
+    },
+    {
+     "b": "Hard Rock",
+     "m": "sp",
+     "a": [
+      -6.5,
+      -115
+     ],
+     "h": [
+      6.5,
+      -105
+     ],
+     "t": "Dec 22 12:09 AM ET (OddsTrader)",
+     "live": false,
+     "s": "ot_houphi"
+    },
+    {
+     "b": "Hard Rock",
+     "m": "ml",
+     "a": [
+      null,
+      -350
+     ],
+     "h": [
+      null,
+      275
+     ],
+     "t": "Dec 22 12:09 AM ET (OddsTrader)",
+     "live": false,
+     "s": "ot_houphi"
+    }
+   ],
+   "handle": [
+    {
+     "b": "TheSpread public betting chart (book unnamed)",
+     "m": "Spread",
+     "side": "Texans -6.5",
+     "money": null,
+     "bets": 58,
+     "s": "ts_houphi",
+     "t": "Dec 24 8:37 AM ET"
+    },
+    {
+     "b": "Fox Sports (split source unnamed)",
+     "m": "Spread",
+     "side": "Texans -7",
+     "money": 60,
+     "bets": 58,
+     "s": "fox_houphi",
+     "t": "Dec 24 ~9:18 AM ET"
+    },
+    {
+     "b": "Fox Sports (split source unnamed)",
+     "m": "Moneyline",
+     "side": "Texans",
+     "money": 71,
+     "bets": 75,
+     "s": "fox_houphi",
+     "t": "Dec 24 ~9:18 AM ET"
+    },
+    {
+     "b": "Fox Sports (split source unnamed)",
+     "m": "Total",
+     "side": "Under 35.5",
+     "money": 65,
+     "bets": 78,
+     "s": "fox_houphi",
+     "t": "Dec 24 ~9:18 AM ET"
+    }
+   ],
+   "odds_note": "Latest named board still VegasInsider ~11:30 AM ET (Texans -6.5 at seven books, total 35.5); refresh blocked this run. Fox splits: spread 60% money / 58% bets on Houston; total 78% of bets but only 65% of money on the Under (Over 22% bets / 35% money).",
+   "history": [
+    {
+     "m": "Spread, Texans",
+     "s": "ot_houphi",
+     "pts": [
+      {
+       "t": "May open (Eagles -2.5)",
+       "v": 2.5
+      },
+      {
+       "t": "Dec 18",
+       "v": -6.5
+      },
+      {
+       "t": "Borgata reopen Sun Dec 20",
+       "v": -8
+      },
+      {
+       "t": "Dec 22 (most books)",
+       "v": -7
+      },
+      {
+       "t": "Dec 23 DraftKings",
+       "v": -7
+      }
+     ]
+    },
+    {
+     "m": "Total",
+     "s": "ot_houphi",
+     "pts": [
+      {
+       "t": "May open",
+       "v": 41.5
+      },
+      {
+       "t": "Dec 18",
+       "v": 41
+      },
+      {
+       "t": "After Milton injury",
+       "v": 37
+      },
+      {
+       "t": "Dec 22 low",
+       "v": 36.5
+      },
+      {
+       "t": "Dec 23 DraftKings",
+       "v": 35.5
+      }
+     ]
+    },
+    {
+     "m": "Spread, Texans (same-day)",
+     "s": "vi_houphi",
+     "pts": [
+      {
+       "t": "Dec 23 10:30 AM (8 books, BI)",
+       "v": -7
+      },
+      {
+       "t": "Dec 24 ~11:30 AM (7 books, VI)",
+       "v": -6.5
+      }
+     ]
+    },
+    {
+     "m": "Total (same-day)",
+     "s": "vi_houphi",
+     "pts": [
+      {
+       "t": "Dec 23 10:30 AM (7 of 8 books, BI)",
+       "v": 36.5
+      },
+      {
+       "t": "Dec 24 ~11:30 AM (6 of 7 books, VI)",
+       "v": 35.5
+      }
+     ]
+    }
+   ],
+   "third_party": [
+    {
+     "name": "Dimers model",
+     "side": "away",
+     "prob": 73.3,
+     "margin": 7,
+     "s": "dimers_houphi"
+    }
+   ],
+   "factors": {
+    "Quarterbacks": [
+     {
+      "x": "Tanner McKee confirmed to start; rookie Cole Payton backup. Milton out (high ankle sprain, no surgery). Texans: C.J. Stroud.",
+      "tier": "credible",
+      "s": "inq_inj"
+     }
+    ],
+    "Injuries": [
+     {
+      "x": "Eagles final report: OUT Barkley (neck; reportedly to IR, season over per ESPN via Inquirer), Milton, Shipley, Woolen, Byron Young, Darius Cooper. QUESTIONABLE Jalen Carter, Jonathan Jones, Kelee Ringo. Goedert returns (first game since Week 12); DeVonta Smith and Jake Elliott available. Tank Bigsby in line to start at RB.",
+      "tier": "credible",
+      "s": "inq_inj"
+     },
+     {
+      "x": "Texans final report: OUT Ed Ingram, Marlin Klein, Henry To'oTo'o, Tommy Togiai. QUESTIONABLE Tank Dell (abdomen). Will Anderson Jr., Clowney, Hunter, Stingley full participants Wednesday, no designation.",
+      "tier": "credible",
+      "s": "athlon_hou"
+     }
+    ],
+    "Weather": [
+     {
+      "x": "NWS via OddsTrader: flood watch through Christmas morning; Thursday rain, possible thunderstorm, 1-2 in., gusts to 40 mph; Thursday night 100% rain, low near 36. Covers: 76% rain, gusts to 17 mph.",
+      "tier": "credible",
+      "s": "ot_houphi"
+     }
+    ],
+    "Season stats": [
+     {
+      "x": "Texans 23.1 PPG, 21.1 allowed, 352.9 YPG (31st rushing). Eagles 18.6 PPG, 26.1 allowed, 287.7 YPG (OddsTrader; CBS has 265.9). Turnover margin HOU +1, PHI -7.",
+      "tier": "credible",
+      "s": "ot_houphi"
+     }
+    ],
+    "Trends": [
+     {
+      "x": "Both 4-10 ATS; HOU 3-9 ATS as favorite, 2-4 ATS on road; PHI 2-6 ATS at home. Both 7-7 O/U. Eagles lead series 6-0.",
+      "tier": "analysis",
+      "s": "ot_houphi"
+     }
+    ],
+    "Market": [
+     {
+      "x": "Prediction market (Deadspin, Dec 22, platform unnamed): Texans to win at 76 cents on $500K+ volume; Texans -7.5 at 46 cents.",
+      "tier": "analysis",
+      "s": "deadspin_houphi"
+     }
+    ]
+   },
+   "matchup": {
+    "s": "ot_houphi",
+    "asof": "Dec 22 (OddsTrader), Dec 23 (Inquirer), Dec 24 (VegasInsider, TheSpread)",
+    "window": "2026 season",
+    "head": "Stroud's passing game vs a depleted Eagles team on its third QB",
+    "body": "Houston scores 23.1 and allows 21.1; Philadelphia scores 18.6 and allows 26.1, a season scoring-margin gap of about 9.5 points against a 7-point line. Philadelphia plays McKee (0-3 ATS in his 2026 starts, 15 PPG) with Barkley and Carter not practicing Monday. Rain and wind are forecast. Houston has scored 10, 19 and 10 in its last three.",
+    "change": "16:12: Fox splits show the public 78% on the Under with money only 65%; no new injury news; Eagles official page confirms Carter, J. Jones, Ringo questionable.",
+    "records": [
+     [
+      "Season",
+      "5-9",
+      "4-10"
+     ]
+    ],
+    "compare": [
+     [
+      "Points",
+      23.1,
+      18.6,
+      0
+     ],
+     [
+      "Points allowed",
+      21.1,
+      26.1,
+      1
+     ],
+     [
+      "Total yards",
+      352.9,
+      287.7,
+      0
+     ]
+    ],
+    "recent": {
+     "a": [
+      [
+       "Dec 20",
+       "vs JAX",
+       "L",
+       10,
+       16
+      ]
+     ],
+     "h": [
+      [
+       "Dec 19",
+       "vs SEA",
+       "L",
+       17,
+       25
+      ]
+     ]
+    },
+    "players": {
+     "a": [
+      [
+       "C.J. Stroud",
+       null,
+       "3,729 yds, 27 TD, 8 INT",
+       null
+      ],
+      [
+       "Nico Collins",
+       null,
+       "61 rec, 773 yds, 6 TD",
+       null
+      ],
+      [
+       "Woody Marks",
+       null,
+       "496 rush yds, 2 TD",
+       null
+      ]
+     ],
+     "h": [
+      [
+       "Tanner McKee",
+       null,
+       "704 yds, 2 TD, 3 INT (3 starts)",
+       null
+      ],
+      [
+       "DeVonta Smith",
+       null,
+       "710 yds, 6 TD",
+       null
+      ],
+      [
+       "Saquon Barkley",
+       null,
+       "558 rush yds, 6 TD",
+       null
+      ]
+     ]
+    },
+    "gaps": "No home/away records, yards allowed, full last-five logs or player games played on the pages read. No splits.",
+    "call": "pass"
+   },
+   "score": {
+    "side": "h",
+    "market": "tot",
+    "selection": "Under 35.5",
+    "line": 35.5,
+    "factors": [
+     {
+      "k": "price",
+      "pts": 0,
+      "note": "Best Under 35.5 -105 (DraftKings) vs seven-book consensus -105 to -110: within 1 point.",
+      "s": "vi_houphi"
+     },
+     {
+      "k": "weather",
+      "pts": 1,
+      "note": "Carried from 7:12: NWS (via OddsTrader) heavy rain, gusts to 40 mph; Covers milder. No fresh forecast read this run.",
+      "s": "ot_houphi"
+     },
+     {
+      "k": "line_move",
+      "pts": 1,
+      "note": "Total 41.5 open, 37.5/36.5 Dec 23, 35.5 at six of seven books today (largely QB/injury driven).",
+      "s": "vi_houphi"
+     },
+     {
+      "k": "ratings",
+      "pts": 1,
+      "note": "Dimers projects 20-13 = 33, 2.5 under 35.5 (now below the 3-point bar for +2).",
+      "s": "dimers_houphi"
+     },
+     {
+      "k": "injury",
+      "pts": 1,
+      "note": "Eagles: third-string QB McKee, Barkley out, Bigsby starts; Goedert returns. Texans TE Klein out, Dell questionable.",
+      "s": "inq_inj"
+     },
+     {
+      "k": "matchup",
+      "pts": -1,
+      "note": "Season scoring: Texans games average 44.2 combined points, Eagles games 44.7.",
+      "s": "ot_houphi"
+     },
+     {
+      "k": "handle",
+      "pts": -1,
+      "note": "Fox: 78% of total bets on the Under but 65% of money, so the money gap leans Over (22% bets / 35% money): heavy public on the Under with no money edge.",
+      "s": "fox_houphi"
+     }
+    ],
+    "total": 2,
+    "units": 0
+   },
+   "verdict": "rejected",
+   "verdict_note": "Pass: Under 35.5 falls to +2 (weather, line_move, ratings, injury +1; matchup -1; new handle -1 as the bet count is 78% Under but money only 65%). Texans -6.5 stays +2 (Fox spread split 58% bets / 60% money, no meaningful gap): pass. Eagles +6.5 carries injury -2: pass."
+  }
+ ],
+ "props": [
+  {
+   "player": "Nico Collins",
+   "team": "Texans",
+   "game": "nfl-hou-phi",
+   "market": "Anytime TD",
+   "line": null,
+   "over": 165,
+   "under": null,
+   "book": "FanDuel (FanDuel Research)",
+   "t": "Dec 24 10:40 AM ET",
+   "s": "fdr_houphi"
+  },
+  {
+   "player": "Tank Bigsby",
+   "team": "Eagles",
+   "game": "nfl-hou-phi",
+   "market": "Anytime TD",
+   "line": null,
+   "over": 175,
+   "under": null,
+   "book": "FanDuel (FanDuel Research)",
+   "t": "Dec 24 10:40 AM ET",
+   "s": "fdr_houphi"
+  }
+ ],
+ "intel": [
+  {
+   "title": "No plays this run",
+   "body": "Under 35.5 (Texans-Eagles) +2, UNLV -2.5 +2, Texans -6.5 +2: all passes.",
+   "tier": "analysis",
+   "rel": "high",
+   "sport": null,
+   "game": null,
+   "at": "Dec 24 4:12 PM",
+   "s": "ledger"
+  },
+  {
+   "title": "Public hammering the Under, money less so",
+   "body": "Fox: total 78% of bets but 65% of money on Under 35.5; Over has 22% of bets and 35% of money. Spread 58% bets / 60% money on Houston; ML 75% bets / 71% money on Houston.",
+   "tier": "analysis",
+   "rel": "med",
+   "sport": "NFL",
+   "game": "nfl-hou-phi",
+   "at": "Dec 24 ~9:18 AM",
+   "s": "fox_houphi"
+  },
+  {
+   "title": "Hawaii Bowl boards disagree: -2.5 vs -3",
+   "body": "statz.ai shows UNLV -2.5 at DraftKings, FanDuel, BetMGM, Caesars, Fanatics, BetRivers (DK ML -130); TheSpread shows -3 (-115), ML -165. statz.ai model: UNLV 54%, 26-24.",
+   "tier": "analysis",
+   "rel": "med",
+   "sport": "CFB",
+   "game": "cfb-hb-sdsu-unlv",
+   "at": "Dec 24",
+   "s": "statz_hawaii"
+  },
+  {
+   "title": "Eagles official report confirms questionables",
+   "body": "Out: Barkley, Cooper, Milton, Shipley, Woolen, Byron Young. Questionable: Jalen Carter (DNP), Jonathan Jones, Kelee Ringo. McKee starts. Inactives due ~6:45 PM ET.",
+   "tier": "official",
+   "rel": "high",
+   "sport": "NFL",
+   "game": "nfl-hou-phi",
+   "at": "Dec 23 4:02 PM",
+   "s": "eagles_inj"
+  },
+  {
+   "title": "Eagles final report: McKee starts, Barkley out, Goedert back",
+   "body": "OUT: Barkley (reportedly IR), Milton, Shipley, Woolen, Byron Young, Cooper. Questionable: Jalen Carter, Jonathan Jones, Ringo. Goedert returns; Bigsby likely starts at RB; Payton backs up McKee.",
+   "tier": "credible",
+   "rel": "high",
+   "sport": "NFL",
+   "game": "nfl-hou-phi",
+   "at": "Dec 23 4:19 PM",
+   "s": "inq_inj"
+  },
+  {
+   "title": "Texans final report: four out, Dell questionable",
+   "body": "OUT: Ingram, TE Marlin Klein, To'oTo'o, Togiai. Tank Dell questionable. Anderson, Hunter, Clowney, Stingley full go.",
+   "tier": "credible",
+   "rel": "med",
+   "sport": "NFL",
+   "game": "nfl-hou-phi",
+   "at": "Dec 24",
+   "s": "athlon_hou"
+  },
+  {
+   "title": "Texans spread down to -6.5 against the bet count",
+   "body": "Seven books at Texans -6.5 today (VegasInsider) from -7 across eight books Dec 23 (Bettors Insider), with 58% of spread bets on Houston (TheSpread).",
+   "tier": "analysis",
+   "rel": "med",
+   "sport": "NFL",
+   "game": "nfl-hou-phi",
+   "at": "Dec 24",
+   "s": "vi_houphi"
+  },
+  {
+   "title": "Rain and wind forecast for Texans-Eagles",
+   "body": "NWS via OddsTrader: flood watch, 1-2 inches of rain, gusts to 40 mph Thursday; Covers shows 76% rain, gusts 17 mph. Total down from 41 to 35.5 at DraftKings.",
+   "tier": "credible",
+   "rel": "med",
+   "sport": "NFL",
+   "game": "nfl-hou-phi",
+   "at": "Dec 22-23",
+   "s": "ot_houphi"
+  },
+  {
+   "title": "SDSU receivers thinned for Hawaii Bowl",
+   "body": "Leading WR Jaylon Hawkins, WR Napier, TE Ford, S McLaughlin in portal; freshman QB Stone Saunders expected to start. UNLV moved from -2.5 to -3.",
+   "tier": "credible",
+   "rel": "med",
+   "sport": "CFB",
+   "game": "cfb-hb-sdsu-unlv",
+   "at": "Dec 23",
+   "s": "gsp_hawaii"
+  },
+  {
+   "title": "No NBA, NHL, CBB or soccer today",
+   "body": "NBA and NHL off Dec 24; DK Network: 'college basketball has nothing'. NBA returns Dec 25 (five games), NHL Dec 26.",
+   "tier": "credible",
+   "rel": "med",
+   "sport": null,
+   "game": null,
+   "at": "Dec 21",
+   "s": "dk_tv"
+  }
+ ]
+}

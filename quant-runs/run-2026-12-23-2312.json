@@ -1,0 +1,5285 @@
+{
+ "id": "2026-12-23T23:12",
+ "date": "2026-12-23",
+ "label": "Wed Dec 23, 11:12 PM ET",
+ "kind": "Scheduled",
+ "status": "ok",
+ "read_note": "Run started 11:12 PM ET (Wed). Every game on today's slate had started by then (latest listed starts: Warriors-Clippers 10:30 PM, Mavericks-Kings and Nuggets-Lakers 10:00 PM, Frisco Bowl 9:00 PM, Idaho-Arizona State and St. John's-Seton Hall 8:00 PM), so nothing was re-priced or re-scored: all games are carried from the 4:12 PM run unchanged. Page reads were unavailable (ESPN CBB, NBA and CFB scoreboard fetches were refused: permission request not answered in the unattended run), so final scores and any late tips could not be read. A search found no Diamond Head Classic on this date. Grading pass (run at or after 11 PM): the ledger holds no picks, so there was nothing to grade. Not a Sunday or month-end, so no weekly or monthly review.",
+ "summary": "No plays: every game on the Dec 23 slate had started before this 11:12 PM run, and the ledger has no open picks to grade.",
+ "coverage": [
+  {
+   "sport": "NFL",
+   "slate": 0,
+   "priced": 0,
+   "note": "[23:12] No NFL games Wednesday Dec 23."
+  },
+  {
+   "sport": "CFB",
+   "slate": 4,
+   "priced": 4,
+   "note": "[23:12] All games had started by 11:12 PM ET; carried from the 4:12 PM run, not re-priced. 4 bowls; New Orleans Bowl kicked off 2 PM. [4:12] Poinsettia line from CBS (unnamed book), BetRivers Armed Forces moneyline. No splits."
+  },
+  {
+   "sport": "NBA",
+   "slate": 15,
+   "priced": 15,
+   "note": "[23:12] All games had started by 11:12 PM ET; carried from the 4:12 PM run, not re-priced. All 15 games at DraftKings (ESPN ~9:44 AM ET) plus an eight-book Covers board for Mavericks-Kings. [4:12] Injury report added for all 15 (TalkBasket/Athlon). No splits."
+  },
+  {
+   "sport": "NHL",
+   "slate": 0,
+   "priced": 0,
+   "note": "[23:12] League holiday break Dec 23-25; resumes Sat Dec 26 with 11 games (ExpertPicks, ESPN)."
+  },
+  {
+   "sport": "CBB",
+   "slate": 9,
+   "priced": 9,
+   "note": "[23:12] All games had started by 11:12 PM ET; carried from the 4:12 PM run, not re-priced. Whole Division I slate (9 games) priced at named books (SportsLine 7:12 AM: BetMGM, Caesars, DraftKings, FanDuel); 4 games started before 4:12. Minimum met (slate smaller than 15). [4:12] Action Network line for Marquette-Butler; Torvik/KenPom not reached."
+  },
+  {
+   "sport": "EPL",
+   "slate": 0,
+   "priced": 0,
+   "note": "[23:12] No fixture Dec 23; next Sat Dec 26 (SI, carried)."
+  },
+  {
+   "sport": "La Liga",
+   "slate": 0,
+   "priced": 0,
+   "note": "[23:12] No fixture Dec 23 (Football Web Pages December list, carried)."
+  }
+ ],
+ "data_sources": [
+  {
+   "name": "X via Claude in Chrome",
+   "status": "not_connected",
+   "note": "No Claude in Chrome tools in this scheduled cloud session."
+  },
+  {
+   "name": "Sports data tool (schedules, scores)",
+   "status": "unavailable",
+   "note": "No sports data tool in this session."
+  },
+  {
+   "name": "Web search of published odds pages",
+   "status": "failed",
+   "note": "[23:12] ESPN scoreboard fetches refused (permission not answered). One web search (Diamond Head Classic) only. [4:12] Read: Covers (Mavericks-Kings board, NBA injuries), TalkBasket and Athlon injury reports, CBS/Yahoo/News Tribune (Poinsettia), VSiN/SportsBetting3/StatsAlt (Armed Forces), Action Network via Yahoo (Marquette-Butler). ESPN NBA odds and ESPN CBB scoreboard fetches were not approved in time; TeamRankings, Action Network, DK Network and Cleatz pages refused."
+  },
+  {
+   "name": "NBA official injury report PDF",
+   "status": "failed",
+   "note": "2:30 PM ET PDF returned a client error; TalkBasket 1:30 PM ET summary used instead."
+  },
+  {
+   "name": "Betting splits",
+   "status": "failed",
+   "note": "DK Network NBA public betting and Cleatz splits pages refused; no splits for any game."
+  },
+  {
+   "name": "BartTorvik T-Rank",
+   "status": "failed",
+   "note": "No reachable barttorvik.com page for Dec 23."
+  },
+  {
+   "name": "Dashboard artifact files",
+   "status": "ok",
+   "note": "index.json, ledger.json and the 11:12 run read."
+  },
+  {
+   "name": "Independent probability model",
+   "status": "not_built",
+   "note": "No model exists; the scorecard is a factor checklist."
+  }
+ ],
+ "errors": [
+  "[23:12] ESPN men's CBB, NBA and CFB scoreboard fetches for Dec 23 failed: page-fetch permission request not answered in time (unattended run). No pages were read this run.",
+  "[07:12] Covers NHL odds and CBS CBB odds pages served Dec 22 stored copies.",
+  "[07:12] Daily Faceoff Dec 23, Action Network power ratings and the Bleacher Nation Lakers-Nuggets preview failed to load.",
+  "[07:12] BettorsInsider: Dec 23 games appeared only in an inconsistent tool summary; those prices were not used.",
+  "[07:12] ESPN NBA odds came from a stored copy taken ~10:20 PM ET Dec 22, so NBA prices are marked not live.",
+  "[11:12] SportsLine NCAAB odds and SportsbookReview NBA odds fetches were refused (permission not granted in the unattended run).",
+  "[11:12] National Football Post Poinsettia preview returned an empty page; Action Network New Orleans Bowl page is the 2023 edition (not used).",
+  "[16:12] Official NBA injury report PDF (2:30 PM ET) returned a client error.",
+  "[16:12] DK Network NBA public betting trends, Cleatz NBA splits, TeamRankings NCAAB odds and Action Network CBB picks pages returned client errors.",
+  "[16:12] ESPN NBA odds and ESPN CBB scoreboard fetches were not approved in time in the unattended run.",
+  "[16:12] Covers NBA injuries summary attributed some players to wrong teams; replaced by TalkBasket/Athlon lists."
+ ],
+ "missing": [
+  "[23:12] Final scores for Dec 23 not read (no open picks needed them).",
+  "[23:12] Late tips after 11:12 PM ET (if any) not checked: scoreboard pages unreachable.",
+  "[23:12] X/Twitter not read (no Claude in Chrome in this scheduled cloud session).",
+  "[23:12] Thu Dec 24 slate (incl. NFL) not researched (outside this run's 'today' scope); the 7:12 AM run should cover it.",
+  "[23:12] CBB 15-game minimum not met: 9 games carried from earlier runs, all had tipped; no BartTorvik/KenPom read.",
+  "[16:12] Same-afternoon multi-book NBA prices (only the Mavericks-Kings Covers board, from ~1 AM); NBA price factor unscored.",
+  "[16:12] Thunder, Raptors, Mavericks injury reports (not submitted at 1:30 PM ET); Curry/Green final status.",
+  "[16:12] BartTorvik / KenPom projections for all CBB games; CBB named-book prices not refreshed after 7:12 AM.",
+  "[16:12] Results of games that started before 4:12 PM (scoreboard not reached).",
+  "[16:12] Named-book live prices for the Poinsettia and Frisco Bowls.",
+  "[16:12] Money/bet splits for every game.",
+  "[16:12] Props: no posted prop prices read.",
+  "[16:12] X/Twitter not read (no Claude in Chrome in this scheduled cloud session).",
+  "[16:12] Oregon State QB Braden Atkinson status (game-time decision); Butler G Jalen Jackson status."
+ ],
+ "sources": {
+  "espn_nba": {
+   "n": "ESPN NBA odds (odds by DraftKings), Wednesday Dec 23 section; copy read Dec 23 ~9:44 AM ET, open and current",
+   "u": "https://espn.com/nba/odds"
+  },
+  "fd_nba": {
+   "n": "FantasyData NBA Vegas implied team totals Dec 23, 2026 (book unnamed; stored copy Dec 22 ~8:44 PM ET)",
+   "u": "https://fantasydata.com/nba/vegas-implied-team-totals?date=2026-12-23"
+  },
+  "bn_bospor": {
+   "n": "Bleacher Nation Celtics vs Trail Blazers (DataSkrive; book unnamed), Dec 23",
+   "u": "https://www.bleachernation.com/picks/2026/12/23/celtics-vs-trail-blazers-predictions-best-bets-and-odds-wednesday-december-23-2026/"
+  },
+  "bn_sabkn": {
+   "n": "Bleacher Nation Spurs vs Nets (DataSkrive; book unnamed), Dec 23",
+   "u": "https://www.bleachernation.com/picks/2026/12/23/spurs-vs-nets-predictions-best-bets-and-odds-wednesday-december-23-2026/"
+  },
+  "bn_nyuta": {
+   "n": "Bleacher Nation Knicks vs Jazz (DataSkrive; book unnamed), Dec 23",
+   "u": "https://www.bleachernation.com/picks/2026/12/23/knicks-vs-jazz-predictions-best-bets-and-odds-wednesday-december-23-2026/"
+  },
+  "bn_minmil": {
+   "n": "Bleacher Nation Timberwolves vs Bucks (DataSkrive; book unnamed), Dec 23",
+   "u": "https://www.bleachernation.com/picks/2026/12/23/timberwolves-vs-bucks-predictions-best-bets-and-odds-wednesday-december-23-2026/"
+  },
+  "bn_clewas": {
+   "n": "Bleacher Nation Cavaliers vs Wizards (DataSkrive; book unnamed), Dec 23",
+   "u": "https://www.bleachernation.com/picks/2026/12/23/cavaliers-vs-wizards-predictions-best-bets-and-odds-wednesday-december-23-2026/"
+  },
+  "bn_memtor": {
+   "n": "Bleacher Nation Grizzlies vs Raptors (DataSkrive; book unnamed), Dec 23",
+   "u": "https://www.bleachernation.com/picks/2026/12/23/grizzlies-vs-raptors-predictions-best-bets-and-odds-wednesday-december-23-2026/"
+  },
+  "sl_cbb": {
+   "n": "SportsLine NCAAB odds, 'Today, Dec 23' (spread by book: BetMGM, Caesars, DraftKings, FanDuel; consensus ML/total cards with opens), read Dec 23 AM",
+   "u": "https://www.sportsline.com/ncaab/odds"
+  },
+  "smw_cbb": {
+   "n": "Sports Media Watch men's CBB TV schedule ('Today 10 games', incl. non-D-I West Virginia Tech at Marshall)",
+   "u": "https://www.sportsmediawatch.com/tv-schedules/college-sports/college-basketball-tv-schedule-men/"
+  },
+  "bi_cbb": {
+   "n": "BettorsInsider NCAAB odds (per-book tables; Dec 23 games seen only in a tool summary of the page, block stamp Tue Dec 22 3:30 PM ET)",
+   "u": "https://bettorsinsider.com/odds/ncaab/"
+  },
+  "sb_sjush": {
+   "n": "SportBusy St. John's at Seton Hall game page (book unnamed; open and current; records)",
+   "u": "https://www.sportbusy.com/games/ncaam/14502740-st-john-s-red-storm-at-seton-hall-pirates-2026-12-23/"
+  },
+  "espn_bpi": {
+   "n": "ESPN BPI 2026-27 (last updated Dec 21, 2026; rows matched to team list by order)",
+   "u": "https://www.espn.com/mens-college-basketball/bpi"
+  },
+  "fd_nob": {
+   "n": "FanDuel Research New Orleans Bowl preview (FanDuel Sportsbook odds; numberFire projection), published Dec 7",
+   "u": "https://fanduel.com/research/louisiana-vs-jacksonville-state-new-orleans-bowl-college-football-odds-picks-best-bets-for-12-23-2026"
+  },
+  "vsin_nob": {
+   "n": "VSiN Louisiana vs Jacksonville State prediction (Adam Burke; Circa line as of Dec 21 10 AM PT)",
+   "u": "https://vsin.com/college-football/louisiana-vs-jacksonville-state-prediction-new-orleans-bowl-december-23-2026/"
+  },
+  "op_nob": {
+   "n": "Oddspedia New Orleans Bowl odds and prediction (book unnamed; updated Dec 18)",
+   "u": "https://oddspedia.com/insights/college-football/new-orleans-bowl-odds"
+  },
+  "vsin_afb": {
+   "n": "VSiN UTSA vs Air Force prediction (Adam Burke; Circa line as of Dec 21 11 AM PT)",
+   "u": "https://vsin.com/college-football/utsa-vs-air-force-prediction-armed-forces-bowl-december-23-2026/"
+  },
+  "op_afb": {
+   "n": "Oddspedia Armed Forces Bowl odds and prediction (book unnamed; updated Dec 18)",
+   "u": "https://oddspedia.com/insights/college-football/armed-forces-bowl-odds"
+  },
+  "vsin_pb": {
+   "n": "VSiN Stanford vs Oregon State prediction (Zachary Cohen; Circa line as of Dec 21 1:30 PM ET)",
+   "u": "https://vsin.com/college-football/stanford-vs-oregon-state-prediction-poinsettia-bowl-december-23-2026/"
+  },
+  "op_pb": {
+   "n": "Oddspedia Poinsettia Bowl odds and prediction (book unnamed; updated Dec 18)",
+   "u": "https://oddspedia.com/insights/college-football/poinsettia-bowl-odds"
+  },
+  "op_fb": {
+   "n": "Oddspedia Frisco Bowl odds and prediction (book unnamed; updated Dec 18)",
+   "u": "https://oddspedia.com/insights/college-football/frisco-bowl-odds"
+  },
+  "rx_fb": {
+   "n": "TheRX Liberty vs New Mexico Frisco Bowl preview (odds via Bovada), published Dec 19",
+   "u": "https://www.therx.com/college-football/liberty-new-mexico-frisco-bowl-2026/57941/"
+  },
+  "sbr_bowls": {
+   "n": "SportsbookReview AI bowl predictions Dec 21-26 (ChatGPT-assisted score projections vs Kalshi lines), Dec 21",
+   "u": "https://www.sportsbookreview.com/picks/college-football/college-football-bowl-game-ai-predictions-dec-21-26-2026/"
+  },
+  "cov_bowls": {
+   "n": "Covers bowl game odds hub (kickoffs, venues, Kalshi %)",
+   "u": "https://www.covers.com/ncaaf/bowl-game-odds"
+  },
+  "ep_nhl": {
+   "n": "ExpertPicks NHL holiday schedule 2026 ('No games Dec. 23, 24 or 25'), Dec 22",
+   "u": "https://www.expertpicks.com/en/nhl/nhl-holiday-schedule-2026-winter-classic-world-juniors-every-game-20261217-0010/"
+  },
+  "espn_nhl": {
+   "n": "ESPN NHL Tonight, Dec 22 ('no games scheduled Wednesday, Thursday and Friday')",
+   "u": "https://espn.com/nhl/story/_/id/50850157/nhl-2026-27-today-games-schedule-matchups-stats-top-players-betting"
+  },
+  "si_epl": {
+   "n": "SI Premier League 2026-27 Christmas schedule (first fixture Sat Dec 26)",
+   "u": "https://www.si.com/soccer/full-premier-league-2026-27-christmas-schedule"
+  },
+  "fwp_liga": {
+   "n": "Football Web Pages La Liga December fixtures (stored copy Dec 21)",
+   "u": "https://www.footballwebpages.co.uk/spanish-la-liga/fixtures-results/december"
+  },
+  "ledger": {
+   "n": "Quant Dashboard ledger",
+   "u": "https://claude.ai/artifact/5z67PnYxRauf78Zq2ze9no"
+  },
+  "cbs_pb": {
+   "n": "CBS Sports / Field Level Media: Oregon State faces Stanford in Poinsettia Bowl with QB in limbo (Dec 22, 1:53 PM ET)",
+   "u": "https://www.cbssports.com/college-football/news/oregon-state-faces-stanford-in-poinsettia-bowl-with-qb-in-limbo/"
+  },
+  "bend_pb": {
+   "n": "The Bulletin (The Oregonian): Will Oregon State QB Atkinson play in Poinsettia Bowl? (Dec 21, updated Dec 22)",
+   "u": "https://bendbulletin.com/2026/12/21/will-oregon-state-qb-atkinson-play-in-poinsettia-bowl/"
+  },
+  "statz_afb": {
+   "n": "Statz UTSA vs Air Force prediction, picks, odds (multi-book table; updated Dec 21)",
+   "u": "https://statz.ai/college-football/news/utsa-vs-air-force-prediction-picks-odds-december-23-2026"
+  },
+  "sb3_afb": {
+   "n": "SportsBetting3 UTSA vs Air Force odds (BetRivers PA; published Dec 23 7:07 AM ET)",
+   "u": "https://www.sportsbetting3.com/ncaafb-matchups/utsa-roadrunners-vs-air-force-falcons-ncaafb-betting-odds"
+  },
+  "sb3_fb": {
+   "n": "SportsBetting3 Liberty vs New Mexico odds (BetRivers PA; published Dec 22 10:08 AM ET)",
+   "u": "https://www.sportsbetting3.com/ncaafb-matchups/liberty-flames-vs-new-mexico-lobos-ncaafb-betting-odds"
+  },
+  "op_fb2": {
+   "n": "Oddspedia Frisco Bowl odds, prediction and picks (book unnamed; updated Dec 18)",
+   "u": "https://oddspedia.com/insights/college-football/frisco-bowl-odds"
+  },
+  "op_uconn": {
+   "n": "Oddspedia UConn vs Georgetown match page (form and head-to-head; no odds shown)",
+   "u": "https://oddspedia.com/us/basketball/connecticut-huskies-georgetown-293043.md"
+  },
+  "tb_inj": {
+   "n": "TalkBasket NBA injury report, Wed Dec 23 (updated 1:30 PM ET; Thunder, Raptors, Mavericks, Warriors not yet submitted)",
+   "u": "https://www.talkbasket.net/235861-nba-injury-report-lebron-embiid-listed-on-wednesday-december-23"
+  },
+  "ath_gswlac": {
+   "n": "Athlon Sports Warriors vs Clippers injury report, Dec 23 (published 3:58 PM ET)",
+   "u": "https://athlonsports.com/nba/los-angeles-clippers/golden-state-warriors-vs-la-clippers-injury-report-december-23-2026"
+  },
+  "cov_dalsac": {
+   "n": "Covers Mavericks vs Kings odds comparison (stored copy Dec 23 ~12:56 AM ET; table read via extracted summary)",
+   "u": "https://www.covers.com/sport/basketball/nba/matchup/388922/odds"
+  },
+  "yh_pb": {
+   "n": "OregonLive via Yahoo: Atkinson bowl status uncertain (Dec 21; line Oregon State by 1.5, book unnamed)",
+   "u": "https://sports.yahoo.com/college-football/articles/atkinsons-bowl-status-uncertain-transfer-103456632.html"
+  },
+  "cbs_pblive": {
+   "n": "CBS Sports Stanford-Oregon State gametracker (FLM preview Dec 22; line OREGST -1.5, O/U 64.5, ML -105/-114, book unnamed; read Dec 23 ~4:20 PM ET)",
+   "u": "https://www.cbssports.com/college-football/gametracker/live/NCAAF_20261223_STNFRD@OREGST/"
+  },
+  "nt_pb": {
+   "n": "Field Level Media via News Tribune: Oregon State, Stanford reunite in Poinsettia Bowl (Dec 23 12:06 AM CT)",
+   "u": "https://www.newstribune.com/news/2026/dec/23/oregon-state-stanford-reunite-in-poinsettia-bowl/"
+  },
+  "salt_afb": {
+   "n": "StatsAlt Armed Forces Bowl picks (Dec 19, 10:01 PM ET; Air Force -9.5, 54.5, book unnamed)",
+   "u": "https://statsalt.com/free-picks/college-football/armed-forces-bowl-utsa-vs-air-force-picks-and-predictions-for-wednesday-december-23-2026"
+  },
+  "an_marqbut": {
+   "n": "Action Network (Sean Paul) via Yahoo: Marquette vs Butler prediction, Dec 23 6:00 AM ET (book not named in text)",
+   "u": "https://sports.yahoo.com/mens-college-basketball/articles/marquette-vs-butler-prediction-pick-110049535.html"
+  }
+ },
+ "games": [
+  {
+   "id": "nba-cha-orl",
+   "sport": "NBA",
+   "away": "Hornets",
+   "home": "Magic",
+   "start": "Wed 7:00 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      3.5,
+      -112
+     ],
+     "h": [
+      -3.5,
+      -108
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      207.5,
+      -113
+     ],
+     "h": [
+      207.5,
+      -107
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      135
+     ],
+     "h": [
+      null,
+      -161
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "sp",
+     "a": [
+      2.5,
+      null
+     ],
+     "h": [
+      -2.5,
+      null
+     ],
+     "t": "Stored copy Dec 22 ~8:44 PM ET",
+     "live": false,
+     "s": "fd_nba"
+    },
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      125
+     ],
+     "h": [
+      null,
+      -153
+     ],
+     "t": "Stored copy Dec 22 ~8:44 PM ET",
+     "live": false,
+     "s": "fd_nba"
+    },
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "tot",
+     "a": [
+      207.5,
+      null
+     ],
+     "h": [
+      207.5,
+      null
+     ],
+     "t": "Stored copy Dec 22 ~8:44 PM ET",
+     "live": false,
+     "s": "fd_nba"
+    }
+   ],
+   "handle": [],
+   "odds_note": "One named book: DraftKings via ESPN, read Dec 23 ~9:44 AM ET (live). FantasyData lines name no book. No multi-book board reached (SportsbookReview fetch refused), so the price factor is not scored.",
+   "verdict": "none",
+   "verdict_note": "Pass: score +1 on Magic -3.5 (line_move). Single named book; splits or ratings read. [4:12] Injury report added (TalkBasket 1:30 PM ET); still single-book, no splits. [23:12] Game started before this run; carried, not re-scored.",
+   "history": [
+    {
+     "m": "Spread, Magic (DraftKings)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Open (ESPN/DK)",
+       "v": -2.5
+      },
+      {
+       "t": "Dec 23 ~9:44 AM",
+       "v": -3.5
+      }
+     ]
+    },
+    {
+     "m": "Total (DraftKings)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Open (ESPN/DK)",
+       "v": 206.5
+      },
+      {
+       "t": "Dec 23 ~9:44 AM",
+       "v": 207.5
+      }
+     ]
+    }
+   ],
+   "third_party": [],
+   "factors": {
+    "Season stats": [
+     {
+      "x": "Hornets 10-18, 2-9 away; Magic 15-13, 3-8 home (ESPN odds page).",
+      "tier": "credible",
+      "s": "espn_nba"
+     }
+    ],
+    "Injuries": [
+     {
+      "x": "[4:12] Hornets: Kon Knueppel OUT (hamstring), Moussa Diabate OUT (concussion). Magic: Paolo Banchero OUT (high ankle sprain), Franz Wagner OUT (ankle), Jonathan Isaac, Goga Bitadze, Jase Richardson, Noah Penda, Izaiyah Nelson OUT.",
+      "tier": "credible",
+      "s": "tb_inj"
+     }
+    ]
+   },
+   "score": {
+    "side": "h",
+    "market": "sp",
+    "selection": "Magic -3.5",
+    "line": -3.5,
+    "factors": [
+     {
+      "k": "line_move",
+      "pts": 1,
+      "note": "DraftKings opened Magic -2.5, now -3.5 (moved toward Magic).",
+      "s": "espn_nba"
+     }
+    ],
+    "total": 1,
+    "units": 0
+   }
+  },
+  {
+   "id": "nba-por-bos",
+   "sport": "NBA",
+   "away": "Trail Blazers",
+   "home": "Celtics",
+   "start": "Wed 7:30 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      10.5,
+      -116
+     ],
+     "h": [
+      -10.5,
+      -104
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      215.5,
+      -110
+     ],
+     "h": [
+      215.5,
+      -110
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      339
+     ],
+     "h": [
+      null,
+      -434
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "sp",
+     "a": [
+      9.5,
+      null
+     ],
+     "h": [
+      -9.5,
+      null
+     ],
+     "t": "Stored copy Dec 22 ~8:44 PM ET",
+     "live": false,
+     "s": "fd_nba"
+    },
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      325
+     ],
+     "h": [
+      null,
+      -419
+     ],
+     "t": "Stored copy Dec 22 ~8:44 PM ET",
+     "live": false,
+     "s": "fd_nba"
+    },
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "tot",
+     "a": [
+      216.5,
+      null
+     ],
+     "h": [
+      216.5,
+      null
+     ],
+     "t": "Stored copy Dec 22 ~8:44 PM ET",
+     "live": false,
+     "s": "fd_nba"
+    }
+   ],
+   "handle": [],
+   "odds_note": "One named book: DraftKings via ESPN, read Dec 23 ~9:44 AM ET (live). FantasyData lines name no book. No multi-book board reached (SportsbookReview fetch refused), so the price factor is not scored.",
+   "verdict": "none",
+   "verdict_note": "Pass: score +2 on Celtics -10.5 (line_move, form). Single named book; splits or ratings read. [4:12] Injury report added (TalkBasket 1:30 PM ET); still single-book, no splits. [23:12] Game started before this run; carried, not re-scored.",
+   "history": [
+    {
+     "m": "Spread, Celtics (DraftKings)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Open (ESPN/DK)",
+       "v": -9.5
+      },
+      {
+       "t": "Dec 23 ~9:44 AM",
+       "v": -10.5
+      }
+     ]
+    },
+    {
+     "m": "Total (DraftKings)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Open (ESPN/DK)",
+       "v": 217.5
+      },
+      {
+       "t": "Dec 23 ~9:44 AM",
+       "v": 215.5
+      }
+     ]
+    }
+   ],
+   "third_party": [],
+   "factors": {
+    "Season stats": [
+     {
+      "x": "Trail Blazers 17-12, 10-6 away; Celtics 21-8, 11-2 home (ESPN odds page).",
+      "tier": "credible",
+      "s": "espn_nba"
+     }
+    ],
+    "Injuries": [
+     {
+      "x": "[4:12] Trail Blazers: Damian Lillard OUT (calf), Ja Morant OUT (nasal fracture), Shaedon Sharpe OUT, Vit Krejci OUT, Robert Williams III questionable. Celtics: Amari Williams OUT; Neemias Queta probable.",
+      "tier": "credible",
+      "s": "tb_inj"
+     }
+    ]
+   },
+   "score": {
+    "side": "h",
+    "market": "sp",
+    "selection": "Celtics -10.5",
+    "line": -10.5,
+    "factors": [
+     {
+      "k": "line_move",
+      "pts": 1,
+      "note": "DraftKings opened Celtics -9.5, now -10.5 (moved toward Celtics).",
+      "s": "espn_nba"
+     },
+     {
+      "k": "form",
+      "pts": 1,
+      "note": "Celtics on a 10-game win streak (Bleacher Nation/DataSkrive).",
+      "s": "bn_bospor"
+     }
+    ],
+    "total": 2,
+    "units": 0
+   }
+  },
+  {
+   "id": "nba-sa-bkn",
+   "sport": "NBA",
+   "away": "Spurs",
+   "home": "Nets",
+   "start": "Wed 7:30 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      -11.5,
+      -110
+     ],
+     "h": [
+      11.5,
+      -110
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      215.5,
+      -109
+     ],
+     "h": [
+      215.5,
+      -111
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      -515
+     ],
+     "h": [
+      null,
+      392
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "sp",
+     "a": [
+      -11.5,
+      null
+     ],
+     "h": [
+      11.5,
+      null
+     ],
+     "t": "Stored copy Dec 22 ~8:44 PM ET",
+     "live": false,
+     "s": "fd_nba"
+    },
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      -582
+     ],
+     "h": [
+      null,
+      418
+     ],
+     "t": "Stored copy Dec 22 ~8:44 PM ET",
+     "live": false,
+     "s": "fd_nba"
+    },
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "tot",
+     "a": [
+      217.5,
+      null
+     ],
+     "h": [
+      217.5,
+      null
+     ],
+     "t": "Stored copy Dec 22 ~8:44 PM ET",
+     "live": false,
+     "s": "fd_nba"
+    }
+   ],
+   "handle": [],
+   "odds_note": "One named book: DraftKings via ESPN, read Dec 23 ~9:44 AM ET (live). FantasyData lines name no book. No multi-book board reached (SportsbookReview fetch refused), so the price factor is not scored.",
+   "verdict": "none",
+   "verdict_note": "Pass: score +1 on Nets +11.5 (matchup). Single named book; splits or ratings read. [4:12] Injury report added (TalkBasket 1:30 PM ET); still single-book, no splits. [23:12] Game started before this run; carried, not re-scored.",
+   "history": [
+    {
+     "m": "Spread, Nets (DraftKings)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Open (ESPN/DK)",
+       "v": 11.5
+      },
+      {
+       "t": "Dec 23 ~9:44 AM",
+       "v": 11.5
+      }
+     ]
+    },
+    {
+     "m": "Total (DraftKings)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Open (ESPN/DK)",
+       "v": 218.5
+      },
+      {
+       "t": "Dec 23 ~9:44 AM",
+       "v": 215.5
+      }
+     ]
+    }
+   ],
+   "third_party": [],
+   "factors": {
+    "Season stats": [
+     {
+      "x": "Spurs 25-6, 13-2 away; Nets 11-18, 4-10 home (ESPN odds page).",
+      "tier": "credible",
+      "s": "espn_nba"
+     }
+    ],
+    "Injuries": [
+     {
+      "x": "[4:12] Spurs: De'Aaron Fox OUT (hamstring), Keldon Johnson OUT (hamstring), Jayden Quaintance OUT. Nets: Nolan Traore OUT; Day'Ron Sharpe available.",
+      "tier": "credible",
+      "s": "tb_inj"
+     }
+    ]
+   },
+   "score": {
+    "side": "h",
+    "market": "sp",
+    "selection": "Nets +11.5",
+    "line": 11.5,
+    "factors": [
+     {
+      "k": "matchup",
+      "pts": 1,
+      "note": "Spurs 6-9 ATS as 11.5+ favorites; Nets 3-1 ATS as 11.5+ dogs (small samples).",
+      "s": "bn_sabkn"
+     }
+    ],
+    "total": 1,
+    "units": 0
+   }
+  },
+  {
+   "id": "nba-chi-mia",
+   "sport": "NBA",
+   "away": "Bulls",
+   "home": "Heat",
+   "start": "Wed 7:30 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      8.5,
+      -106
+     ],
+     "h": [
+      -8.5,
+      -114
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      237.5,
+      -108
+     ],
+     "h": [
+      237.5,
+      -112
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      276
+     ],
+     "h": [
+      null,
+      -345
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "sp",
+     "a": [
+      8.5,
+      null
+     ],
+     "h": [
+      -8.5,
+      null
+     ],
+     "t": "Stored copy Dec 22 ~8:44 PM ET",
+     "live": false,
+     "s": "fd_nba"
+    },
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      271
+     ],
+     "h": [
+      null,
+      -351
+     ],
+     "t": "Stored copy Dec 22 ~8:44 PM ET",
+     "live": false,
+     "s": "fd_nba"
+    },
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "tot",
+     "a": [
+      236.5,
+      null
+     ],
+     "h": [
+      236.5,
+      null
+     ],
+     "t": "Stored copy Dec 22 ~8:44 PM ET",
+     "live": false,
+     "s": "fd_nba"
+    }
+   ],
+   "handle": [],
+   "odds_note": "One named book: DraftKings via ESPN, read Dec 23 ~9:44 AM ET (live). FantasyData lines name no book. No multi-book board reached (SportsbookReview fetch refused), so the price factor is not scored.",
+   "verdict": "none",
+   "verdict_note": "Pass: score 0 on Heat -8.5 (no sourced factor). Single named book; splits or ratings read. [4:12] Injury report added (TalkBasket 1:30 PM ET); still single-book, no splits. [23:12] Game started before this run; carried, not re-scored.",
+   "history": [
+    {
+     "m": "Spread, Heat (DraftKings)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Open (ESPN/DK)",
+       "v": -8.5
+      },
+      {
+       "t": "Dec 23 ~9:44 AM",
+       "v": -8.5
+      }
+     ]
+    },
+    {
+     "m": "Total (DraftKings)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Open (ESPN/DK)",
+       "v": 236.5
+      },
+      {
+       "t": "Dec 23 ~9:44 AM",
+       "v": 237.5
+      }
+     ]
+    }
+   ],
+   "third_party": [],
+   "factors": {
+    "Season stats": [
+     {
+      "x": "Bulls 12-17, 6-8 away; Heat 20-9, 13-3 home (ESPN odds page).",
+      "tier": "credible",
+      "s": "espn_nba"
+     }
+    ],
+    "Injuries": [
+     {
+      "x": "[4:12] Bulls: Caleb Wilson OUT (hand fracture), Jalen Smith OUT (calf), Noa Essengue doubtful (hip), Patrick Williams questionable (hamstring). Heat: Andrew Wiggins available.",
+      "tier": "credible",
+      "s": "tb_inj"
+     }
+    ]
+   },
+   "score": {
+    "side": "h",
+    "market": "sp",
+    "selection": "Heat -8.5",
+    "line": -8.5,
+    "factors": [],
+    "total": 0,
+    "units": 0
+   }
+  },
+  {
+   "id": "nba-uta-nyk",
+   "sport": "NBA",
+   "away": "Jazz",
+   "home": "Knicks",
+   "start": "Wed 7:30 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      6.5,
+      -107
+     ],
+     "h": [
+      -6.5,
+      -113
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      224.5,
+      -107
+     ],
+     "h": [
+      224.5,
+      -113
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      206
+     ],
+     "h": [
+      null,
+      -250
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "sp",
+     "a": [
+      8.5,
+      null
+     ],
+     "h": [
+      -8.5,
+      null
+     ],
+     "t": "Stored copy Dec 22 ~8:44 PM ET",
+     "live": false,
+     "s": "fd_nba"
+    },
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      246
+     ],
+     "h": [
+      null,
+      -313
+     ],
+     "t": "Stored copy Dec 22 ~8:44 PM ET",
+     "live": false,
+     "s": "fd_nba"
+    },
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "tot",
+     "a": [
+      221.5,
+      null
+     ],
+     "h": [
+      221.5,
+      null
+     ],
+     "t": "Stored copy Dec 22 ~8:44 PM ET",
+     "live": false,
+     "s": "fd_nba"
+    }
+   ],
+   "handle": [],
+   "odds_note": "One named book: DraftKings via ESPN, read Dec 23 ~9:44 AM ET (live). FantasyData lines name no book. No multi-book board reached (SportsbookReview fetch refused), so the price factor is not scored.",
+   "verdict": "none",
+   "verdict_note": "Pass: score 0 on Under 224.5 (line_move, matchup). Single named book; splits or ratings read. [4:12] Injury report added (TalkBasket 1:30 PM ET); still single-book, no splits. [23:12] Game started before this run; carried, not re-scored.",
+   "history": [
+    {
+     "m": "Spread, Knicks (DraftKings)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Open (ESPN/DK)",
+       "v": -8.5
+      },
+      {
+       "t": "Dec 23 ~9:44 AM",
+       "v": -6.5
+      }
+     ]
+    },
+    {
+     "m": "Total (DraftKings)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Open (ESPN/DK)",
+       "v": 221.5
+      },
+      {
+       "t": "Dec 23 ~9:44 AM",
+       "v": 224.5
+      }
+     ]
+    }
+   ],
+   "third_party": [],
+   "factors": {
+    "Season stats": [
+     {
+      "x": "Jazz 7-23, 4-11 away; Knicks 15-14, 7-6 home (ESPN odds page).",
+      "tier": "credible",
+      "s": "espn_nba"
+     }
+    ],
+    "Injuries": [
+     {
+      "x": "[4:12] Jazz: Darryn Peterson OUT (adductor), Josh Green OUT (ankle). Knicks: Jalen Brunson questionable (wrist); Jordan Clarkson, Miles McBride, Landry Shamet, Mohamed Diawara OUT.",
+      "tier": "credible",
+      "s": "tb_inj"
+     }
+    ]
+   },
+   "score": {
+    "side": "h",
+    "market": "tot",
+    "selection": "Under 224.5",
+    "line": 224.5,
+    "factors": [
+     {
+      "k": "line_move",
+      "pts": -1,
+      "note": "DraftKings total opened 221.5, now 224.5.",
+      "s": "espn_nba"
+     },
+     {
+      "k": "matchup",
+      "pts": 1,
+      "note": "Knicks games over 223.5 in only 6 of 28 (DataSkrive).",
+      "s": "bn_nyuta"
+     }
+    ],
+    "total": 0,
+    "units": 0
+   }
+  },
+  {
+   "id": "nba-hou-phi",
+   "sport": "NBA",
+   "away": "Rockets",
+   "home": "76ers",
+   "start": "Wed 7:30 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      -5.5,
+      -113
+     ],
+     "h": [
+      5.5,
+      -107
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      224.5,
+      -110
+     ],
+     "h": [
+      224.5,
+      -110
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      -218
+     ],
+     "h": [
+      null,
+      181
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "sp",
+     "a": [
+      -4.5,
+      null
+     ],
+     "h": [
+      4.5,
+      null
+     ],
+     "t": "Stored copy Dec 22 ~8:44 PM ET",
+     "live": false,
+     "s": "fd_nba"
+    },
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      -201
+     ],
+     "h": [
+      null,
+      166
+     ],
+     "t": "Stored copy Dec 22 ~8:44 PM ET",
+     "live": false,
+     "s": "fd_nba"
+    },
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "tot",
+     "a": [
+      225.5,
+      null
+     ],
+     "h": [
+      225.5,
+      null
+     ],
+     "t": "Stored copy Dec 22 ~8:44 PM ET",
+     "live": false,
+     "s": "fd_nba"
+    }
+   ],
+   "handle": [],
+   "odds_note": "One named book: DraftKings via ESPN, read Dec 23 ~9:44 AM ET (live). FantasyData lines name no book. No multi-book board reached (SportsbookReview fetch refused), so the price factor is not scored.",
+   "verdict": "none",
+   "verdict_note": "Pass: score +1 on Rockets -5.5 (line_move). Single named book; splits or ratings read. [4:12] Injury report added (TalkBasket 1:30 PM ET); still single-book, no splits. [23:12] Game started before this run; carried, not re-scored.",
+   "history": [
+    {
+     "m": "Spread, 76ers (DraftKings)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Open (ESPN/DK)",
+       "v": 4.5
+      },
+      {
+       "t": "Dec 23 ~9:44 AM",
+       "v": 5.5
+      }
+     ]
+    },
+    {
+     "m": "Total (DraftKings)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Open (ESPN/DK)",
+       "v": 226.5
+      },
+      {
+       "t": "Dec 23 ~9:44 AM",
+       "v": 224.5
+      }
+     ]
+    }
+   ],
+   "third_party": [],
+   "factors": {
+    "Season stats": [
+     {
+      "x": "Rockets 21-8, 7-6 away; 76ers 19-10, 11-5 home (ESPN odds page).",
+      "tier": "credible",
+      "s": "espn_nba"
+     }
+    ],
+    "Injuries": [
+     {
+      "x": "[4:12] Rockets: Jabari Smith Jr. OUT (ankle), Marcus Smart and Tari Eason questionable. 76ers: LeBron James OUT (back/sciatica), Joel Embiid OUT (ankle), Ariel Hukporti OUT; Rayan Rupert probable.",
+      "tier": "credible",
+      "s": "tb_inj"
+     }
+    ]
+   },
+   "score": {
+    "side": "a",
+    "market": "sp",
+    "selection": "Rockets -5.5",
+    "line": -5.5,
+    "factors": [
+     {
+      "k": "line_move",
+      "pts": 1,
+      "note": "DraftKings opened 76ers +4.5, now +5.5 (moved toward Rockets).",
+      "s": "espn_nba"
+     }
+    ],
+    "total": 1,
+    "units": 0
+   }
+  },
+  {
+   "id": "nba-min-mil",
+   "sport": "NBA",
+   "away": "Timberwolves",
+   "home": "Bucks",
+   "start": "Wed 8:00 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      -10.5,
+      -108
+     ],
+     "h": [
+      10.5,
+      -112
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      228.5,
+      -110
+     ],
+     "h": [
+      228.5,
+      -110
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      -449
+     ],
+     "h": [
+      null,
+      348
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "sp",
+     "a": [
+      -10.5,
+      null
+     ],
+     "h": [
+      10.5,
+      null
+     ],
+     "t": "Stored copy Dec 22 ~8:44 PM ET",
+     "live": false,
+     "s": "fd_nba"
+    },
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      -452
+     ],
+     "h": [
+      null,
+      345
+     ],
+     "t": "Stored copy Dec 22 ~8:44 PM ET",
+     "live": false,
+     "s": "fd_nba"
+    },
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "tot",
+     "a": [
+      229.5,
+      null
+     ],
+     "h": [
+      229.5,
+      null
+     ],
+     "t": "Stored copy Dec 22 ~8:44 PM ET",
+     "live": false,
+     "s": "fd_nba"
+    }
+   ],
+   "handle": [],
+   "odds_note": "One named book: DraftKings via ESPN, read Dec 23 ~9:44 AM ET (live). FantasyData lines name no book. No multi-book board reached (SportsbookReview fetch refused), so the price factor is not scored.",
+   "verdict": "none",
+   "verdict_note": "Pass: score 0 on Timberwolves -10.5 (no sourced factor). Single named book; splits or ratings read. [4:12] Injury report added (TalkBasket 1:30 PM ET); still single-book, no splits. [23:12] Game started before this run; carried, not re-scored.",
+   "history": [
+    {
+     "m": "Spread, Bucks (DraftKings)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Open (ESPN/DK)",
+       "v": 10.5
+      },
+      {
+       "t": "Dec 23 ~9:44 AM",
+       "v": 10.5
+      }
+     ]
+    },
+    {
+     "m": "Total (DraftKings)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Open (ESPN/DK)",
+       "v": 230.5
+      },
+      {
+       "t": "Dec 23 ~9:44 AM",
+       "v": 228.5
+      }
+     ]
+    }
+   ],
+   "third_party": [],
+   "factors": {
+    "Season stats": [
+     {
+      "x": "Timberwolves 20-10, 10-3 away; Bucks 5-26, 4-12 home (ESPN odds page).",
+      "tier": "credible",
+      "s": "espn_nba"
+     }
+    ],
+    "Injuries": [
+     {
+      "x": "[4:12] Timberwolves: Anthony Edwards OUT (knee arthroscopy), Donte DiVincenzo OUT, Terrence Shannon Jr. OUT, Joan Beringer OUT, Bones Hyland questionable. Bucks: Myles Turner OUT (MCL), Caris LeVert OUT, Jaime Jaquez Jr. OUT, Tyler Herro and Nate Ament questionable (back spasms).",
+      "tier": "credible",
+      "s": "tb_inj"
+     }
+    ]
+   },
+   "score": {
+    "side": "a",
+    "market": "sp",
+    "selection": "Timberwolves -10.5",
+    "line": -10.5,
+    "factors": [],
+    "total": 0,
+    "units": 0
+   }
+  },
+  {
+   "id": "nba-ind-phx",
+   "sport": "NBA",
+   "away": "Pacers",
+   "home": "Suns",
+   "start": "Wed 9:00 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      3.5,
+      -118
+     ],
+     "h": [
+      -3.5,
+      -102
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      225.5,
+      -105
+     ],
+     "h": [
+      225.5,
+      -115
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      124
+     ],
+     "h": [
+      null,
+      -148
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "sp",
+     "a": [
+      1.5,
+      null
+     ],
+     "h": [
+      -1.5,
+      null
+     ],
+     "t": "Stored copy Dec 22 ~8:44 PM ET",
+     "live": false,
+     "s": "fd_nba"
+    },
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      116
+     ],
+     "h": [
+      null,
+      -140
+     ],
+     "t": "Stored copy Dec 22 ~8:44 PM ET",
+     "live": false,
+     "s": "fd_nba"
+    },
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "tot",
+     "a": [
+      224.5,
+      null
+     ],
+     "h": [
+      224.5,
+      null
+     ],
+     "t": "Stored copy Dec 22 ~8:44 PM ET",
+     "live": false,
+     "s": "fd_nba"
+    }
+   ],
+   "handle": [],
+   "odds_note": "One named book: DraftKings via ESPN, read Dec 23 ~9:44 AM ET (live). FantasyData lines name no book. No multi-book board reached (SportsbookReview fetch refused), so the price factor is not scored.",
+   "verdict": "none",
+   "verdict_note": "Pass: score +1 on Suns -3.5 (line_move). Single named book; splits or ratings read. [4:12] Injury report added (TalkBasket 1:30 PM ET); still single-book, no splits. [23:12] Game started before this run; carried, not re-scored.",
+   "history": [
+    {
+     "m": "Spread, Suns (DraftKings)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Open (ESPN/DK)",
+       "v": -2.5
+      },
+      {
+       "t": "Dec 23 ~9:44 AM",
+       "v": -3.5
+      }
+     ]
+    },
+    {
+     "m": "Total (DraftKings)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Open (ESPN/DK)",
+       "v": 224.5
+      },
+      {
+       "t": "Dec 23 ~9:44 AM",
+       "v": 225.5
+      }
+     ]
+    }
+   ],
+   "third_party": [],
+   "factors": {
+    "Season stats": [
+     {
+      "x": "Pacers 12-17, 6-9 away; Suns 15-14, 7-8 home (ESPN odds page).",
+      "tier": "credible",
+      "s": "espn_nba"
+     }
+    ],
+    "Injuries": [
+     {
+      "x": "[4:12] Pacers: Tyrese Haliburton OUT (hamstring), Quenton Jackson, Ben Sheppard OUT; Ivica Zubac, T.J. McConnell, Johnny Furphy, Braden Smith questionable. Suns: Dillon Brooks, Koa Peat, Mark Williams OUT; Miles Bridges, Collin Gillespie questionable.",
+      "tier": "credible",
+      "s": "tb_inj"
+     }
+    ]
+   },
+   "score": {
+    "side": "h",
+    "market": "sp",
+    "selection": "Suns -3.5",
+    "line": -3.5,
+    "factors": [
+     {
+      "k": "line_move",
+      "pts": 1,
+      "note": "DraftKings opened Suns -2.5, now -3.5 (moved toward Suns).",
+      "s": "espn_nba"
+     }
+    ],
+    "total": 1,
+    "units": 0
+   }
+  },
+  {
+   "id": "nba-den-lal",
+   "sport": "NBA",
+   "away": "Nuggets",
+   "home": "Lakers",
+   "start": "Wed 10:00 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      4.5,
+      -105
+     ],
+     "h": [
+      -4.5,
+      -115
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      232.5,
+      -113
+     ],
+     "h": [
+      232.5,
+      -107
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      155
+     ],
+     "h": [
+      null,
+      -185
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "sp",
+     "a": [
+      4.5,
+      null
+     ],
+     "h": [
+      -4.5,
+      null
+     ],
+     "t": "Stored copy Dec 22 ~8:44 PM ET",
+     "live": false,
+     "s": "fd_nba"
+    },
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      147
+     ],
+     "h": [
+      null,
+      -182
+     ],
+     "t": "Stored copy Dec 22 ~8:44 PM ET",
+     "live": false,
+     "s": "fd_nba"
+    },
+    {
+     "b": "FantasyData (book unnamed)",
+     "m": "tot",
+     "a": [
+      235.5,
+      null
+     ],
+     "h": [
+      235.5,
+      null
+     ],
+     "t": "Stored copy Dec 22 ~8:44 PM ET",
+     "live": false,
+     "s": "fd_nba"
+    }
+   ],
+   "handle": [],
+   "odds_note": "One named book: DraftKings via ESPN, read Dec 23 ~9:44 AM ET (live). FantasyData lines name no book. No multi-book board reached (SportsbookReview fetch refused), so the price factor is not scored.",
+   "verdict": "none",
+   "verdict_note": "Pass: score +1 on Under 232.5 (line_move). Single named book; splits or ratings read. [4:12] Injury report added (TalkBasket 1:30 PM ET); still single-book, no splits. [23:12] Game started before this run; carried, not re-scored.",
+   "history": [
+    {
+     "m": "Spread, Lakers (DraftKings)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Open (ESPN/DK)",
+       "v": -4.5
+      },
+      {
+       "t": "Dec 23 ~9:44 AM",
+       "v": -4.5
+      }
+     ]
+    },
+    {
+     "m": "Total (DraftKings)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Open (ESPN/DK)",
+       "v": 236.5
+      },
+      {
+       "t": "Dec 23 ~9:44 AM",
+       "v": 232.5
+      }
+     ]
+    }
+   ],
+   "third_party": [],
+   "factors": {
+    "Season stats": [
+     {
+      "x": "Nuggets 15-12, 9-6 away; Lakers 23-6, 10-3 home (ESPN odds page).",
+      "tier": "credible",
+      "s": "espn_nba"
+     }
+    ],
+    "Injuries": [
+     {
+      "x": "[4:12] Nuggets: Trevon Brazile OUT (thumb). Lakers: Adou Thiero questionable (orbital contusion); Quentin Grimes available.",
+      "tier": "credible",
+      "s": "tb_inj"
+     }
+    ]
+   },
+   "score": {
+    "side": "h",
+    "market": "tot",
+    "selection": "Under 232.5",
+    "line": 232.5,
+    "factors": [
+     {
+      "k": "line_move",
+      "pts": 1,
+      "note": "DraftKings total opened 236.5, now 232.5.",
+      "s": "espn_nba"
+     }
+    ],
+    "total": 1,
+    "units": 0
+   }
+  },
+  {
+   "id": "nba-cle-was",
+   "sport": "NBA",
+   "away": "Cavaliers",
+   "home": "Wizards",
+   "start": "Wed 7:00 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      -7.5,
+      -110
+     ],
+     "h": [
+      7.5,
+      -110
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      227.5,
+      -110
+     ],
+     "h": [
+      227.5,
+      -110
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      -297
+     ],
+     "h": [
+      null,
+      241
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "Bleacher Nation (book unnamed)",
+     "m": "sp",
+     "a": [
+      -7.5,
+      null
+     ],
+     "h": [
+      7.5,
+      null
+     ],
+     "t": "Dec 23 AM",
+     "live": true,
+     "s": "bn_clewas"
+    },
+    {
+     "b": "Bleacher Nation (book unnamed)",
+     "m": "tot",
+     "a": [
+      227.5,
+      null
+     ],
+     "h": [
+      227.5,
+      null
+     ],
+     "t": "Dec 23 AM",
+     "live": true,
+     "s": "bn_clewas"
+    }
+   ],
+   "handle": [],
+   "odds_note": "One named book: DraftKings via ESPN, read Dec 23 ~9:44 AM ET (live). FantasyData lines name no book. No multi-book board reached (SportsbookReview fetch refused), so the price factor is not scored.",
+   "verdict": "none",
+   "verdict_note": "Pass: score 0 on Cavaliers -7.5 (no sourced factor). Single named book; splits or ratings read. [4:12] Injury report added (TalkBasket 1:30 PM ET); still single-book, no splits. [23:12] Game started before this run; carried, not re-scored.",
+   "history": [
+    {
+     "m": "Spread, Wizards (DraftKings)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Open (ESPN/DK)",
+       "v": 7.5
+      },
+      {
+       "t": "Dec 23 ~9:44 AM",
+       "v": 7.5
+      }
+     ]
+    },
+    {
+     "m": "Total (DraftKings)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Open (ESPN/DK)",
+       "v": 227.5
+      },
+      {
+       "t": "Dec 23 ~9:44 AM",
+       "v": 227.5
+      }
+     ]
+    }
+   ],
+   "third_party": [],
+   "factors": {
+    "Season stats": [
+     {
+      "x": "Cavaliers 13-17, 4-9 away; Wizards 11-19, 6-8 home (ESPN odds page).",
+      "tier": "credible",
+      "s": "espn_nba"
+     }
+    ],
+    "Injuries": [
+     {
+      "x": "[4:12] Cavaliers: Jaylon Tyson OUT (ankle), Nae'Qwan Tomlin OUT (back), Peyton Watson questionable (back). Wizards: Anthony Davis questionable (mid back); Champagnie, Vukcevic, Watkins OUT.",
+      "tier": "credible",
+      "s": "tb_inj"
+     }
+    ]
+   },
+   "score": {
+    "side": "a",
+    "market": "sp",
+    "selection": "Cavaliers -7.5",
+    "line": -7.5,
+    "factors": [],
+    "total": 0,
+    "units": 0
+   }
+  },
+  {
+   "id": "nba-det-atl",
+   "sport": "NBA",
+   "away": "Pistons",
+   "home": "Hawks",
+   "start": "Wed 7:00 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      2.5,
+      -118
+     ],
+     "h": [
+      -2.5,
+      -103
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      219.5,
+      -107
+     ],
+     "h": [
+      219.5,
+      -113
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      110
+     ],
+     "h": [
+      null,
+      -130
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    }
+   ],
+   "handle": [],
+   "odds_note": "One named book: DraftKings via ESPN, read Dec 23 ~9:44 AM ET (live). FantasyData lines name no book. No multi-book board reached (SportsbookReview fetch refused), so the price factor is not scored.",
+   "verdict": "none",
+   "verdict_note": "Pass: score +1 on Hawks -2.5 (line_move). Single named book; splits or ratings read. [4:12] Injury report added (TalkBasket 1:30 PM ET); still single-book, no splits. [23:12] Game started before this run; carried, not re-scored.",
+   "history": [
+    {
+     "m": "Spread, Hawks (DraftKings)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Open (ESPN/DK)",
+       "v": -1.5
+      },
+      {
+       "t": "Dec 23 ~9:44 AM",
+       "v": -2.5
+      }
+     ]
+    },
+    {
+     "m": "Total (DraftKings)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Open (ESPN/DK)",
+       "v": 217.5
+      },
+      {
+       "t": "Dec 23 ~9:44 AM",
+       "v": 219.5
+      }
+     ]
+    }
+   ],
+   "third_party": [],
+   "factors": {
+    "Season stats": [
+     {
+      "x": "Pistons 17-12, 10-5 away; Hawks 17-11, 7-6 home (ESPN odds page).",
+      "tier": "credible",
+      "s": "espn_nba"
+     }
+    ],
+    "Injuries": [
+     {
+      "x": "[4:12] Pistons: Cade Cunningham OUT (knee), Jalen Duren OUT (hamstring), Taurean Prince OUT. Hawks: Jalen Johnson OUT (ankle), CJ McCollum OUT (calf), Aaron Wiggins, Mouhamed Gueye, Asa Newell, Henri Veesaar OUT.",
+      "tier": "credible",
+      "s": "tb_inj"
+     }
+    ]
+   },
+   "score": {
+    "side": "h",
+    "market": "sp",
+    "selection": "Hawks -2.5",
+    "line": -2.5,
+    "factors": [
+     {
+      "k": "line_move",
+      "pts": 1,
+      "note": "DraftKings opened Hawks -1.5, now -2.5 (moved toward Hawks).",
+      "s": "espn_nba"
+     }
+    ],
+    "total": 1,
+    "units": 0
+   }
+  },
+  {
+   "id": "nba-okc-nop",
+   "sport": "NBA",
+   "away": "Thunder",
+   "home": "Pelicans",
+   "start": "Wed 8:00 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      1.5,
+      -118
+     ],
+     "h": [
+      -1.5,
+      -102
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      227.5,
+      -113
+     ],
+     "h": [
+      227.5,
+      -107
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      -105
+     ],
+     "h": [
+      null,
+      -113
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    }
+   ],
+   "handle": [],
+   "odds_note": "One named book: DraftKings via ESPN, read Dec 23 ~9:44 AM ET (live). FantasyData lines name no book. No multi-book board reached (SportsbookReview fetch refused), so the price factor is not scored.",
+   "verdict": "none",
+   "verdict_note": "Pass: score 0 on Pelicans -1.5 (no sourced factor). Single named book; splits or ratings read. [4:12] Injury report added (TalkBasket 1:30 PM ET); still single-book, no splits. [23:12] Game started before this run; carried, not re-scored.",
+   "history": [
+    {
+     "m": "Spread, Pelicans (DraftKings)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Open (ESPN/DK)",
+       "v": -1.5
+      },
+      {
+       "t": "Dec 23 ~9:44 AM",
+       "v": -1.5
+      }
+     ]
+    },
+    {
+     "m": "Total (DraftKings)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Open (ESPN/DK)",
+       "v": 225.5
+      },
+      {
+       "t": "Dec 23 ~9:44 AM",
+       "v": 227.5
+      }
+     ]
+    }
+   ],
+   "third_party": [],
+   "factors": {
+    "Season stats": [
+     {
+      "x": "Thunder 15-14, 7-9 away; Pelicans 8-23, 4-14 home (ESPN odds page).",
+      "tier": "credible",
+      "s": "espn_nba"
+     }
+    ],
+    "Injuries": [
+     {
+      "x": "[4:12] Thunder report not yet submitted at 1:30 PM ET. Pelicans: Zion Williamson OUT (personal), Bennedict Mathurin OUT (plantar fasciitis), Karlo Matkovic OUT.",
+      "tier": "credible",
+      "s": "tb_inj"
+     }
+    ]
+   },
+   "score": {
+    "side": "h",
+    "market": "sp",
+    "selection": "Pelicans -1.5",
+    "line": -1.5,
+    "factors": [],
+    "total": 0,
+    "units": 0
+   }
+  },
+  {
+   "id": "nba-tor-mem",
+   "sport": "NBA",
+   "away": "Raptors",
+   "home": "Grizzlies",
+   "start": "Wed 8:00 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      6.5,
+      -103
+     ],
+     "h": [
+      -6.5,
+      -118
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      216.5,
+      -114
+     ],
+     "h": [
+      216.5,
+      -107
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      217
+     ],
+     "h": [
+      null,
+      -264
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "Bleacher Nation (book unnamed)",
+     "m": "sp",
+     "a": [
+      6.5,
+      null
+     ],
+     "h": [
+      -6.5,
+      null
+     ],
+     "t": "Dec 23 AM",
+     "live": true,
+     "s": "bn_memtor"
+    },
+    {
+     "b": "Bleacher Nation (book unnamed)",
+     "m": "tot",
+     "a": [
+      216.5,
+      null
+     ],
+     "h": [
+      216.5,
+      null
+     ],
+     "t": "Dec 23 AM",
+     "live": true,
+     "s": "bn_memtor"
+    },
+    {
+     "b": "Bleacher Nation (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      null
+     ],
+     "h": [
+      null,
+      -270
+     ],
+     "t": "Dec 23 AM",
+     "live": true,
+     "s": "bn_memtor"
+    }
+   ],
+   "handle": [],
+   "odds_note": "One named book: DraftKings via ESPN, read Dec 23 ~9:44 AM ET (live). FantasyData lines name no book. No multi-book board reached (SportsbookReview fetch refused), so the price factor is not scored.",
+   "verdict": "none",
+   "verdict_note": "Pass: score 0 on Grizzlies -6.5 (no sourced factor). Single named book; splits or ratings read. [4:12] Injury report added (TalkBasket 1:30 PM ET); still single-book, no splits. [23:12] Game started before this run; carried, not re-scored.",
+   "history": [
+    {
+     "m": "Spread, Grizzlies (DraftKings)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Open (ESPN/DK)",
+       "v": -6.5
+      },
+      {
+       "t": "Dec 23 ~9:44 AM",
+       "v": -6.5
+      }
+     ]
+    },
+    {
+     "m": "Total (DraftKings)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Open (ESPN/DK)",
+       "v": 217.5
+      },
+      {
+       "t": "Dec 23 ~9:44 AM",
+       "v": 216.5
+      }
+     ]
+    }
+   ],
+   "third_party": [],
+   "factors": {
+    "Season stats": [
+     {
+      "x": "Raptors 12-17, 5-9 away; Grizzlies 20-11, 8-8 home (ESPN odds page).",
+      "tier": "credible",
+      "s": "espn_nba"
+     }
+    ],
+    "Injuries": [
+     {
+      "x": "[4:12] Raptors report not yet submitted at 1:30 PM ET. Grizzlies: Ty Jerome, Karim Lopez, Quinten Post, GG Jackson, Richie Saunders OUT; Jaylen Wells doubtful, Cedric Coward questionable (neck).",
+      "tier": "credible",
+      "s": "tb_inj"
+     }
+    ]
+   },
+   "score": {
+    "side": "h",
+    "market": "sp",
+    "selection": "Grizzlies -6.5",
+    "line": -6.5,
+    "factors": [],
+    "total": 0,
+    "units": 0
+   }
+  },
+  {
+   "id": "nba-dal-sac",
+   "sport": "NBA",
+   "away": "Mavericks",
+   "home": "Kings",
+   "start": "Wed 10:00 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      -6.5,
+      -106
+     ],
+     "h": [
+      6.5,
+      -114
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      227.5,
+      -107
+     ],
+     "h": [
+      227.5,
+      -113
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      -238
+     ],
+     "h": [
+      null,
+      196
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "BetMGM",
+     "m": "sp",
+     "a": [
+      -5.5,
+      -110
+     ],
+     "h": [
+      5.5,
+      -108
+     ],
+     "t": "Dec 23 ~12:56 AM ET (Covers stored copy)",
+     "live": true,
+     "s": "cov_dalsac"
+    },
+    {
+     "b": "BetMGM",
+     "m": "tot",
+     "a": [
+      226.5,
+      -108
+     ],
+     "h": [
+      226.5,
+      -110
+     ],
+     "t": "Dec 23 ~12:56 AM ET (Covers stored copy)",
+     "live": true,
+     "s": "cov_dalsac"
+    },
+    {
+     "b": "BetMGM",
+     "m": "ml",
+     "a": [
+      null,
+      -225
+     ],
+     "h": [
+      null,
+      185
+     ],
+     "t": "Dec 23 ~12:56 AM ET (Covers stored copy)",
+     "live": true,
+     "s": "cov_dalsac"
+    },
+    {
+     "b": "bet365",
+     "m": "sp",
+     "a": [
+      -5.5,
+      -110
+     ],
+     "h": [
+      5.5,
+      -110
+     ],
+     "t": "Dec 23 ~12:56 AM ET (Covers stored copy)",
+     "live": true,
+     "s": "cov_dalsac"
+    },
+    {
+     "b": "bet365",
+     "m": "tot",
+     "a": [
+      225.5,
+      -114
+     ],
+     "h": [
+      225.5,
+      -106
+     ],
+     "t": "Dec 23 ~12:56 AM ET (Covers stored copy)",
+     "live": true,
+     "s": "cov_dalsac"
+    },
+    {
+     "b": "bet365",
+     "m": "ml",
+     "a": [
+      null,
+      -220
+     ],
+     "h": [
+      null,
+      180
+     ],
+     "t": "Dec 23 ~12:56 AM ET (Covers stored copy)",
+     "live": true,
+     "s": "cov_dalsac"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      -5.5,
+      -110
+     ],
+     "h": [
+      5.5,
+      -110
+     ],
+     "t": "Dec 23 ~12:56 AM ET (Covers stored copy)",
+     "live": true,
+     "s": "cov_dalsac"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      226.5,
+      -110
+     ],
+     "h": [
+      226.5,
+      -110
+     ],
+     "t": "Dec 23 ~12:56 AM ET (Covers stored copy)",
+     "live": true,
+     "s": "cov_dalsac"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      -224
+     ],
+     "h": [
+      null,
+      186
+     ],
+     "t": "Dec 23 ~12:56 AM ET (Covers stored copy)",
+     "live": true,
+     "s": "cov_dalsac"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      -5.5,
+      -110
+     ],
+     "h": [
+      5.5,
+      -110
+     ],
+     "t": "Dec 23 ~12:56 AM ET (Covers stored copy)",
+     "live": true,
+     "s": "cov_dalsac"
+    },
+    {
+     "b": "FanDuel",
+     "m": "tot",
+     "a": [
+      225.5,
+      -114
+     ],
+     "h": [
+      225.5,
+      -106
+     ],
+     "t": "Dec 23 ~12:56 AM ET (Covers stored copy)",
+     "live": true,
+     "s": "cov_dalsac"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      -215
+     ],
+     "h": [
+      null,
+      180
+     ],
+     "t": "Dec 23 ~12:56 AM ET (Covers stored copy)",
+     "live": true,
+     "s": "cov_dalsac"
+    },
+    {
+     "b": "Fanatics",
+     "m": "sp",
+     "a": [
+      -5.5,
+      -110
+     ],
+     "h": [
+      5.5,
+      -110
+     ],
+     "t": "Dec 23 ~12:56 AM ET (Covers stored copy)",
+     "live": true,
+     "s": "cov_dalsac"
+    },
+    {
+     "b": "Fanatics",
+     "m": "tot",
+     "a": [
+      226,
+      -110
+     ],
+     "h": [
+      226,
+      -110
+     ],
+     "t": "Dec 23 ~12:56 AM ET (Covers stored copy)",
+     "live": true,
+     "s": "cov_dalsac"
+    },
+    {
+     "b": "Fanatics",
+     "m": "ml",
+     "a": [
+      null,
+      -225
+     ],
+     "h": [
+      null,
+      185
+     ],
+     "t": "Dec 23 ~12:56 AM ET (Covers stored copy)",
+     "live": true,
+     "s": "cov_dalsac"
+    },
+    {
+     "b": "BetRivers",
+     "m": "sp",
+     "a": [
+      -5.5,
+      -117
+     ],
+     "h": [
+      5.5,
+      -106
+     ],
+     "t": "Dec 23 ~12:56 AM ET (Covers stored copy)",
+     "live": true,
+     "s": "cov_dalsac"
+    },
+    {
+     "b": "BetRivers",
+     "m": "tot",
+     "a": [
+      225.5,
+      -115
+     ],
+     "h": [
+      225.5,
+      -107
+     ],
+     "t": "Dec 23 ~12:56 AM ET (Covers stored copy)",
+     "live": true,
+     "s": "cov_dalsac"
+    },
+    {
+     "b": "BetRivers",
+     "m": "ml",
+     "a": [
+      null,
+      -230
+     ],
+     "h": [
+      null,
+      185
+     ],
+     "t": "Dec 23 ~12:56 AM ET (Covers stored copy)",
+     "live": true,
+     "s": "cov_dalsac"
+    },
+    {
+     "b": "Caesars",
+     "m": "sp",
+     "a": [
+      -5.5,
+      -110
+     ],
+     "h": [
+      5.5,
+      -108
+     ],
+     "t": "Dec 23 ~12:56 AM ET (Covers stored copy)",
+     "live": true,
+     "s": "cov_dalsac"
+    },
+    {
+     "b": "Caesars",
+     "m": "tot",
+     "a": [
+      226.5,
+      -106
+     ],
+     "h": [
+      226.5,
+      -114
+     ],
+     "t": "Dec 23 ~12:56 AM ET (Covers stored copy)",
+     "live": true,
+     "s": "cov_dalsac"
+    },
+    {
+     "b": "Caesars",
+     "m": "ml",
+     "a": [
+      null,
+      -218
+     ],
+     "h": [
+      null,
+      183
+     ],
+     "t": "Dec 23 ~12:56 AM ET (Covers stored copy)",
+     "live": true,
+     "s": "cov_dalsac"
+    },
+    {
+     "b": "Hard Rock Bet",
+     "m": "sp",
+     "a": [
+      -5.5,
+      -110
+     ],
+     "h": [
+      5.5,
+      -110
+     ],
+     "t": "Dec 23 ~12:56 AM ET (Covers stored copy)",
+     "live": true,
+     "s": "cov_dalsac"
+    },
+    {
+     "b": "Hard Rock Bet",
+     "m": "tot",
+     "a": [
+      225.5,
+      -115
+     ],
+     "h": [
+      225.5,
+      -105
+     ],
+     "t": "Dec 23 ~12:56 AM ET (Covers stored copy)",
+     "live": true,
+     "s": "cov_dalsac"
+    },
+    {
+     "b": "Hard Rock Bet",
+     "m": "ml",
+     "a": [
+      null,
+      -220
+     ],
+     "h": [
+      null,
+      180
+     ],
+     "t": "Dec 23 ~12:56 AM ET (Covers stored copy)",
+     "live": true,
+     "s": "cov_dalsac"
+    }
+   ],
+   "handle": [],
+   "odds_note": "One named book: DraftKings via ESPN, read Dec 23 ~9:44 AM ET (live). FantasyData lines name no book. No multi-book board reached (SportsbookReview fetch refused), so the price factor is not scored. [4:12] Covers eight-book board (stored copy ~12:56 AM ET): Mavericks -5.5 everywhere, total 225.5-226.5. DraftKings later moved to -6.5 (9:44 AM), so the books were read at different times and the price factor is still not scored.",
+   "verdict": "none",
+   "verdict_note": "Pass: score +1 on Mavericks -6.5 (line_move). Single named book; splits or ratings read. [4:12] Injury report added (TalkBasket 1:30 PM ET); still single-book, no splits. [23:12] Game started before this run; carried, not re-scored.",
+   "history": [
+    {
+     "m": "Spread, Kings (DraftKings)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Open (ESPN/DK)",
+       "v": 5.5
+      },
+      {
+       "t": "Dec 23 ~9:44 AM",
+       "v": 6.5
+      }
+     ]
+    },
+    {
+     "m": "Total (DraftKings)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Open (ESPN/DK)",
+       "v": 223.5
+      },
+      {
+       "t": "Dec 23 ~9:44 AM",
+       "v": 227.5
+      }
+     ]
+    }
+   ],
+   "third_party": [],
+   "factors": {
+    "Season stats": [
+     {
+      "x": "Mavericks 17-11, 7-6 away; Kings 4-24, 2-13 home (ESPN odds page).",
+      "tier": "credible",
+      "s": "espn_nba"
+     }
+    ],
+    "Injuries": [
+     {
+      "x": "[4:12] Mavericks report not yet submitted at 1:30 PM ET. Kings: Keegan Murray OUT (ankle), Ben Simmons OUT, Leaky Black doubtful, Domantas Sabonis questionable (thigh), Daeqwon Plowden questionable.",
+      "tier": "credible",
+      "s": "tb_inj"
+     }
+    ]
+   },
+   "score": {
+    "side": "a",
+    "market": "sp",
+    "selection": "Mavericks -6.5",
+    "line": -6.5,
+    "factors": [
+     {
+      "k": "line_move",
+      "pts": 1,
+      "note": "DraftKings opened Kings +5.5, now +6.5 (moved toward Mavericks).",
+      "s": "espn_nba"
+     }
+    ],
+    "total": 1,
+    "units": 0
+   }
+  },
+  {
+   "id": "nba-gsw-lac",
+   "sport": "NBA",
+   "away": "Warriors",
+   "home": "Clippers",
+   "start": "Wed 10:30 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      -5.5,
+      -104
+     ],
+     "h": [
+      5.5,
+      -116
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      227.5,
+      -107
+     ],
+     "h": [
+      227.5,
+      -113
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      -187
+     ],
+     "h": [
+      null,
+      156
+     ],
+     "t": "Dec 23 ~9:44 AM ET (ESPN, odds by DraftKings)",
+     "live": true,
+     "s": "espn_nba"
+    }
+   ],
+   "handle": [],
+   "odds_note": "One named book: DraftKings via ESPN, read Dec 23 ~9:44 AM ET (live). FantasyData lines name no book. No multi-book board reached (SportsbookReview fetch refused), so the price factor is not scored.",
+   "verdict": "none",
+   "verdict_note": "Pass: score +1 on Warriors -5.5 (line_move). Single named book; no injury report, splits or ratings read. [4:12] Curry and Green both questionable (Athlon 3:58 PM ET): unresolved star status. [23:12] Game started before this run; carried, not re-scored.",
+   "history": [
+    {
+     "m": "Spread, Clippers (DraftKings)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Open (ESPN/DK)",
+       "v": 4.5
+      },
+      {
+       "t": "Dec 23 ~9:44 AM",
+       "v": 5.5
+      }
+     ]
+    },
+    {
+     "m": "Total (DraftKings)",
+     "s": "espn_nba",
+     "pts": [
+      {
+       "t": "Open (ESPN/DK)",
+       "v": 225.5
+      },
+      {
+       "t": "Dec 23 ~9:44 AM",
+       "v": 227.5
+      }
+     ]
+    }
+   ],
+   "third_party": [],
+   "factors": {
+    "Season stats": [
+     {
+      "x": "Warriors 15-14, 5-11 away; Clippers 5-23, 4-9 home (ESPN odds page).",
+      "tier": "credible",
+      "s": "espn_nba"
+     }
+    ],
+    "Injuries": [
+     {
+      "x": "[4:12] Warriors: Stephen Curry questionable (elbow), Draymond Green questionable (abdominal); Jimmy Butler III, De'Anthony Melton, Moses Moody OUT; Kristaps Porzingis OUT (not with team). Clippers: Bradley Beal, Isaiah Jackson, Jordan Miller, Keaton Wagler OUT.",
+      "tier": "credible",
+      "s": "ath_gswlac"
+     }
+    ]
+   },
+   "score": {
+    "side": "a",
+    "market": "sp",
+    "selection": "Warriors -5.5",
+    "line": -5.5,
+    "factors": [
+     {
+      "k": "line_move",
+      "pts": 1,
+      "note": "DraftKings opened Clippers +4.5, now +5.5 (moved toward Warriors).",
+      "s": "espn_nba"
+     }
+    ],
+    "total": 1,
+    "units": 0
+   }
+  },
+  {
+   "id": "cbb-njit-wag",
+   "sport": "CBB",
+   "away": "NJIT",
+   "home": "Wagner",
+   "start": "Wed 1:00 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      2.5,
+      -103
+     ],
+     "h": [
+      -2.5,
+      -117
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      2.5,
+      -102
+     ],
+     "h": [
+      -2.5,
+      -120
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "SportsLine consensus",
+     "m": "ml",
+     "a": [
+      null,
+      126
+     ],
+     "h": [
+      null,
+      -152
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "SportsLine consensus",
+     "m": "tot",
+     "a": [
+      131.5,
+      -107
+     ],
+     "h": [
+      131.5,
+      -112
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    }
+   ],
+   "handle": [],
+   "odds_note": "Spreads at named books from SportsLine (BetMGM/Caesars cells blank for some games; bet365 blank for all). Totals and moneylines are SportsLine consensus cards only. [11:12] SportsLine refresh refused this run; prices carried from the 7:12 AM read (same day).",
+   "verdict": "none",
+   "verdict_note": "Started before this 4:12 PM run; carried from 11:12, not re-scored. Pass: score +1 on Wagner -2.5 (line_move only). No ratings, injuries or splits reached. [23:12] Game started before this run; carried, not re-scored.",
+   "history": [
+    {
+     "m": "Spread, Wagner (DraftKings)",
+     "s": "sl_cbb",
+     "pts": [
+      {
+       "t": "Open",
+       "v": -1.5
+      },
+      {
+       "t": "Dec 23 AM",
+       "v": -2.5
+      }
+     ]
+    }
+   ],
+   "third_party": [],
+   "factors": {},
+   "score": {
+    "side": "h",
+    "market": "sp",
+    "selection": "Wagner -2.5",
+    "line": -2.5,
+    "factors": [
+     {
+      "k": "line_move",
+      "pts": 1,
+      "note": "DraftKings opened Wagner -1.5, now -2.5 (consensus open -2.5).",
+      "s": "sl_cbb"
+     }
+    ],
+    "total": 1,
+    "units": 0
+   }
+  },
+  {
+   "id": "cbb-ohio-rmu",
+   "sport": "CBB",
+   "away": "Ohio",
+   "home": "Robert Morris",
+   "start": "Wed 2:00 PM ET",
+   "odds": [
+    {
+     "b": "BetMGM",
+     "m": "sp",
+     "a": [
+      -6.5,
+      -105
+     ],
+     "h": [
+      6.5,
+      -115
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "Caesars",
+     "m": "sp",
+     "a": [
+      -6,
+      -110
+     ],
+     "h": [
+      6,
+      -110
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      -6.5,
+      -104
+     ],
+     "h": [
+      6.5,
+      -116
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      -6.5,
+      -102
+     ],
+     "h": [
+      6.5,
+      -120
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "SportsLine consensus",
+     "m": "ml",
+     "a": [
+      null,
+      -265
+     ],
+     "h": [
+      null,
+      214
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "SportsLine consensus",
+     "m": "tot",
+     "a": [
+      147.5,
+      -113
+     ],
+     "h": [
+      147.5,
+      -107
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    }
+   ],
+   "handle": [],
+   "odds_note": "Spreads at named books from SportsLine (BetMGM/Caesars cells blank for some games; bet365 blank for all). Totals and moneylines are SportsLine consensus cards only. [11:12] SportsLine refresh refused this run; prices carried from the 7:12 AM read (same day).",
+   "verdict": "none",
+   "verdict_note": "Started before this 4:12 PM run; carried from 11:12, not re-scored. Pass: score +1 on Robert Morris +6.5 (line_move only). [23:12] Game started before this run; carried, not re-scored.",
+   "history": [
+    {
+     "m": "Spread, Ohio",
+     "s": "sl_cbb",
+     "pts": [
+      {
+       "t": "Open (SportsLine consensus)",
+       "v": -7.5
+      },
+      {
+       "t": "Dec 23 AM",
+       "v": -6.5
+      }
+     ]
+    }
+   ],
+   "third_party": [],
+   "factors": {},
+   "score": {
+    "side": "h",
+    "market": "sp",
+    "selection": "Robert Morris +6.5",
+    "line": 6.5,
+    "factors": [
+     {
+      "k": "line_move",
+      "pts": 1,
+      "note": "Consensus opened Ohio -7.5, now -6.5 (toward Robert Morris).",
+      "s": "sl_cbb"
+     }
+    ],
+    "total": 1,
+    "units": 0
+   }
+  },
+  {
+   "id": "cbb-gtown-uconn",
+   "sport": "CBB",
+   "away": "Georgetown",
+   "home": "UConn (16)",
+   "start": "Wed 3:00 PM ET",
+   "odds": [
+    {
+     "b": "BetMGM",
+     "m": "sp",
+     "a": [
+      15.5,
+      -110
+     ],
+     "h": [
+      -15.5,
+      -110
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "Caesars",
+     "m": "sp",
+     "a": [
+      15.5,
+      -110
+     ],
+     "h": [
+      -15.5,
+      -110
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      15.5,
+      -112
+     ],
+     "h": [
+      -15.5,
+      -108
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      15.5,
+      -114
+     ],
+     "h": [
+      -15.5,
+      -106
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "SportsLine consensus",
+     "m": "ml",
+     "a": [
+      null,
+      906
+     ],
+     "h": [
+      null,
+      -1587
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "SportsLine consensus",
+     "m": "tot",
+     "a": [
+      148.5,
+      -110
+     ],
+     "h": [
+      148.5,
+      -110
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    }
+   ],
+   "handle": [],
+   "odds_note": "Spreads at named books from SportsLine (BetMGM/Caesars cells blank for some games; bet365 blank for all). Totals and moneylines are SportsLine consensus cards only. [11:12] SportsLine refresh refused this run; prices carried from the 7:12 AM read (same day).",
+   "verdict": "none",
+   "verdict_note": "Started before this 4:12 PM run; carried from 11:12, not re-scored. Pass: score +1 on UConn -15.5 (line_move only). BPI shown for UConn only; no projected margin. [23:12] Game started before this run; carried, not re-scored.",
+   "history": [
+    {
+     "m": "Spread, UConn",
+     "s": "sl_cbb",
+     "pts": [
+      {
+       "t": "Open (SportsLine consensus)",
+       "v": -13.5
+      },
+      {
+       "t": "Dec 23 AM",
+       "v": -15.5
+      }
+     ]
+    },
+    {
+     "m": "Total",
+     "s": "sl_cbb",
+     "pts": [
+      {
+       "t": "Open",
+       "v": 151.5
+      },
+      {
+       "t": "Dec 23 AM",
+       "v": 148.5
+      }
+     ]
+    }
+   ],
+   "third_party": [],
+   "factors": {
+    "Season stats": [
+     {
+      "x": "UConn ranked 16th (SMW); ESPN BPI 19.4 (rank 14), 8-4, projected 23.2-8.8.",
+      "tier": "analysis",
+      "s": "espn_bpi"
+     }
+    ],
+    "Recent form": [
+     {
+      "x": "UConn: L 59-70 at Virginia (Dec 20), W 97-54 Delaware State, W 84-77 Kansas. Georgetown: L 66-69 Seton Hall (Dec 19), W 97-79 Sacred Heart, L 71-79 North Carolina. UConn 13-0 vs Georgetown over the last 7 years.",
+      "tier": "credible",
+      "s": "op_uconn"
+     }
+    ]
+   },
+   "score": {
+    "side": "h",
+    "market": "sp",
+    "selection": "UConn -15.5",
+    "line": -15.5,
+    "factors": [
+     {
+      "k": "line_move",
+      "pts": 1,
+      "note": "Consensus opened UConn -13.5, now -15.5; BetMGM/Caesars opened -15.5.",
+      "s": "sl_cbb"
+     }
+    ],
+    "total": 1,
+    "units": 0
+   }
+  },
+  {
+   "id": "cbb-unm-bsu",
+   "sport": "CBB",
+   "away": "New Mexico",
+   "home": "Boise State",
+   "start": "Wed 3:30 PM ET (SoCal Invitational, San Juan Capistrano; neutral)",
+   "odds": [
+    {
+     "b": "BetMGM",
+     "m": "sp",
+     "a": [
+      -2.5,
+      -110
+     ],
+     "h": [
+      2.5,
+      -110
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "Caesars",
+     "m": "sp",
+     "a": [
+      -2.5,
+      -110
+     ],
+     "h": [
+      2.5,
+      -110
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      -2.5,
+      -112
+     ],
+     "h": [
+      2.5,
+      -108
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      -2.5,
+      -115
+     ],
+     "h": [
+      2.5,
+      -105
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "SportsLine consensus",
+     "m": "ml",
+     "a": [
+      null,
+      -147
+     ],
+     "h": [
+      null,
+      123
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "SportsLine consensus",
+     "m": "tot",
+     "a": [
+      163.5,
+      -109
+     ],
+     "h": [
+      163.5,
+      -111
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    }
+   ],
+   "handle": [],
+   "odds_note": "Spreads at named books from SportsLine (BetMGM/Caesars cells blank for some games; bet365 blank for all). Totals and moneylines are SportsLine consensus cards only. [11:12] SportsLine refresh refused this run; prices carried from the 7:12 AM read (same day).",
+   "verdict": "none",
+   "verdict_note": "Started before this 4:12 PM run; carried from 11:12, not re-scored. Pass: score +1 on New Mexico -2.5 (line_move only). Neutral site. [23:12] Game started before this run; carried, not re-scored.",
+   "history": [
+    {
+     "m": "Spread, New Mexico",
+     "s": "sl_cbb",
+     "pts": [
+      {
+       "t": "Open (SportsLine consensus)",
+       "v": -1.5
+      },
+      {
+       "t": "Dec 23 AM",
+       "v": -2.5
+      }
+     ]
+    }
+   ],
+   "third_party": [],
+   "factors": {},
+   "score": {
+    "side": "a",
+    "market": "sp",
+    "selection": "New Mexico -2.5",
+    "line": -2.5,
+    "factors": [
+     {
+      "k": "line_move",
+      "pts": 1,
+      "note": "Consensus opened New Mexico -1.5, now -2.5 (BetMGM opened -3.5).",
+      "s": "sl_cbb"
+     }
+    ],
+    "total": 1,
+    "units": 0
+   }
+  },
+  {
+   "id": "cbb-scu-orst",
+   "sport": "CBB",
+   "away": "Santa Clara",
+   "home": "Oregon State",
+   "start": "Wed 6:00 PM ET (SoCal Invitational; neutral)",
+   "odds": [
+    {
+     "b": "BetMGM",
+     "m": "sp",
+     "a": [
+      2.5,
+      -110
+     ],
+     "h": [
+      -2.5,
+      -110
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "Caesars",
+     "m": "sp",
+     "a": [
+      2.5,
+      -110
+     ],
+     "h": [
+      -2.5,
+      -110
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      2.5,
+      -109
+     ],
+     "h": [
+      -2.5,
+      -110
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      2.5,
+      -115
+     ],
+     "h": [
+      -2.5,
+      -105
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "SportsLine consensus",
+     "m": "ml",
+     "a": [
+      null,
+      115
+     ],
+     "h": [
+      null,
+      -138
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "SportsLine consensus",
+     "m": "tot",
+     "a": [
+      167.5,
+      -109
+     ],
+     "h": [
+      167.5,
+      -110
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    }
+   ],
+   "handle": [],
+   "odds_note": "Spreads at named books from SportsLine (BetMGM/Caesars cells blank for some games; bet365 blank for all). Totals and moneylines are SportsLine consensus cards only. [11:12] SportsLine refresh refused this run; prices carried from the 7:12 AM read (same day).",
+   "verdict": "none",
+   "verdict_note": "Pass: score 0. Spread unchanged at Oregon State -2.5 at every book. Neutral site. [23:12] Game started before this run; carried, not re-scored.",
+   "history": [
+    {
+     "m": "Total",
+     "s": "sl_cbb",
+     "pts": [
+      {
+       "t": "Open",
+       "v": 168.5
+      },
+      {
+       "t": "Dec 23 AM",
+       "v": 167.5
+      }
+     ]
+    }
+   ],
+   "third_party": [],
+   "factors": {},
+   "score": {
+    "side": "h",
+    "market": "sp",
+    "selection": "Oregon State -2.5",
+    "line": -2.5,
+    "factors": [],
+    "total": 0,
+    "units": 0
+   }
+  },
+  {
+   "id": "cbb-marq-butler",
+   "sport": "CBB",
+   "away": "Marquette",
+   "home": "Butler",
+   "start": "Wed 6:00 PM ET",
+   "odds": [
+    {
+     "b": "Caesars",
+     "m": "sp",
+     "a": [
+      -8,
+      -110
+     ],
+     "h": [
+      8,
+      -110
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      -8.5,
+      -102
+     ],
+     "h": [
+      8.5,
+      -118
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      -8.5,
+      -102
+     ],
+     "h": [
+      8.5,
+      -120
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "SportsLine consensus",
+     "m": "ml",
+     "a": [
+      null,
+      -347
+     ],
+     "h": [
+      null,
+      274
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "SportsLine consensus",
+     "m": "tot",
+     "a": [
+      146.5,
+      -110
+     ],
+     "h": [
+      146.5,
+      -110
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "Action Network article (book not named)",
+     "m": "sp",
+     "a": [
+      -8.5,
+      -102
+     ],
+     "h": [
+      8.5,
+      -120
+     ],
+     "t": "Dec 23 6:00 AM ET (Action Network article)",
+     "live": true,
+     "s": "an_marqbut"
+    },
+    {
+     "b": "Action Network article (book not named)",
+     "m": "tot",
+     "a": [
+      146.5,
+      -110
+     ],
+     "h": [
+      146.5,
+      -110
+     ],
+     "t": "Dec 23 6:00 AM ET (Action Network article)",
+     "live": true,
+     "s": "an_marqbut"
+    },
+    {
+     "b": "Action Network article (book not named)",
+     "m": "ml",
+     "a": [
+      null,
+      -350
+     ],
+     "h": [
+      null,
+      280
+     ],
+     "t": "Dec 23 6:00 AM ET (Action Network article)",
+     "live": true,
+     "s": "an_marqbut"
+    }
+   ],
+   "handle": [],
+   "odds_note": "Spreads at named books from SportsLine (BetMGM/Caesars cells blank for some games; bet365 blank for all). Totals and moneylines are SportsLine consensus cards only. [11:12] SportsLine refresh refused this run; prices carried from the 7:12 AM read (same day).",
+   "verdict": "none",
+   "verdict_note": "Pass: score +1 on Marquette -8 (line_move only). [4:12] Butler G Jalen Jackson status unknown (missed last two); no ratings or splits. [23:12] Game started before this run; carried, not re-scored.",
+   "history": [
+    {
+     "m": "Spread, Marquette",
+     "s": "sl_cbb",
+     "pts": [
+      {
+       "t": "Open (SportsLine consensus)",
+       "v": -6.5
+      },
+      {
+       "t": "Dec 23 AM",
+       "v": -8.5
+      }
+     ]
+    },
+    {
+     "m": "Total",
+     "s": "sl_cbb",
+     "pts": [
+      {
+       "t": "Open",
+       "v": 143.5
+      },
+      {
+       "t": "Dec 23 AM",
+       "v": 146.5
+      }
+     ]
+    }
+   ],
+   "third_party": [],
+   "factors": {
+    "Season stats": [
+     {
+      "x": "[4:12] Action Network: Marquette defensive efficiency 5th, offense 73rd, started 4-4 then won five straight (Xavier, Mississippi State, Wisconsin); Butler defense 88th. Writer's pick Butler +8.5 (depends on Jackson playing).",
+      "tier": "analysis",
+      "s": "an_marqbut"
+     },
+     {
+      "x": "Marquette ESPN BPI 19.0 (rank 15), 9-4, projected 23.1-8.9.",
+      "tier": "analysis",
+      "s": "espn_bpi"
+     }
+    ],
+    "Injuries": [
+     {
+      "x": "[4:12] Butler leading scorer Jalen Jackson (17.3 ppg, 4.3 apg) missed the last two games after an injury vs Providence; status for tonight not reported.",
+      "tier": "credible",
+      "s": "an_marqbut"
+     }
+    ]
+   },
+   "score": {
+    "side": "a",
+    "market": "sp",
+    "selection": "Marquette -8",
+    "line": -8,
+    "factors": [
+     {
+      "k": "line_move",
+      "pts": 1,
+      "note": "Consensus opened Marquette -6.5, now -8.5; Caesars still -8.",
+      "s": "sl_cbb"
+     }
+    ],
+    "total": 1,
+    "units": 0
+   }
+  },
+  {
+   "id": "cbb-sela-day",
+   "sport": "CBB",
+   "away": "SE Louisiana",
+   "home": "Dayton",
+   "start": "Wed 7:00 PM ET",
+   "odds": [
+    {
+     "b": "BetMGM",
+     "m": "sp",
+     "a": [
+      17.5,
+      -115
+     ],
+     "h": [
+      -17.5,
+      -105
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "Caesars",
+     "m": "sp",
+     "a": [
+      17.5,
+      -110
+     ],
+     "h": [
+      -17.5,
+      -110
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      17.5,
+      -111
+     ],
+     "h": [
+      -17.5,
+      -109
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      16.5,
+      -110
+     ],
+     "h": [
+      -16.5,
+      -110
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "SportsLine consensus",
+     "m": "ml",
+     "a": [
+      null,
+      1153
+     ],
+     "h": [
+      null,
+      -2273
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "SportsLine consensus",
+     "m": "tot",
+     "a": [
+      142.5,
+      -108
+     ],
+     "h": [
+      142.5,
+      -112
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    }
+   ],
+   "handle": [],
+   "odds_note": "Spreads at named books from SportsLine (BetMGM/Caesars cells blank for some games; bet365 blank for all). Totals and moneylines are SportsLine consensus cards only. [11:12] SportsLine refresh refused this run; prices carried from the 7:12 AM read (same day).",
+   "verdict": "none",
+   "verdict_note": "Pass: score +1 on Dayton (line_move only). FanDuel -16.5 is the best Dayton number. [23:12] Game started before this run; carried, not re-scored.",
+   "history": [
+    {
+     "m": "Spread, Dayton",
+     "s": "sl_cbb",
+     "pts": [
+      {
+       "t": "Open (SportsLine consensus)",
+       "v": -16.5
+      },
+      {
+       "t": "Dec 23 AM",
+       "v": -17.5
+      }
+     ]
+    }
+   ],
+   "third_party": [],
+   "factors": {},
+   "score": {
+    "side": "h",
+    "market": "sp",
+    "selection": "Dayton -17.5",
+    "line": -17.5,
+    "factors": [
+     {
+      "k": "line_move",
+      "pts": 1,
+      "note": "Consensus opened Dayton -16.5, now -17.5 (FanDuel still -16.5).",
+      "s": "sl_cbb"
+     }
+    ],
+    "total": 1,
+    "units": 0
+   }
+  },
+  {
+   "id": "cbb-idaho-asu",
+   "sport": "CBB",
+   "away": "Idaho",
+   "home": "Arizona State",
+   "start": "Wed 8:00 PM ET",
+   "odds": [
+    {
+     "b": "BetMGM",
+     "m": "sp",
+     "a": [
+      21.5,
+      -110
+     ],
+     "h": [
+      -21.5,
+      -110
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "Caesars",
+     "m": "sp",
+     "a": [
+      21.5,
+      -110
+     ],
+     "h": [
+      -21.5,
+      -110
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      21.5,
+      -114
+     ],
+     "h": [
+      -21.5,
+      -106
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      21.5,
+      -106
+     ],
+     "h": [
+      -21.5,
+      -114
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "SportsLine consensus",
+     "m": "ml",
+     "a": [
+      null,
+      1883
+     ],
+     "h": [
+      null,
+      -6667
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "SportsLine consensus",
+     "m": "tot",
+     "a": [
+      145.5,
+      -111
+     ],
+     "h": [
+      145.5,
+      -109
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    }
+   ],
+   "handle": [],
+   "odds_note": "Spreads at named books from SportsLine (BetMGM/Caesars cells blank for some games; bet365 blank for all). Totals and moneylines are SportsLine consensus cards only. [11:12] SportsLine refresh refused this run; prices carried from the 7:12 AM read (same day).",
+   "verdict": "none",
+   "verdict_note": "Pass: score +1 on Under 145.5 (line_move only). [23:12] Game started before this run; carried, not re-scored.",
+   "history": [
+    {
+     "m": "Total",
+     "s": "sl_cbb",
+     "pts": [
+      {
+       "t": "Open",
+       "v": 149.5
+      },
+      {
+       "t": "Dec 23 AM",
+       "v": 145.5
+      }
+     ]
+    }
+   ],
+   "third_party": [],
+   "factors": {},
+   "score": {
+    "side": "h",
+    "market": "tot",
+    "selection": "Under 145.5",
+    "line": 145.5,
+    "factors": [
+     {
+      "k": "line_move",
+      "pts": 1,
+      "note": "Total opened 149.5, now 145.5 (toward the Under).",
+      "s": "sl_cbb"
+     }
+    ],
+    "total": 1,
+    "units": 0
+   }
+  },
+  {
+   "id": "cbb-sju-shu",
+   "sport": "CBB",
+   "away": "St. John's (14)",
+   "home": "Seton Hall",
+   "start": "Wed 8:00 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      -8.5,
+      -108
+     ],
+     "h": [
+      8.5,
+      -112
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      -8.5,
+      -118
+     ],
+     "h": [
+      8.5,
+      -104
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "SportsLine consensus",
+     "m": "ml",
+     "a": [
+      null,
+      -372
+     ],
+     "h": [
+      null,
+      296
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "SportsLine consensus",
+     "m": "tot",
+     "a": [
+      142.5,
+      -110
+     ],
+     "h": [
+      142.5,
+      -110
+     ],
+     "t": "Dec 23 AM (SportsLine 'Today, Dec 23')",
+     "live": true,
+     "s": "sl_cbb"
+    },
+    {
+     "b": "SportBusy (book unnamed)",
+     "m": "sp",
+     "a": [
+      -8.5,
+      102
+     ],
+     "h": [
+      8.5,
+      -102
+     ],
+     "t": "Dec 23 AM",
+     "live": true,
+     "s": "sb_sjush"
+    }
+   ],
+   "handle": [],
+   "odds_note": "Spreads at named books from SportsLine (BetMGM/Caesars cells blank for some games; bet365 blank for all). Totals and moneylines are SportsLine consensus cards only. [11:12] SportsLine refresh refused this run; prices carried from the 7:12 AM read (same day).",
+   "verdict": "none",
+   "verdict_note": "Pass: score +1 on St. John's -8.5 (line_move only). Seton Hall is 12-1, so records do not back laying 8.5; BPI for Seton Hall not read. [23:12] Game started before this run; carried, not re-scored.",
+   "history": [
+    {
+     "m": "Spread, St. John's",
+     "s": "sl_cbb",
+     "pts": [
+      {
+       "t": "Open (SportsLine consensus)",
+       "v": -6.5
+      },
+      {
+       "t": "Dec 23 AM",
+       "v": -8.5
+      }
+     ]
+    },
+    {
+     "m": "Total",
+     "s": "sl_cbb",
+     "pts": [
+      {
+       "t": "Open",
+       "v": 143.5
+      },
+      {
+       "t": "Dec 23 AM",
+       "v": 142.5
+      }
+     ]
+    }
+   ],
+   "third_party": [],
+   "factors": {
+    "Season stats": [
+     {
+      "x": "St. John's 11-2 (1-0 Big East); Seton Hall 12-1 (1-0) (SportBusy). St. John's ranked 14th (SMW); ESPN BPI 17.2 (rank 23), projected 23.8-8.2.",
+      "tier": "credible",
+      "s": "sb_sjush"
+     },
+     {
+      "x": "Seton Hall leading scorers: Terry Copeland Jr. 11.1, Elijah Fisher 10.2, Roddie Anderson III 9.5, Rodney Brown Jr. 8.8 ppg.",
+      "tier": "credible",
+      "s": "sb_sjush"
+     }
+    ]
+   },
+   "score": {
+    "side": "a",
+    "market": "sp",
+    "selection": "St. John's -8.5",
+    "line": -8.5,
+    "factors": [
+     {
+      "k": "line_move",
+      "pts": 1,
+      "note": "Opened St. John's -6.5 (SportsLine consensus, FanDuel and SportBusy), now -8.5.",
+      "s": "sl_cbb"
+     }
+    ],
+    "total": 1,
+    "units": 0
+   }
+  },
+  {
+   "id": "cfb-nob-jsu-ull",
+   "sport": "CFB",
+   "away": "Jacksonville State",
+   "home": "Louisiana",
+   "start": "Wed 2:00 PM ET, New Orleans Bowl (Caesars Superdome, indoor; ESPN)",
+   "odds": [
+    {
+     "b": "Circa",
+     "m": "sp",
+     "a": [
+      3,
+      null
+     ],
+     "h": [
+      -3,
+      null
+     ],
+     "t": "Dec 21 10 AM PT (VSiN)",
+     "live": false,
+     "s": "vsin_nob"
+    },
+    {
+     "b": "Circa",
+     "m": "tot",
+     "a": [
+      49,
+      null
+     ],
+     "h": [
+      49,
+      null
+     ],
+     "t": "Dec 21 10 AM PT (VSiN)",
+     "live": false,
+     "s": "vsin_nob"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      3.5,
+      -116
+     ],
+     "h": [
+      -3.5,
+      -104
+     ],
+     "t": "Published Dec 7 (FanDuel Research)",
+     "live": false,
+     "s": "fd_nob"
+    },
+    {
+     "b": "FanDuel",
+     "m": "tot",
+     "a": [
+      48.5,
+      -112
+     ],
+     "h": [
+      48.5,
+      -108
+     ],
+     "t": "Published Dec 7",
+     "live": false,
+     "s": "fd_nob"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      136
+     ],
+     "h": [
+      null,
+      -164
+     ],
+     "t": "Published Dec 7",
+     "live": false,
+     "s": "fd_nob"
+    }
+   ],
+   "handle": [],
+   "odds_note": "No live sportsbook board reached for bowls this run. Lines are from preview articles (Circa via VSiN Dec 21, Bovada via TheRX Dec 19, FanDuel Dec 7); Oddspedia numbers name no book. No splits found.",
+   "verdict": "none",
+   "verdict_note": "Started before this 4:12 PM run; carried from 11:12, not re-scored. Pass: score 0 on Louisiana -3 (injury +2, ratings -2). The -2 ratings factor rules it out; the numberFire number likely predates the Creel news. No current named-book price. [23:12] Game started before this run; carried, not re-scored.",
+   "history": [
+    {
+     "m": "Spread, Louisiana (mixed sources)",
+     "s": "vsin_nob",
+     "pts": [
+      {
+       "t": "Dec 7 FanDuel",
+       "v": -3.5
+      },
+      {
+       "t": "Dec 18 Oddspedia (unnamed)",
+       "v": -2.5
+      },
+      {
+       "t": "Dec 21 Circa",
+       "v": -3
+      }
+     ]
+    }
+   ],
+   "third_party": [
+    {
+     "name": "numberFire (via FanDuel Research)",
+     "side": "home",
+     "prob": 52.1,
+     "s": "fd_nob"
+    }
+   ],
+   "factors": {
+    "Injuries": [
+     {
+      "x": "VSiN (Dec 21): Jacksonville State QB Caden Creel OUT (portal); Jack Moran expected to start. Leading WR Deondre Johnson not guaranteed. Louisiana QB D'Wayne Winfield healthy after nearly a month off. Oddspedia (Dec 18) still previewed Creel as the starter.",
+      "tier": "credible",
+      "s": "vsin_nob"
+     }
+    ],
+    "Season stats": [
+     {
+      "x": "Louisiana 9-3, 32.4 ppg scored / 23.3 allowed, 8-4 ATS; Jacksonville State 10-3 (C-USA champion), 27.6 / 19.8, 9-4 ATS.",
+      "tier": "analysis",
+      "s": "fd_nob"
+     }
+    ],
+    "Coaching": [
+     {
+      "x": "Sources disagree on Jacksonville State's head coach (VSiN: Charles Kelly; Oddspedia: Rich Rodriguez). Unresolved.",
+      "tier": "analysis",
+      "s": "vsin_nob"
+     }
+    ]
+   },
+   "score": {
+    "side": "h",
+    "market": "sp",
+    "selection": "Louisiana -3",
+    "line": -3,
+    "factors": [
+     {
+      "k": "injury",
+      "pts": 2,
+      "note": "JSU starting QB Caden Creel out per VSiN Dec 21 (backup Jack Moran: 4-for-4 this season).",
+      "s": "vsin_nob"
+     },
+     {
+      "k": "ratings",
+      "pts": -2,
+      "note": "numberFire Louisiana 52.1% vs FanDuel no-vig ~59% (Dec 7 prices, likely before the Creel news).",
+      "s": "fd_nob"
+     }
+    ],
+    "total": 0,
+    "units": 0
+   },
+   "matchup": {
+    "s": "fd_nob",
+    "asof": "Dec 7 (FanDuel Research)",
+    "window": "2026 season",
+    "head": "Louisiana's offense vs a JSU team without its QB",
+    "body": "Louisiana scores 32.4 and allows 23.3; Jacksonville State scores 27.6 and allows 19.8. If Creel is out, JSU loses its 2,857-yard passer and 1,000-yard rusher (Oddspedia).",
+    "change": "Creel reported out (VSiN Dec 21).",
+    "records": [
+     [
+      "Season",
+      "10-3",
+      "9-3"
+     ]
+    ],
+    "compare": [
+     [
+      "Points",
+      27.6,
+      32.4,
+      0
+     ],
+     [
+      "Points allowed",
+      19.8,
+      23.3,
+      1
+     ]
+    ],
+    "gaps": "No recent-game log, venue splits or player lines read.",
+    "call": "pass"
+   }
+  },
+  {
+   "id": "cfb-afb-utsa-af",
+   "sport": "CFB",
+   "away": "UTSA",
+   "home": "Air Force",
+   "start": "Wed 5:30 PM ET, Armed Forces Bowl (Amon G. Carter Stadium, Fort Worth; ESPN)",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      10,
+      null
+     ],
+     "h": [
+      -10,
+      null
+     ],
+     "t": "Updated Dec 21 (Statz table)",
+     "live": false,
+     "s": "statz_afb"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      9.5,
+      null
+     ],
+     "h": [
+      -9.5,
+      null
+     ],
+     "t": "Updated Dec 21 (Statz table)",
+     "live": false,
+     "s": "statz_afb"
+    },
+    {
+     "b": "BetMGM",
+     "m": "sp",
+     "a": [
+      9.5,
+      null
+     ],
+     "h": [
+      -9.5,
+      null
+     ],
+     "t": "Updated Dec 21 (Statz table)",
+     "live": false,
+     "s": "statz_afb"
+    },
+    {
+     "b": "BetRivers",
+     "m": "sp",
+     "a": [
+      9,
+      -103
+     ],
+     "h": [
+      -9,
+      -122
+     ],
+     "t": "Dec 23 7:07 AM ET (SportsBetting3)",
+     "live": true,
+     "s": "sb3_afb"
+    },
+    {
+     "b": "BetRivers",
+     "m": "ml",
+     "a": [
+      null,
+      300
+     ],
+     "h": [
+      null,
+      -420
+     ],
+     "t": "Dec 23 7:07 AM ET (SportsBetting3)",
+     "live": true,
+     "s": "sb3_afb"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      54.5,
+      null
+     ],
+     "h": [
+      54.5,
+      null
+     ],
+     "t": "Updated Dec 21 (Statz table)",
+     "live": false,
+     "s": "statz_afb"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      280
+     ],
+     "h": [
+      null,
+      -357
+     ],
+     "t": "Updated Dec 21 (Statz table); converted from decimal 3.8 / 1.28",
+     "live": false,
+     "s": "statz_afb"
+    },
+    {
+     "b": "Circa",
+     "m": "sp",
+     "a": [
+      10,
+      null
+     ],
+     "h": [
+      -10,
+      null
+     ],
+     "t": "Dec 21 11 AM PT (VSiN)",
+     "live": false,
+     "s": "vsin_afb"
+    },
+    {
+     "b": "Circa",
+     "m": "tot",
+     "a": [
+      54,
+      null
+     ],
+     "h": [
+      54,
+      null
+     ],
+     "t": "Dec 21 11 AM PT (VSiN)",
+     "live": false,
+     "s": "vsin_afb"
+    },
+    {
+     "b": "Oddspedia (book unnamed)",
+     "m": "sp",
+     "a": [
+      8.5,
+      -108
+     ],
+     "h": [
+      -8.5,
+      -112
+     ],
+     "t": "Updated Dec 18",
+     "live": false,
+     "s": "op_afb"
+    },
+    {
+     "b": "Oddspedia (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      260
+     ],
+     "h": [
+      null,
+      -320
+     ],
+     "t": "Updated Dec 18",
+     "live": false,
+     "s": "op_afb"
+    },
+    {
+     "b": "Oddspedia (book unnamed)",
+     "m": "tot",
+     "a": [
+      53.5,
+      -108
+     ],
+     "h": [
+      53.5,
+      -112
+     ],
+     "t": "Updated Dec 18",
+     "live": false,
+     "s": "op_afb"
+    },
+    {
+     "b": "BetRivers",
+     "m": "ml",
+     "a": [
+      null,
+      300
+     ],
+     "h": [
+      null,
+      -420
+     ],
+     "t": "SportsBetting3, Dec 23 7:07 AM ET",
+     "live": true,
+     "s": "sb3_afb"
+    }
+   ],
+   "handle": [],
+   "odds_note": "Multi-book spreads from Statz (Dec 21): DraftKings -10, FanDuel/BetMGM -9.5, BetRivers -9; BetRivers re-read via SportsBetting3 Dec 23 7:07 AM ET (-9, -122). Totals 54.5 at all Statz books. No splits found.",
+   "verdict": "none",
+   "verdict_note": "Pass: score 0 on UTSA +10 (ratings +2 offset by line move and UTSA coaching/OL losses). Air Force side would carry a -2 ratings factor. [23:12] Game started before this run; carried, not re-scored.",
+   "history": [
+    {
+     "m": "Spread, Air Force (DraftKings)",
+     "s": "statz_afb",
+     "pts": [
+      {
+       "t": "Open (DK)",
+       "v": -7
+      },
+      {
+       "t": "Dec 21",
+       "v": -10
+      }
+     ]
+    },
+    {
+     "m": "Spread, Air Force (mixed sources)",
+     "s": "vsin_afb",
+     "pts": [
+      {
+       "t": "Dec 18 Oddspedia (unnamed)",
+       "v": -8.5
+      },
+      {
+       "t": "Dec 21 Circa",
+       "v": -10
+      }
+     ]
+    }
+   ],
+   "third_party": [
+    {
+     "name": "SportsbookReview AI projection (Air Force 31-24)",
+     "side": "home",
+     "margin": 7,
+     "s": "sbr_bowls"
+    },
+    {
+     "name": "Statz model (UTSA 29-27)",
+     "side": "away",
+     "prob": 54,
+     "s": "statz_afb"
+    }
+   ],
+   "factors": {
+    "Coaching": [
+     {
+      "x": "[4:12] VSiN: new UTSA head coach Zach Kittley will only observe; OC Rick Bowie (leaving for Marshall) still calls the offense; DC Jess Loepp is interim HC.",
+      "tier": "credible",
+      "s": "vsin_afb"
+     },
+     {
+      "x": "Jeff Traylor left UTSA for Baylor; new HC Zach Kittley not coaching the bowl; DC Jess Loepp interim. OC Rick Bowie (to Marshall) still coaching this game.",
+      "tier": "credible",
+      "s": "vsin_afb"
+     }
+    ],
+    "Injuries": [
+     {
+      "x": "[4:12] StatsAlt (Dec 19) lists Air Force QB Liam Szarka and DT Noah Daniels out, Hodges, Conti and LB Blake Fletcher banged up; UTSA WRs David Amador II and DJ Allen Jr. dealing with injuries, OL A'Marion Breland and Davion Hurth in the portal.",
+      "tier": "credible",
+      "s": "salt_afb"
+     },
+     {
+      "x": "UTSA likely missing a couple of offensive linemen. Air Force: QB Liam Szarka injured (Evan Medders starting), RB Kemper Hodges looks out, Rocco Conti missed the finale.",
+      "tier": "credible",
+      "s": "vsin_afb"
+     }
+    ],
+    "Season stats": [
+     {
+      "x": "UTSA 11-2 (American champion), 32.2 / 27.8 ppg; Air Force 9-3, 29.4 / 20.1, leads FBS at 335.9 rushing ypg.",
+      "tier": "analysis",
+      "s": "op_afb"
+     }
+    ]
+   },
+   "score": {
+    "side": "a",
+    "market": "sp",
+    "selection": "UTSA +10",
+    "line": 10,
+    "factors": [
+     {
+      "k": "ratings",
+      "pts": 2,
+      "note": "Statz projects UTSA 29-27 (54%); SportsbookReview AI has Air Force by 7. Both beat UTSA +10 by 3+ points.",
+      "s": "statz_afb"
+     },
+     {
+      "k": "line_move",
+      "pts": -1,
+      "note": "DraftKings opened Air Force -7, now -10 (moved away from UTSA).",
+      "s": "statz_afb"
+     },
+     {
+      "k": "injury",
+      "pts": -1,
+      "note": "UTSA likely down two offensive linemen with an interim head coach (DC Jess Loepp); Air Force RB Kemper Hodges looks out.",
+      "s": "vsin_afb"
+     },
+     {
+      "k": "price",
+      "pts": 0,
+      "note": "DraftKings UTSA +10 vs about +9.5 consensus (FanDuel/BetMGM +9.5, BetRivers +9): edge under 1 point.",
+      "s": "statz_afb"
+     }
+    ],
+    "total": 0,
+    "units": 0
+   }
+  },
+  {
+   "id": "cfb-pb-stan-orst",
+   "sport": "CFB",
+   "away": "Stanford",
+   "home": "Oregon State",
+   "start": "Wed 7:30 PM ET, Poinsettia Bowl (Snapdragon Stadium, San Diego; CW)",
+   "odds": [
+    {
+     "b": "CBS gametracker (book unnamed)",
+     "m": "sp",
+     "a": [
+      1.5,
+      null
+     ],
+     "h": [
+      -1.5,
+      null
+     ],
+     "t": "Read Dec 23 ~4:20 PM ET",
+     "live": true,
+     "s": "cbs_pblive"
+    },
+    {
+     "b": "CBS gametracker (book unnamed)",
+     "m": "tot",
+     "a": [
+      64.5,
+      null
+     ],
+     "h": [
+      64.5,
+      null
+     ],
+     "t": "Read Dec 23 ~4:20 PM ET",
+     "live": true,
+     "s": "cbs_pblive"
+    },
+    {
+     "b": "CBS gametracker (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      -105
+     ],
+     "h": [
+      null,
+      -114
+     ],
+     "t": "Read Dec 23 ~4:20 PM ET",
+     "live": true,
+     "s": "cbs_pblive"
+    },
+    {
+     "b": "Circa",
+     "m": "sp",
+     "a": [
+      1,
+      -110
+     ],
+     "h": [
+      -1,
+      -110
+     ],
+     "t": "Dec 21 1:30 PM ET (VSiN)",
+     "live": false,
+     "s": "vsin_pb"
+    },
+    {
+     "b": "Circa",
+     "m": "tot",
+     "a": [
+      64,
+      -110
+     ],
+     "h": [
+      64,
+      -110
+     ],
+     "t": "Dec 21 1:30 PM ET (VSiN)",
+     "live": false,
+     "s": "vsin_pb"
+    },
+    {
+     "b": "Oddspedia (book unnamed)",
+     "m": "sp",
+     "a": [
+      2.5,
+      -110
+     ],
+     "h": [
+      -2.5,
+      -110
+     ],
+     "t": "Updated Dec 18",
+     "live": false,
+     "s": "op_pb"
+    },
+    {
+     "b": "Oddspedia (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      112
+     ],
+     "h": [
+      null,
+      -132
+     ],
+     "t": "Updated Dec 18",
+     "live": false,
+     "s": "op_pb"
+    },
+    {
+     "b": "The Bulletin (book unnamed)",
+     "m": "sp",
+     "a": [
+      2.5,
+      null
+     ],
+     "h": [
+      -2.5,
+      null
+     ],
+     "t": "Dec 21",
+     "live": false,
+     "s": "bend_pb"
+    }
+   ],
+   "handle": [],
+   "odds_note": "[4:12] CBS gametracker shows Oregon State -1.5, O/U 64.5, ML Stanford -105 / Oregon State -114 (no book named). No live sportsbook board reached for bowls this run. Lines are from preview articles (Circa via VSiN Dec 21, Bovada via TheRX Dec 19, FanDuel Dec 7); Oddspedia numbers name no book. No splits found.",
+   "verdict": "none",
+   "verdict_note": "Watch: score +2 on Stanford +1.5 (line_move, injury). Atkinson still undecided as of the Dec 22-23 previews; no named book has a current price. Kickoff 7:30 PM ET. [23:12] Game started before this run; carried, not re-scored. Watch closed: game started with Atkinson status unresolved in this run's sources.",
+   "history": [
+    {
+     "m": "Spread, Oregon State (mixed sources)",
+     "s": "vsin_pb",
+     "pts": [
+      {
+       "t": "Dec 18 Oddspedia (unnamed)",
+       "v": -2.5
+      },
+      {
+       "t": "Dec 21 Circa",
+       "v": -1
+      },
+      {
+       "t": "Dec 23 CBS (unnamed)",
+       "v": -1.5
+      }
+     ]
+    }
+   ],
+   "third_party": [
+    {
+     "name": "SportsbookReview AI projection (Stanford 35-31)",
+     "side": "away",
+     "margin": 4,
+     "s": "sbr_bowls"
+    }
+   ],
+   "factors": {
+    "Injuries": [
+     {
+      "x": "[4:12] Still no decision: FLM (Dec 22-23) says Shephard 'hedged' on whether Atkinson plays ('We're still working through that'); Atkinson is practicing. No Stanford injury or opt-out reported in the FLM preview.",
+      "tier": "credible",
+      "s": "nt_pb"
+     },
+     {
+      "x": "Still undecided: coach JaMarcus Shephard on Atkinson (out since a throwing-hand injury Nov 7, practicing): 'We'll make that decision once we get to the game.' Atkinson's agency says he will enter the transfer portal. Maalik Murphy started the last three games (1,086 yds, 7 TD, 3 INT).",
+      "tier": "credible",
+      "s": "bend_pb"
+     },
+     {
+      "x": "No Stanford injuries or opt-outs reported by CBS/FLM; RB Micah Ford (1,142 yds, 14 TD) and QB Davis Warren (3,009 yds) previewed as playing.",
+      "tier": "credible",
+      "s": "cbs_pb"
+     },
+     {
+      "x": "Oregon State QB Braden Atkinson (3,169 yds, 25 TD) may not play (likely following OC Mitch Dahlen to Miami); Maalik Murphy would start. Stanford RB Micah Ford (1,142 rush yds) may miss the game.",
+      "tier": "credible",
+      "s": "vsin_pb"
+     }
+    ],
+    "Season stats": [
+     {
+      "x": "Both 7-5. Oregon State 37.7 ppg, allows 26.8; Stanford 25.2 ppg (34.7 over its last six). Oregon State No. 6 in EPA/play; Stanford 122nd in adjusted EPA/play allowed.",
+      "tier": "analysis",
+      "s": "op_pb"
+     },
+     {
+      "x": "Both 7-5. Stanford fell to 2-4 after 57-3 and 58-7 losses, then won five of six. Oregon State won the last meeting 62-17 (2023).",
+      "tier": "credible",
+      "s": "cbs_pb"
+     }
+    ]
+   },
+   "score": {
+    "side": "a",
+    "market": "sp",
+    "selection": "Stanford +1.5",
+    "line": 1.5,
+    "factors": [
+     {
+      "k": "line_move",
+      "pts": 1,
+      "note": "Oregon State -2.5 (Oddspedia Dec 18) to -1 (Circa Dec 21), -1.5 on CBS Dec 23 (book unnamed): net move toward Stanford.",
+      "s": "vsin_pb"
+     },
+     {
+      "k": "injury",
+      "pts": 1,
+      "note": "Oregon State QB Atkinson may not play; offset in part by Stanford RB Ford possibly out.",
+      "s": "vsin_pb"
+     }
+    ],
+    "total": 2,
+    "units": 0
+   },
+   "trigger": "Oregon State QB Braden Atkinson confirmed out, with a named-book price at Stanford +1 or better."
+  },
+  {
+   "id": "cfb-fb-lib-unm",
+   "sport": "CFB",
+   "away": "Liberty",
+   "home": "New Mexico",
+   "start": "Wed 9:00 PM ET, Frisco Bowl (Ford Center at The Star, Frisco; ESPN)",
+   "odds": [
+    {
+     "b": "BetRivers",
+     "m": "sp",
+     "a": [
+      -2.5,
+      -148
+     ],
+     "h": [
+      2.5,
+      120
+     ],
+     "t": "Dec 22 10:08 AM ET (SportsBetting3)",
+     "live": false,
+     "s": "sb3_fb"
+    },
+    {
+     "b": "BetRivers",
+     "m": "ml",
+     "a": [
+      null,
+      -195
+     ],
+     "h": [
+      null,
+      155
+     ],
+     "t": "Dec 22 10:08 AM ET (SportsBetting3)",
+     "live": false,
+     "s": "sb3_fb"
+    },
+    {
+     "b": "Oddspedia (book unnamed)",
+     "m": "tot",
+     "a": [
+      44.5,
+      -105
+     ],
+     "h": [
+      44.5,
+      -115
+     ],
+     "t": "Updated Dec 18",
+     "live": false,
+     "s": "op_fb2"
+    },
+    {
+     "b": "Bovada",
+     "m": "sp",
+     "a": [
+      -3,
+      -110
+     ],
+     "h": [
+      3,
+      -110
+     ],
+     "t": "Published Dec 19 (TheRX)",
+     "live": false,
+     "s": "rx_fb"
+    },
+    {
+     "b": "Bovada",
+     "m": "ml",
+     "a": [
+      null,
+      -155
+     ],
+     "h": [
+      null,
+      132
+     ],
+     "t": "Published Dec 19",
+     "live": false,
+     "s": "rx_fb"
+    },
+    {
+     "b": "Bovada",
+     "m": "tot",
+     "a": [
+      43.5,
+      -115
+     ],
+     "h": [
+      43.5,
+      -105
+     ],
+     "t": "Published Dec 19",
+     "live": false,
+     "s": "rx_fb"
+    },
+    {
+     "b": "Oddspedia (book unnamed)",
+     "m": "sp",
+     "a": [
+      -3.5,
+      100
+     ],
+     "h": [
+      3.5,
+      -120
+     ],
+     "t": "Updated Dec 18",
+     "live": false,
+     "s": "op_fb"
+    }
+   ],
+   "handle": [],
+   "odds_note": "No live sportsbook board reached for bowls this run. Lines are from preview articles (Circa via VSiN Dec 21, Bovada via TheRX Dec 19, FanDuel Dec 7); Oddspedia numbers name no book. No splits found.",
+   "verdict": "none",
+   "verdict_note": "Pass: score +1 on Liberty -3 (injury). BetRivers -2.5 at -148 is effectively -3.5; no live consensus to score price. [23:12] Game started before this run; carried, not re-scored.",
+   "history": [],
+   "third_party": [
+    {
+     "name": "SportsbookReview AI projection (Liberty 24-21)",
+     "side": "away",
+     "margin": 3,
+     "s": "sbr_bowls"
+    }
+   ],
+   "factors": {
+    "Injuries": [
+     {
+      "x": "New Mexico RB Scottre Humphrey (14 rush TD) out, confirmed by interim HC Spence Nowinsky; LB Jaxton Eck uncertain. No Liberty injuries reported.",
+      "tier": "credible",
+      "s": "rx_fb"
+     }
+    ],
+    "Season stats": [
+     {
+      "x": "Both 11-2. Liberty 34.0 ppg / 16.0 allowed, 433.2 ypg; New Mexico (AP No. 25) 32.6 / 14.0, 363.4 ypg.",
+      "tier": "analysis",
+      "s": "rx_fb"
+     },
+     {
+      "x": "Both 11-2. Liberty 442 PF / 208 PA (8-0 C-USA); New Mexico 424 / 182 (7-1 MWC).",
+      "tier": "credible",
+      "s": "sb3_fb"
+     }
+    ]
+   },
+   "score": {
+    "side": "a",
+    "market": "sp",
+    "selection": "Liberty -3",
+    "line": -3,
+    "factors": [
+     {
+      "k": "injury",
+      "pts": 1,
+      "note": "New Mexico without RB Humphrey; LB Eck uncertain; interim head coach.",
+      "s": "rx_fb"
+     }
+    ],
+    "total": 1,
+    "units": 0
+   }
+  }
+ ],
+ "props": [],
+ "intel": [
+  {
+   "title": "No plays this run",
+   "body": "All Dec 23 games had started by 11:12 PM ET; nothing re-scored. Stanford-Oregon State watch closed without qualifying. Ledger has no open picks, so no grading.",
+   "tier": "analysis",
+   "rel": "high",
+   "sport": null,
+   "game": null,
+   "at": "Dec 23 11:12 PM",
+   "s": "ledger"
+  },
+  {
+   "title": "Curry and Draymond Green questionable for Clippers game",
+   "body": "Athlon (3:58 PM ET): Stephen Curry (elbow) and Draymond Green (abdominal) questionable; Butler, Melton, Moody, Porzingis out. Clippers without Beal, Isaiah Jackson, Miller, Wagler.",
+   "tier": "credible",
+   "rel": "high",
+   "sport": "NBA",
+   "game": "nba-gsw-lac",
+   "at": "Dec 23 3:58 PM",
+   "s": "ath_gswlac"
+  },
+  {
+   "title": "Heavy NBA absences on the 7 PM slate",
+   "body": "Out: Banchero and F. Wagner (Magic), Cunningham and Duren (Pistons), Jalen Johnson and McCollum (Hawks), LeBron James and Embiid (76ers), Lillard and Morant (Blazers), Fox (Spurs), Edwards (Wolves), Haliburton (Pacers), Zion (Pelicans). Brunson, Anthony Davis, Sabonis, Herro questionable.",
+   "tier": "credible",
+   "rel": "high",
+   "sport": "NBA",
+   "game": null,
+   "at": "Dec 23 1:30 PM",
+   "s": "tb_inj"
+  },
+  {
+   "title": "Poinsettia line ticks to Oregon State -1.5, Atkinson still undecided",
+   "body": "CBS shows Oregon State -1.5, 64.5, ML -105/-114 (book unnamed). Coach Shephard: 'We'll make that decision once we get to the game.'",
+   "tier": "credible",
+   "rel": "high",
+   "sport": "CFB",
+   "game": "cfb-pb-stan-orst",
+   "at": "Dec 22-23",
+   "s": "cbs_pblive"
+  },
+  {
+   "title": "Butler star Jalen Jackson status unknown",
+   "body": "Jackson (17.3 ppg) missed the last two games; Action Network writer takes Butler +8.5 only if he plays. Market moved toward Marquette (-6.5 to -8.5).",
+   "tier": "analysis",
+   "rel": "med",
+   "sport": "CBB",
+   "game": "cbb-marq-butler",
+   "at": "Dec 23 6:00 AM",
+   "s": "an_marqbut"
+  },
+  {
+   "title": "Mavericks-Kings: eight books at -5.5 overnight, DraftKings -6.5 by morning",
+   "body": "Covers (~1 AM): Mavericks -5.5 at BetMGM, bet365, DraftKings, FanDuel, Fanatics, BetRivers, Caesars, Hard Rock; total 225.5-226.5. Kings without Keegan Murray; Sabonis questionable.",
+   "tier": "analysis",
+   "rel": "med",
+   "sport": "NBA",
+   "game": "nba-dal-sac",
+   "at": "Dec 23",
+   "s": "cov_dalsac"
+  },
+  {
+   "title": "Air Force QB Liam Szarka listed out",
+   "body": "StatsAlt (Dec 19) lists Szarka and DT Noah Daniels out; BetRivers Air Force -420 / UTSA +300.",
+   "tier": "credible",
+   "rel": "med",
+   "sport": "CFB",
+   "game": "cfb-afb-utsa-af",
+   "at": "Dec 19-23",
+   "s": "salt_afb"
+  },
+  {
+   "title": "Atkinson decision will come at the game",
+   "body": "Oregon State coach JaMarcus Shephard: 'We'll make that decision once we get to the game.' Atkinson (hand injury Nov 7) is practicing; his agency says he will enter the portal. Maalik Murphy started the final three games.",
+   "tier": "credible",
+   "rel": "high",
+   "sport": "CFB",
+   "game": "cfb-pb-stan-orst",
+   "at": "Dec 21-22",
+   "s": "bend_pb"
+  },
+  {
+   "title": "Armed Forces Bowl: Air Force -9 to -10 across books, Statz model likes UTSA",
+   "body": "DraftKings opened Air Force -7, now -10; FanDuel/BetMGM -9.5, BetRivers -9 (-122). Statz projects UTSA 29-27 (54%). Total 54.5.",
+   "tier": "analysis",
+   "rel": "med",
+   "sport": "CFB",
+   "game": "cfb-afb-utsa-af",
+   "at": "Dec 21-23",
+   "s": "statz_afb"
+  },
+  {
+   "title": "NBA board moves since open (DraftKings)",
+   "body": "Moved: Magic -2.5 to -3.5, Hawks -1.5 to -2.5, Celtics -9.5 to -10.5, Knicks -8.5 to -6.5, Rockets -4.5 to -5.5, Suns -2.5 to -3.5, Mavericks -5.5 to -6.5, Warriors -4.5 to -5.5. Lakers-Nuggets total 236.5 to 232.5.",
+   "tier": "analysis",
+   "rel": "med",
+   "sport": "NBA",
+   "game": null,
+   "at": "Dec 23 9:44 AM",
+   "s": "espn_nba"
+  },
+  {
+   "title": "Jacksonville State QB Caden Creel reported out for New Orleans Bowl",
+   "body": "VSiN (Dec 21) says Creel (portal) won't play; Jack Moran expected to start. Oddspedia (Dec 18) still previewed Creel. Louisiana QB D'Wayne Winfield healthy.",
+   "tier": "credible",
+   "rel": "high",
+   "sport": "CFB",
+   "game": "cfb-nob-jsu-ull",
+   "at": "Dec 21",
+   "s": "vsin_nob"
+  },
+  {
+   "title": "UTSA coaching turnover for Armed Forces Bowl",
+   "body": "Jeff Traylor left for Baylor; interim HC Jess Loepp. Air Force moved from -8.5 to -10 (Circa).",
+   "tier": "credible",
+   "rel": "med",
+   "sport": "CFB",
+   "game": "cfb-afb-utsa-af",
+   "at": "Dec 21",
+   "s": "vsin_afb"
+  },
+  {
+   "title": "New Mexico without RB Scottre Humphrey in Frisco Bowl",
+   "body": "Interim HC Spence Nowinsky confirmed Humphrey (14 rush TD) out; LB Jaxton Eck uncertain.",
+   "tier": "credible",
+   "rel": "med",
+   "sport": "CFB",
+   "game": "cfb-fb-lib-unm",
+   "at": "Dec 19",
+   "s": "rx_fb"
+  },
+  {
+   "title": "CBB favorites steamed on the 9-game slate",
+   "body": "St. John's -6.5 to -8.5, Marquette -6.5 to -8.5, UConn -13.5 to -15.5, Dayton -16.5 to -17.5 (SportsLine consensus opens). Ohio moved the other way (-7.5 to -6.5). No splits to tell sharp from public.",
+   "tier": "analysis",
+   "rel": "med",
+   "sport": "CBB",
+   "game": null,
+   "at": "Dec 23 AM",
+   "s": "sl_cbb"
+  },
+  {
+   "title": "NHL off until Dec 26",
+   "body": "No NHL games Dec 23-25; 11 games return Sat Dec 26.",
+   "tier": "official",
+   "rel": "high",
+   "sport": "NHL",
+   "game": null,
+   "at": "Dec 22",
+   "s": "ep_nhl"
+  }
+ ]
+}

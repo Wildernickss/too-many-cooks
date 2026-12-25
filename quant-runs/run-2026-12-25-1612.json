@@ -1,0 +1,4176 @@
+{
+ "id": "2026-12-25T16:12",
+ "date": "2026-12-25",
+ "label": "Fri Dec 25, 4:12 PM ET",
+ "kind": "Scheduled",
+ "status": "ok",
+ "read_note": "Run started 4:12 PM ET Friday (Christmas). Packers-Bears (1:00) and Spurs-Knicks (12:00) had started and Heat-Celtics (2:30) was in progress, so they are not rescored; Bills-Broncos kicks off 4:30, 18 minutes after this run started, so no new pick could be stamped before it. New this run: bet365 NBA prices via Dimers (4:03 PM ET) for Thunder-Timberwolves and Nuggets-Warriors, DraftKings 76ers-Lakers prices after the Doncic news (SI 6:20 AM ET; Fox 11:07 AM ET), and Fox's DraftKings board for the late NBA games. Curry still listed questionable by Fox (11:07 AM); no later report found. No open ledger picks.",
+ "summary": "No plays: nothing reaches 5; best remaining scores are Timberwolves ML and 76ers ML at +2, Rams +3.5 at +2, and the Curry question keeps Nuggets-Warriors at +1.",
+ "coverage": [
+  {
+   "sport": "NFL",
+   "slate": 3,
+   "priced": 3,
+   "note": "Packers-Bears started 1:00 PM before this run; Bills-Broncos (4:30) and Rams-Seahawks (8:15) carried with the same-day five-book RG board (updated 1:06 PM, unchanged prices). No splits newer than Dec 23."
+  },
+  {
+   "sport": "NBA",
+   "slate": 5,
+   "priced": 5,
+   "note": "Spurs-Knicks and Heat-Celtics started before the run. Late three now have two named books each: DraftKings (SI/Fox) plus FanDuel or bet365 (Dimers 4:03 PM)."
+  },
+  {
+   "sport": "CBB",
+   "slate": 0,
+   "priced": 0,
+   "note": "No Division I games found for Dec 25 (Christmas listings show NFL and NBA only); still not confirmed from an ESPN/CBS Dec 25 scoreboard page. Minimum treated as met only because the slate appears empty."
+  },
+  {
+   "sport": "NHL",
+   "slate": 0,
+   "priced": 0,
+   "note": "Christmas break Dec 24-25 (Sports Brackets, DIRECTV); returns Dec 26 with 11 games."
+  },
+  {
+   "sport": "CFB",
+   "slate": 0,
+   "priced": 0,
+   "note": "No bowl on Dec 25; bowls resume Dec 26 (DIRECTV, Sports Brackets)."
+  },
+  {
+   "sport": "EPL",
+   "slate": 0,
+   "priced": 0,
+   "note": "No fixture Dec 25; Boxing Day fixtures Sat Dec 26 from 7:30 AM ET (Sports Brackets)."
+  },
+  {
+   "sport": "La Liga",
+   "slate": 0,
+   "priced": 0,
+   "note": "No fixture Dec 25 in Christmas listings read."
+  }
+ ],
+ "data_sources": [
+  {
+   "name": "X via Claude in Chrome",
+   "status": "not_connected",
+   "note": "No Claude in Chrome tools in this scheduled cloud session."
+  },
+  {
+   "name": "Sports data tool (schedules, scores)",
+   "status": "unavailable",
+   "note": "No sports data tool in this session."
+  },
+  {
+   "name": "Same-day named-book prices",
+   "status": "partial",
+   "note": "NFL: five books via RG. NBA: FanDuel only via FanDuel Research; other books Dec 22."
+  },
+  {
+   "name": "Injury reports",
+   "status": "ok",
+   "note": "NFL.com Week 16 final statuses; NBA 8:45 AM availability (Heavy) and TalkBasket Christmas report."
+  },
+  {
+   "name": "Betting splits",
+   "status": "partial",
+   "note": "OutKick/Fox Dec 23 (Rams, Broncos) and Fox Dec 24 (Packers-Bears); no NBA splits."
+  },
+  {
+   "name": "Dimers / ESPN BPI",
+   "status": "ok",
+   "note": "Dimers NBA win % (12:31 AM); BPI Spurs 61.2% via IBTimes."
+  },
+  {
+   "name": "BartTorvik T-Rank",
+   "status": "not_needed",
+   "note": "No CBB games today."
+  },
+  {
+   "name": "Washington City Paper (Rams-Seahawks)",
+   "status": "failed",
+   "note": "robots disallowed."
+  },
+  {
+   "name": "Independent probability model",
+   "status": "not_built",
+   "note": "No model exists; scorecard is a factor checklist."
+  },
+  {
+   "name": "Dimers bet365 NBA (4:03 PM)",
+   "status": "ok",
+   "note": "Thunder-Timberwolves and Nuggets-Warriors odds and win %."
+  },
+  {
+   "name": "Fox / SI DraftKings NBA",
+   "status": "ok",
+   "note": "All five games (Fox 11:07 AM); 76ers-Lakers spread and ML (SI 6:20 AM)."
+  },
+  {
+   "name": "theScore Packers-Bears event page",
+   "status": "failed",
+   "note": "App shell only; no score or odds."
+  },
+  {
+   "name": "Dashboard artifact files",
+   "status": "ok",
+   "note": "index.json, ledger.json and the 11:12 AM run read."
+  }
+ ],
+ "errors": [
+  "[16:12] theScore event page returned only the app shell; no Packers-Bears score read.",
+  "[16:12] Dimers Thunder-Timberwolves page: table (bet365 Wolves -5.5, ML -210) conflicts with its unattributed text (Wolves -3.5, ML -170); table used.",
+  "[16:12] SI Curry page says \"not listed\" but calls the game a Monday matchup; treated as stale, Fox questionable kept.",
+  "[16:12] TeamRankings and Lines.com disagree on Caruso, Jaylin Williams and Shannon (day to day vs questionable).",
+  "[11:12] Washington City Paper Rams-Seahawks page: robots disallowed.",
+  "[11:12] RG NBA page (Dec 22) lists Brunson out and Wembanyama out (rest); superseded by Dec 23-25 reports, not used for status.",
+  "[11:12] FanDuel Research gives the 76ers-Lakers spread as 1.5 without saying which side; not entered as an odds line.",
+  "[11:12] PhillyVoice says Doncic has a left quad contusion; NBA report via Heavy says right."
+ ],
+ "missing": [
+  "[16:12] Curry final status (questionable at 11:07 AM).",
+  "[16:12] Kuminga status (not on any injury page read).",
+  "[16:12] Same-day betting splits for every game (none newer than Dec 23; none for NBA).",
+  "[16:12] Denver and Seattle game-day weather from a forecast source.",
+  "[16:12] Final scores for Packers-Bears and Spurs-Knicks (not needed for grading; no open picks).",
+  "[16:12] ESPN/CBS scoreboard confirmation of the empty Dec 25 CBB slate.",
+  "[16:12] X/Twitter not read (no Claude in Chrome in this scheduled cloud session)."
+ ],
+ "sources": {
+  "fox_xmas": {
+   "n": "Fox Sports 2026 NFL Christmas odds (DraftKings, as of Dec 23; updated Dec 23 11:23 AM ET)",
+   "u": "https://www.foxsports.com/stories/nfl/2026-nfl-christmas-odds-lines-spreads-what-know-all-4-games"
+  },
+  "kalshi_xmas": {
+   "n": "Kalshi News NFL Christmas games (Dec 17; market win probabilities, kickoff/venue/TV)",
+   "u": "https://news.kalshi.com/p/nfl-christmas-games-2026"
+  },
+  "si_gbchi": {
+   "n": "SI Packers-Bears prediction (DraftKings, Dec 21)",
+   "u": "https://www.si.com/betting/packers-vs-bears-prediction-odds-spread-injuries-trends-for-christmas-day-in-nfl-week-16-2026"
+  },
+  "vsin_gbchi": {
+   "n": "VSiN Packers-Bears (Circa, odds as of Dec 22)",
+   "u": "https://vsin.com/nfl/packers-vs-bears-predictions-week-16-christmas-day-odds-picks-and-player-props/"
+  },
+  "fox_gbchi": {
+   "n": "Fox Sports Packers-Bears odds tab (book unnamed; page Dec 24 19:08 UTC)",
+   "u": "https://www.foxsports.com/nfl/week-16-green-bay-packers-vs-chicago-bears-dec-25-2026-game-boxscore-11115?tab=odds"
+  },
+  "si_bufden": {
+   "n": "SI Bills-Broncos prediction (DraftKings, Dec 21)",
+   "u": "https://www.si.com/betting/bills-vs-broncos-prediction-odds-spread-injuries-trends-for-christmas-day-in-nfl-week-16-2026"
+  },
+  "vsin_bufden": {
+   "n": "VSiN Bills-Broncos (Circa, odds as of Dec 23)",
+   "u": "https://vsin.com/nfl/bills-vs-broncos-predictions-week-16-christmas-day-odds-picks-and-player-props/"
+  },
+  "dimers_bufden": {
+   "n": "Dimers Bills-Broncos (bet365; updated Dec 22 6:02 PM ET)",
+   "u": "https://www.dimers.com/nfl/predictions/2026_16_den_buf"
+  },
+  "tr_bufden": {
+   "n": "TeamRankings Bills-Broncos matchup",
+   "u": "https://www.teamrankings.com/nfl/matchup/bills-broncos-week-16-2026"
+  },
+  "si_larsea": {
+   "n": "SI Rams-Seahawks prediction (DraftKings, Dec 21)",
+   "u": "https://www.si.com/betting/rams-vs-seahawks-prediction-odds-spread-injuries-trends-for-christmas-day-in-nfl-week-16-2026"
+  },
+  "dimers_larsea": {
+   "n": "Dimers Rams-Seahawks (bet365; updated Dec 24 12:40 PM ET)",
+   "u": "https://www.dimers.com/nfl/predictions/2026_16_sea_la"
+  },
+  "tr_larsea": {
+   "n": "TeamRankings Rams-Seahawks matchup",
+   "u": "https://www.teamrankings.com/nfl/matchup/rams-seahawks-week-16-2026"
+  },
+  "spok_larsea": {
+   "n": "Spokesman-Review / Seattle Times, Seahawks host Rams (Dec 22)",
+   "u": "https://www.spokesman.com/stories/2026/dec/22/seahawks-host-rams-on-christmas-in-key-game-for-nf/"
+  },
+  "fox_nba_aug": {
+   "n": "Fox Sports 2026 NBA Christmas odds (DraftKings, as of Aug 11 = opening)",
+   "u": "https://foxsports.com/stories/nba/2026-nba-christmas-day-odds-spreads-lines-what-know-all-5-games"
+  },
+  "cleatz_nba": {
+   "n": "Cleatz NBA Christmas preview (BetMGM/DraftKings via DunkAPI, Dec 21)",
+   "u": "https://cleatz.com/nba-christmas-2026-betting-preview/"
+  },
+  "squawka_nba": {
+   "n": "Squawka NBA Christmas games (best Canadian prices, book unnamed, 3:00 AM ET Dec 22; ESPN injuries)",
+   "u": "https://www.squawka.com/ca/news/nba/nba-christmas-games-2026/"
+  },
+  "sb_xmas": {
+   "n": "Sports Brackets Christmas Day 2026 schedule (ESPN lines as of Dec 23, no prices)",
+   "u": "https://sportsbrackets.net/2026/12/15/christmas-day-2026-sports-schedule/"
+  },
+  "roto_nba": {
+   "n": "RotoWire NBA Christmas fantasy preview (Dec 23)",
+   "u": "https://www.rotowire.com/basketball/article/nba-christmas-day-fantasy-basketball-preview-2026-153070"
+  },
+  "tr_sasnyk": {
+   "n": "TeamRankings Spurs-Knicks splits (line SA -5.5, 213.5; book unnamed)",
+   "u": "https://www.teamrankings.com/nba/matchup/spurs-knicks-2026-12-25/splits"
+  },
+  "directv_xmas": {
+   "n": "DIRECTV Insider Christmas week sports schedule (Dec 16)",
+   "u": "https://www.directv.com/insider/christmas-week-sports/"
+  },
+  "covers_xmas": {
+   "n": "Covers NFL Christmas page (odds undated, page 'Updated May 14, 2026'; not used for prices)",
+   "u": "https://www.covers.com/nfl/christmas-day-predictions-odds-2026"
+  },
+  "ledger": {
+   "n": "Quant Dashboard ledger",
+   "u": "https://claude.ai/artifact/5z67PnYxRauf78Zq2ze9no"
+  },
+  "rg_nfl_1225": {
+   "n": "RG: Best bets today Dec 25 (FanDuel, DraftKings, BetRivers, Fanatics, LetsBetMD prices)",
+   "u": "https://rg.org/news/gambling-industry/best-bets-today-packers-bears-bills-broncos-december-25-2026"
+  },
+  "oc_nfl_1225": {
+   "n": "Oddschecker: Christmas Day NFL odds (Dec 25 8:00 AM)",
+   "u": "https://www.oddschecker.com/us/insight/football/nfl/20261225-christmas-day-nfl-odds-how-to-bet-on-packers-vs-bears-bills-vs-broncos-and-rams-vs-seahawks"
+  },
+  "lindys_gbchi": {
+   "n": "Lindy's Sports: Bears vs Packers injury report (Dec 25)",
+   "u": "https://lindyssports.com/nfl/chicago-bears/bears-vs-packers-injury-report-colston-loveland-dillon-thieneman-cleared-but-four-chicago-defensive-backs-are-out"
+  },
+  "nfl_inj16": {
+   "n": "NFL.com Week 16 injury report",
+   "u": "https://www.nfl.com/news/nfl-week-16-injury-report-2026-season"
+  },
+  "fox_ftm16": {
+   "n": "OutKick/Fox: Follow the Money, Week 16 midweek (Dec 23)",
+   "u": "https://www.foxnews.com/outkick-betting/follow-money-nfl-week-16-midweek-betting-report-line-movements-weather-watch"
+  },
+  "fd_nba_1225": {
+   "n": "FanDuel Research: 14 best NBA bets, Christmas (Dec 25 10:02 AM ET)",
+   "u": "https://www.fanduel.com/research/14-best-nba-bets-today-and-nba-player-props-with-odds-and-picks-for-nba-christmas-day"
+  },
+  "dimers_nba_1225": {
+   "n": "Dimers: NBA best bets 12/25 (odds as of 12:31 AM ET)",
+   "u": "https://www.dimers.com/nba/news/nba-best-bets-12-25-2026-ac"
+  },
+  "rg_nba_1222": {
+   "n": "RG: NBA Christmas Day odds (prices Dec 22)",
+   "u": "https://rg.org/news/basketball/spurs-vs-knicks-76ers-vs-lakers-nba-christmas-day-odds-best-bets"
+  },
+  "tb_inj_1225": {
+   "n": "TalkBasket: Christmas Day NBA injury report (2 AM ET)",
+   "u": "https://www.talkbasket.net/236239-nba-injury-report-curry-doncic-lebron-listed-on-christmas-day"
+  },
+  "heavy_philal": {
+   "n": "Heavy: 76ers-Lakers injury report (8:45 AM NBA report)",
+   "u": "https://heavy.com/sports/nba/philadelphia-76ers/76ers-lakers-injury-report-lebron-james-luka-doncic-joel-embiid/"
+  },
+  "heavy_brunson": {
+   "n": "Heavy: Brunson upgraded to available (Dec 23)",
+   "u": "https://heavy.com/sports/nba/new-york-knicks/knicks-jalen-brunson-injury-return-christmas-day/"
+  },
+  "ibt_sasnyk": {
+   "n": "IBTimes: Spurs vs Knicks preview (ESPN line, BPI)",
+   "u": "https://www.ibtimes.com.au/spurs-knicks-christmas-day-nba-finals-rematch-1881809"
+  },
+  "athlon_gsw": {
+   "n": "Athlon: Nuggets vs Warriors injury report Dec 25",
+   "u": "https://athlonsports.com/nba/golden-state-warriors/denver-nuggets-vs-golden-state-warriors-injury-report-december-25-2026"
+  },
+  "dimers_okcmin_1225": {
+   "n": "Dimers Thunder vs Timberwolves (bet365 odds; updated Dec 25 4:03 PM ET)",
+   "u": "https://www.dimers.com/nba/predictions/2026_67_min_okc"
+  },
+  "dimers_dengsw_1225": {
+   "n": "Dimers Nuggets vs Warriors (bet365 odds; updated Dec 25 4:03 PM ET)",
+   "u": "https://www.dimers.com/nba/predictions/2026_67_gsw_den"
+  },
+  "si_philal_1225": {
+   "n": "SI 76ers vs Lakers Christmas prediction (DraftKings; published Dec 25 6:20 AM ET)",
+   "u": "https://www.si.com/betting/76ers-vs-lakers-prediction-odds-and-best-prop-bets-for-nba-christmas-day-2026"
+  },
+  "fox_bet_1225": {
+   "n": "Fox Sports How to bet Christmas Day NFL/NBA (DraftKings; published Dec 25 11:07 AM ET)",
+   "u": "https://www.foxsports.com/stories/nfl/how-bet-todays-best-games-christmas-day-nfl-nba-dec-25"
+  },
+  "tr_okcmin_inj": {
+   "n": "TeamRankings Thunder-Timberwolves injury report (entries dated through 12/23)",
+   "u": "https://www.teamrankings.com/nba/matchup/thunder-timberwolves-2026-12-25/injuries"
+  },
+  "lines_okcmin": {
+   "n": "Lines.com Thunder-Timberwolves prediction market (Polymarket; page Dec 21, read Dec 25)",
+   "u": "https://www.lines.com/prediction-markets/sports/nba/nba-okc-min-2026-12-25"
+  },
+  "pickswise_larsea": {
+   "n": "Pickswise Rams-Seahawks picks (undated; book unnamed)",
+   "u": "https://www.pickswise.com/nfl/games/seattle-seahawks-los-angeles-rams-nfl-2026-12-25-2015/picks/"
+  },
+  "deadspin_larsea": {
+   "n": "Deadspin Rams-Seahawks prediction markets (modified Dec 24)",
+   "u": "https://deadspin.com/prediction-markets/trending/nfl/los-angeles-rams-v-seattle-seahawks-predictions-12-25-2026/"
+  },
+  "rg_nfl_1225b": {
+   "n": "RG Best bets today Dec 25 (FanDuel, Fanatics, BetRivers, LetsBetMD, DraftKings; updated Dec 25 1:06 PM)",
+   "u": "https://rg.org/news/gambling-industry/best-bets-today-packers-bears-bills-broncos-december-25-2026"
+  }
+ },
+ "props": [
+  {
+   "player": "Jamal Murray",
+   "team": "Nuggets",
+   "game": "nba-den-gsw",
+   "market": "Points (alt, \"X+\" ladder)",
+   "line": 24.5,
+   "over": 128,
+   "under": null,
+   "book": "FanDuel",
+   "t": "Dec 25 10:02 AM ET (FanDuel Research)",
+   "s": "fd_nba_1225"
+  },
+  {
+   "player": "Shai Gilgeous-Alexander",
+   "team": "Thunder",
+   "game": "nba-okc-min",
+   "market": "Points (alt, \"X+\" ladder)",
+   "line": 29.5,
+   "over": -170,
+   "under": null,
+   "book": "FanDuel",
+   "t": "Dec 25 10:02 AM ET (FanDuel Research)",
+   "s": "fd_nba_1225"
+  },
+  {
+   "player": "Austin Reaves",
+   "team": "Lakers",
+   "game": "nba-phi-lal",
+   "market": "Assists (alt, \"X+\" ladder)",
+   "line": 5.5,
+   "over": -205,
+   "under": null,
+   "book": "FanDuel",
+   "t": "Dec 25 10:02 AM ET (FanDuel Research)",
+   "s": "fd_nba_1225"
+  },
+  {
+   "player": "Tyrese Maxey",
+   "team": "76ers",
+   "game": "nba-phi-lal",
+   "market": "Points (alt, \"X+\" ladder)",
+   "line": 24.5,
+   "over": -130,
+   "under": null,
+   "book": "FanDuel",
+   "t": "Dec 25 10:02 AM ET (FanDuel Research)",
+   "s": "fd_nba_1225"
+  },
+  {
+   "player": "Bam Adebayo",
+   "team": "Heat",
+   "game": "nba-mia-bos",
+   "market": "Rebounds (alt, \"X+\" ladder)",
+   "line": 7.5,
+   "over": -188,
+   "under": null,
+   "book": "FanDuel",
+   "t": "Dec 25 10:02 AM ET (FanDuel Research)",
+   "s": "fd_nba_1225"
+  },
+  {
+   "player": "Jaylen Brown",
+   "team": "Celtics",
+   "game": "nba-mia-bos",
+   "market": "Points (alt, \"X+\" ladder)",
+   "line": 24.5,
+   "over": 146,
+   "under": null,
+   "book": "FanDuel",
+   "t": "Dec 25 10:02 AM ET (FanDuel Research)",
+   "s": "fd_nba_1225"
+  },
+  {
+   "player": "Karl-Anthony Towns",
+   "team": "Knicks",
+   "game": "nba-sas-nyk",
+   "market": "Points (alt, \"X+\" ladder)",
+   "line": 24.5,
+   "over": 285,
+   "under": null,
+   "book": "FanDuel",
+   "t": "Dec 25 10:02 AM ET (FanDuel Research)",
+   "s": "fd_nba_1225"
+  },
+  {
+   "player": "Dylan Harper",
+   "team": "Spurs",
+   "game": "nba-sas-nyk",
+   "market": "Points (alt, \"X+\" ladder)",
+   "line": 24.5,
+   "over": 340,
+   "under": null,
+   "book": "FanDuel",
+   "t": "Dec 25 10:02 AM ET (FanDuel Research)",
+   "s": "fd_nba_1225"
+  },
+  {
+   "player": "Jordan Love",
+   "team": "Packers",
+   "game": "nfl-gb-chi",
+   "market": "Passing yards",
+   "line": 266.5,
+   "over": -113,
+   "under": null,
+   "book": "Fox Sports (book unnamed)",
+   "t": "Dec 24 ~2:08 PM ET",
+   "s": "fox_gbchi"
+  },
+  {
+   "player": "Caleb Williams",
+   "team": "Bears",
+   "game": "nfl-gb-chi",
+   "market": "Passing yards",
+   "line": 233.5,
+   "over": -113,
+   "under": null,
+   "book": "Fox Sports (book unnamed)",
+   "t": "Dec 24 ~2:08 PM ET",
+   "s": "fox_gbchi"
+  },
+  {
+   "player": "Jordan Love",
+   "team": "Packers",
+   "game": "nfl-gb-chi",
+   "market": "Passing TD",
+   "line": 1.5,
+   "over": -118,
+   "under": null,
+   "book": "Fox Sports (book unnamed)",
+   "t": "Dec 24 ~2:08 PM ET",
+   "s": "fox_gbchi"
+  },
+  {
+   "player": "Caleb Williams",
+   "team": "Bears",
+   "game": "nfl-gb-chi",
+   "market": "Passing TD",
+   "line": 1.5,
+   "over": -132,
+   "under": null,
+   "book": "Fox Sports (book unnamed)",
+   "t": "Dec 24 ~2:08 PM ET",
+   "s": "fox_gbchi"
+  }
+ ],
+ "intel": [
+  {
+   "title": "No plays this run",
+   "body": "Nothing reaches 5. Timberwolves ML drops to 0 (price ran to -210); 76ers ML +2; Rams +3.5 +2; Nuggets -4.5 0 with Curry questionable. Early games had started before the run.",
+   "tier": "analysis",
+   "rel": "high",
+   "sport": null,
+   "game": null,
+   "at": "Dec 25 4:12 PM",
+   "s": "ledger"
+  },
+  {
+   "title": "Wolves price keeps climbing",
+   "body": "Timberwolves ML -147 (Dec 22) to -185 (DraftKings 11:07 AM) to -210 (bet365 4:03 PM); spread now -5.5. Dimers 66% sits at the market.",
+   "tier": "analysis",
+   "rel": "med",
+   "sport": "NBA",
+   "game": "nba-okc-min",
+   "at": "Dec 25 4:03 PM",
+   "s": "dimers_okcmin_1225"
+  },
+  {
+   "title": "76ers -1.5 confirmed at DraftKings",
+   "body": "After Doncic was ruled out DraftKings shows 76ers -1.5 (-107); ML 76ers -114 drifted to -110 vs Lakers -108 by 11:07 AM. Total 219.5-220.5.",
+   "tier": "credible",
+   "rel": "high",
+   "sport": "NBA",
+   "game": "nba-phi-lal",
+   "at": "Dec 25 11:07 AM",
+   "s": "fox_bet_1225"
+  },
+  {
+   "title": "Curry still questionable at last report",
+   "body": "Fox (11:07 AM) lists Curry questionable (elbow); no later official update found. Nuggets -4.5 steady at three books.",
+   "tier": "credible",
+   "rel": "high",
+   "sport": "NBA",
+   "game": "nba-den-gsw",
+   "at": "Dec 25 11:07 AM",
+   "s": "fox_bet_1225"
+  },
+  {
+   "title": "Garrett day to day for Rams",
+   "body": "Myles Garrett missed Tuesday walkthrough (Deadspin, Dec 24); NFL.com final listed him questionable.",
+   "tier": "credible",
+   "rel": "med",
+   "sport": "NFL",
+   "game": "nfl-lar-sea",
+   "at": "Dec 24",
+   "s": "deadspin_larsea"
+  },
+  {
+   "title": "Doncic OUT; Lakers line collapses",
+   "body": "Lakers ruled out Luka Doncic (right quad contusion) for Christmas; 8:45 AM report also has Embiid out and LeBron probable for Philadelphia. Spread fell from Lakers -7.5 to about 1.5; Dimers now 56% 76ers.",
+   "tier": "official",
+   "rel": "high",
+   "sport": "NBA",
+   "game": "nba-phi-lal",
+   "at": "Dec 25 8:57 AM",
+   "s": "heavy_philal"
+  },
+  {
+   "title": "Curry questionable; Nuggets now -4.5",
+   "body": "Stephen Curry questionable (right elbow), Green probable. FanDuel moved from Warriors -1.5 (Dec 22) to Nuggets -4.5.",
+   "tier": "credible",
+   "rel": "high",
+   "sport": "NBA",
+   "game": "nba-den-gsw",
+   "at": "Dec 25",
+   "s": "athlon_gsw"
+  },
+  {
+   "title": "Rams-Seahawks total drops to 38.5",
+   "body": "Total 40.5 midweek to 38.5-39.5 this morning with 88% of money on the over (Dec 23); Seattle forecast rain, mid-40s. Rams +3.5 drew 64% of money on 47% of bets.",
+   "tier": "analysis",
+   "rel": "med",
+   "sport": "NFL",
+   "game": "nfl-lar-sea",
+   "at": "Dec 25 AM",
+   "s": "rg_nfl_1225"
+  },
+  {
+   "title": "Thunder shorthanded; line flipped to Minnesota",
+   "body": "Holmgren, J. Williams, Wallace, Mitchell out for OKC; Edwards out for MIN. Thunder -4.5 in August, Wolves -3.5 now.",
+   "tier": "credible",
+   "rel": "med",
+   "sport": "NBA",
+   "game": "nba-okc-min",
+   "at": "Dec 22",
+   "s": "squawka_nba"
+  },
+  {
+   "title": "Bills-Broncos total up six points since August",
+   "body": "46.5 open to 52-52.5 (Circa, DraftKings, bet365). Spread -1.5 to -3. Dimers: Bills 64.2%, 27-23.",
+   "tier": "analysis",
+   "rel": "med",
+   "sport": "NFL",
+   "game": "nfl-buf-den",
+   "at": "Dec 23",
+   "s": "fox_xmas"
+  },
+  {
+   "title": "Adams status conflict",
+   "body": "SI lists Davante Adams on IR; Seattle Times (Dec 22) says he may return. Nacua out for the season.",
+   "tier": "credible",
+   "rel": "med",
+   "sport": "NFL",
+   "game": "nfl-lar-sea",
+   "at": "Dec 22",
+   "s": "spok_larsea"
+  }
+ ],
+ "games": [
+  {
+   "id": "nfl-gb-chi",
+   "sport": "NFL",
+   "away": "Packers",
+   "home": "Bears",
+   "start": "Fri 1:00 PM ET (Soldier Field; Netflix)",
+   "odds": [
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      3.5,
+      -120
+     ],
+     "h": [
+      -3.5,
+      100
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      146
+     ],
+     "h": [
+      null,
+      -175
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "FanDuel",
+     "m": "tot",
+     "a": [
+      47.5,
+      -116
+     ],
+     "h": [
+      47.5,
+      -104
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "Fanatics",
+     "m": "sp",
+     "a": [
+      3.5,
+      -120
+     ],
+     "h": [
+      -3.5,
+      100
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "Fanatics",
+     "m": "ml",
+     "a": [
+      null,
+      155
+     ],
+     "h": [
+      null,
+      -192
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "Fanatics",
+     "m": "tot",
+     "a": [
+      48,
+      -111
+     ],
+     "h": [
+      48,
+      -111
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "BetRivers",
+     "m": "sp",
+     "a": [
+      3.5,
+      -114
+     ],
+     "h": [
+      -3.5,
+      -108
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "BetRivers",
+     "m": "ml",
+     "a": [
+      null,
+      143
+     ],
+     "h": [
+      null,
+      -179
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "BetRivers",
+     "m": "tot",
+     "a": [
+      48.5,
+      -108
+     ],
+     "h": [
+      48.5,
+      -114
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "LetsBetMD",
+     "m": "sp",
+     "a": [
+      3.5,
+      -125
+     ],
+     "h": [
+      -3.5,
+      105
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "LetsBetMD",
+     "m": "ml",
+     "a": [
+      null,
+      150
+     ],
+     "h": [
+      null,
+      -182
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "LetsBetMD",
+     "m": "tot",
+     "a": [
+      48.5,
+      -105
+     ],
+     "h": [
+      48.5,
+      -114
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      3,
+      -106
+     ],
+     "h": [
+      -3,
+      -114
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      139
+     ],
+     "h": [
+      null,
+      -164
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      47.5,
+      -114
+     ],
+     "h": [
+      47.5,
+      -105
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "Fox Sports (book unnamed)",
+     "m": "sp",
+     "a": [
+      3.5,
+      null
+     ],
+     "h": [
+      -3.5,
+      null
+     ],
+     "t": "Fox page Dec 24 ~2:08 PM ET",
+     "live": false,
+     "s": "fox_gbchi"
+    },
+    {
+     "b": "Fox Sports (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      151
+     ],
+     "h": [
+      null,
+      -181
+     ],
+     "t": "Fox page Dec 24 ~2:08 PM ET",
+     "live": false,
+     "s": "fox_gbchi"
+    },
+    {
+     "b": "Fox Sports (book unnamed)",
+     "m": "tot",
+     "a": [
+      48.5,
+      -104
+     ],
+     "h": [
+      48.5,
+      -115
+     ],
+     "t": "Fox page Dec 24 ~2:08 PM ET (Over/Under labels inferred from layout)",
+     "live": false,
+     "s": "fox_gbchi"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      3.5,
+      null
+     ],
+     "h": [
+      -3.5,
+      null
+     ],
+     "t": "As of Dec 23 (Fox)",
+     "live": false,
+     "s": "fox_xmas"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      147
+     ],
+     "h": [
+      null,
+      -175
+     ],
+     "t": "As of Dec 23 (Fox)",
+     "live": false,
+     "s": "fox_xmas"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      48.5,
+      null
+     ],
+     "h": [
+      48.5,
+      null
+     ],
+     "t": "As of Dec 23 (Fox)",
+     "live": false,
+     "s": "fox_xmas"
+    },
+    {
+     "b": "Circa Sports",
+     "m": "sp",
+     "a": [
+      3.5,
+      -120
+     ],
+     "h": [
+      -3.5,
+      100
+     ],
+     "t": "As of Dec 22 (VSiN)",
+     "live": false,
+     "s": "vsin_gbchi"
+    },
+    {
+     "b": "Circa Sports",
+     "m": "ml",
+     "a": [
+      null,
+      155
+     ],
+     "h": [
+      null,
+      -180
+     ],
+     "t": "As of Dec 22 (VSiN)",
+     "live": false,
+     "s": "vsin_gbchi"
+    },
+    {
+     "b": "Circa Sports",
+     "m": "tot",
+     "a": [
+      48.5,
+      -110
+     ],
+     "h": [
+      48.5,
+      -110
+     ],
+     "t": "As of Dec 22 (VSiN)",
+     "live": false,
+     "s": "vsin_gbchi"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      4.5,
+      -114
+     ],
+     "h": [
+      -4.5,
+      -105
+     ],
+     "t": "Dec 21 (SI)",
+     "live": false,
+     "s": "si_gbchi"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      171
+     ],
+     "h": [
+      null,
+      -205
+     ],
+     "t": "Dec 21 (SI)",
+     "live": false,
+     "s": "si_gbchi"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      48.5,
+      -110
+     ],
+     "h": [
+      48.5,
+      -110
+     ],
+     "t": "Dec 21 (SI)",
+     "live": false,
+     "s": "si_gbchi"
+    }
+   ],
+   "handle": [
+    {
+     "b": "Fox Sports (split source unnamed)",
+     "m": "Spread",
+     "side": "Bears -3.5",
+     "money": 59,
+     "bets": 59,
+     "s": "fox_gbchi",
+     "t": "Dec 24 ~2:08 PM ET"
+    },
+    {
+     "b": "Fox Sports (split source unnamed)",
+     "m": "Moneyline",
+     "side": "Bears",
+     "money": 85,
+     "bets": 87,
+     "s": "fox_gbchi",
+     "t": "Dec 24 ~2:08 PM ET"
+    },
+    {
+     "b": "Fox Sports (split source unnamed)",
+     "m": "Total",
+     "side": "Under 48.5",
+     "money": 76,
+     "bets": 80,
+     "s": "fox_gbchi",
+     "t": "Dec 24 ~2:08 PM ET"
+    }
+   ],
+   "odds_note": "Same-day board (RG, five named books): Bears -3.5 (+100 to -108; DraftKings -3 -114), Packers +3.5 best -114 at BetRivers; total 47.5-48.5. FanDuel Bears ML -200 Tuesday to -175 now. Opened Bears -4.5. Splits from Dec 24 (Fox, source unnamed) show no money gap.",
+   "history": [
+    {
+     "m": "Moneyline, Bears (FanDuel)",
+     "s": "rg_nfl_1225",
+     "pts": [
+      {
+       "t": "Tue Dec 22",
+       "v": -200
+      },
+      {
+       "t": "Dec 25 AM",
+       "v": -175
+      }
+     ]
+    },
+    {
+     "m": "Spread, Bears",
+     "s": "si_gbchi",
+     "pts": [
+      {
+       "t": "Dec 21 DraftKings (SI)",
+       "v": -4.5
+      },
+      {
+       "t": "Dec 22 Circa (VSiN)",
+       "v": -3.5
+      },
+      {
+       "t": "Dec 23 DraftKings (Fox)",
+       "v": -3.5
+      }
+     ]
+    }
+   ],
+   "third_party": [
+    {
+     "name": "Kalshi market (Dec 17)",
+     "side": "home",
+     "prob": 66,
+     "s": "kalshi_xmas"
+    }
+   ],
+   "factors": {
+    "Quarterbacks": [
+     {
+      "x": "Caleb Williams returned from a hamstring injury and played Week 15 (391 passing yards in loss at Buffalo). No injury designation reported for Williams or Jordan Love on pages read.",
+      "tier": "credible",
+      "s": "si_gbchi"
+     }
+    ],
+    "Injuries": [
+     {
+      "x": "Final: Bears OUT CB Kyler Gordon, CB Clark Phillips III, CB Coby Bryant, S Elijah Hicks, LB Buddy Johnson, RB Zavier Scott; Thieneman and Loveland cleared. Packers OUT CB Brandon Cisse, CB Kamal Hadden, EDGE Collin Oliver; DT Warren Brinson questionable; Jacobs, Watson, Parsons available. No QB designations.",
+      "tier": "credible",
+      "s": "lindys_gbchi"
+     },
+     {
+      "x": "Packers questionable: Josh Jacobs (finger/illness; limited Wed per Fox player news), Aaron Banks, Warren Brinson, Karl Brooks, Brandon Cisse, Collin Oliver. Christian Watson (quad) no designation (Schefter via Fox). Bears doubtful: Elijah Hicks, Kyler Gordon; questionable Thieneman, Trapilo, Clark Phillips III, Cam Lewis; Colston Loveland no designation (Fox).",
+      "tier": "credible",
+      "s": "si_gbchi"
+     },
+     {
+      "x": "VSiN calls Micah Parsons 'likely out' (no official status).",
+      "tier": "analysis",
+      "s": "vsin_gbchi"
+     }
+    ],
+    "Weather": [
+     {
+      "x": "Midweek forecast (Dec 23): around 30 degrees, wind near 14 mph off the lake.",
+      "tier": "credible",
+      "s": "fox_ftm16"
+     }
+    ],
+    "Trends": [
+     {
+      "x": "CHI 8-6 ATS (4-3 home, 6-5 as favorite); GB 8-6 ATS (4-3 road). Over 8-6 in CHI games; Under 9 of 14 in GB games. GB won Week 5 meeting 31-7.",
+      "tier": "analysis",
+      "s": "si_gbchi"
+     }
+    ]
+   },
+   "matchup": {
+    "s": "si_gbchi",
+    "asof": "Dec 21 (SI), Dec 22 (VSiN), Dec 24 (Fox)",
+    "window": "2026 season",
+    "head": "Cold, windy NFC North game; line drifted from Bears -4.5 to -3.5",
+    "body": "Chicago 11-3 hosts Green Bay 8-6. Bears lost 34-28 at Buffalo; Packers beat Miami 28-7. Green Bay won the October meeting 31-7. Fox shows snow showers and 23 mph wind; public is 80% on the Under.",
+    "change": "11:12 run: same-day prices added; Bears injury list finalized.",
+    "records": [
+     [
+      "Season",
+      "8-6",
+      "11-3"
+     ]
+    ],
+    "compare": [],
+    "recent": {
+     "a": [],
+     "h": []
+    },
+    "players": {
+     "a": [
+      [
+       "Jordan Love",
+       null,
+       "276.9 pass yds/G, 35.3 att/G (Fox)",
+       null
+      ]
+     ],
+     "h": [
+      [
+       "Caleb Williams",
+       null,
+       "2,919 yds, 18 TD, 7 INT; 237 rush yds, 3 TD",
+       null
+      ]
+     ]
+    },
+    "gaps": "No points for/against, yards, home/away records or last-five logs on pages read. No same-day line.",
+    "call": "pass"
+   },
+   "score": {
+    "side": "a",
+    "market": "sp",
+    "selection": "Packers +3.5",
+    "line": 3.5,
+    "factors": [
+     {
+      "k": "price",
+      "pts": 0,
+      "note": "Best Packers +3.5 -114 (BetRivers) vs four-book no-vig ~52.5%: -114 implies 53.3%, within 1 pt.",
+      "s": "rg_nfl_1225"
+     },
+     {
+      "k": "line_move",
+      "pts": 1,
+      "note": "Bears opened -4.5, now -3.5; FanDuel Bears ML -200 to -175.",
+      "s": "rg_nfl_1225"
+     },
+     {
+      "k": "handle",
+      "pts": 0,
+      "note": "Spread 59% bets / 59% money on Chicago (Dec 24): no gap.",
+      "s": "fox_gbchi"
+     },
+     {
+      "k": "injury",
+      "pts": 1,
+      "note": "Chicago without four defensive backs (Gordon, Phillips, Bryant, Hicks) plus LB Johnson; Green Bay out two CBs and Oliver; Jacobs/Watson available.",
+      "s": "lindys_gbchi"
+     }
+    ],
+    "total": 2,
+    "units": 0
+   },
+   "verdict": "none",
+   "verdict_note": "Started at 1:00 PM ET, before this 4:12 PM run; not rescored. No final score verified this run."
+  },
+  {
+   "id": "nfl-buf-den",
+   "sport": "NFL",
+   "away": "Bills",
+   "home": "Broncos",
+   "start": "Fri 4:30 PM ET (Empower Field at Mile High; Netflix)",
+   "odds": [
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      -3,
+      -120
+     ],
+     "h": [
+      3,
+      100
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      -175
+     ],
+     "h": [
+      null,
+      148
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "FanDuel",
+     "m": "tot",
+     "a": [
+      52.5,
+      -110
+     ],
+     "h": [
+      52.5,
+      -110
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "Fanatics",
+     "m": "sp",
+     "a": [
+      -3,
+      -116
+     ],
+     "h": [
+      3,
+      -105
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "Fanatics",
+     "m": "ml",
+     "a": [
+      null,
+      -182
+     ],
+     "h": [
+      null,
+      150
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "Fanatics",
+     "m": "tot",
+     "a": [
+      52.5,
+      -111
+     ],
+     "h": [
+      52.5,
+      -111
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "BetRivers",
+     "m": "sp",
+     "a": [
+      -3,
+      -114
+     ],
+     "h": [
+      3,
+      -108
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "BetRivers",
+     "m": "ml",
+     "a": [
+      null,
+      -179
+     ],
+     "h": [
+      null,
+      145
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "BetRivers",
+     "m": "tot",
+     "a": [
+      52.5,
+      -108
+     ],
+     "h": [
+      52.5,
+      -114
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      -3,
+      -115
+     ],
+     "h": [
+      3,
+      -104
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      -179
+     ],
+     "h": [
+      null,
+      149
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      52.5,
+      -108
+     ],
+     "h": [
+      52.5,
+      -111
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "LetsBetMD",
+     "m": "sp",
+     "a": [
+      -3.5,
+      110
+     ],
+     "h": [
+      3.5,
+      -133
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "LetsBetMD",
+     "m": "ml",
+     "a": [
+      null,
+      -175
+     ],
+     "h": [
+      null,
+      147
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "LetsBetMD",
+     "m": "tot",
+     "a": [
+      52.5,
+      -114
+     ],
+     "h": [
+      52.5,
+      -105
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "Circa Sports",
+     "m": "sp",
+     "a": [
+      -3,
+      -110
+     ],
+     "h": [
+      3,
+      -110
+     ],
+     "t": "As of Dec 23 (VSiN)",
+     "live": false,
+     "s": "vsin_bufden"
+    },
+    {
+     "b": "Circa Sports",
+     "m": "ml",
+     "a": [
+      null,
+      -165
+     ],
+     "h": [
+      null,
+      145
+     ],
+     "t": "As of Dec 23 (VSiN)",
+     "live": false,
+     "s": "vsin_bufden"
+    },
+    {
+     "b": "Circa Sports",
+     "m": "tot",
+     "a": [
+      52,
+      -110
+     ],
+     "h": [
+      52,
+      -110
+     ],
+     "t": "As of Dec 23 (VSiN)",
+     "live": false,
+     "s": "vsin_bufden"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      -3,
+      null
+     ],
+     "h": [
+      3,
+      null
+     ],
+     "t": "As of Dec 23 (Fox)",
+     "live": false,
+     "s": "fox_xmas"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      -175
+     ],
+     "h": [
+      null,
+      147
+     ],
+     "t": "As of Dec 23 (Fox)",
+     "live": false,
+     "s": "fox_xmas"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      52.5,
+      null
+     ],
+     "h": [
+      52.5,
+      null
+     ],
+     "t": "As of Dec 23 (Fox)",
+     "live": false,
+     "s": "fox_xmas"
+    },
+    {
+     "b": "bet365",
+     "m": "sp",
+     "a": [
+      -3,
+      -120
+     ],
+     "h": [
+      3,
+      -120
+     ],
+     "t": "Dec 22 6:02 PM ET (Dimers)",
+     "live": false,
+     "s": "dimers_bufden"
+    },
+    {
+     "b": "bet365",
+     "m": "ml",
+     "a": [
+      null,
+      -180
+     ],
+     "h": [
+      null,
+      150
+     ],
+     "t": "Dec 22 6:02 PM ET (Dimers)",
+     "live": false,
+     "s": "dimers_bufden"
+    },
+    {
+     "b": "bet365",
+     "m": "tot",
+     "a": [
+      52.5,
+      -110
+     ],
+     "h": [
+      52.5,
+      -110
+     ],
+     "t": "Dec 22 6:02 PM ET (Dimers)",
+     "live": false,
+     "s": "dimers_bufden"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      -3.5,
+      -104
+     ],
+     "h": [
+      3.5,
+      -115
+     ],
+     "t": "Dec 21 (SI)",
+     "live": false,
+     "s": "si_bufden"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      -191
+     ],
+     "h": [
+      null,
+      160
+     ],
+     "t": "Dec 21 (SI)",
+     "live": false,
+     "s": "si_bufden"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      49.5,
+      -110
+     ],
+     "h": [
+      49.5,
+      -110
+     ],
+     "t": "Dec 21 (SI)",
+     "live": false,
+     "s": "si_bufden"
+    }
+   ],
+   "handle": [
+    {
+     "b": "OutKick/Fox (split source unnamed)",
+     "m": "Spread",
+     "side": "Broncos +3",
+     "money": 47,
+     "bets": 41,
+     "s": "fox_ftm16",
+     "t": "Dec 23 11:10 AM ET"
+    },
+    {
+     "b": "OutKick/Fox (split source unnamed)",
+     "m": "Total",
+     "side": "Over",
+     "money": 70,
+     "bets": null,
+     "s": "fox_ftm16",
+     "t": "Dec 23 11:10 AM ET"
+    }
+   ],
+   "odds_note": "Same-day board (RG): Bills -3 at -114 (BetRivers) to -120 (FanDuel); Broncos +3 best +100 FanDuel; LetsBetMD Bills -3.5 +110. Total 52.5 everywhere. Opened Bills -2.5, total 47.5 (OutKick). Dec 23 split: Broncos +3 41% bets / 47% money.",
+   "history": [
+    {
+     "m": "Spread, Bills",
+     "s": "fox_xmas",
+     "pts": [
+      {
+       "t": "August open (Fox)",
+       "v": -1.5
+      },
+      {
+       "t": "Dec 21 DraftKings (SI)",
+       "v": -3.5
+      },
+      {
+       "t": "Dec 23 Circa/DraftKings",
+       "v": -3
+      }
+     ]
+    },
+    {
+     "m": "Total",
+     "s": "fox_xmas",
+     "pts": [
+      {
+       "t": "August open",
+       "v": 46.5
+      },
+      {
+       "t": "Dec 21 DraftKings",
+       "v": 49.5
+      },
+      {
+       "t": "Dec 23 DraftKings",
+       "v": 52.5
+      }
+     ]
+    }
+   ],
+   "third_party": [
+    {
+     "name": "Dimers model",
+     "side": "away",
+     "prob": 64.2,
+     "margin": 4,
+     "s": "dimers_bufden"
+    },
+    {
+     "name": "Kalshi market (Dec 17)",
+     "side": "away",
+     "prob": 60,
+     "s": "kalshi_xmas"
+    }
+   ],
+   "factors": {
+    "Injuries": [
+     {
+      "x": "Final (NFL.com): Bills OUT Keleki Latu, Zane Durant, Greg Gaines, Landon Jackson; Greg Rousseau questionable. Broncos OUT Jonathon Cooper, Alex Singleton; Mike McGlinchey, Malcolm Roach questionable. Allen and Nix not listed.",
+      "tier": "official",
+      "s": "nfl_inj16"
+     },
+     {
+      "x": "Bills questionable: Keleki Latu, Greg Rousseau, Landon Jackson; IR Josh Palmer, Dee Alford. Broncos questionable: Alex Singleton, Mike McGlinchey, Jonathan Cooper; IR Jonah Elliss. No QB designation for Allen or Nix on pages read.",
+      "tier": "credible",
+      "s": "si_bufden"
+     }
+    ],
+    "Efficiency": [
+     {
+      "x": "Yards/play BUF 6.0 vs DEN 4.9; points/play .477 vs .395; opp yards/play BUF 5.4, DEN 5.1. VSiN: BUF 3rd in EPA/play, DEN 16th.",
+      "tier": "analysis",
+      "s": "tr_bufden"
+     }
+    ],
+    "Trends": [
+     {
+      "x": "BUF 10-3-1 ATS, 5-2 ATS on road; DEN 9-5 ATS, 6-0 ATS at home, 18 straight one-score wins. Over 8-6 for both.",
+      "tier": "analysis",
+      "s": "si_bufden"
+     }
+    ],
+    "Rest": [
+     {
+      "x": "Bills beat Chicago Saturday; Broncos beat Las Vegas 31-30 Sunday (one fewer rest day for Denver).",
+      "tier": "credible",
+      "s": "fox_xmas"
+     }
+    ],
+    "Weather": [
+     {
+      "x": "Midweek forecast (Dec 23): about 50 degrees, almost no wind.",
+      "tier": "credible",
+      "s": "fox_ftm16"
+     }
+    ]
+   },
+   "matchup": {
+    "s": "tr_bufden",
+    "asof": "Dec 21-23 (SI, VSiN, Dimers, Fox, TeamRankings)",
+    "window": "2026 season",
+    "head": "Top-two AFC seeds; Buffalo's efficiency edge vs Denver's unbeaten home record",
+    "body": "Buffalo 12-2 gains 6.0 yards per play to Denver's 4.9 and scores .477 points per play to .395. Denver is 6-0 ATS at home and has won 18 straight one-score games. Dimers projects Bills by 4; market Bills -3.",
+    "change": "11:12 run: downgraded lean to pass on split (money 47% Broncos vs 41% bets).",
+    "records": [
+     [
+      "Season",
+      "12-2",
+      "11-3"
+     ]
+    ],
+    "compare": [
+     [
+      "Yards per play",
+      6.0,
+      4.9,
+      0
+     ],
+     [
+      "Opp. yards per play",
+      5.4,
+      5.1,
+      1
+     ]
+    ],
+    "recent": {
+     "a": [],
+     "h": []
+    },
+    "players": {
+     "a": [
+      [
+       "Josh Allen",
+       null,
+       "36 total TD (12 rushing)",
+       null
+      ]
+     ],
+     "h": []
+    },
+    "gaps": "No points for/against, home/away records, last-five logs or splits on pages read; Allen/Nix status not stated (no report of an issue).",
+    "call": "pass",
+    "line": -3,
+    "line_ref": "Circa \u00b7 Dec 23 (VSiN)"
+   },
+   "score": {
+    "side": "a",
+    "market": "sp",
+    "selection": "Bills -3",
+    "line": -3,
+    "factors": [
+     {
+      "k": "price",
+      "pts": 0,
+      "note": "Best Bills -3 -114 (BetRivers) vs four-book no-vig ~52.5%: within 1 pt.",
+      "s": "rg_nfl_1225"
+     },
+     {
+      "k": "line_move",
+      "pts": 1,
+      "note": "Bills opened -2.5 (OutKick), -1.5 in August, now -3.",
+      "s": "fox_ftm16"
+     },
+     {
+      "k": "handle",
+      "pts": -1,
+      "note": "Bills draw 59% of spread bets but only 53% of money (Dec 23): money leans Denver.",
+      "s": "fox_ftm16"
+     },
+     {
+      "k": "ratings",
+      "pts": 1,
+      "note": "Dimers Bills 27-23 (4 pts), 64.2%: 1 point past the line.",
+      "s": "dimers_bufden"
+     },
+     {
+      "k": "matchup",
+      "pts": 1,
+      "note": "Yards/play 6.0 vs 4.9 and points/play .477 vs .395 favor Buffalo.",
+      "s": "tr_bufden"
+     }
+    ],
+    "total": 2,
+    "units": 0
+   },
+   "verdict": "rejected",
+   "verdict_note": "Pass: total +2 (unchanged). Kicks off 4:30 PM ET, 18 minutes after this run started; no newer price, split or Denver weather found."
+  },
+  {
+   "id": "nfl-lar-sea",
+   "sport": "NFL",
+   "away": "Rams",
+   "home": "Seahawks",
+   "start": "Fri 8:15 PM ET (Lumen Field; Fox)",
+   "odds": [
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      3.5,
+      -105
+     ],
+     "h": [
+      -3.5,
+      -115
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      172
+     ],
+     "h": [
+      null,
+      -204
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "FanDuel",
+     "m": "tot",
+     "a": [
+      38.5,
+      -120
+     ],
+     "h": [
+      38.5,
+      100
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "Fanatics",
+     "m": "sp",
+     "a": [
+      3.5,
+      -111
+     ],
+     "h": [
+      -3.5,
+      -111
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "Fanatics",
+     "m": "ml",
+     "a": [
+      null,
+      165
+     ],
+     "h": [
+      null,
+      -200
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "Fanatics",
+     "m": "tot",
+     "a": [
+      39,
+      -111
+     ],
+     "h": [
+      39,
+      -111
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "BetRivers",
+     "m": "sp",
+     "a": [
+      3.5,
+      -112
+     ],
+     "h": [
+      -3.5,
+      -109
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "BetRivers",
+     "m": "ml",
+     "a": [
+      null,
+      160
+     ],
+     "h": [
+      null,
+      -196
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "BetRivers",
+     "m": "tot",
+     "a": [
+      39.5,
+      -108
+     ],
+     "h": [
+      39.5,
+      -114
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      3.5,
+      -109
+     ],
+     "h": [
+      -3.5,
+      -110
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      173
+     ],
+     "h": [
+      null,
+      -208
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      38.5,
+      -114
+     ],
+     "h": [
+      38.5,
+      -105
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "LetsBetMD",
+     "m": "sp",
+     "a": [
+      3.5,
+      -111
+     ],
+     "h": [
+      -3.5,
+      -111
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "LetsBetMD",
+     "m": "ml",
+     "a": [
+      null,
+      170
+     ],
+     "h": [
+      null,
+      -200
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "LetsBetMD",
+     "m": "tot",
+     "a": [
+      38.5,
+      -114
+     ],
+     "h": [
+      38.5,
+      -105
+     ],
+     "t": "Dec 25 early AM (RG)",
+     "live": true,
+     "s": "rg_nfl_1225"
+    },
+    {
+     "b": "bet365",
+     "m": "sp",
+     "a": [
+      3.5,
+      -104
+     ],
+     "h": [
+      -3.5,
+      100
+     ],
+     "t": "Dec 24 12:40 PM ET (Dimers breakdown; table showed +4 -130 / -110)",
+     "live": false,
+     "s": "dimers_larsea"
+    },
+    {
+     "b": "bet365",
+     "m": "ml",
+     "a": [
+      null,
+      163
+     ],
+     "h": [
+      null,
+      -196
+     ],
+     "t": "Dec 24 12:40 PM ET (Dimers table; breakdown +178/-186)",
+     "live": false,
+     "s": "dimers_larsea"
+    },
+    {
+     "b": "bet365",
+     "m": "tot",
+     "a": [
+      40.5,
+      119
+     ],
+     "h": [
+      40.5,
+      -129
+     ],
+     "t": "Dec 24 12:40 PM ET (Dimers breakdown; table 39 -115/-125)",
+     "live": false,
+     "s": "dimers_larsea"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      3.5,
+      null
+     ],
+     "h": [
+      -3.5,
+      null
+     ],
+     "t": "As of Dec 23 (Fox)",
+     "live": false,
+     "s": "fox_xmas"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      160
+     ],
+     "h": [
+      null,
+      -191
+     ],
+     "t": "As of Dec 23 (Fox)",
+     "live": false,
+     "s": "fox_xmas"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      40.5,
+      null
+     ],
+     "h": [
+      40.5,
+      null
+     ],
+     "t": "As of Dec 23 (Fox)",
+     "live": false,
+     "s": "fox_xmas"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      4.5,
+      -110
+     ],
+     "h": [
+      -4.5,
+      -110
+     ],
+     "t": "Dec 21 (SI)",
+     "live": false,
+     "s": "si_larsea"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      191
+     ],
+     "h": [
+      null,
+      -230
+     ],
+     "t": "Dec 21 (SI)",
+     "live": false,
+     "s": "si_larsea"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      41.5,
+      -103
+     ],
+     "h": [
+      41.5,
+      -116
+     ],
+     "t": "Dec 21 (SI)",
+     "live": false,
+     "s": "si_larsea"
+    }
+   ],
+   "handle": [
+    {
+     "b": "OutKick/Fox (split source unnamed)",
+     "m": "Spread",
+     "side": "Rams +3.5",
+     "money": 64,
+     "bets": 47,
+     "s": "fox_ftm16",
+     "t": "Dec 23 11:10 AM ET"
+    },
+    {
+     "b": "OutKick/Fox (split source unnamed)",
+     "m": "Total",
+     "side": "Over",
+     "money": 88,
+     "bets": null,
+     "s": "fox_ftm16",
+     "t": "Dec 23 11:10 AM ET"
+    }
+   ],
+   "odds_note": "Same-day board (RG): Seahawks -3.5 everywhere; Rams +3.5 best -105 FanDuel. Total fell to 38.5-39.5 from 40.5 midweek despite 88% of money on the over (Dec 23). Opened Seahawks -5.5.",
+   "history": [
+    {
+     "m": "Total",
+     "s": "rg_nfl_1225",
+     "pts": [
+      {
+       "t": "Open (OutKick)",
+       "v": 40.5
+      },
+      {
+       "t": "Dec 23",
+       "v": 40.5
+      },
+      {
+       "t": "Dec 25 AM (DraftKings/FanDuel)",
+       "v": 38.5
+      }
+     ]
+    },
+    {
+     "m": "Spread, Seahawks",
+     "s": "si_larsea",
+     "pts": [
+      {
+       "t": "Dec 21 DraftKings",
+       "v": -4.5
+      },
+      {
+       "t": "Dec 23 DraftKings",
+       "v": -3.5
+      },
+      {
+       "t": "Dec 24 bet365",
+       "v": -3.5
+      }
+     ]
+    },
+    {
+     "m": "Total",
+     "s": "si_larsea",
+     "pts": [
+      {
+       "t": "Dec 21 DraftKings",
+       "v": 41.5
+      },
+      {
+       "t": "Dec 23 DraftKings",
+       "v": 40.5
+      },
+      {
+       "t": "TeamRankings (undated)",
+       "v": 39
+      }
+     ]
+    }
+   ],
+   "third_party": [
+    {
+     "name": "Dimers model",
+     "side": "home",
+     "prob": 62.3,
+     "margin": 3,
+     "s": "dimers_larsea"
+    },
+    {
+     "name": "Kalshi market (Dec 17)",
+     "side": "home",
+     "prob": 68,
+     "s": "kalshi_xmas"
+    }
+   ],
+   "factors": {
+    "Injuries": [
+     {
+      "x": "Deadspin (Dec 24): Myles Garrett day to day, missed Tuesday walkthrough; Adams may see limited snaps. Pickswise: Stafford managing a right-elbow UCL sprain. NFL.com final still lists Adams out.",
+      "tier": "credible",
+      "s": "deadspin_larsea"
+     },
+     {
+      "x": "Final (NFL.com): Rams OUT Davante Adams, Omar Speights; Myles Garrett questionable. Seahawks OUT Zach Charbonnet, Joshua Jobe, Julian Neal. RG: Nacua season over; Drew Lock on IR. Stafford and Darnold not listed.",
+      "tier": "official",
+      "s": "nfl_inj16"
+     },
+     {
+      "x": "Rams IR: Puka Nacua (season), Davante Adams, Jaylen Watson, Terrance Ferguson, Davis Allen; questionable Omar Speights, Josh Wallace. Seattle Times (Dec 22) says Adams has a chance to return, conflicting with SI's IR listing. Seahawks questionable: Zach Charbonnet (concussion protocol), Josh Jobe, DeMarcus Lawrence, Tyrice Knight, Nehemiah Pritchett, Ty Okada.",
+      "tier": "credible",
+      "s": "si_larsea"
+     }
+    ],
+    "Rest": [
+     {
+      "x": "Seattle is the third team since 1940 to play three straight six-day weeks.",
+      "tier": "credible",
+      "s": "spok_larsea"
+     }
+    ],
+    "Efficiency": [
+     {
+      "x": "Yards/play LAR 5.6, SEA 5.5; opp yards/play LAR 5.1, SEA 4.3; points/play .354 vs .401.",
+      "tier": "analysis",
+      "s": "tr_larsea"
+     }
+    ],
+    "Trends": [
+     {
+      "x": "LAR 8-6 ATS (4-2 road); SEA 6-6-2 ATS (4-2-2 home). Under 8 of 14 for both.",
+      "tier": "analysis",
+      "s": "si_larsea"
+     }
+    ],
+    "Weather": [
+     {
+      "x": "Midweek forecast (Dec 23): rain, mid-40s, possible gusty wind.",
+      "tier": "credible",
+      "s": "fox_ftm16"
+     }
+    ]
+   },
+   "matchup": {
+    "s": "tr_larsea",
+    "asof": "Dec 21-24 (SI, Dimers, TeamRankings, Seattle Times)",
+    "window": "2026 season",
+    "head": "Seattle's defense vs a Rams offense missing Nacua",
+    "body": "Seattle 9-5 allows 4.3 yards per play, best in this matchup; the Rams 8-6 are without Puka Nacua. Line has come down a point to Seahawks -3.5. Dimers projects Seattle 21-18.",
+    "change": "New game this run.",
+    "records": [
+     [
+      "Season",
+      "8-6",
+      "9-5"
+     ]
+    ],
+    "compare": [
+     [
+      "Yards per play",
+      5.6,
+      5.5,
+      0
+     ],
+     [
+      "Opp. yards per play",
+      5.1,
+      4.3,
+      1
+     ]
+    ],
+    "recent": {
+     "a": [],
+     "h": []
+    },
+    "players": {
+     "a": [
+      [
+       "Matthew Stafford",
+       null,
+       "6.9 yds/att (20th)",
+       null
+      ]
+     ],
+     "h": [
+      [
+       "Jaxon Smith-Njigba",
+       14,
+       "100 rec, 1,613 yds, 15 TD",
+       null
+      ]
+     ]
+    },
+    "gaps": "No points for/against, home/away records, last-five logs, splits or weather on pages read.",
+    "call": "pass"
+   },
+   "score": {
+    "side": "a",
+    "market": "sp",
+    "selection": "Rams +3.5",
+    "line": 3.5,
+    "factors": [
+     {
+      "k": "price",
+      "pts": 0,
+      "note": "Best Rams +3.5 -105 (FanDuel) vs no-vig ~51%: -105 implies 51.2%, within 1 pt.",
+      "s": "rg_nfl_1225"
+     },
+     {
+      "k": "line_move",
+      "pts": 1,
+      "note": "Seahawks opened -5.5, now -3.5.",
+      "s": "fox_ftm16"
+     },
+     {
+      "k": "handle",
+      "pts": 2,
+      "note": "Rams +3.5: 47% of bets but 64% of money (Dec 23), a 17-point money gap.",
+      "s": "fox_ftm16"
+     },
+     {
+      "k": "ratings",
+      "pts": 0,
+      "note": "Dimers Seahawks by 3 vs line 3.5.",
+      "s": "dimers_larsea"
+     },
+     {
+      "k": "injury",
+      "pts": -1,
+      "note": "Rams without Adams (out) and Nacua (season); Seattle without Charbonnet.",
+      "s": "nfl_inj16"
+     },
+     {
+      "k": "sentiment",
+      "pts": 0,
+      "note": "Pickswise backs Rams +3.5 (-108) and Under 40.5; Deadspin Rams 23-20 and Over 40.5; RG Under 38.5. Mixed, 0.",
+      "s": "pickswise_larsea"
+     }
+    ],
+    "total": 2,
+    "units": 0
+   },
+   "verdict": "rejected",
+   "verdict_note": "Pass: total +2. No newer price or split; Garrett status (questionable, Rams' pass rush) and Stafford's elbow keep it unresolved."
+  },
+  {
+   "id": "nba-sas-nyk",
+   "sport": "NBA",
+   "away": "Spurs",
+   "home": "Knicks",
+   "start": "Fri 12:00 PM ET (Madison Square Garden; ABC/ESPN)",
+   "odds": [
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      -4.5,
+      -120
+     ],
+     "h": [
+      4.5,
+      null
+     ],
+     "t": "Dec 25 10:02 AM ET (FanDuel Research)",
+     "live": true,
+     "s": "fd_nba_1225"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      -196
+     ],
+     "h": [
+      null,
+      164
+     ],
+     "t": "Dec 25 10:02 AM ET (FanDuel Research)",
+     "live": true,
+     "s": "fd_nba_1225"
+    },
+    {
+     "b": "Polymarket (exchange)",
+     "m": "ml",
+     "a": [
+      null,
+      -186
+     ],
+     "h": [
+      null,
+      null
+     ],
+     "t": "Dec 25 12:31 AM ET (Dimers)",
+     "live": true,
+     "s": "dimers_nba_1225"
+    },
+    {
+     "b": "Novig (exchange)",
+     "m": "tot",
+     "a": [
+      214.5,
+      112
+     ],
+     "h": [
+      214.5,
+      null
+     ],
+     "t": "Dec 25 12:31 AM ET (Dimers)",
+     "live": true,
+     "s": "dimers_nba_1225"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      -1.5,
+      -115
+     ],
+     "h": [
+      1.5,
+      -105
+     ],
+     "t": "Dec 22 (RG)",
+     "live": false,
+     "s": "rg_nba_1222"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      -133
+     ],
+     "h": [
+      null,
+      114
+     ],
+     "t": "Dec 22 (RG)",
+     "live": false,
+     "s": "rg_nba_1222"
+    },
+    {
+     "b": "FanDuel",
+     "m": "tot",
+     "a": [
+      216.5,
+      -110
+     ],
+     "h": [
+      216.5,
+      -110
+     ],
+     "t": "Dec 22 (RG)",
+     "live": false,
+     "s": "rg_nba_1222"
+    },
+    {
+     "b": "ESPN (via Sports Brackets)",
+     "m": "sp",
+     "a": [
+      -3.5,
+      null
+     ],
+     "h": [
+      3.5,
+      null
+     ],
+     "t": "As of Dec 23",
+     "live": false,
+     "s": "sb_xmas"
+    },
+    {
+     "b": "ESPN (via Sports Brackets)",
+     "m": "tot",
+     "a": [
+      214.5,
+      null
+     ],
+     "h": [
+      214.5,
+      null
+     ],
+     "t": "As of Dec 23",
+     "live": false,
+     "s": "sb_xmas"
+    },
+    {
+     "b": "Squawka best price (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      -128
+     ],
+     "h": [
+      null,
+      116
+     ],
+     "t": "Dec 22 3:00 AM ET",
+     "live": false,
+     "s": "squawka_nba"
+    },
+    {
+     "b": "Squawka best price (book unnamed)",
+     "m": "sp",
+     "a": [
+      -1.5,
+      null
+     ],
+     "h": [
+      1.5,
+      null
+     ],
+     "t": "Dec 22 3:00 AM ET",
+     "live": false,
+     "s": "squawka_nba"
+    },
+    {
+     "b": "Squawka best price (book unnamed)",
+     "m": "tot",
+     "a": [
+      216.5,
+      null
+     ],
+     "h": [
+      216.5,
+      null
+     ],
+     "t": "Dec 22 3:00 AM ET",
+     "live": false,
+     "s": "squawka_nba"
+    },
+    {
+     "b": "BetMGM",
+     "m": "sp",
+     "a": [
+      1.5,
+      -110
+     ],
+     "h": [
+      -1.5,
+      -110
+     ],
+     "t": "Dec 21 (Cleatz/DunkAPI)",
+     "live": false,
+     "s": "cleatz_nba"
+    },
+    {
+     "b": "BetMGM",
+     "m": "tot",
+     "a": [
+      228.5,
+      null
+     ],
+     "h": [
+      228.5,
+      null
+     ],
+     "t": "Dec 21 (Cleatz/DunkAPI)",
+     "live": false,
+     "s": "cleatz_nba"
+    },
+    {
+     "b": "TeamRankings (book unnamed)",
+     "m": "sp",
+     "a": [
+      -5.5,
+      null
+     ],
+     "h": [
+      5.5,
+      null
+     ],
+     "t": "Read Dec 25 ~1:45 AM ET",
+     "live": false,
+     "s": "tr_sasnyk"
+    },
+    {
+     "b": "TeamRankings (book unnamed)",
+     "m": "tot",
+     "a": [
+      213.5,
+      null
+     ],
+     "h": [
+      213.5,
+      null
+     ],
+     "t": "Read Dec 25 ~1:45 AM ET",
+     "live": false,
+     "s": "tr_sasnyk"
+    }
+   ],
+   "handle": [],
+   "odds_note": "FanDuel same day: Spurs -4.5 -120, ML -196/+164. ESPN line Spurs -3.5, total 214.5 (IBTimes). Dec 22 FanDuel was Spurs -1.5. Brunson not on the Christmas injury report.",
+   "history": [
+    {
+     "m": "Spread, Spurs",
+     "s": "fox_nba_aug",
+     "pts": [
+      {
+       "t": "Aug 11 DraftKings",
+       "v": 1.5
+      },
+      {
+       "t": "Dec 21 BetMGM (Cleatz)",
+       "v": 1.5
+      },
+      {
+       "t": "Dec 23 ESPN",
+       "v": -3.5
+      },
+      {
+       "t": "Dec 25 TeamRankings",
+       "v": -5.5
+      }
+     ]
+    }
+   ],
+   "third_party": [
+    {
+     "name": "Dimers model",
+     "side": "away",
+     "prob": 70.6,
+     "s": "dimers_nba_1225"
+    },
+    {
+     "name": "ESPN BPI",
+     "side": "away",
+     "prob": 61.2,
+     "s": "ibt_sasnyk"
+    }
+   ],
+   "factors": {
+    "Injuries": [
+     {
+      "x": "Christmas report: Spurs OUT De'Aaron Fox, Keldon Johnson, Jayden Quaintance; Wembanyama not listed. Knicks OUT Miles McBride, Landry Shamet, Mohamed Diawara; Jordan Clarkson questionable; Jalen Brunson not listed (played 37 min Dec 23 after upgrade to available).",
+      "tier": "credible",
+      "s": "tb_inj_1225"
+     },
+     {
+      "x": "Jalen Brunson missed Dec 22 (sore left wrist, cortisone shot), day to day (ESPN via Squawka); Christmas status not confirmed. Spurs: De'Aaron Fox (hamstring, several weeks) and Keldon Johnson (hamstring) out; Wembanyama rested Dec 22 on a back-to-back.",
+      "tier": "credible",
+      "s": "squawka_nba"
+     }
+    ],
+    "Form": [
+     {
+      "x": "Spurs 25-6 (13-2 road); Knicks 15-14 with seven losses in last ten. Season margin SAS +9.3, NYK +1.9.",
+      "tier": "credible",
+      "s": "tr_sasnyk"
+     }
+    ]
+   },
+   "score": {
+    "side": "a",
+    "market": "sp",
+    "selection": "Spurs -4.5",
+    "line": -4.5,
+    "factors": [
+     {
+      "k": "line_move",
+      "pts": 1,
+      "note": "FanDuel Spurs -1.5 (Dec 22) to -4.5 (Dec 25); off the -5.5 peak now that Brunson is playing.",
+      "s": "fd_nba_1225"
+     },
+     {
+      "k": "ratings",
+      "pts": 1,
+      "note": "Dimers 70.6% Spurs vs FanDuel no-vig ~64%; ESPN BPI 61.2% is below it: mixed, +1.",
+      "s": "dimers_nba_1225"
+     },
+     {
+      "k": "form",
+      "pts": 1,
+      "note": "Spurs 25-6; Knicks 3-7 in last ten.",
+      "s": "squawka_nba"
+     },
+     {
+      "k": "matchup",
+      "pts": 1,
+      "note": "Season margins +9.3 vs +1.9 support San Antonio against a 4.5 road line.",
+      "s": "tr_sasnyk"
+     },
+     {
+      "k": "injury",
+      "pts": 0,
+      "note": "Fox and K. Johnson out vs three Knicks guards out and Clarkson questionable; Brunson plays. Even.",
+      "s": "tb_inj_1225"
+     }
+    ],
+    "total": 4,
+    "units": 0
+   },
+   "verdict": "none",
+   "verdict_note": "Started at 12:00 PM ET, before this 4:12 PM run; not rescored. No final score verified this run."
+  },
+  {
+   "id": "nba-mia-bos",
+   "sport": "NBA",
+   "away": "Heat",
+   "home": "Celtics",
+   "start": "Fri 2:30 PM ET (TD Garden; ABC/ESPN)",
+   "odds": [
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      6.5,
+      null
+     ],
+     "h": [
+      -6.5,
+      -108
+     ],
+     "t": "Dec 25 10:02 AM ET (FanDuel Research)",
+     "live": true,
+     "s": "fd_nba_1225"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      null
+     ],
+     "h": [
+      null,
+      -230
+     ],
+     "t": "Dec 25 10:02 AM ET (FanDuel Research)",
+     "live": true,
+     "s": "fd_nba_1225"
+    },
+    {
+     "b": "BetMGM",
+     "m": "sp",
+     "a": [
+      5.5,
+      100
+     ],
+     "h": [
+      -5.5,
+      null
+     ],
+     "t": "Dec 25 12:31 AM ET (Dimers)",
+     "live": true,
+     "s": "dimers_nba_1225"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      6.5,
+      -115
+     ],
+     "h": [
+      -6.5,
+      -105
+     ],
+     "t": "Dec 22 (RG)",
+     "live": false,
+     "s": "rg_nba_1222"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      184
+     ],
+     "h": [
+      null,
+      -222
+     ],
+     "t": "Dec 22 (RG)",
+     "live": false,
+     "s": "rg_nba_1222"
+    },
+    {
+     "b": "BetRivers",
+     "m": "sp",
+     "a": [
+      6.5,
+      -114
+     ],
+     "h": [
+      -6.5,
+      -109
+     ],
+     "t": "Dec 22 (RG)",
+     "live": false,
+     "s": "rg_nba_1222"
+    },
+    {
+     "b": "ESPN (via Sports Brackets)",
+     "m": "sp",
+     "a": [
+      6.5,
+      null
+     ],
+     "h": [
+      -6.5,
+      null
+     ],
+     "t": "As of Dec 23",
+     "live": false,
+     "s": "sb_xmas"
+    },
+    {
+     "b": "ESPN (via Sports Brackets)",
+     "m": "tot",
+     "a": [
+      226.5,
+      null
+     ],
+     "h": [
+      226.5,
+      null
+     ],
+     "t": "As of Dec 23",
+     "live": false,
+     "s": "sb_xmas"
+    },
+    {
+     "b": "Squawka best price (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      191
+     ],
+     "h": [
+      null,
+      -213
+     ],
+     "t": "Dec 22 3:00 AM ET",
+     "live": false,
+     "s": "squawka_nba"
+    },
+    {
+     "b": "BetMGM",
+     "m": "sp",
+     "a": [
+      5.5,
+      null
+     ],
+     "h": [
+      -5.5,
+      -105
+     ],
+     "t": "Dec 21 (Cleatz/DunkAPI)",
+     "live": false,
+     "s": "cleatz_nba"
+    },
+    {
+     "b": "BetMGM",
+     "m": "ml",
+     "a": [
+      null,
+      145
+     ],
+     "h": [
+      null,
+      -180
+     ],
+     "t": "Dec 21 (Cleatz/DunkAPI)",
+     "live": false,
+     "s": "cleatz_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      5.5,
+      null
+     ],
+     "h": [
+      -5.5,
+      -117
+     ],
+     "t": "Dec 21 (Cleatz/DunkAPI)",
+     "live": false,
+     "s": "cleatz_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      230.5,
+      null
+     ],
+     "h": [
+      230.5,
+      null
+     ],
+     "t": "Dec 21 (Cleatz/DunkAPI)",
+     "live": false,
+     "s": "cleatz_nba"
+    }
+   ],
+   "handle": [],
+   "odds_note": "FanDuel same day Celtics -6.5 -108, ML -230; BetMGM Heat +5.5 +100 overnight (Dimers). Dimers 68.4% Celtics is close to the market.",
+   "history": [
+    {
+     "m": "Spread, Celtics",
+     "s": "fox_nba_aug",
+     "pts": [
+      {
+       "t": "Aug 11 DraftKings",
+       "v": -5.5
+      },
+      {
+       "t": "Dec 21 BetMGM/DK",
+       "v": -5.5
+      },
+      {
+       "t": "Dec 23 ESPN",
+       "v": -6.5
+      }
+     ]
+    }
+   ],
+   "third_party": [
+    {
+     "name": "Dimers model",
+     "side": "home",
+     "prob": 68.4,
+     "s": "dimers_nba_1225"
+    }
+   ],
+   "factors": {
+    "Form": [
+     {
+      "x": "Celtics 21-8 (11-2 home), nine straight wins entering Dec 23; Heat 20-9 (7-6 road).",
+      "tier": "credible",
+      "s": "roto_nba"
+     }
+    ],
+    "Injuries": [
+     {
+      "x": "Heat: Andrew Wiggins available (back). Celtics: Amari Williams out. Tatum not listed.",
+      "tier": "credible",
+      "s": "tb_inj_1225"
+     },
+     {
+      "x": "Neemias Queta hurt his knee vs Utah; status unconfirmed (Cleatz Dec 21).",
+      "tier": "analysis",
+      "s": "cleatz_nba"
+     }
+    ]
+   },
+   "score": {
+    "side": "h",
+    "market": "sp",
+    "selection": "Celtics -6.5",
+    "line": -6.5,
+    "factors": [
+     {
+      "k": "line_move",
+      "pts": 1,
+      "note": "Celtics -5.5 to -6.5.",
+      "s": "sb_xmas"
+     },
+     {
+      "k": "form",
+      "pts": 1,
+      "note": "Nine straight wins; 11-2 at home vs Heat 7-6 on road.",
+      "s": "roto_nba"
+     },
+     {
+      "k": "ratings",
+      "pts": 0,
+      "note": "Dimers 68.4% vs FanDuel ML -230 (~67% no-vig): no edge.",
+      "s": "dimers_nba_1225"
+     }
+    ],
+    "total": 2,
+    "units": 0
+   },
+   "verdict": "none",
+   "verdict_note": "Started at 2:30 PM ET, before this 4:12 PM run; not rescored. No final score verified this run."
+  },
+  {
+   "id": "nba-phi-lal",
+   "sport": "NBA",
+   "away": "76ers",
+   "home": "Lakers",
+   "start": "Fri 5:00 PM ET (Crypto.com Arena; ABC/ESPN)",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      -1.5,
+      -107
+     ],
+     "h": [
+      1.5,
+      -113
+     ],
+     "t": "Dec 25 6:20 AM ET (SI)",
+     "live": true,
+     "s": "si_philal_1225"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      -114
+     ],
+     "h": [
+      null,
+      -104
+     ],
+     "t": "Dec 25 6:20 AM ET (SI)",
+     "live": true,
+     "s": "si_philal_1225"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      220.5,
+      -110
+     ],
+     "h": [
+      220.5,
+      -110
+     ],
+     "t": "Dec 25 6:20 AM ET (SI)",
+     "live": true,
+     "s": "si_philal_1225"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      -110
+     ],
+     "h": [
+      null,
+      -108
+     ],
+     "t": "Dec 25 11:07 AM ET (Fox)",
+     "live": true,
+     "s": "fox_bet_1225"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      -1.5,
+      null
+     ],
+     "h": [
+      1.5,
+      null
+     ],
+     "t": "Dec 25 11:07 AM ET (Fox)",
+     "live": true,
+     "s": "fox_bet_1225"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      219.5,
+      null
+     ],
+     "h": [
+      219.5,
+      null
+     ],
+     "t": "Dec 25 11:07 AM ET (Fox)",
+     "live": true,
+     "s": "fox_bet_1225"
+    },
+    {
+     "b": "FanDuel",
+     "m": "tot",
+     "a": [
+      219.5,
+      -115
+     ],
+     "h": [
+      219.5,
+      -105
+     ],
+     "t": "Dec 25 10:02 AM ET (FanDuel Research)",
+     "live": true,
+     "s": "fd_nba_1225"
+    },
+    {
+     "b": "Polymarket (exchange)",
+     "m": "ml",
+     "a": [
+      null,
+      -104
+     ],
+     "h": [
+      null,
+      null
+     ],
+     "t": "Dec 25 12:31 AM ET (Dimers)",
+     "live": true,
+     "s": "dimers_nba_1225"
+    },
+    {
+     "b": "ESPN (via Sports Brackets)",
+     "m": "sp",
+     "a": [
+      7.5,
+      null
+     ],
+     "h": [
+      -7.5,
+      null
+     ],
+     "t": "As of Dec 23",
+     "live": false,
+     "s": "sb_xmas"
+    },
+    {
+     "b": "ESPN (via Sports Brackets)",
+     "m": "tot",
+     "a": [
+      226.5,
+      null
+     ],
+     "h": [
+      226.5,
+      null
+     ],
+     "t": "As of Dec 23",
+     "live": false,
+     "s": "sb_xmas"
+    },
+    {
+     "b": "Squawka best price (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      244
+     ],
+     "h": [
+      null,
+      -270
+     ],
+     "t": "Dec 22 3:00 AM ET",
+     "live": false,
+     "s": "squawka_nba"
+    },
+    {
+     "b": "Squawka best price (book unnamed)",
+     "m": "sp",
+     "a": [
+      7.5,
+      null
+     ],
+     "h": [
+      -7.5,
+      null
+     ],
+     "t": "Dec 22 3:00 AM ET",
+     "live": false,
+     "s": "squawka_nba"
+    },
+    {
+     "b": "BetMGM",
+     "m": "sp",
+     "a": [
+      1.5,
+      null
+     ],
+     "h": [
+      -1.5,
+      -110
+     ],
+     "t": "Dec 21 (Cleatz/DunkAPI)",
+     "live": false,
+     "s": "cleatz_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      1.5,
+      null
+     ],
+     "h": [
+      -1.5,
+      -105
+     ],
+     "t": "Dec 21 (Cleatz/DunkAPI)",
+     "live": false,
+     "s": "cleatz_nba"
+    }
+   ],
+   "handle": [],
+   "odds_note": "Spread side now confirmed: DraftKings 76ers -1.5 (-107) / Lakers +1.5 (-113) at 6:20 AM, still 76ers -1.5 at 11:07 AM. DraftKings ML moved from 76ers -114 / Lakers -104 to -110 / -108 by 11:07 AM (slightly back toward LA). Total 220.5 then 219.5 (DraftKings), FanDuel 219.5. Opened Lakers -7.5 before Doncic was ruled out.",
+   "history": [
+    {
+     "m": "Moneyline, 76ers (DraftKings)",
+     "s": "fox_bet_1225",
+     "pts": [
+      {
+       "t": "Dec 22 FanDuel (RG)",
+       "v": 235
+      },
+      {
+       "t": "Dec 25 6:20 AM DK (SI)",
+       "v": -114
+      },
+      {
+       "t": "Dec 25 11:07 AM DK (Fox)",
+       "v": -110
+      }
+     ]
+    },
+    {
+     "m": "Spread, Lakers",
+     "s": "fd_nba_1225",
+     "pts": [
+      {
+       "t": "Dec 21",
+       "v": -1.5
+      },
+      {
+       "t": "Dec 22-23",
+       "v": -7.5
+      },
+      {
+       "t": "Dec 25 AM (approx., side unstated)",
+       "v": -1.5
+      }
+     ]
+    },
+    {
+     "m": "Spread, Lakers",
+     "s": "fox_nba_aug",
+     "pts": [
+      {
+       "t": "Aug 11 DraftKings",
+       "v": -1.5
+      },
+      {
+       "t": "Dec 21 BetMGM/DK (Cleatz)",
+       "v": -1.5
+      },
+      {
+       "t": "Dec 22-23 Squawka/ESPN",
+       "v": -7.5
+      }
+     ]
+    }
+   ],
+   "third_party": [
+    {
+     "name": "Dimers model",
+     "side": "away",
+     "prob": 56.0,
+     "s": "dimers_nba_1225"
+    }
+   ],
+   "factors": {
+    "Injuries": [
+     {
+      "x": "SI (6:20 AM) and Fox (11:07 AM): Doncic OUT, Embiid OUT, LeBron probable; Hukporti out, Bona probable. Records 76ers 19-11, Lakers 23-7.",
+      "tier": "credible",
+      "s": "fox_bet_1225"
+     },
+     {
+      "x": "8:45 AM NBA report: Lakers OUT Luka Doncic (right quad contusion). 76ers OUT Joel Embiid, Ariel Hukporti; LeBron James and Adem Bona probable.",
+      "tier": "official",
+      "s": "heavy_philal"
+     },
+     {
+      "x": "Joel Embiid out (left ankle sprain, bone bruise; re-evaluation ~Dec 27); Squawka: 'unlikely to play.' Luka Doncic (calf) cleared Dec 22. Jaylen Brown back for PHI (RotoWire).",
+      "tier": "credible",
+      "s": "squawka_nba"
+     }
+    ],
+    "Form": [
+     {
+      "x": "Lakers 23-6 (13-3 road), five straight wins; 76ers 19-10, 4-6 in last ten.",
+      "tier": "credible",
+      "s": "squawka_nba"
+     }
+    ]
+   },
+   "score": {
+    "side": "a",
+    "market": "ml",
+    "selection": "76ers ML",
+    "line": null,
+    "factors": [
+     {
+      "k": "price",
+      "pts": 0,
+      "note": "DraftKings 76ers -110 vs Lakers -108 (11:07 AM): one named book; no-vig ~50.2% vs -110 implied 52.4%, a pure vig gap, scored 0 (no second book to shop).",
+      "s": "fox_bet_1225"
+     },
+     {
+      "k": "injury",
+      "pts": 1,
+      "note": "Doncic out is the material news; Embiid out was already priced.",
+      "s": "fox_bet_1225"
+     },
+     {
+      "k": "line_move",
+      "pts": 1,
+      "note": "Lakers -7.5 to 76ers -1.5 (injury-driven, so +1 not +2); drifted back from -114 to -110 by late morning.",
+      "s": "si_philal_1225"
+     },
+     {
+      "k": "ratings",
+      "pts": 1,
+      "note": "Dimers 56% 76ers (12:31 AM) vs DraftKings no-vig ~50%: ~6 pts, but the Dimers read predates the latest price, so +1.",
+      "s": "dimers_nba_1225"
+     },
+     {
+      "k": "form",
+      "pts": -1,
+      "note": "Lakers 23-7 and won five straight; 76ers 4-6 in last ten.",
+      "s": "squawka_nba"
+     }
+    ],
+    "total": 2,
+    "units": 0
+   },
+   "verdict": "rejected",
+   "verdict_note": "Pass: total +2. Spread side now confirmed (76ers -1.5 at DraftKings) but only one named book and form opposes."
+  },
+  {
+   "id": "nba-okc-min",
+   "sport": "NBA",
+   "away": "Thunder",
+   "home": "Timberwolves",
+   "start": "Fri 8:00 PM ET (Target Center; ABC/ESPN)",
+   "odds": [
+    {
+     "b": "bet365",
+     "m": "sp",
+     "a": [
+      5.5,
+      -115
+     ],
+     "h": [
+      -5.5,
+      -105
+     ],
+     "t": "Dec 25 4:03 PM ET (Dimers)",
+     "live": true,
+     "s": "dimers_okcmin_1225"
+    },
+    {
+     "b": "bet365",
+     "m": "ml",
+     "a": [
+      null,
+      175
+     ],
+     "h": [
+      null,
+      -210
+     ],
+     "t": "Dec 25 4:03 PM ET (Dimers)",
+     "live": true,
+     "s": "dimers_okcmin_1225"
+    },
+    {
+     "b": "bet365",
+     "m": "tot",
+     "a": [
+      223.5,
+      -110
+     ],
+     "h": [
+      223.5,
+      -110
+     ],
+     "t": "Dec 25 4:03 PM ET (Dimers)",
+     "live": true,
+     "s": "dimers_okcmin_1225"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      155
+     ],
+     "h": [
+      null,
+      -185
+     ],
+     "t": "Dec 25 11:07 AM ET (Fox)",
+     "live": true,
+     "s": "fox_bet_1225"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      4.5,
+      null
+     ],
+     "h": [
+      -4.5,
+      null
+     ],
+     "t": "Dec 25 11:07 AM ET (Fox)",
+     "live": true,
+     "s": "fox_bet_1225"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      223.5,
+      null
+     ],
+     "h": [
+      223.5,
+      null
+     ],
+     "t": "Dec 25 11:07 AM ET (Fox)",
+     "live": true,
+     "s": "fox_bet_1225"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      4.5,
+      null
+     ],
+     "h": [
+      -4.5,
+      -110
+     ],
+     "t": "Dec 25 10:02 AM ET (FanDuel Research)",
+     "live": true,
+     "s": "fd_nba_1225"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      null
+     ],
+     "h": [
+      null,
+      -180
+     ],
+     "t": "Dec 25 10:02 AM ET (FanDuel Research)",
+     "live": true,
+     "s": "fd_nba_1225"
+    },
+    {
+     "b": "Novig (exchange)",
+     "m": "ml",
+     "a": [
+      null,
+      null
+     ],
+     "h": [
+      null,
+      -187
+     ],
+     "t": "Dec 25 12:31 AM ET (Dimers)",
+     "live": true,
+     "s": "dimers_nba_1225"
+    },
+    {
+     "b": "Novig (exchange)",
+     "m": "tot",
+     "a": [
+      225.5,
+      119
+     ],
+     "h": [
+      225.5,
+      null
+     ],
+     "t": "Dec 25 12:31 AM ET (Dimers)",
+     "live": true,
+     "s": "dimers_nba_1225"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      4.5,
+      -115
+     ],
+     "h": [
+      -4.5,
+      -105
+     ],
+     "t": "Dec 22 (RG)",
+     "live": false,
+     "s": "rg_nba_1222"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      126
+     ],
+     "h": [
+      null,
+      -147
+     ],
+     "t": "Dec 22 (RG)",
+     "live": false,
+     "s": "rg_nba_1222"
+    },
+    {
+     "b": "ESPN (via Sports Brackets)",
+     "m": "sp",
+     "a": [
+      3.5,
+      null
+     ],
+     "h": [
+      -3.5,
+      null
+     ],
+     "t": "As of Dec 23",
+     "live": false,
+     "s": "sb_xmas"
+    },
+    {
+     "b": "ESPN (via Sports Brackets)",
+     "m": "tot",
+     "a": [
+      226.5,
+      null
+     ],
+     "h": [
+      226.5,
+      null
+     ],
+     "t": "As of Dec 23",
+     "live": false,
+     "s": "sb_xmas"
+    },
+    {
+     "b": "Squawka best price (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      139
+     ],
+     "h": [
+      null,
+      -147
+     ],
+     "t": "Dec 22 3:00 AM ET",
+     "live": false,
+     "s": "squawka_nba"
+    },
+    {
+     "b": "BetMGM",
+     "m": "ml",
+     "a": [
+      null,
+      -160
+     ],
+     "h": [
+      null,
+      135
+     ],
+     "t": "Dec 21 (Cleatz/DunkAPI)",
+     "live": false,
+     "s": "cleatz_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      -156
+     ],
+     "h": [
+      null,
+      131
+     ],
+     "t": "Dec 21 (Cleatz/DunkAPI)",
+     "live": false,
+     "s": "cleatz_nba"
+    }
+   ],
+   "handle": [],
+   "odds_note": "Minnesota keeps getting money: bet365 Wolves -5.5 (-105), ML -210 at 4:03 PM vs DraftKings -4.5 / -185 at 11:07 AM and FanDuel -147 on Dec 22. Total 223.5 at both books (225.5 Dec 22). Dimers 66% Wolves, projected 114-109 (5 pts) vs a 5.5 line.",
+   "history": [
+    {
+     "m": "Moneyline, Timberwolves",
+     "s": "dimers_okcmin_1225",
+     "pts": [
+      {
+       "t": "Dec 22 FanDuel",
+       "v": -147
+      },
+      {
+       "t": "Dec 25 10:02 AM FanDuel",
+       "v": -180
+      },
+      {
+       "t": "Dec 25 11:07 AM DraftKings",
+       "v": -185
+      },
+      {
+       "t": "Dec 25 4:03 PM bet365",
+       "v": -210
+      }
+     ]
+    },
+    {
+     "m": "Spread, Timberwolves",
+     "s": "fox_nba_aug",
+     "pts": [
+      {
+       "t": "Aug 11 DraftKings",
+       "v": 4.5
+      },
+      {
+       "t": "Dec 21 DraftKings (Cleatz)",
+       "v": 3.5
+      },
+      {
+       "t": "Dec 23 ESPN",
+       "v": -3.5
+      }
+     ]
+    }
+   ],
+   "third_party": [
+    {
+     "name": "Dimers model (4:03 PM)",
+     "side": "home",
+     "prob": 66.0,
+     "margin": 5,
+     "s": "dimers_okcmin_1225"
+    },
+    {
+     "name": "Polymarket (via Lines.com, time not shown)",
+     "side": "home",
+     "prob": 65,
+     "s": "lines_okcmin"
+    }
+   ],
+   "factors": {
+    "Injuries": [
+     {
+      "x": "TeamRankings (entries through 12/23): OKC out Holmgren, Jalen Williams, Wallace, Sorber, Mitchell (season); Caruso and Jaylin Williams day to day. MIN out Edwards, DiVincenzo, Beringer; Shannon day to day. Kuminga not listed.",
+      "tier": "credible",
+      "s": "tr_okcmin_inj"
+     },
+     {
+      "x": "Thunder OUT Ajay Mitchell, Chet Holmgren, Jalen Williams, Cason Wallace, Thomas Sorber, Jaylin Williams. Wolves OUT Anthony Edwards, Bones Hyland, Terrence Shannon Jr., Joan Beringer; DiVincenzo and Kuminga questionable.",
+      "tier": "credible",
+      "s": "tb_inj_1225"
+     },
+     {
+      "x": "Thunder out: Chet Holmgren (knee), Jalen Williams (ankle/leg), Cason Wallace (shoulder), Ajay Mitchell (season, ACL/MCL). Wolves: Anthony Edwards out (knee surgery).",
+      "tier": "credible",
+      "s": "squawka_nba"
+     }
+    ],
+    "Form": [
+     {
+      "x": "Wolves 20-10 but lost three straight; Thunder 15-13/15-14. Wolves won at OKC 113-106 Nov 25.",
+      "tier": "credible",
+      "s": "squawka_nba"
+     }
+    ]
+   },
+   "score": {
+    "side": "h",
+    "market": "ml",
+    "selection": "Timberwolves ML",
+    "line": null,
+    "factors": [
+     {
+      "k": "price",
+      "pts": -1,
+      "note": "Best Wolves ML is DraftKings -185 (11:07 AM) vs bet365 -210 now; no-vig at bet365 ~66%, -185 implies 64.9%, but that price is five hours old. At live bet365 -210 (67.7%) the side is ~1.7 pts worse than no-vig.",
+      "s": "dimers_okcmin_1225"
+     },
+     {
+      "k": "line_move",
+      "pts": 1,
+      "note": "Wolves ML -147 (Dec 22) to -210 (4:03 PM); spread -4.5 to -5.5.",
+      "s": "dimers_okcmin_1225"
+     },
+     {
+      "k": "injury",
+      "pts": 1,
+      "note": "OKC missing Holmgren, J. Williams, Wallace, Mitchell; Caruso day to day. MIN missing Edwards and DiVincenzo.",
+      "s": "tr_okcmin_inj"
+     },
+     {
+      "k": "ratings",
+      "pts": 0,
+      "note": "Dimers 66% and Polymarket 65% sit on the market; projected margin 5 vs line 5.5.",
+      "s": "dimers_okcmin_1225"
+     },
+     {
+      "k": "form",
+      "pts": -1,
+      "note": "Wolves 2-3 in last five after three straight losses; Thunder 4-1.",
+      "s": "lines_okcmin"
+     }
+    ],
+    "total": 0,
+    "units": 0
+   },
+   "verdict": "rejected",
+   "verdict_note": "Pass: total 0 (down from +2). The market moved to the ratings; at -210 the price is worse than consensus."
+  },
+  {
+   "id": "nba-den-gsw",
+   "sport": "NBA",
+   "away": "Nuggets",
+   "home": "Warriors",
+   "start": "Fri 10:30 PM ET (Chase Center; ABC/ESPN)",
+   "odds": [
+    {
+     "b": "bet365",
+     "m": "sp",
+     "a": [
+      -4.5,
+      -111
+     ],
+     "h": [
+      4.5,
+      -109
+     ],
+     "t": "Dec 25 4:03 PM ET (Dimers)",
+     "live": true,
+     "s": "dimers_dengsw_1225"
+    },
+    {
+     "b": "bet365",
+     "m": "ml",
+     "a": [
+      null,
+      -194
+     ],
+     "h": [
+      null,
+      162
+     ],
+     "t": "Dec 25 4:03 PM ET (Dimers)",
+     "live": true,
+     "s": "dimers_dengsw_1225"
+    },
+    {
+     "b": "bet365",
+     "m": "tot",
+     "a": [
+      234.5,
+      -108
+     ],
+     "h": [
+      234.5,
+      -112
+     ],
+     "t": "Dec 25 4:03 PM ET (Dimers)",
+     "live": true,
+     "s": "dimers_dengsw_1225"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      -191
+     ],
+     "h": [
+      null,
+      160
+     ],
+     "t": "Dec 25 11:07 AM ET (Fox)",
+     "live": true,
+     "s": "fox_bet_1225"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      -4.5,
+      null
+     ],
+     "h": [
+      4.5,
+      null
+     ],
+     "t": "Dec 25 11:07 AM ET (Fox)",
+     "live": true,
+     "s": "fox_bet_1225"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      236.5,
+      null
+     ],
+     "h": [
+      236.5,
+      null
+     ],
+     "t": "Dec 25 11:07 AM ET (Fox)",
+     "live": true,
+     "s": "fox_bet_1225"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      -4.5,
+      null
+     ],
+     "h": [
+      4.5,
+      -104
+     ],
+     "t": "Dec 25 10:02 AM ET (FanDuel Research)",
+     "live": true,
+     "s": "fd_nba_1225"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      -198
+     ],
+     "h": [
+      null,
+      null
+     ],
+     "t": "Dec 25 10:02 AM ET (FanDuel Research)",
+     "live": true,
+     "s": "fd_nba_1225"
+    },
+    {
+     "b": "Novig (exchange)",
+     "m": "sp",
+     "a": [
+      -5.5,
+      101
+     ],
+     "h": [
+      5.5,
+      null
+     ],
+     "t": "Dec 25 12:31 AM ET (Dimers)",
+     "live": true,
+     "s": "dimers_nba_1225"
+    },
+    {
+     "b": "Polymarket (exchange)",
+     "m": "ml",
+     "a": [
+      null,
+      -170
+     ],
+     "h": [
+      null,
+      null
+     ],
+     "t": "Dec 25 12:31 AM ET (Dimers)",
+     "live": true,
+     "s": "dimers_nba_1225"
+    },
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      1.5,
+      -115
+     ],
+     "h": [
+      -1.5,
+      -105
+     ],
+     "t": "Dec 22 (RG)",
+     "live": false,
+     "s": "rg_nba_1222"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      -104
+     ],
+     "h": [
+      null,
+      -112
+     ],
+     "t": "Dec 22 (RG)",
+     "live": false,
+     "s": "rg_nba_1222"
+    },
+    {
+     "b": "ESPN (via Sports Brackets)",
+     "m": "sp",
+     "a": [
+      -1.5,
+      null
+     ],
+     "h": [
+      1.5,
+      null
+     ],
+     "t": "As of Dec 23",
+     "live": false,
+     "s": "sb_xmas"
+    },
+    {
+     "b": "ESPN (via Sports Brackets)",
+     "m": "tot",
+     "a": [
+      234.5,
+      null
+     ],
+     "h": [
+      234.5,
+      null
+     ],
+     "t": "As of Dec 23",
+     "live": false,
+     "s": "sb_xmas"
+    },
+    {
+     "b": "Squawka best price (book unnamed)",
+     "m": "ml",
+     "a": [
+      null,
+      101
+     ],
+     "h": [
+      null,
+      -110
+     ],
+     "t": "Dec 22 3:00 AM ET",
+     "live": false,
+     "s": "squawka_nba"
+    },
+    {
+     "b": "BetMGM",
+     "m": "sp",
+     "a": [
+      -2.5,
+      null
+     ],
+     "h": [
+      2.5,
+      -110
+     ],
+     "t": "Dec 21 (Cleatz/DunkAPI)",
+     "live": false,
+     "s": "cleatz_nba"
+    },
+    {
+     "b": "BetMGM",
+     "m": "ml",
+     "a": [
+      null,
+      -130
+     ],
+     "h": [
+      null,
+      110
+     ],
+     "t": "Dec 21 (Cleatz/DunkAPI)",
+     "live": false,
+     "s": "cleatz_nba"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      -136
+     ],
+     "h": [
+      null,
+      115
+     ],
+     "t": "Dec 21 (Cleatz/DunkAPI)",
+     "live": false,
+     "s": "cleatz_nba"
+    }
+   ],
+   "handle": [],
+   "odds_note": "Steady at Nuggets -4.5 across FanDuel (10:02 AM), DraftKings (11:07 AM) and bet365 -111 (4:03 PM); ML -191 to -198. Total 236.5 (DraftKings) to 234.5 (bet365). Dimers 67.1% Nuggets, projected 120-115.",
+   "history": [
+    {
+     "m": "Spread, Nuggets (FanDuel)",
+     "s": "fd_nba_1225",
+     "pts": [
+      {
+       "t": "Dec 22",
+       "v": 1.5
+      },
+      {
+       "t": "Dec 25 AM",
+       "v": -4.5
+      }
+     ]
+    },
+    {
+     "m": "Spread, Warriors",
+     "s": "fox_nba_aug",
+     "pts": [
+      {
+       "t": "Aug 11 DraftKings",
+       "v": 2.5
+      },
+      {
+       "t": "Dec 21 BetMGM",
+       "v": 2.5
+      },
+      {
+       "t": "Dec 23 ESPN",
+       "v": 1.5
+      }
+     ]
+    }
+   ],
+   "third_party": [
+    {
+     "name": "Dimers model (4:03 PM)",
+     "side": "away",
+     "prob": 67.1,
+     "margin": 5,
+     "s": "dimers_dengsw_1225"
+    }
+   ],
+   "factors": {
+    "Injuries": [
+     {
+      "x": "Fox (11:07 AM): Curry questionable (elbow); Warriors also without Butler, Moody, Porzingis. An undated SI page says Curry is not listed, but it calls the game a Monday matchup, so it is treated as stale.",
+      "tier": "credible",
+      "s": "fox_bet_1225"
+     },
+     {
+      "x": "Warriors: Stephen Curry QUESTIONABLE (right elbow), Draymond Green probable; Butler, Moody, Melton, Porzingis out. Nuggets: DeRozan, Brazile, Spencer Jones out.",
+      "tier": "credible",
+      "s": "athlon_gsw"
+     },
+     {
+      "x": "Warriors: Jimmy Butler out (knee, update January); Draymond Green day to day (abdomen); Porzingis out (personal, RotoWire). No Jokic or Curry injury listed.",
+      "tier": "credible",
+      "s": "squawka_nba"
+     }
+    ],
+    "Form": [
+     {
+      "x": "Warriors beat Denver 134-114 (Oct 26) and 142-117 (Dec 10); GSW 10-2 home. Nuggets 15-12; traded Aaron Gordon to the Clippers.",
+      "tier": "credible",
+      "s": "squawka_nba"
+     }
+    ]
+   },
+   "score": {
+    "side": "a",
+    "market": "sp",
+    "selection": "Nuggets -4.5",
+    "line": -4.5,
+    "factors": [
+     {
+      "k": "price",
+      "pts": 0,
+      "note": "bet365 Nuggets -4.5 -111 vs consensus -4.5 at DraftKings/FanDuel: within 1 pt.",
+      "s": "dimers_dengsw_1225"
+     },
+     {
+      "k": "line_move",
+      "pts": 1,
+      "note": "Warriors -1.5 (Dec 22) to Nuggets -4.5; injury-driven, +1.",
+      "s": "fd_nba_1225"
+     },
+     {
+      "k": "ratings",
+      "pts": 0,
+      "note": "Dimers projects Nuggets by 4-5 vs line 4.5: no edge.",
+      "s": "dimers_dengsw_1225"
+     },
+     {
+      "k": "form",
+      "pts": -1,
+      "note": "Warriors beat Denver twice by 20; 10-2 at home.",
+      "s": "squawka_nba"
+     }
+    ],
+    "total": 0,
+    "units": 0
+   },
+   "verdict": "watch",
+   "verdict_note": "Pass for now: total 0; Curry questionable is unresolved.",
+   "trigger": "Curry ruled OUT before tip would add an injury edge, but the line would move with it; recheck the 10:30 PM status."
+  }
+ ]
+}

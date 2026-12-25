@@ -575,13 +575,14 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
 <dialog id="ladDlg"><form id="ladForm">
   <h3 id="ladTitle">🍀 Lucky 4s</h3>
   <p id="ladState" style="margin:0 0 12px;font:600 15px/1.45 Rubik,sans-serif"></p>
+  <div id="ladPlays" hidden style="margin:0 0 12px;border:2px solid var(--char);border-radius:12px;background:#fff;overflow:hidden"></div>
   <div id="ladStart" hidden>
     <div class="f">
       <p class="full" style="margin:0 0 4px;font:400 14px/1.4 Rubik,sans-serif">4 plays, 4 days, every play around -200. $1,000 into about $5K.</p>
       <label for="l-start">Start with ($)<input id="l-start" type="number" min="10" max="100000" step="1" value="1000"></label>
       <label for="l-free" style="display:flex;align-items:center;gap:8px;align-self:end;padding-bottom:10px"><input id="l-free" type="checkbox" checked style="width:auto;margin:0"> Free ladder</label>
     </div>
-    <div class="acts"><button class="btn" type="button" id="ladGo">Start the ladder</button></div>
+    <div class="acts"><button class="btn ghost" type="button" data-ladcancel hidden>Cancel the edit</button><button class="btn" type="button" id="ladGo">Start the ladder</button></div>
   </div>
   <div id="ladPlay" hidden>
     <div style="margin:0 0 12px;padding:12px 14px;border:2px dashed var(--char);border-radius:12px;background:#fff">
@@ -593,7 +594,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
       <label class="full" for="l-legs"><span id="l-legsLbl">The play, one leg per line</span><textarea id="l-legs" rows="3" maxlength="400" placeholder="Miami (OH) -3.5 CBB&#10;South Carolina +13.5 CBB&#10;Iowa +18.5 CFB"></textarea></label>
       <label class="full" for="l-odds">Price for the whole play<input id="l-odds" maxlength="7" placeholder="-199"></label>
     </div>
-    <div class="acts"><button class="btn" type="button" id="ladSave">Save the play</button></div>
+    <div class="acts"><button class="btn ghost" type="button" data-ladcancel hidden>Cancel the edit</button><button class="btn" type="button" id="ladSave">Save the play</button></div>
   </div>
   <div id="ladGrade" hidden class="acts" style="justify-content:flex-start;margin-top:10px">
     <button class="btn" type="button" data-lg="hit" style="background:#16794a">✓ It hit</button>
@@ -821,7 +822,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     else if (filter.startsWith("s:")) list = list.filter(p => p.sport === filter.slice(2));
     ticket.i = 0;
     const L = ladderNow, ladHTML = L && filter === "all" && window.TMCCards && TMCCards.svg
-      ? '<article class="tk card" data-lad="1" style="--i:0;background:#1e1b18"><img alt="' + esc(ladAlt(L)) + '" width="1200" height="1500" loading="lazy" style="aspect-ratio:1200/1500">' + (token ? '<div class="grade" style="display:flex;justify-content:flex-end"><button type="button" data-openlad>🪜 Open the ladder</button></div>' : "") + '</article>' : "";
+      ? '<article class="tk card" data-lad="1" style="--i:0;background:#1e1b18"><img alt="' + esc(ladAlt(L)) + '" width="1200" height="1500" loading="lazy" style="aspect-ratio:1200/1500">' + (token ? '<div class="grade" style="display:flex;justify-content:flex-end;gap:8px"><button type="button" data-openlad>✏️ Edit</button><button type="button" data-openlad>🪜 Open the ladder</button></div>' : "") + '</article>' : "";
     $("#tickets").innerHTML = list.length || ladHTML ? ladHTML + list.slice(0, shown).map(ticket).join("") : '<div class="empty">No graded picks yet. Results show up here as soon as games are final.</div>';
     $("#moreBtn").hidden = list.length <= shown;
     drawCards();
@@ -1123,21 +1124,34 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
   $("#newPick").addEventListener("click", () => openPick("potd"));
   // ---- the Lucky 7 Ladder: start one, add the day's play, grade it, post the card ----
   const ladDlg = $("#ladDlg"); let lad = null, ladOn = false, ladUrl = "", ladPng = null;
+  let ladEdit = null; // which part is being edited: a play's number (0 = Play 1), "setup" for the starting amount, or nothing
   const ladDone = l => !!l && (l.plays.some(p => p.status === "bust") || l.plays.filter(p => p.status === "hit").length >= ladN(l));
   async function ladDraw() {
     $("#ladErr").textContent = "";
     const l = lad, last = l && l.plays[l.plays.length - 1], done = ladDone(l), waiting = !!last && last.status === "next";
-    $("#ladStart").hidden = !!l && !done;
-    $("#ladPlay").hidden = !l || done || l.plays.length >= ladN(l) && !waiting;
+    if (!l || (ladEdit !== "setup" && !l.plays[ladEdit])) ladEdit = null;
+    const ed = ladEdit !== null && ladEdit !== "setup" ? l.plays[ladEdit] : null, setup = ladEdit === "setup";
+    $("#ladStart").hidden = ed ? true : setup ? false : !!l && !done;
+    $("#ladPlay").hidden = ed ? false : setup ? true : !l || done || l.plays.length >= ladN(l) && !waiting;
+    $("#ladGo").textContent = setup ? "Save changes" : "Start the ladder";
+    if (setup) { $("#l-start").value = l.start; $("#l-free").checked = !!l.free; }
+    document.querySelectorAll("#ladDlg [data-ladcancel]").forEach(b => b.hidden = !(ed || setup));
+    // every play on the ladder, each with its own Edit button, and the starting amount
+    const word = { hit: "Hit", bust: "Busted", next: "Up now" };
+    const row = (main, sub, key, on) => '<div style="display:flex;align-items:center;gap:10px;padding:9px 12px;border-top:1px solid #e7e1d6' + (on ? ";background:#fff6d6" : "") + '"><div style="flex:1;min-width:0;font:400 14px/1.35 Rubik,sans-serif"><b>' + esc(main) + '</b><br>' + esc(sub) + '</div><button class="btn ghost" type="button" data-le="' + key + '" style="padding:6px 12px;font-size:13px;flex:none">Edit</button></div>';
+    $("#ladPlays").hidden = !l;
+    $("#ladPlays").innerHTML = !l ? "" : row("Starts at $" + Number(l.start).toLocaleString("en-US"), l.free ? "Free ladder" : "VIP ladder", "setup", setup).replace("border-top:1px solid #e7e1d6", "border-top:0")
+      + l.plays.map((p, i) => row("Play " + (i + 1) + " \u00b7 " + p.odds + " \u00b7 " + (word[p.status] || ""), p.legs.map(g => g.pick + (g.sport ? " " + g.sport : "")).join(", "), i, ladEdit === i)).join("");
     $("#ladTitle").textContent = "🍀 " + (l && !done ? ladName(l) : "Lucky 4s");
     $("#ladGrade").hidden = !last;
     $("#ladUngrade").hidden = !last || waiting;
     document.querySelectorAll("#ladGrade [data-lg=hit],#ladGrade [data-lg=bust]").forEach(b => b.hidden = !waiting);
     $("#ladScrap").hidden = !l; $("#ladScrap").textContent = "Scrap this ladder";
-    $("#l-legs").value = waiting ? last.legs.map(g => g.pick + (g.sport ? " " + g.sport : "")).join("\n") : "";
-    $("#l-odds").value = waiting ? last.odds : "";
-    $("#l-legsLbl").textContent = l && !done ? "Play " + (waiting ? l.plays.length : l.plays.length + 1) + ", one leg per line" : "The play, one leg per line";
-    $("#ladSave").textContent = waiting ? "Save changes to this play" : "Add this play";
+    const shown = ed || (waiting ? last : null);
+    $("#l-legs").value = shown ? shown.legs.map(g => g.pick + (g.sport ? " " + g.sport : "")).join("\n") : "";
+    $("#l-odds").value = shown ? shown.odds : "";
+    $("#l-legsLbl").textContent = ed ? "Editing Play " + (ladEdit + 1) + ", one leg per line" : l && !done ? "Play " + (waiting ? l.plays.length : l.plays.length + 1) + ", one leg per line" : "The play, one leg per line";
+    $("#ladSave").textContent = ed ? "Save changes to Play " + (ladEdit + 1) : waiting ? "Save changes to this play" : "Add this play";
     const hits = l ? l.plays.filter(p => p.status === "hit").length : 0;
     $("#ladState").textContent = !l ? "No ladder running. Pick the starting amount and start the next Lucky 4s."
       : hits >= ladN(l) ? ladName(l) + " #" + l.n + " cashed, " + ladN(l) + " for " + ladN(l) + ". Start the next one when you're ready."
@@ -1154,13 +1168,13 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
       $("#ladDl").download = (ladN(l) === 4 ? "lucky-4s-" : "lucky-7-ladder-") + l.n + (l.plays.length ? "-play-" + l.plays.length : "") + ".png";
     } catch (e) { $("#ladErr").textContent = "Couldn't draw the card. Reload the page and try again."; }
   }
-  async function ladDo(body) {
+  async function ladDo(body, saved) {
     $("#ladErr").textContent = "";
-    try { const j = await api("/api/ladder", { method: "POST", body: JSON.stringify(body) }); lad = j.ladder; ladOn = !!j.connected; ladderNow = lad; renderResults(); await ladDraw(); return true; }
+    try { const j = await api("/api/ladder", { method: "POST", body: JSON.stringify(body) }); lad = j.ladder; ladOn = !!j.connected; ladderNow = lad; if (saved) saved(); renderResults(); await ladDraw(); return true; }
     catch (e) { $("#ladErr").textContent = e.message; return false; }
   }
   $("#newLad").addEventListener("click", async () => {
-    $("#ladState").textContent = "Loading…"; ladDlg.showModal();
+    ladEdit = null; $("#ladState").textContent = "Loading…"; ladDlg.showModal();
     try { const j = await api("/api/ladder"); lad = j.ladder; ladOn = !!j.connected; await ladDraw(); } catch (e) { $("#ladErr").textContent = e.message; }
   });
   // A slip screenshot fills the play: one line per leg with its league tag, and the price of the whole bet.
@@ -1183,8 +1197,11 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
   });
   $("#tickets").addEventListener("click", e => { if (e.target.closest("[data-openlad]")) $("#newLad").click(); });
   $("#ladForm").addEventListener("submit", e => e.preventDefault());
-  $("#ladGo").addEventListener("click", () => ladDo({ action: "start", len: 4, start: $("#l-start").value, free: $("#l-free").checked }));
-  $("#ladSave").addEventListener("click", () => ladDo({ action: "play", text: $("#l-legs").value, odds: $("#l-odds").value }));
+  const ladEdited = () => { ladEdit = null; };
+  $("#ladGo").addEventListener("click", () => ladEdit === "setup" ? ladDo({ action: "setup", start: $("#l-start").value, free: $("#l-free").checked }, ladEdited) : ladDo({ action: "start", len: 4, start: $("#l-start").value, free: $("#l-free").checked }));
+  $("#ladSave").addEventListener("click", () => ladEdit !== null && ladEdit !== "setup" ? ladDo({ action: "edit", i: ladEdit, text: $("#l-legs").value, odds: $("#l-odds").value }, ladEdited) : ladDo({ action: "play", text: $("#l-legs").value, odds: $("#l-odds").value }));
+  $("#ladPlays").addEventListener("click", e => { const b = e.target.closest("button[data-le]"); if (!b) return; ladEdit = b.dataset.le === "setup" ? "setup" : Number(b.dataset.le); ladDraw(); });
+  ladDlg.addEventListener("click", e => { if (e.target.closest("[data-ladcancel]")) { ladEdit = null; ladDraw(); } });
   $("#ladGrade").addEventListener("click", e => { const b = e.target.closest("button[data-lg]"); if (b) ladDo({ action: "grade", result: b.dataset.lg }); });
   $("#ladScrap").addEventListener("click", e => { const b = e.currentTarget; if (b.textContent !== "Sure? This removes it") { b.textContent = "Sure? This removes it"; return; } ladDo({ action: "scrap" }); });
   $("#ladPost").addEventListener("click", async e => {

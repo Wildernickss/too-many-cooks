@@ -64,6 +64,23 @@ export async function changeLadder(book, b, today) {
     cur.plays.push(play);
     return save(cur);
   }
+  // Edit (Dec 25): fix any play's legs or price, graded or not, without touching its grade or date;
+  // or fix the starting amount and the free/VIP switch of the ladder itself.
+  if (action === "edit") {
+    const i = Number(b.i), p = Number.isInteger(i) ? cur.plays[i] : null;
+    if (!p) return { error: "That play isn't on this ladder." };
+    const legs = b.legs ? cleanLegs(b.legs) : parseLegs(b.text), odds = cleanOdds(b.odds);
+    if (!legs.length) return { error: "Type the play, one leg per line." };
+    if (!odds) return { error: "Add the price with its plus or minus, like -199." };
+    p.legs = legs; p.odds = odds;
+    return save(cur);
+  }
+  if (action === "setup") {
+    const start = Math.round(Number(b.start));
+    if (!(start >= 10 && start <= 100000)) return { error: "Start with a dollar amount between 10 and 100,000." };
+    cur.start = start; cur.free = !!b.free;
+    return save(cur);
+  }
   if (action === "grade") {
     if (!last) return { error: "There is no play to grade yet." };
     if (!["hit", "bust", "next"].includes(b.result)) return { error: "Grade it hit or bust." };

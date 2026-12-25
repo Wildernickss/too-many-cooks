@@ -179,13 +179,19 @@ window.TMCCards = (() => {
     cy += 30;
     if (!multi) {
       const big = pastry ? legs[0].player.toUpperCase() : (pick.team + (pick.line ? " " + pick.line : "")).toUpperCase();
-      const bs = fit(big, innerW - 20, 140, 64);
-      cy += bs * 0.95;
-      content += T(inner, cy, big, { size: bs, fam: LF, wt: 900, ls: -2 });
+      // A long pick ("NO TOUCHDOWN: 1ST TOUCHDOWN") used to run off the right edge at the smallest size.
+      // It now breaks onto a second line, and shrinks further only if two lines still can't hold it.
+      const bigW = innerW - 20;
+      let bs = fit(big, bigW, 140, 64), bigLines = [big];
+      if (tw(big, bs, LF, 900) > bigW) {
+        for (bs = 96; bs > 44; bs -= 2) { bigLines = wrap(big, bigW, bs, LF, 900, 9); if (bigLines.length <= 2 && bigLines.every((l) => tw(l, bs, LF, 900) <= bigW)) break; }
+        if (bigLines.length > 2 || bigLines.some((l) => tw(l, bs, LF, 900) > bigW)) bigLines = wrap(big, bigW, bs, LF, 900, 2).map((l) => clip(l, bigW, bs, LF, 900));
+      }
+      bigLines.forEach((l, i) => { cy += bs * (i ? 1.02 : 0.95); content += T(inner, cy, l, { size: bs, fam: LF, wt: 900, ls: -2 }); });
       if (pastry) {
         const m = propMarket(legs[0]), ms = fit(m, innerW - 20, 64, 34);
         cy += ms + 10;
-        content += T(inner, cy, m, { size: ms, fam: LF, wt: 900, fill: theme.accent });
+        content += T(inner, cy, clip(m, innerW - 20, ms, LF, 900), { size: ms, fam: LF, wt: 900, fill: theme.accent });
       }
       const sub = pastry ? [legs[0].team, pick.odds].filter(Boolean).join("  \u00b7  ") : pick.matchup || (g ? `${g.away.name} at ${g.home.name}` : "");
       if (sub) { cy += 52; content += T(inner, cy, clip(sub, innerW, 32), { size: 32, fill: C.mute }); }

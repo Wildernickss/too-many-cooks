@@ -3,7 +3,7 @@
 // chef checks it before sending. The screenshot is not kept; only the bet fields leave this file.
 
 // Tried in order. The first is the stronger reader; the second is the fallback if the first refuses.
-const READERS = [
+export const READERS = [
   {
     model: "@cf/meta/llama-4-scout-17b-16e-instruct",
     input: (prompt, dataUrl) => ({

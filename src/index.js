@@ -6,6 +6,7 @@ import { readSlip } from "./slip.js";
 import { plateNow, redrawPicks, hasPlateTicket, SAMPLE } from "./plate.js";
 import { getLadder, changeLadder, ladderDone } from "./ladder.js";
 import { quantApi } from "./quant.js";
+import { bakedinApi } from "./bakedin.js";
 
 const RESULTS = ["pending", "win", "loss", "push"];
 const str = (v, n) => (v == null ? "" : String(v)).trim().slice(0, n);
@@ -215,6 +216,11 @@ export default {
       const canWrite = admin || (!!env.QUANT_KEY && !!key && (await sameSecret(key, env.QUANT_KEY))) || (await fromOurWorkflow(request, env, undefined, "quant.yml"));
       return quantApi({ path, method, request, book, json, admin, canWrite });
     }
+
+    // BakedIn (src/bakedin.js): everything that is not sports, with its own plays and its own units book.
+    // The public reads closed plays; posting and open plays need the Kitchen login.
+    if (path === "/api/bakedin" || path.startsWith("/api/bakedin/"))
+      return bakedinApi({ path, method, request, url, env, book, json, admin: await isAdmin(request, env) });
 
     // The plating queue: scheduled posts waiting to be drawn as cards. The site draws them itself
     // in a browser Cloudflare lends it (src/plate.js); that page sends each picture back here with

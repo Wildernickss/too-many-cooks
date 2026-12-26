@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BakedIn · Too Many Cooks</title>
+<meta name="description" content="BakedIn: prediction markets, crypto and everything else that isn't a game, from the Too Many Cooks kitchen. Its own plays and its own record.">
+<link rel="icon" href="/favicon.svg">
+<style>
+@font-face{font-family:"Libre Franklin";font-weight:900;font-display:swap;src:url(/fonts/libre-franklin-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:Rubik;font-weight:400;font-display:swap;src:url(/fonts/rubik-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Rubik;font-weight:600;font-display:swap;src:url(/fonts/rubik-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Rubik;font-weight:800;font-display:swap;src:url(/fonts/rubik-latin-800-normal.woff2) format("woff2")}
+/* BakedIn has its own colours (After Hours), apart from the main kitchen's. Neon blue is never text on night; lemon is never text on dough. */
+:root{color-scheme:dark;--night:#12142B;--indigo:#2B2F7A;--neon:#4A4FD0;--lemon:#FFD23F;--dough:#FBF1DC;--display:"Libre Franklin","Arial Black",sans-serif;--body:Rubik,system-ui,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--dough);font:400 17px/1.5 var(--body)}
+h1,h2,h3{font-family:var(--display);font-weight:900;margin:0;line-height:1.05;text-wrap:balance}
+p{margin:0}a{color:var(--dough)}a:hover{color:var(--lemon)}
+:focus-visible{outline:3px solid var(--lemon);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 5%}
+.top{border-bottom:2px solid var(--indigo)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;padding-bottom:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 16px var(--body);letter-spacing:.06em}
+.top nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:600}
+.top nav a{padding:11px 14px;text-decoration:none;min-height:44px}
+.top nav a.on{color:var(--lemon);border-bottom:3px solid var(--lemon)}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--lemon);color:var(--night);font:800 16px var(--body);text-decoration:none;cursor:pointer}
+.pill:hover{color:var(--night);filter:brightness(1.08)}
+.pill.line{background:transparent;color:var(--dough);border:2px solid var(--dough)}
+.pill.line:hover{color:var(--lemon);border-color:var(--lemon)}
+.pill.small{min-height:44px;padding:0 14px;font-size:14px}
+main.wrap{display:flex;flex-direction:column;gap:60px;padding-top:52px;padding-bottom:72px}
+.hero{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.hero img{width:300px;max-width:80%;height:auto}
+.hero h1{font-size:clamp(40px,6vw,72px)}
+.hero p{font-size:20px;max-width:640px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;font:800 13px var(--body);letter-spacing:.08em}
+.chips span{padding:8px 14px;border-radius:6px;background:var(--indigo)}
+.chips .now{background:var(--lemon);color:var(--night)}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.tile{background:var(--indigo);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:4px}
+.tile span{font:800 13px var(--body);letter-spacing:.08em}
+.tile b{font:900 42px var(--display);font-variant-numeric:tabular-nums}
+.tile b.net{color:var(--lemon)}
+.note{font-size:15px;margin-top:12px}
+section>h2{font-size:34px;margin-bottom:18px}
+.empty{background:var(--indigo);border-radius:16px;padding:26px 30px}
+.empty b{display:block;font-size:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(480px,100%),1fr));gap:24px;align-items:start}
+.play{display:flex;flex-direction:column;gap:12px}
+.play img{width:100%;height:auto;border-radius:14px;display:block}
+.play .row{display:flex;flex-wrap:wrap;gap:8px}
+.play .meta{font-size:14px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px}
+.rules div{border-top:4px solid var(--lemon);padding-top:14px}
+.rules h3{font:800 18px var(--body);margin-bottom:6px}
+.rules p{font-size:16px}
+.adminbar{background:var(--lemon);color:var(--night);font-weight:600}
+.adminbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
+.adminbar button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--night);background:var(--night);color:var(--dough);font:800 15px var(--body);cursor:pointer}
+.adminbar button.line{background:transparent;color:var(--night)}
+.adminbar span{margin-right:auto}
+#msg{min-height:24px;font-weight:600}
+footer{border-top:2px solid var(--indigo);padding:22px 0 30px;font-size:15px}
+footer .wrap{display:flex;flex-direction:column;gap:10px}
+footer .line1{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-weight:600}
+footer button{background:none;border:0;color:var(--dough);font:inherit;text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
+dialog{width:min(680px,94vw);max-height:92vh;border:0;border-radius:16px;background:var(--dough);color:var(--night);padding:0}
+dialog::backdrop{background:rgba(8,9,22,.78)}
+dialog form{padding:24px;display:flex;flex-direction:column;gap:14px}
+dialog h2{font-size:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:4px;font:800 13px var(--body);letter-spacing:.04em}
+input,select,textarea{font:400 16px var(--body);color:var(--night);background:#fff;border:2px solid var(--night);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
+textarea{min-height:70px;resize:vertical}
+.slip{border:2px dashed var(--neon);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.acts button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--night);background:var(--night);color:var(--dough);font:800 15px var(--body);cursor:pointer}
+.acts button.line{background:transparent;color:var(--night)}
+.err{color:#8E0019;font-weight:600;min-height:22px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="adminbar" id="adminbar" hidden><div class="wrap">
+  <span>Kitchen login: you see open plays and can post and close them.</span>
+  <button type="button" id="newPlay">Post a BakedIn play</button>
+  <button type="button" class="line" id="logout">Log out</button>
+</div></div>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><svg viewBox="-50 -70 146 120" width="44" height="36" aria-hidden="true"><g transform="rotate(-35)"><rect x="49" y="-6" width="58" height="13" rx="6.5" fill="#FFFDF8"/><circle r="47" fill="#FFFDF8"/><circle r="38" fill="#E4002B"/></g><ellipse cx="-8" cy="-2" rx="15" ry="11" fill="#FFFDF8"/><circle cx="-8" cy="-2" r="6" fill="#FFC93C"/></svg>TOO MANY COOKS</a>
+  <nav aria-label="Sections"><a href="/">Kitchen</a><a class="on" href="/bakedin" aria-current="page">BakedIn</a><a href="#closed">Every result</a><a class="pill" href="https://whop.com/too-many-cooks" rel="noopener">Join VIP</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <img src="/img/bakedin-logo.svg" alt="BakedIn" width="300" height="68">
+    <h1>Why stop at sports betting?</h1>
+    <p>Bet on anything. Prediction markets, crypto and everything else that isn't a game, from the Too Many Cooks kitchen.</p>
+    <div class="chips"><span class="now">NOW SERVING</span><span>SEPARATE BOOK FROM SPORTS</span></div>
+  </section>
+
+  <section aria-label="BakedIn record">
+    <div class="board">
+      <div class="tile"><span>NET UNITS</span><b class="net" id="b-net">0.0u</b></div>
+      <div class="tile"><span>RETURN ON UNITS RISKED</span><b id="b-roi">—</b></div>
+      <div class="tile"><span>CLOSED PLAYS</span><b id="b-closed">0</b></div>
+      <div class="tile"><span>OPEN PLAYS</span><b id="b-open">0</b></div>
+    </div>
+    <p class="note">BakedIn's record counts closed plays only and is never added to the sports record.</p>
+  </section>
+
+  <section id="open">
+    <h2>In the oven</h2>
+    <p id="msg" role="status"></p>
+    <div id="openBox"></div>
+  </section>
+
+  <section id="closed">
+    <h2>Out of the oven</h2>
+    <div id="closedBox"></div>
+  </section>
+
+  <section>
+    <h2>How BakedIn is graded</h2>
+    <div class="rules">
+      <div><h3>A unit is what the stop costs</h3><p>Not the margin and not the position size. Stop hit, one unit gone.</p></div>
+      <div><h3>Graded at posted prices</h3><p>Entry when the ticket posts, exit when the exit call posts. Never the best price of the day.</p></div>
+      <div><h3>Closed plays only</h3><p>Open plays are not in the record until they close.</p></div>
+      <div><h3>Price only</h3><p>Funding and fees are not counted in the units.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <div class="line1"><span>toomanycooks.xyz</span><span>21+ · entertainment only</span></div>
+  <p>Leveraged futures can lose more than the money put in. Nothing here is investment advice.</p>
+  <div><button type="button" id="login">Kitchen login</button></div>
+</div></footer>
+
+<dialog id="playDlg" aria-labelledby="playTitle"><form id="playForm" method="dialog">
+  <h2 id="playTitle">Post a BakedIn play</h2>
+  <div class="slip" id="slipBox">
+    <label for="slipFile">📷 Fill from a position screenshot</label>
+    <input type="file" id="slipFile" accept="image/*">
+    <span id="slipMsg">Optional. Pick a screenshot of the position on Kalshi and the form fills in what it shows. Stop, target and units are yours to set.</span>
+  </div>
+  <div class="grid">
+    <label>Posting as<select id="f-chef" required></select></label>
+    <label>Date<input type="date" id="f-date" required></label>
+    <label>Side<select id="f-side"><option value="long">Long</option><option value="short">Short</option></select></label>
+    <label>Asset<input id="f-asset" maxlength="12" placeholder="AAVE" required></label>
+    <label>Where<input id="f-venue" maxlength="40" value="Kalshi perpetual"></label>
+    <label>Leverage (x)<input id="f-leverage" inputmode="decimal" placeholder="3" required></label>
+  </div>
+  <div class="grid">
+    <label>Entry price<input id="f-entry" inputmode="decimal" required></label>
+    <label>Entry zone (optional)<input id="f-zone" maxlength="24" placeholder="$93 – $95"></label>
+    <label>Stop<input id="f-stop" inputmode="decimal" required></label>
+    <label>Target<input id="f-target" inputmode="decimal" required></label>
+    <label>Liquidation price<input id="f-liq" inputmode="decimal" placeholder="from the venue"></label>
+    <label>Units risked<input id="f-units" inputmode="decimal" value="1" required></label>
+  </div>
+  <label>The thesis in one line<input id="f-line" maxlength="160"></label>
+  <label>Why now<textarea id="f-why" maxlength="500"></textarea></label>
+  <label>The trade<textarea id="f-trade" maxlength="500"></textarea></label>
+  <label>What kills it<input id="f-kills" maxlength="240"></label>
+  <p class="err" id="playErr" role="alert"></p>
+  <div class="acts"><button type="button" class="line" data-close>Cancel</button><button type="submit" id="playSend">Post the play</button></div>
+</form></dialog>
+
+<dialog id="askDlg" aria-labelledby="askTitle"><form id="askForm" method="dialog">
+  <h2 id="askTitle"></h2>
+  <label><span id="askLabel"></span><input id="askInput"></label>
+  <p class="err" id="askErr" role="alert"></p>
+  <div class="acts"><button type="button" class="line" data-close>Cancel</button><button type="submit" id="askSend">Save</button></div>
+</form></dialog>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const C = { night: "#12142B", indigo: "#2B2F7A", neon: "#4A4FD0", lemon: "#FFD23F", dough: "#FBF1DC", cherry: "#E4002B", paper: "#FFFDF8", yolk: "#FFC93C", char: "#1E1B18" };
+  const LF = "Libre Franklin", RB = "Rubik";
+  let token = null; try { token = localStorage.getItem("tmc_admin"); } catch (e) {}
+  let state = { plays: [], board: {}, admin: false, bakers: [], posted: {}, connected: {} };
+  let editing = null;
+
+  // ---------- numbers as words ----------
+  const price = (n) => "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: n < 1 ? 4 : 2, maximumFractionDigits: n < 1 ? 4 : 2 });
+  const trimU = (n) => String(Math.round(Math.abs(n) * 100) / 100).replace(/^(\d+)$/, "$1.0");
+  const units = (n) => String(Math.round(n * 100) / 100) + "u";
+  const signedU = (n) => (n > 0 ? "+" : n < 0 ? "\u2212" : "") + trimU(n) + "u";
+  const pct = (a, b) => { const p = ((a - b) / b) * 100; return (p > 0 ? "+" : p < 0 ? "\u2212" : "") + Math.abs(p).toFixed(1) + "%"; };
+  // What the target pays, to a tenth of a unit for the ticket (the grade itself keeps hundredths).
+  const reward = (p) => Math.round((Math.abs(p.target - p.entry) / Math.abs(p.entry - p.stop)) * p.units * 10) / 10;
+  const MON = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+  const day = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ""); return m ? MON[m[2] - 1] + " " + Number(m[3]) : ""; };
+  const etToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
+
+  // ---------- drawing the cards (SVG with the site's fonts inside, then a PNG for Discord) ----------
+  const FONTS = [[LF, 900, "libre-franklin-latin-900-normal"], [RB, 400, "rubik-latin-400-normal"], [RB, 600, "rubik-latin-600-normal"], [RB, 800, "rubik-latin-800-normal"]];
+  let fontCSS = null, logoInner = null;
+  async function loadKit() {
+    if (fontCSS && logoInner) return;
+    const b64 = (buf) => { let s = ""; const a = new Uint8Array(buf); for (let i = 0; i < a.length; i += 0x8000) s += String.fromCharCode.apply(null, a.subarray(i, i + 0x8000)); return btoa(s); };
+    const faces = await Promise.all(FONTS.map(async ([fam, wt, file]) => {
+      const buf = await fetch("/fonts/" + file + ".woff2").then((r) => { if (!r.ok) throw new Error("font"); return r.arrayBuffer(); });
+      try { const face = new FontFace(fam, buf.slice(0), { weight: String(wt) }); await face.load(); document.fonts.add(face); } catch (e) {}
+      return `@font-face{font-family:"${fam}";font-weight:${wt};src:url(data:font/woff2;base64,${b64(buf)}) format("woff2")}`;
+    }));
+    const logo = await fetch("/img/bakedin-logo.svg").then((r) => r.text());
+    logoInner = logo.replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
+    fontCSS = faces.join("");
+  }
+  const mctx = document.createElement("canvas").getContext("2d");
+  const tw = (t, size, fam = RB, wt = 400, ls = 0) => { mctx.font = `${wt} ${size}px "${fam}"`; return mctx.measureText(String(t)).width + ls * Math.max(0, String(t).length - 1); };
+  const fit = (t, maxW, start, min, fam, wt) => { let s = start; while (s > min && tw(t, s, fam, wt) > maxW) s -= 2; return s; };
+  function wrap(t, maxW, size, wt = 400, maxLines = 2) {
+    const words = String(t || "").split(/\s+/).filter(Boolean), lines = [];
+    let cur = "";
+    for (const w of words) { const next = cur ? cur + " " + w : w; if (tw(next, size, RB, wt) <= maxW || !cur) cur = next; else { lines.push(cur); cur = w; } }
+    if (cur) lines.push(cur);
+    if (lines.length > maxLines) { lines.length = maxLines; let l = lines[maxLines - 1]; while (l && tw(l + "\u2026", size, RB, wt) > maxW) l = l.slice(0, -1); lines[maxLines - 1] = l + "\u2026"; }
+    return lines;
+  }
+  const x = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const T = (px, py, t, { size = 21, fam = RB, wt = 400, fill = C.night, anchor = "start", ls = 0 } = {}) =>
+    `<text x="${px}" y="${py}" font-family="${fam}" font-weight="${wt}" font-size="${size}" fill="${fill}" text-anchor="${anchor}"${ls ? ` letter-spacing="${ls}"` : ""}>${x(t)}</text>`;
+  const R = (px, py, w, h, fill, { rx = 0, stroke = "", sw = 0 } = {}) => `<rect x="${px}" y="${py}" width="${w}" height="${h}" rx="${rx}" fill="${fill}"${stroke ? ` stroke="${stroke}" stroke-width="${sw}"` : ""}/>`;
+  const dash = (x1, x2, y) => `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${C.night}" stroke-width="3" stroke-dasharray="7 6"/>`;
+  const pan = (cx, cy, s, ink) => `<g transform="translate(${cx} ${cy}) scale(${s})"><g transform="rotate(-35)"><rect x="49" y="-6" width="58" height="13" rx="6.5" fill="${ink}"/><circle r="47" fill="${ink}"/><circle r="38" fill="${C.cherry}"/></g><ellipse cx="-8" cy="-2" rx="15" ry="11" fill="${C.paper}"/><circle cx="-8" cy="-2" r="6" fill="${C.yolk}"/></g>`;
+  // Cards are laid out 1080 wide and drawn 1200 wide, the same width as the kitchen's other cards.
+  const doc = (h, body) => { const H = Math.round(h * 1200 / 1080); return { svg: `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="${H}" viewBox="0 0 1080 ${h}"><style>${fontCSS}</style>${R(0, 0, 1080, h, C.dough)}${body}</svg>`, w: 1200, h: H }; };
+  const head = (kind, sub) => R(0, 0, 1080, 132, C.indigo)
+    + `<svg x="56" y="32" width="300" height="68" viewBox="60 50 1150 260">${logoInner}</svg>`
+    + T(1024, 62, kind, { size: 22, wt: 800, fill: C.dough, anchor: "end", ls: 2 })
+    + T(1024, 96, sub, { size: 18, wt: 800, fill: C.lemon, anchor: "end", ls: 1.5 });
+  const foot = (h) => `<line x1="0" y1="${h - 92}" x2="1080" y2="${h - 92}" stroke="${C.night}" stroke-width="3"/>` + pan(78, h - 44, 0.3, C.char)
+    + T(112, h - 37, "toomanycooks.xyz", { size: 21, wt: 800 }) + T(1024, h - 37, "21+ \u00b7 entertainment only", { size: 21, wt: 800, anchor: "end" });
+
+  // The position ticket: side and asset, leverage, the four levels, risk against reward, the rules.
+  function ticketCard(p) {
+    const H = 1350, up = p.side === "long";
+    const who = [p.chef ? "CHEF \u00b7 " + p.chef.toUpperCase() : "", day(p.date)].filter(Boolean).join(" \u00b7 ");
+    let s = head("SLOW BAKE \u00b7 POSITION", who);
+    s += R(56, 176, 694, 232, C.night, { rx: 16 }) + T(92, 228, up ? "LONG" : "SHORT", { size: 26, wt: 800, fill: C.lemon, ls: 3 });
+    s += T(88, 340, p.asset, { size: fit(p.asset, 620, 124, 60, LF, 900), fam: LF, wt: 900, fill: C.dough });
+    s += T(92, 384, p.venue, { size: 22, wt: 600, fill: C.dough });
+    const lev = String(p.leverage) + "x";
+    s += R(776, 178, 246, 228, C.lemon, { rx: 16, stroke: C.night, sw: 4 }) + T(899, 312, lev, { size: fit(lev, 210, 108, 56, LF, 900), fam: LF, wt: 900, anchor: "middle" })
+      + T(899, 362, "LEVERAGE", { size: 22, wt: 800, anchor: "middle", ls: 3 });
+    const cell = (cx, cy, label, value, sub, fill) => T(cx, cy + 44, label, { size: 19, wt: 800, ls: 2 }) + T(cx, cy + 98, value, { size: fit(value, 450, 50, 30, RB, 800), wt: 800, fill }) + T(cx, cy + 128, sub, { size: 19, wt: 600 });
+    s += dash(56, 1024, 440);
+    s += cell(56, 440, p.zone ? "ENTRY ZONE" : "ENTRY", p.zone || price(p.entry), p.zone ? "graded from " + price(p.entry) : "graded from here", C.neon);
+    s += cell(560, 440, "TARGET", price(p.target), pct(p.target, p.entry) + " on price", C.neon);
+    s += dash(56, 520, 584) + dash(560, 1024, 584);
+    s += cell(56, 584, "STOP", price(p.stop), pct(p.stop, p.entry) + " on price", C.night);
+    s += cell(560, 584, "LIQUIDATION", p.liq ? price(p.liq) : "\u2014", p.liq ? "the stop is hit first" : "check the venue at entry", C.night);
+    s += dash(56, 520, 728) + dash(560, 1024, 728);
+    // The bar: buffer (liquidation to stop), risk (stop to entry), reward (entry to target), roughly to scale.
+    const rw = Math.abs(p.target - p.entry) / Math.abs(p.entry - p.stop), risk = Math.abs(p.entry - p.stop);
+    const wts = [p.liq ? Math.min(1.5, Math.max(0.7, Math.abs(p.stop - p.liq) / risk)) : 0, 1, Math.min(3.2, Math.max(1, rw))];
+    const tot = wts[0] + wts[1] + wts[2], bx = 56, bw = 968, by = 766, bh = 64;
+    const ws = wts.map((w) => (w / tot) * bw), xs = [bx, bx + ws[0], bx + ws[0] + ws[1]];
+    s += `<clipPath id="bar"><rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="12"/></clipPath><g clip-path="url(#bar)">`
+      + (ws[0] ? R(xs[0], by, ws[0], bh, C.night) : "") + R(xs[1], by, ws[1], bh, C.indigo) + R(xs[2], by, ws[2], bh, C.neon) + "</g>"
+      + R(bx, by, bw, bh, "none", { rx: 12, stroke: C.night, sw: 3 });
+    const mid = (i, t) => (ws[i] > tw(t, 20, RB, 800, 1.2) + 16 ? T(xs[i] + ws[i] / 2, by + 41, t, { size: 20, wt: 800, fill: C.dough, anchor: "middle", ls: 1.2 }) : "");
+    s += (ws[0] ? mid(0, "BUFFER") : "") + mid(1, "RISK " + units(p.units)) + mid(2, "REWARD " + signedU(reward(p)));
+    s += (ws[0] ? T(xs[0], by + 96, "LIQUIDATION", { size: 18, wt: 800 }) : "") + T(xs[1], by + 96, "STOP", { size: 18, wt: 800 })
+      + T(xs[2], by + 96, "ENTRY", { size: 18, wt: 800 }) + T(bx + bw, by + 96, "TARGET", { size: 18, wt: 800, anchor: "end" });
+    const box = (bx2, label, value, small) => R(bx2, 892, 309, 104, C.night, { rx: 12 }) + T(bx2 + 22, 928, label, { size: 17, wt: 800, fill: C.dough, ls: 2 })
+      + (small ? T(bx2 + 22, 958, small[0], { size: 21, wt: 800, fill: C.dough }) + T(bx2 + 22, 984, small[1], { size: 21, wt: 800, fill: C.dough }) : T(bx2 + 22, 978, value, { size: 42, wt: 800, fill: C.lemon }));
+    s += box(56, "UNITS RISKED", units(p.units)) + box(385.5, "AT TARGET", signedU(reward(p))) + box(715, "HOLD", "", ["No end date.", "Exit call posts here."]);
+    let y = 1048;
+    const kills = p.thesis && p.thesis.kills;
+    if (kills) { for (const ln of wrap("What kills it: " + kills, 968, 21, 600, 2)) { s += T(56, y, ln, { size: 21, wt: 600 }); y += 31; } y += 6; }
+    s += T(56, y, "Size it so the stop costs one unit. A fast move can cost more than the margin posted.", { size: 21 });
+    s += T(56, y + 34, "Graded on price at the stop or the posted exit call. Funding and fees not counted.", { size: 21 });
+    return doc(H, s + foot(H));
+  }
+
+  // The result: a word, the play, entry to exit, the units and the BakedIn record. Never the chef.
+  function resultCard(p) {
+    const H = 720, r = p.result || 0, word = r > 0 ? "WIN" : r < 0 ? "LOSS" : "FLAT";
+    let s = head("OUT OF THE OVEN", day(p.closedAt || p.date));
+    s += T(56, 286, word, { size: 150, fam: LF, wt: 900, fill: r > 0 ? C.neon : C.night });
+    const title = (p.side === "long" ? "LONG " : "SHORT ") + p.asset + " \u00b7 " + p.leverage + "x";
+    s += T(56, 356, title, { size: fit(title, 600, 40, 24, RB, 800), wt: 800 });
+    s += T(56, 404, "Entry " + price(p.entry) + "  \u2192  Exit " + price(p.exit) + "  (" + pct(p.exit, p.entry) + " on price)", { size: 23, wt: 600 });
+    s += T(56, 440, units(p.units) + " risked \u00b7 " + p.venue, { size: 21 });
+    const big = signedU(r);
+    s += R(700, 176, 324, 232, C.lemon, { rx: 16, stroke: C.night, sw: 4 }) + T(862, 322, big, { size: fit(big, 280, 96, 44, LF, 900), fam: LF, wt: 900, anchor: "middle" }) + T(862, 372, "UNITS", { size: 22, wt: 800, anchor: "middle", ls: 3 });
+    s += R(56, 484, 968, 96, C.night, { rx: 12 }) + T(86, 544, "BAKEDIN ALL TIME", { size: 22, wt: 800, fill: C.dough, ls: 2.5 }) + T(994, 548, p.rec || signedU(r), { size: 40, wt: 800, fill: C.lemon, anchor: "end" });
+    return doc(H, s + foot(H));
+  }
+  async function toPNG(card) {
+    const load = (src) => new Promise((ok, no) => { const img = new Image(); img.decoding = "sync"; img.onload = () => ok(img); img.onerror = () => no(new Error("card image")); img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(src); });
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    // Safari can hand the picture over before its fonts are ready, leaving every shape and no words.
+    // So the drawing is compared with the same card with its text taken out, and it waits while they match.
+    const sw = 300, sh = Math.round(card.h / 4);
+    const small = (im) => { const c = document.createElement("canvas"); c.width = sw; c.height = sh; const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(im, 0, 0, sw, sh); return g.getImageData(0, 0, sw, sh).data; };
+    const same = (a, b) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false; return true; };
+    let img = await load(card.svg);
+    const bare = small(await load(card.svg.replace(/<text[\s>][\s\S]*?<\/text>/g, "")));
+    let ok = false;
+    for (let t = 0; t < 14 && !ok; t++) { if (t) { await sleep(150); if (t % 3 === 0) img = await load(card.svg); } ok = !same(small(img), bare); }
+    if (!ok) throw new Error("card text did not draw");
+    const cv = document.createElement("canvas"); cv.width = card.w; cv.height = card.h;
+    cv.getContext("2d").drawImage(img, 0, 0, card.w, card.h);
+    return new Promise((res, rej) => cv.toBlob((b) => (b ? res(b) : rej(new Error("card png"))), "image/png"));
+  }
+  const cardOf = (p, station) => (station === "result" ? resultCard(p) : ticketCard(p));
+  const cardAlt = (p) => `${p.side === "long" ? "Long" : "Short"} ${p.asset} at ${p.leverage}x. Entry ${price(p.entry)}, stop ${price(p.stop)}, target ${price(p.target)}${p.status === "closed" ? `, closed at ${price(p.exit)} for ${signedU(p.result || 0)}` : ""}.`;
+
+  // ---------- talking to the site ----------
+  const api = (path, opt = {}) => fetch("/api/bakedin" + path, { ...opt, headers: { ...(opt.headers || {}), ...(token ? { authorization: "Bearer " + token } : {}) } });
+  const say = (t) => { $("#msg").textContent = t || ""; };
+  async function load() {
+    const r = await api("");
+    const d = await r.json();
+    if (token && !d.admin) { token = null; try { localStorage.removeItem("tmc_admin"); } catch (e) {} }
+    state = { posted: {}, connected: {}, bakers: [], ...d };
+    await render();
+  }
+  async function sendCard(p, station, edit) {
+    const png = await toPNG(cardOf(p, station));
+    const r = await api(`/plays/${p.id}/post/${station}${edit ? "?edit=1" : ""}`, { method: "POST", headers: { "content-type": "image/png" }, body: png });
+    const d = await r.json().catch(() => ({}));
+    return { ok: r.ok && d.ok, error: d.error };
+  }
+
+  // ---------- the page ----------
+  function playBlock(p) {
+    const el = document.createElement("div"); el.className = "play";
+    const card = cardOf(p, p.status === "closed" ? "result" : "ticket");
+    const img = new Image(); img.alt = cardAlt(p); img.width = card.w; img.height = card.h;
+    img.src = URL.createObjectURL(new Blob([card.svg], { type: "image/svg+xml" }));
+    el.append(img);
+    if (!state.admin) return el;
+    const posted = state.posted[p.id] || [];
+    const meta = document.createElement("p"); meta.className = "meta";
+    meta.textContent = "Posted by " + (p.chef || "nobody tagged") + " \u00b7 Discord: " + (p.status === "closed" ? (posted.includes("result") ? "result is in #the-tab" : "result not posted") : (posted.includes("ticket") ? "ticket is up" : "ticket not posted"));
+    const row = document.createElement("div"); row.className = "row";
+    const btn = (label, fn, line) => { const b = document.createElement("button"); b.type = "button"; b.className = "pill small" + (line ? " line" : ""); b.textContent = label; b.addEventListener("click", fn); row.append(b); };
+    if (p.status === "open") {
+      btn(posted.includes("ticket") ? "Update the Discord ticket" : "Post to Discord", () => post(p, "ticket", posted.includes("ticket")));
+      btn("Close the play", () => ask("Close " + p.asset, "Exit price", "", async (v) => { const r = await patch(p, { close: v }); if (r.play) { const s = await sendCard(r.play, "result").catch(() => ({})); say(s.ok ? "Closed. The result is in #the-tab." : "Closed. " + (s.error || "The result card didn't reach Discord.")); } return r; }));
+      btn("Add an update", () => ask("Update on " + p.asset, "What changed (stop moved, half taken off...)", "", (v) => patch(p, { note: v })), true);
+      btn("Edit", () => openForm(p), true);
+    } else {
+      if (!posted.includes("result")) btn("Post the result", () => post(p, "result", false));
+      btn("Reopen", async () => { await patch(p, { reopen: true }); await load(); }, true);
+    }
+    btn("Delete", async () => { if (!confirm("Delete this play for good? Its Discord posts stay where they are.")) return; await api("/plays/" + p.id, { method: "DELETE" }); await load(); }, true);
+    el.append(meta, row);
+    return el;
+  }
+  async function post(p, station, edit) {
+    say("Sending the card to Discord\u2026");
+    const s = await sendCard(p, station, edit).catch((e) => ({ error: String(e.message || e) }));
+    say(s.ok ? (edit ? "The Discord ticket was updated in place." : "Posted to Discord.") : (s.error || "That didn't reach Discord."));
+    if (s.ok) await load();
+  }
+  async function patch(p, bodyObj) {
+    const r = await api("/plays/" + p.id, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify(bodyObj) });
+    return r.json();
+  }
+  async function render() {
+    const b = state.board || {};
+    $("#b-net").textContent = b.net ? signedU(b.net) : "0.0u";
+    $("#b-roi").textContent = b.roi == null ? "\u2014" : (b.roi > 0 ? "+" : b.roi < 0 ? "\u2212" : "") + Math.abs(b.roi).toFixed(1) + "%";
+    $("#b-closed").textContent = b.closed || 0;
+    $("#b-open").textContent = b.open || 0;
+    $("#adminbar").hidden = !state.admin;
+    $("#login").hidden = !!state.admin;
+    await loadKit();
+    const open = state.plays.filter((p) => p.status !== "closed"), closed = state.plays.filter((p) => p.status === "closed");
+    const empty = (strong, text) => { const d = document.createElement("div"); d.className = "empty"; const s = document.createElement("b"); s.textContent = strong; const t = document.createElement("p"); t.textContent = text; d.append(s, t); return d; };
+    const grid = (list) => { const g = document.createElement("div"); g.className = "cards"; list.forEach((p) => g.append(playBlock(p))); return g; };
+    const ob = $("#openBox"), cb = $("#closedBox");
+    ob.replaceChildren(state.admin
+      ? (open.length ? grid(open) : empty("Nothing in the oven right now.", "Post a BakedIn play from the bar at the top of this page."))
+      : (b.open ? empty(b.open + (b.open === 1 ? " play" : " plays") + " in the oven.", "Open plays go to VIP members in Discord. Every result posts here, win or loss.") : empty("Nothing in the oven right now.", "New plays go to VIP members in Discord first.")));
+    cb.replaceChildren(closed.length ? grid(closed) : empty("No closed plays yet.", "Every result posts here and in #the-tab, win or loss."));
+  }
+
+  // ---------- the posting form ----------
+  const F = ["chef", "date", "side", "asset", "venue", "leverage", "entry", "zone", "stop", "target", "liq", "units"];
+  function openForm(p) {
+    editing = p || null;
+    $("#playTitle").textContent = p ? "Edit the play" : "Post a BakedIn play";
+    $("#playSend").textContent = p ? "Save changes" : "Post the play";
+    $("#slipBox").hidden = !!p; $("#slipFile").value = "";
+    $("#f-chef").replaceChildren(...state.bakers.map((n) => { const o = document.createElement("option"); o.textContent = n; return o; }));
+    const v = p || { date: etToday(), side: "long", venue: "Kalshi perpetual", units: 1, chef: state.bakers[0] };
+    for (const k of F) $("#f-" + k).value = v[k] ?? "";
+    const t = (p && p.thesis) || {};
+    $("#f-line").value = t.line || ""; $("#f-why").value = t.why || ""; $("#f-trade").value = t.trade || ""; $("#f-kills").value = t.kills || "";
+    $("#playErr").textContent = "";
+    $("#playDlg").showModal();
+  }
+  $("#playForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const d = {}; for (const k of F) d[k] = $("#f-" + k).value.trim();
+    d.thesis = { line: $("#f-line").value, why: $("#f-why").value, trade: $("#f-trade").value, kills: $("#f-kills").value };
+    $("#playSend").disabled = true;
+    try {
+      const r = await api(editing ? "/plays/" + editing.id : "/plays", { method: editing ? "PATCH" : "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(d) });
+      const out = await r.json();
+      if (!r.ok) { $("#playErr").textContent = out.error || "That didn't save."; return; }
+      $("#playDlg").close();
+      const was = editing, up = was && (out.posted || []).includes("ticket");
+      say(was ? "Saved." : "Saved. Sending the ticket to Discord\u2026");
+      if (!was || up) {
+        const s = await sendCard(out.play, "ticket", !!up).catch((x) => ({ error: String(x.message || x) }));
+        say(s.ok ? (up ? "Saved, and the Discord ticket was updated in place." : "Posted. The ticket is in the BakedIn room.") : "Saved on the site. " + (s.error || "The ticket didn't reach Discord."));
+      }
+      await load();
+    } finally { $("#playSend").disabled = false; }
+  });
+  // Shrink the screenshot in the browser first: smaller to send, and plenty for reading text.
+  async function slipImage(file) {
+    const img = await createImageBitmap(file), max = 1568, k = Math.min(1, max / Math.max(img.width, img.height));
+    const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    return new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error("no image"))), "image/jpeg", 0.85));
+  }
+  $("#slipFile").addEventListener("change", async () => {
+    const file = $("#slipFile").files[0]; if (!file) return;
+    $("#slipMsg").textContent = "Reading the screenshot\u2026";
+    try {
+      const r = await api("/slip", { method: "POST", headers: { "content-type": "image/jpeg" }, body: await slipImage(file) });
+      const d = await r.json();
+      if (!r.ok) { $("#slipMsg").textContent = d.error || "Couldn't read that screenshot. Type the play below."; return; }
+      const s = d.slip, got = [];
+      for (const k of ["asset", "side", "leverage", "entry", "liq", "stop", "target"]) if (s[k]) { $("#f-" + k).value = s[k]; got.push(k === "liq" ? "liquidation" : k); }
+      if (s.venue && /kalshi/i.test(s.venue)) $("#f-venue").value = "Kalshi perpetual";
+      $("#slipMsg").textContent = got.length ? "Filled in: " + got.join(", ") + ". Check every field, then set the stop, target and units." : "Nothing readable on that screenshot. Type the play below.";
+    } catch (e) { $("#slipMsg").textContent = "Couldn't read that screenshot. Type the play below."; }
+  });
+
+  // A one-field question: the exit price, an update, the Kitchen password.
+  let askDone = null;
+  function ask(title, label, type, done) {
+    $("#askTitle").textContent = title; $("#askLabel").textContent = label; $("#askErr").textContent = "";
+    const i = $("#askInput"); i.value = ""; i.type = type || "text"; i.autocomplete = type === "password" ? "current-password" : "off";
+    askDone = done; $("#askDlg").showModal(); i.focus();
+  }
+  $("#askForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const out = await askDone($("#askInput").value.trim());
+    if (out && out.error) { $("#askErr").textContent = out.error; return; }
+    $("#askDlg").close(); await load();
+  });
+  document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => b.closest("dialog").close()));
+  $("#newPlay").addEventListener("click", () => openForm());
+  $("#logout").addEventListener("click", () => { token = null; try { localStorage.removeItem("tmc_admin"); } catch (e) {} load(); });
+  $("#login").addEventListener("click", () => ask("Kitchen login", "Kitchen password", "password", async (pw) => {
+    const r = await fetch("/api/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ password: pw }) });
+    if (!r.ok) return { error: (await r.json().catch(() => ({}))).error || "Wrong password." };
+    token = pw; try { localStorage.setItem("tmc_admin", pw); } catch (e) {}
+    return {};
+  }));
+  load().catch(() => say("The BakedIn book didn't load. Refresh to try again."));
+})();
+</script>
+</body>
+</html>

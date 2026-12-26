@@ -47,7 +47,9 @@ h1,h2,h3{text-wrap:balance}
 .top nav a{text-decoration:none;padding:10px 14px;border-radius:30px;position:relative;transition:background .2s}
 .top nav a:hover{background:var(--mint2)}
 .top .btn{min-height:46px;font-size:16px;padding:0 22px}
-@media(max-width:860px){.top nav{display:none}.top .btn{margin-left:auto}}
+/* On a phone the section links go, but BakedIn stays: it is a page of its own, not a section. */
+@media(max-width:860px){.top nav a:not(.bk){display:none}.top .wrap{gap:8px}.top nav a.bk{padding:10px 8px}}
+@media(max-width:430px){.brand{font-size:18px;gap:6px}.brand svg{width:30px;height:30px}.top .btn{padding:0 14px;font-size:15px}.top nav{font-size:15px}}
 
 /* hero */
 .hero{background:var(--mint);position:relative;overflow:hidden}
@@ -389,7 +391,7 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
 
 <header class="top"><div class="wrap">
   <a class="brand" href="#top" aria-label="Too Many Cooks home"><svg viewBox="-60 -60 120 120" aria-hidden="true"><g transform="translate(-12 10) scale(.6) rotate(-35)" style="color:#1e1b18"><use href="#pan"/></g><g transform="translate(-12 10) scale(.6)"><use href="#egg"/></g></svg>Too Many Cooks</a>
-  <nav aria-label="Sections"><a href="#board">Scoreboard</a><a href="#results">Track Record</a><a href="#kitchen">The Kitchen</a><a href="/bakedin">BakedIn</a></nav>
+  <nav aria-label="Sections"><a href="#board">Scoreboard</a><a href="#results">Track Record</a><a href="#kitchen">The Kitchen</a><a class="bk" href="/bakedin">BakedIn</a></nav>
   <a class="btn" href="https://whop.com/too-many-cooks" rel="noopener">Join VIP</a>
 </div></header>
 

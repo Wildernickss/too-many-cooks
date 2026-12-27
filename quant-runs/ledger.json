@@ -41,7 +41,85 @@
       "date": "2026-12-26",
       "run_id": "2026-12-26T07:12",
       "note": "No plays (Hull City ML on watch: van Dijk status)"
+    },
+    {
+      "date": "2026-12-27",
+      "run_id": "2026-12-27T07:12",
+      "note": "2 plays: Buccaneers -3.5 (2u), Titans-Raiders Over 51.5 (1u)"
     }
   ],
-  "picks": []
+  "picks": [
+    {
+      "id": "2026-12-27-nfl-tb-atl-sp",
+      "stamped_at": "2026-12-27T07:31-05:00",
+      "run_id": "2026-12-27T07:12",
+      "sport": "NFL",
+      "event": "Tampa Bay Buccaneers at Atlanta Falcons",
+      "market": "sp",
+      "selection": "Buccaneers -3.5",
+      "book": "BetMGM",
+      "price": -102,
+      "units": 2,
+      "score_total": 8,
+      "model_prob": null,
+      "fair_price": null,
+      "close_price": null,
+      "result": null,
+      "evidence": [
+        "line_move +1: DK open -2.5 -> -3.5 (through 3), mostly after Bijan Robinson ruled out Friday.",
+        "handle +2: Spread tickets 'nearly even' but 73% of money on TB (~20+ pt money-over-bets gap).",
+        "injury +2: ATL without its top rusher (Robinson) and receiver (London) and starting a practice-squad QB (Daniel Jones, first ATL start). TB missing RB Irving and S Winfield.",
+        "matchup +1: Season margins TB -0.5 vs ATL -6.6 (6.1 gap, ~4.6 after home field vs 3.5 line); TB 3-3 road vs ATL 1-6 home. TB has allowed 29/g over last five.",
+        "ratings +1: FPI TB 75.4% / by 6.9 vs no-vig 61.1% (bet365 -174/+147) and -3.5: beats line by 3.4. Statz model TB by 0.7 (52%) opposes. Net +1.",
+        "sentiment +1: ESPN pickers 2 of 3 TB; Pickswise best bet TB; Covers TB ML; Predictem takes ATL +3."
+      ],
+      "counter": [
+        "No negative factor; caveats in the run verdict note."
+      ],
+      "invalidated_if": "Line moves to -4 or worse before a bet would be placed, Daniel Jones does not start for Atlanta, or Robinson/London are activated.",
+      "sources": [
+        "nfe_cov_ml",
+        "nfe_dk_inj",
+        "nfe_espn_prev",
+        "nfe_fox_odds",
+        "nfe_pw_tbatl",
+        "nfe_statz_tb",
+        "nfe_vi_wk16"
+      ]
+    },
+    {
+      "id": "2026-12-27-nfl-ten-lv-tot",
+      "stamped_at": "2026-12-27T07:31-05:00",
+      "run_id": "2026-12-27T07:12",
+      "sport": "NFL",
+      "event": "Tennessee Titans at Las Vegas Raiders",
+      "market": "tot",
+      "selection": "Over 51.5",
+      "book": "DraftKings",
+      "price": -118,
+      "units": 1,
+      "score_total": 5,
+      "model_prob": null,
+      "fair_price": -107,
+      "close_price": null,
+      "result": null,
+      "evidence": [
+        "handle +2: Over 56% of bets but 89% of money (33-pt money edge) per VegasInsider splits.",
+        "line_move +1: Total opened 50.5, now 51.5 (DK) / 52 (BetMGM): moved toward the Over.",
+        "form +1: Titans overs 8-1 last nine; Raiders overs 8-2 last 10 (SI trends). Raiders allowed 30+ in nine games (ESPN).",
+        "sentiment +1: SI (BetMGM) picks Over 52; ESPN's three score picks total 55, 51, 57 (avg 54.3)."
+      ],
+      "counter": [
+        "No negative factor; caveats in the run verdict note."
+      ],
+      "invalidated_if": "Total moves to 53 or higher, or late splits show the money edge on the Over gone.",
+      "sources": [
+        "nfl_espn_prev",
+        "nfl_fox_box_tenlv",
+        "nfl_fox_odds",
+        "nfl_si_tenlv",
+        "nfl_vi_wk16"
+      ]
+    }
+  ]
 }

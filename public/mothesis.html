@@ -61,8 +61,8 @@ button{font:800 16px var(--body);color:var(--dough);cursor:pointer;background:no
 .arb .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.arb .acts button{min-height:44px;padding:0 16px;border-radius:999px;background:var(--line)}.arb .acts .yes{background:var(--win);color:var(--night)}
 .warnchip{font-weight:800;font-size:13px;background:var(--lemon);color:var(--night);padding:4px 9px;border-radius:6px}.okchip{font-weight:800;color:var(--win)}
 .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;font-size:14px;color:var(--soft);white-space:pre-line;overflow-wrap:anywhere}.rules b{display:block;color:var(--dough);margin-bottom:4px}
-.lanes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:14px}.lane{display:flex;flex-direction:column;gap:12px}.lane .nm{font-weight:600}.lane b{font:900 38px/1 var(--display);letter-spacing:-.01em}
-.lane .t{display:flex;align-items:center;gap:10px}.lane .tag{flex:none;font:800 12px var(--body);padding:5px 8px;border-radius:6px;background:var(--lemon);color:var(--night)}
+.lanes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:14px}.lane{display:flex;flex-direction:column;gap:12px}.lane .nm{font-weight:600}.lane b{font:900 38px/1 var(--display);letter-spacing:-.01em}
+.lane .t{display:flex;flex-direction:column;align-items:flex-start;gap:9px}.lane .tag{flex:none;font:800 12px var(--body);padding:5px 8px;border-radius:6px;background:var(--lemon);color:var(--night)}
 .lane svg{display:block;width:100%;height:54px}.wl{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--line);gap:2px}.wl i{display:block}.wl .w{background:var(--win)}.wl .l{background:var(--loss)}
 .lane .b{display:flex;justify-content:space-between;gap:10px;font-weight:600;color:var(--soft);font-size:15px}
 .arbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr));gap:14px;align-items:start}
@@ -92,12 +92,12 @@ input{min-height:48px;font:400 16px var(--body);padding:8px 12px;border-radius:1
 
   <main id="main" class="wrap" style="padding:0;width:100%" hidden>
     <section class="hero">
-      <div class="card money"><div class="big"><h2 style="margin-bottom:6px">Main bot</h2><b id="pnl"></b><span class="paper" id="mode">PAPER</span><span id="today"></span></div><div class="plot" id="plot"></div></div>
+      <div class="card money"><div class="big"><h2 style="margin-bottom:6px">Account</h2><b id="pnl"></b><span class="paper" id="mode">PAPER</span><span id="today"></span></div><div class="plot" id="plot"></div></div>
       <div class="card ring"><div class="r"><svg viewBox="0 0 150 150" id="winRing" role="img"></svg><div class="c" id="winC"></div></div><h2 id="winL"></h2></div>
       <div class="card ring"><div class="r"><svg viewBox="0 0 150 150" id="riskRing" role="img"></svg><div class="c" id="riskC"></div></div><h2 id="riskL"></h2></div>
     </section>
+    <section id="laneBox" hidden><div class="head"><h2>Bots</h2><h2 id="laneN"></h2></div><div class="lanes" id="lanes"></div></section>
     <section><div class="head"><h2>Main bot: open trades</h2><h2 id="openN"></h2></div><div class="opens" id="open"></div><div class="opens" id="wait"></div></section>
-    <section id="laneBox" hidden><div class="head"><h2>Side bots: separate scores</h2><h2 id="laneN"></h2></div><div class="lanes" id="lanes"></div></section>
     <section id="arbBox" hidden><div class="head"><h2>Arbitrage</h2><h2 id="arbN"></h2></div><div class="arbs" id="arbs"></div></section>
     <section class="card"><div class="head"><h2>Main bot: finished trades</h2></div><div class="bars" id="bars"></div></section>
     <details id="more"><summary>Details</summary><ul class="list" id="list"></ul></details>
@@ -157,10 +157,12 @@ input{min-height:48px;font:400 16px var(--body);padding:8px 12px;border-radius:1
     else { const n = data.next_scan && new Date(data.next_scan) - Date.now(); set("ok", "Live" + (n > 0 ? " \u00b7 next look " + span(n) : "")); }
   }
 
+  // The whole account. Reports from before the bots shared one fall back to the main bot's own numbers.
+  const acct = () => data.account || { start: data.bankroll, balance: data.bankroll + data.pnl, pnl: data.pnl, today: data.pnl_today, at_risk: data.at_risk, wins: data.wins, losses: data.losses, curve: data.curve };
   function draw() {
     status(); $("#main").hidden = !!data.empty; if (data.empty) return;
     const d = data;
-    $("#pnl").textContent = signed(d.pnl); $("#pnl").className = tone(d.pnl); $("#mode").hidden = d.mode !== "paper"; $("#today").textContent = "Today " + signed(d.pnl_today);
+    const a = acct(); $("#pnl").textContent = usd(a.balance); $("#pnl").className = tone(a.pnl); $("#mode").hidden = d.mode !== "paper"; $("#today").textContent = signed(a.pnl) + " \u00b7 today " + signed(a.today);
     line(); rings(); bars(); lanes(); arbs();
     const hold = d.open.filter((o) => o.filled > 0), wait = d.open.filter((o) => !o.filled);
     $("#openN").textContent = wait.length ? wait.length + " waiting" : "";
@@ -170,10 +172,10 @@ input{min-height:48px;font:400 16px var(--body);padding:8px 12px;border-radius:1
   }
   // One pair of the same question on two sites, as a dollar: what each side costs, the fees, and what is left over (green) or over a dollar (red).
   const opened = new Set(), saidNow = {};
-  const LANE_TAG = { twosides: "BTC", ladder: "1\u201399\u00a2", sports: "SPORTS", lastcents: "95\u00a2+" };
+  const LANE_TAG = { main: "MAIN", twosides: "BTC", ladder: "1\u201399\u00a2", sports: "SPORTS", lastcents: "95\u00a2+" };
   function lanes() {
-    const l = data.lanes, box = $("#laneBox"); box.hidden = !l; if (!l) return;
-    const all = l.reduce((a, x) => a + x.pnl, 0); $("#laneN").textContent = signed(all); $("#laneN").className = all > 0 ? "up" : all < 0 ? "down" : "";
+    const box = $("#laneBox"); box.hidden = !data.lanes; if (!data.lanes) return;
+    const l = [{ id: "main", name: "Non-sports favorites", pnl: data.pnl, wins: data.wins, losses: data.losses, curve: data.curve.map((p) => p[1]), blocked: data.off || data.blocked, open: data.open.length }, ...data.lanes];
     $("#lanes").replaceChildren(...l.map((x) => {
       const c = el("article", null, "card lane"), n = x.wins + x.losses, tone = x.pnl > 0 ? "up" : x.pnl < 0 ? "down" : "", b = el("b", signed(x.pnl), tone);
       const pts = [0, ...x.curve], lo = Math.min(...pts), hi = Math.max(...pts), span = hi - lo || 1, X = (i) => (pts.length > 1 ? i / (pts.length - 1) * 200 : 0), Y = (v) => 50 - (v - lo) / span * 46;
@@ -232,22 +234,22 @@ input{min-height:48px;font:400 16px var(--body);padding:8px 12px;border-radius:1
     let at = 0; for (const [frac, col] of parts) { if (frac > 0) svg.append(s("circle", { cx: 75, cy: 75, r: R, fill: "none", stroke: col, "stroke-width": 15, "stroke-dasharray": Math.max(0, frac * C - (frac < 1 ? 3 : 0)) + " " + C, "stroke-dashoffset": -at * C, transform: "rotate(-90 75 75)" })); at += frac; }
   }
   function rings() {
-    const d = data, n = d.wins + d.losses, svg = $("#winRing"), c = $("#winC");
+    const d = acct(), n = d.wins + d.losses, svg = $("#winRing"), c = $("#winC");
     ring(svg, n ? [[d.wins / n, WIN], [d.losses / n, LOSS]] : [], `${d.wins} won, ${d.losses} lost`);
     c.replaceChildren(document.createTextNode(d.wins + "\u2013" + d.losses), el("small", "won\u2013lost"));
-    $("#winL").textContent = d.settled < d.judge_at ? d.settled + " of " + d.judge_at + " trades" : d.contracts_won + "% \u00b7 needs " + d.break_even + "%";
-    const f = Math.min(1, d.at_risk / d.limits.max_open); ring($("#riskRing"), [[f, "#FFD23F"]], `${usd(d.at_risk)} at risk of ${usd(d.limits.max_open)}`);
-    $("#riskC").replaceChildren(document.createTextNode(usd(d.at_risk, 0)), el("small", "at risk")); $("#riskL").textContent = "Max " + usd(d.limits.max_open, 0);
+    $("#winL").textContent = "All bots";
+    const f = Math.min(1, d.at_risk / Math.max(1, d.balance)); ring($("#riskRing"), [[f, "#FFD23F"]], `${usd(d.at_risk)} at risk of ${usd(d.balance)}`);
+    $("#riskC").replaceChildren(document.createTextNode(usd(d.at_risk, 0)), el("small", "at risk")); $("#riskL").textContent = usd(Math.max(0, d.balance - d.at_risk), 0) + " free";
   }
 
   const tipAt = (box, tip, x, W) => { tip.hidden = false; tip.style.left = Math.max(6, Math.min(W - tip.offsetWidth - 6, x - tip.offsetWidth / 2)) + "px"; };
   function line() {
-    const box = $("#plot"), pts = data.curve; box.parentNode.classList.toggle("flat", pts.length < 2); if (pts.length < 2) return box.replaceChildren();
+    const box = $("#plot"), pts = acct().curve; box.parentNode.classList.toggle("flat", pts.length < 2); if (pts.length < 2) return box.replaceChildren();
     const W = box.clientWidth, H = box.clientHeight, t = pts.map((p) => +new Date(p[0])), y = pts.map((p) => p[1]), t0 = Math.min(+new Date(data.started || t[0]), t[0]), t1 = Math.max(t[t.length - 1], t0 + 1);
     const lo = Math.min(0, ...y), hi = Math.max(0, ...y, lo + 1), X = (v) => ((v - t0) / (t1 - t0)) * (W - 14), Y = (v) => 10 + ((hi - v) / (hi - lo)) * (H - 26);
     const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", tabindex: 0, "aria-label": `Profit after ${pts.length} trades, now ${signed(y[y.length - 1])}` });
     let p = `M0 ${Y(0)}`; pts.forEach((_, i) => { p += `H${X(t[i])}V${Y(y[i])}`; });
-    svg.append(s("path", { d: p + `V${Y(0)}Z`, fill: "#FFD23F", opacity: 0.16 }), s("line", { x1: 0, x2: W, y1: Y(0), y2: Y(0), stroke: "#BFC0DC", "stroke-dasharray": "3 5" }), s("text", { x: 8, y: Y(0) - 5 > 14 ? Y(0) - 5 : Y(0) + 15, fill: "#BFC0DC", "font-size": 12 }, "$0"), s("path", { d: p, fill: "none", stroke: "#FFD23F", "stroke-width": 3, "stroke-linejoin": "round" }));
+    svg.append(s("path", { d: p + `V${Y(0)}Z`, fill: "#FFD23F", opacity: 0.16 }), s("line", { x1: 0, x2: W, y1: Y(0), y2: Y(0), stroke: "#BFC0DC", "stroke-dasharray": "3 5" }), s("text", { x: 8, y: Y(0) - 5 > 14 ? Y(0) - 5 : Y(0) + 15, fill: "#BFC0DC", "font-size": 12 }, usd(acct().start || 0, 0)), s("path", { d: p, fill: "none", stroke: "#FFD23F", "stroke-width": 3, "stroke-linejoin": "round" }));
     const dot = s("circle", { r: 7, fill: "#FFD23F", stroke: "#1B1E45", "stroke-width": 3 }), tip = el("div", null, "tip"); svg.append(dot); let at = pts.length - 1;
     const put = (i) => { dot.setAttribute("cx", X(t[i])); dot.setAttribute("cy", Y(y[i])); }, end = () => { put(pts.length - 1); tip.hidden = true; };
     const show = (i) => { at = i; put(i); tip.replaceChildren(el("b", signed(y[i])), document.createTextNode(day(pts[i][0]))); tip.style.top = "-34px"; tipAt(box, tip, X(t[i]), W); };

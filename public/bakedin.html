@@ -80,6 +80,7 @@ textarea{min-height:70px;resize:vertical}
 .acts button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--night);background:var(--night);color:var(--dough);font:800 15px var(--body);cursor:pointer}
 .acts button.line{background:transparent;color:var(--night)}
 .err{color:#8E0019;font-weight:600;min-height:22px}
+#bot iframe{display:block;width:100%;height:420px;border:0;color-scheme:dark}#bot{scroll-margin-top:12px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -88,7 +89,7 @@ textarea{min-height:70px;resize:vertical}
 <div class="adminbar" id="adminbar" hidden><div class="wrap">
   <span>Kitchen login: you see open plays and can post and close them.</span>
   <button type="button" id="newPlay">Post a BakedIn play</button>
-  <a class="botlink" href="/mothesis">Dr. Mothesis bot</a>
+  <a class="botlink" href="#bot">Dr. Mothesis bot</a>
   <button type="button" class="line" id="logout">Log out</button>
 </div></div>
 
@@ -114,6 +115,9 @@ textarea{min-height:70px;resize:vertical}
     </div>
     <p class="note">BakedIn's record counts closed plays only and is never added to the sports record.</p>
   </section>
+
+  <!-- Dr. Mothesis's bot, Kitchen login only: the frame is added after the login and holds /mothesis. -->
+  <section id="bot" aria-label="Dr. Mothesis bot" hidden></section>
 
   <section id="open">
     <h2>In the oven</h2>
@@ -372,6 +376,14 @@ textarea{min-height:70px;resize:vertical}
     const r = await api("/plays/" + p.id, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify(bodyObj) });
     return r.json();
   }
+  function showBot(on) {
+    const box = $("#bot"); box.hidden = !on;
+    if (!on) return box.replaceChildren();
+    if (box.firstChild) return;
+    const f = document.createElement("iframe"); f.src = "/mothesis?in=bakedin"; f.title = "Dr. Mothesis bot"; f.scrolling = "no";
+    f.addEventListener("load", () => { const d = f.contentDocument, fit = () => { f.style.height = d.getElementById("wrap").offsetHeight + "px"; }; if (d && d.getElementById("wrap")) { new ResizeObserver(fit).observe(d.getElementById("wrap")); fit(); } });
+    box.append(f);
+  }
   async function render() {
     const b = state.board || {};
     $("#b-net").textContent = b.net ? signedU(b.net) : "0.0u";
@@ -380,6 +392,7 @@ textarea{min-height:70px;resize:vertical}
     $("#b-open").textContent = b.open || 0;
     $("#adminbar").hidden = !state.admin;
     $("#login").hidden = !!state.admin;
+    showBot(!!state.admin);
     await loadKit();
     const open = state.plays.filter((p) => p.status !== "closed"), closed = state.plays.filter((p) => p.status === "closed");
     const empty = (strong, text) => { const d = document.createElement("div"); d.className = "empty"; const s = document.createElement("b"); s.textContent = strong; const t = document.createElement("p"); t.textContent = text; d.append(s, t); return d; };

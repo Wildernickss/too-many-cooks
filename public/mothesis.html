@@ -60,10 +60,12 @@ details{color:var(--soft)}summary{cursor:pointer;font-weight:800;min-height:44px
 form{display:flex;flex-wrap:wrap;gap:12px;align-items:end}label{display:flex;flex-direction:column;gap:5px;font-weight:600}
 input{min-height:48px;font:400 16px var(--body);padding:8px 12px;border-radius:10px;border:0;background:var(--dough);color:var(--night)}form button{min-height:48px;padding:0 22px;border-radius:999px;background:var(--lemon);color:var(--night)}
 @media(max-width:860px){.hero{grid-template-columns:repeat(2,minmax(0,1fr))}.money{grid-column:1/-1}.ring{padding:16px 8px}.ring .r,.ring svg{width:130px;height:130px}.big b{font-size:52px}.opens{grid-template-columns:minmax(0,1fr)}h1{font-size:22px}}
+.in body{overflow:hidden}.in body>.wrap{padding:2px 2px 8px;max-width:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+<script>if (/[?&]in=bakedin/.test(location.search)) document.documentElement.classList.add("in");</script>
 <div class="wrap" id="wrap">
   <header>
     <div class="face"><svg viewBox="0 6 120 82" aria-hidden="true"><path d="M8 52 Q8 14 60 14 Q112 14 112 52 L112 70 Q112 80 102 80 L18 80 Q8 80 8 70Z" fill="#FFD23F" stroke="#FBF1DC" stroke-width="6"/><path d="M38 30 l10 18 M58 28 l10 18 M78 30 l10 18" stroke="#12142B" stroke-width="6" stroke-linecap="round" fill="none"/></svg><i></i></div>

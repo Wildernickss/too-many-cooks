@@ -62,6 +62,7 @@ button{font:800 16px var(--body);color:var(--dough);cursor:pointer;background:no
 .warnchip{font-weight:800;font-size:13px;background:var(--lemon);color:var(--night);padding:4px 9px;border-radius:6px}.okchip{font-weight:800;color:var(--win)}
 .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;font-size:14px;color:var(--soft);white-space:pre-line;overflow-wrap:anywhere}.rules b{display:block;color:var(--dough);margin-bottom:4px}
 .lanes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:14px}.lane{display:flex;flex-direction:column;gap:12px}.lane .nm{font-weight:600}.lane b{font:900 38px/1 var(--display);letter-spacing:-.01em}
+.lane .t{display:flex;align-items:center;gap:10px}.lane .tag{flex:none;font:800 12px var(--body);padding:5px 8px;border-radius:6px;background:var(--lemon);color:var(--night)}
 .lane svg{display:block;width:100%;height:54px}.wl{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--line);gap:2px}.wl i{display:block}.wl .w{background:var(--win)}.wl .l{background:var(--loss)}
 .lane .b{display:flex;justify-content:space-between;gap:10px;font-weight:600;color:var(--soft);font-size:15px}
 .arbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr));gap:14px;align-items:start}
@@ -91,14 +92,14 @@ input{min-height:48px;font:400 16px var(--body);padding:8px 12px;border-radius:1
 
   <main id="main" class="wrap" style="padding:0;width:100%" hidden>
     <section class="hero">
-      <div class="card money"><div class="big"><b id="pnl"></b><span class="paper" id="mode">PAPER</span><span id="today"></span></div><div class="plot" id="plot"></div></div>
+      <div class="card money"><div class="big"><h2 style="margin-bottom:6px">Main bot</h2><b id="pnl"></b><span class="paper" id="mode">PAPER</span><span id="today"></span></div><div class="plot" id="plot"></div></div>
       <div class="card ring"><div class="r"><svg viewBox="0 0 150 150" id="winRing" role="img"></svg><div class="c" id="winC"></div></div><h2 id="winL"></h2></div>
       <div class="card ring"><div class="r"><svg viewBox="0 0 150 150" id="riskRing" role="img"></svg><div class="c" id="riskC"></div></div><h2 id="riskL"></h2></div>
     </section>
-    <section><div class="head"><h2>Open</h2><h2 id="openN"></h2></div><div class="opens" id="open"></div><div class="opens" id="wait"></div></section>
-    <section id="laneBox" hidden><div class="head"><h2>Side bots</h2><h2 id="laneN"></h2></div><div class="lanes" id="lanes"></div></section>
+    <section><div class="head"><h2>Main bot: open trades</h2><h2 id="openN"></h2></div><div class="opens" id="open"></div><div class="opens" id="wait"></div></section>
+    <section id="laneBox" hidden><div class="head"><h2>Side bots: separate scores</h2><h2 id="laneN"></h2></div><div class="lanes" id="lanes"></div></section>
     <section id="arbBox" hidden><div class="head"><h2>Arbitrage</h2><h2 id="arbN"></h2></div><div class="arbs" id="arbs"></div></section>
-    <section class="card"><div class="head"><h2>Every trade</h2></div><div class="bars" id="bars"></div></section>
+    <section class="card"><div class="head"><h2>Main bot: finished trades</h2></div><div class="bars" id="bars"></div></section>
     <details id="more"><summary>Details</summary><ul class="list" id="list"></ul></details>
   </main>
 </div>
@@ -169,6 +170,7 @@ input{min-height:48px;font:400 16px var(--body);padding:8px 12px;border-radius:1
   }
   // One pair of the same question on two sites, as a dollar: what each side costs, the fees, and what is left over (green) or over a dollar (red).
   const opened = new Set(), saidNow = {};
+  const LANE_TAG = { twosides: "BTC", ladder: "1\u201399\u00a2", sports: "SPORTS", lastcents: "95\u00a2+" };
   function lanes() {
     const l = data.lanes, box = $("#laneBox"); box.hidden = !l; if (!l) return;
     const all = l.reduce((a, x) => a + x.pnl, 0); $("#laneN").textContent = signed(all); $("#laneN").className = all > 0 ? "up" : all < 0 ? "down" : "";
@@ -181,7 +183,7 @@ input{min-height:48px;font:400 16px var(--body);padding:8px 12px;border-radius:1
       if (pts.length > 1) mk("polyline", { points: pts.map((v, i) => X(i).toFixed(1) + "," + Y(v).toFixed(1)).join(" "), fill: "none", stroke: x.pnl < 0 ? "var(--loss)" : "var(--win)", "stroke-width": 3, "stroke-linejoin": "round", "vector-effect": "non-scaling-stroke" });
       const w = el("div", null, "wl"), i1 = el("i", null, "w"), i2 = el("i", null, "l"); i1.style.flex = x.wins; i2.style.flex = x.losses; if (n) w.append(i1, i2);
       const f = el("div", null, "b"); f.append(el("span", n ? x.wins + " won \u00b7 " + x.losses + " lost" : "No results yet"), el("span", x.blocked ? "Paused" : x.open + " live"));
-      c.append(el("div", x.name, "nm"), b, s, w, f); return c;
+      const t = el("div", null, "t"); if (LANE_TAG[x.id]) t.append(el("span", LANE_TAG[x.id], "tag")); t.append(el("div", x.name, "nm")); c.append(t, b, s, w, f); return c;
     }));
   }
   function arbs() {

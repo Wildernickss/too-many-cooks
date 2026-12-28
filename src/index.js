@@ -7,6 +7,7 @@ import { plateNow, redrawPicks, hasPlateTicket, SAMPLE } from "./plate.js";
 import { getLadder, changeLadder, ladderDone } from "./ladder.js";
 import { quantApi } from "./quant.js";
 import { bakedinApi } from "./bakedin.js";
+import { mothesisApi } from "./mothesis.js";
 
 const RESULTS = ["pending", "win", "loss", "push"];
 const str = (v, n) => (v == null ? "" : String(v)).trim().slice(0, n);
@@ -215,6 +216,12 @@ export default {
       const key = request.headers.get("x-quant-key") || "";
       const canWrite = admin || (!!env.QUANT_KEY && !!key && (await sameSecret(key, env.QUANT_KEY))) || (await fromOurWorkflow(request, env, undefined, "quant.yml"));
       return quantApi({ path, method, request, book, json, admin, canWrite });
+    }
+
+    // Dr. Mothesis's bot (src/mothesis.js): his reports come in with the MOTHESIS_KEY secret; reading needs the Kitchen login.
+    if (path === "/api/mothesis" || path.startsWith("/api/mothesis/")) {
+      const bot = !!env.MOTHESIS_KEY && (await sameSecret(request.headers.get("x-bot-key") || "", env.MOTHESIS_KEY));
+      return mothesisApi({ path, method, request, book, json, admin: await isAdmin(request, env), bot });
     }
 
     // BakedIn (src/bakedin.js): everything that is not sports, with its own plays and its own units book.

@@ -61,6 +61,9 @@ button{font:800 16px var(--body);color:var(--dough);cursor:pointer;background:no
 .arb .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.arb .acts button{min-height:44px;padding:0 16px;border-radius:999px;background:var(--line)}.arb .acts .yes{background:var(--win);color:var(--night)}
 .warnchip{font-weight:800;font-size:13px;background:var(--lemon);color:var(--night);padding:4px 9px;border-radius:6px}.okchip{font-weight:800;color:var(--win)}
 .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;font-size:14px;color:var(--soft);white-space:pre-line;overflow-wrap:anywhere}.rules b{display:block;color:var(--dough);margin-bottom:4px}
+.lanes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:14px}.lane{display:flex;flex-direction:column;gap:12px}.lane .nm{font-weight:600}.lane b{font:900 38px/1 var(--display);letter-spacing:-.01em}
+.lane svg{display:block;width:100%;height:54px}.wl{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--line);gap:2px}.wl i{display:block}.wl .w{background:var(--win)}.wl .l{background:var(--loss)}
+.lane .b{display:flex;justify-content:space-between;gap:10px;font-weight:600;color:var(--soft);font-size:15px}
 .arbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr));gap:14px;align-items:start}
 @media(max-width:560px){.rules{grid-template-columns:minmax(0,1fr)}}
 details{color:var(--soft)}summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;gap:8px}summary::before{content:"\25B8"}[open] summary::before{content:"\25BE"}
@@ -93,6 +96,7 @@ input{min-height:48px;font:400 16px var(--body);padding:8px 12px;border-radius:1
       <div class="card ring"><div class="r"><svg viewBox="0 0 150 150" id="riskRing" role="img"></svg><div class="c" id="riskC"></div></div><h2 id="riskL"></h2></div>
     </section>
     <section><div class="head"><h2>Open</h2><h2 id="openN"></h2></div><div class="opens" id="open"></div><div class="opens" id="wait"></div></section>
+    <section id="laneBox" hidden><div class="head"><h2>Side bots</h2><h2 id="laneN"></h2></div><div class="lanes" id="lanes"></div></section>
     <section id="arbBox" hidden><div class="head"><h2>Arbitrage</h2><h2 id="arbN"></h2></div><div class="arbs" id="arbs"></div></section>
     <section class="card"><div class="head"><h2>Every trade</h2></div><div class="bars" id="bars"></div></section>
     <details id="more"><summary>Details</summary><ul class="list" id="list"></ul></details>
@@ -156,7 +160,7 @@ input{min-height:48px;font:400 16px var(--body);padding:8px 12px;border-radius:1
     status(); $("#main").hidden = !!data.empty; if (data.empty) return;
     const d = data;
     $("#pnl").textContent = signed(d.pnl); $("#pnl").className = tone(d.pnl); $("#mode").hidden = d.mode !== "paper"; $("#today").textContent = "Today " + signed(d.pnl_today);
-    line(); rings(); bars(); arbs();
+    line(); rings(); bars(); lanes(); arbs();
     const hold = d.open.filter((o) => o.filled > 0), wait = d.open.filter((o) => !o.filled);
     $("#openN").textContent = wait.length ? wait.length + " waiting" : "";
     $("#open").replaceChildren(...(hold.length ? hold.map(trade) : [el("p", "Nothing open", "empty")]));
@@ -165,6 +169,21 @@ input{min-height:48px;font:400 16px var(--body);padding:8px 12px;border-radius:1
   }
   // One pair of the same question on two sites, as a dollar: what each side costs, the fees, and what is left over (green) or over a dollar (red).
   const opened = new Set(), saidNow = {};
+  function lanes() {
+    const l = data.lanes, box = $("#laneBox"); box.hidden = !l; if (!l) return;
+    const all = l.reduce((a, x) => a + x.pnl, 0); $("#laneN").textContent = signed(all); $("#laneN").className = all > 0 ? "up" : all < 0 ? "down" : "";
+    $("#lanes").replaceChildren(...l.map((x) => {
+      const c = el("article", null, "card lane"), n = x.wins + x.losses, tone = x.pnl > 0 ? "up" : x.pnl < 0 ? "down" : "", b = el("b", signed(x.pnl), tone);
+      const pts = [0, ...x.curve], lo = Math.min(...pts), hi = Math.max(...pts), span = hi - lo || 1, X = (i) => (pts.length > 1 ? i / (pts.length - 1) * 200 : 0), Y = (v) => 50 - (v - lo) / span * 46;
+      const NS = "http://www.w3.org/2000/svg", s = document.createElementNS(NS, "svg"), mk = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); s.append(e); };
+      s.setAttribute("viewBox", "0 0 200 54"); s.setAttribute("preserveAspectRatio", "none"); s.setAttribute("role", "img"); s.setAttribute("aria-label", x.name + " profit over time, now " + signed(x.pnl));
+      const zero = pts.length > 1 ? Y(0) : 27; mk("line", { x1: 0, x2: 200, y1: zero, y2: zero, stroke: "var(--line)", "stroke-width": 2, "vector-effect": "non-scaling-stroke" });
+      if (pts.length > 1) mk("polyline", { points: pts.map((v, i) => X(i).toFixed(1) + "," + Y(v).toFixed(1)).join(" "), fill: "none", stroke: x.pnl < 0 ? "var(--loss)" : "var(--win)", "stroke-width": 3, "stroke-linejoin": "round", "vector-effect": "non-scaling-stroke" });
+      const w = el("div", null, "wl"), i1 = el("i", null, "w"), i2 = el("i", null, "l"); i1.style.flex = x.wins; i2.style.flex = x.losses; if (n) w.append(i1, i2);
+      const f = el("div", null, "b"); f.append(el("span", n ? x.wins + " won \u00b7 " + x.losses + " lost" : "No results yet"), el("span", x.blocked ? "Paused" : x.open + " live"));
+      c.append(el("div", x.name, "nm"), b, s, w, f); return c;
+    }));
+  }
   function arbs() {
     const a = data.arb, box = $("#arbBox"); box.hidden = !a; if (!a) return;
     const said = { ...(data.said || {}), ...saidNow }, list = a.pairs.map((p) => ({ ...p, ok: p.id in said ? said[p.id] : p.ok })).filter((p) => p.ok !== false).slice(0, 4);

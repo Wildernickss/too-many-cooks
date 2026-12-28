@@ -64,7 +64,7 @@
       "model_prob": null,
       "fair_price": null,
       "close_price": null,
-      "result": null,
+      "result": "win",
       "evidence": [
         "line_move +1: DK open -2.5 -> -3.5 (through 3), mostly after Bijan Robinson ruled out Friday.",
         "handle +2: Spread tickets 'nearly even' but 73% of money on TB (~20+ pt money-over-bets gap).",
@@ -85,7 +85,8 @@
         "nfe_pw_tbatl",
         "nfe_statz_tb",
         "nfe_vi_wk16"
-      ]
+      ],
+      "graded_at": "2026-12-27T23:20-05:00"
     },
     {
       "id": "2026-12-27-nfl-ten-lv-tot",
@@ -102,7 +103,7 @@
       "model_prob": null,
       "fair_price": -107,
       "close_price": null,
-      "result": null,
+      "result": "loss",
       "evidence": [
         "handle +2: Over 56% of bets but 89% of money (33-pt money edge) per VegasInsider splits.",
         "line_move +1: Total opened 50.5, now 51.5 (DK) / 52 (BetMGM): moved toward the Over.",
@@ -119,7 +120,8 @@
         "nfl_fox_odds",
         "nfl_si_tenlv",
         "nfl_vi_wk16"
-      ]
+      ],
+      "graded_at": "2026-12-27T23:20-05:00"
     }
   ]
 }

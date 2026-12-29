@@ -8,6 +8,7 @@ import { getLadder, changeLadder, ladderDone } from "./ladder.js";
 import { quantApi } from "./quant.js";
 import { bakedinApi } from "./bakedin.js";
 import { mothesisApi } from "./mothesis.js";
+import { picksRoute, picksFetch } from "./picks.js";
 
 const RESULTS = ["pending", "win", "loss", "push"];
 const str = (v, n) => (v == null ? "" : String(v)).trim().slice(0, n);
@@ -120,6 +121,10 @@ export class PickBook extends DurableObject {
       sql.exec("INSERT OR REPLACE INTO meta (k, v) VALUES (?, '1')", "removed:" + id);
     }
   }
+  // Only the "picks-board" instance gets requests here: the daily picks board (src/picks.js).
+  fetch(request) {
+    return picksFetch(this.ctx.storage.sql, request);
+  }
   list() {
     return this.ctx.storage.sql.exec("SELECT id, data FROM picks").toArray().map((r) => ({ id: r.id, ...JSON.parse(r.data) }));
   }
@@ -177,6 +182,8 @@ async function body(request) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    // The daily picks board (src/picks.js, built from picks/): its own pages and data under /picks/.
+    if (url.pathname === "/picks" || url.pathname.startsWith("/picks/")) return picksRoute(request, env);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
 
     // Which deploy is live, so an open Kitchen page can tell it is out of date.

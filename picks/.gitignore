@@ -1,0 +1,8 @@
+node_modules/
+worker/
+dist/
+.runtime/
+.env
+.env.*
+*.sqlite*
+.DS_Store

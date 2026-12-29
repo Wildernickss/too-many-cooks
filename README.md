@@ -37,6 +37,14 @@ Writing: `PUT /api/quant/run/<id>` (id like `2026-12-19T11:12`) and `PUT /api/qu
 
 The ledger is simulated. No probability on the page is a model output unless a run supplies one; market numbers are sportsbook prices with the margin removed.
 
+## Daily picks board (/picks/)
+
+`/picks/` is the men's college basketball research board (version 3 of the board first built at too-many-cooks-picks.latteranole1.chatgpt.site): every D-I game on ESPN's scoreboard, the three CBB models (spread, total, moneyline), price checks against DraftKings via ESPN, Covers injury reports, line movement, travel, Lean of the Day / Other Leans, saved games, an odds calculator and the historical tests. Pick of the Day stays **Pass** by design: every base model lost money in the historical test, so the board never promotes a lean to an official pick.
+
+- Source: `picks/` (its own README and START-HERE). Change the board there, run `npm test` and then `npm run site` from `picks/`, which rebuilds `src/picks-board.js` (generated; never edit it by hand).
+- Serving: `src/picks.js`. Requests to `/picks/*` go to a separate instance of the pick book's Durable Object class, named `picks-board`, whose own SQLite database caches the public game data; the real pick book (`main`) is never touched. Saved games and paper picks stay in the visitor's browser; the board's server-side records route is off.
+- Refresh: `GET /picks/api/cbb?view=summary` advances the day's collection (repeat while `pending` or `missingDays` falls), `GET /picks/api/cbb?view=status` reads the saved report, `GET /picks/api/cbb` returns the whole board, `GET /picks/api/cbb/results.csv` the historical test rows.
+
 ## Secrets (Cloudflare > Worker > Settings > Variables and Secrets)
 
 - `ADMIN_PASSWORD` — your Kitchen login password

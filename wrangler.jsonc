@@ -15,16 +15,9 @@
   },
   "version_metadata": { "binding": "CF_VERSION" },
   "durable_objects": {
-    "bindings": [
-      { "name": "BOOK", "class_name": "PickBook" },
-      // The daily picks board's public-data cache (src/picks.js), kept apart from the pick book.
-      { "name": "PICKS", "class_name": "PicksBoard" }
-    ]
+    "bindings": [{ "name": "BOOK", "class_name": "PickBook" }]
   },
-  "migrations": [
-    { "tag": "v1", "new_sqlite_classes": ["PickBook"] },
-    { "tag": "v2", "new_sqlite_classes": ["PicksBoard"] }
-  ],
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PickBook"] }],
   "routes": [
     { "pattern": "toomanycooks.xyz", "custom_domain": true },
     { "pattern": "www.toomanycooks.xyz", "custom_domain": true }

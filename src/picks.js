@@ -1,14 +1,15 @@
-// The Too Many Cooks daily picks board at /picks/ (men's college basketball first).
+// The Too Many Cooks Quant Dashboard at /quant/: the daily picks board (men's college basketball first).
+// (It first went live at /picks/, which now redirects here. The earlier research-run page is /quant-old.)
 // The board itself lives in picks/ (its own README) and is built into src/picks-board.js
 // with `node scripts/site.mjs` from picks/. Nothing here changes the board's models or rules.
 //
-// Requests to /picks/* go to their own instance of the site's Durable Object class, named
+// Requests to /quant/* go to their own instance of the site's Durable Object class, named
 // "picks-board". Each instance has its own SQLite database, so the board's public-data cache
 // never touches the pick book ("main"). (That instance also gets the class's usual seed picks
 // table on creation; nothing ever reads it.) The board's private-records route stays disabled (no session is given).
 import board from "./picks-board.js";
 
-const BASE = "/picks";
+const BASE = "/quant";
 // Same rewrite the board's own Node adapter uses under a base path: only these documents,
 // only the board's own root paths, never JSON, user input or outside URLs.
 const REWRITE = new Set(["/", "/index.html", "/style.css", "/app.js", "/college-view.js"]);
@@ -46,9 +47,11 @@ export async function picksFetch(sql, request) {
   return new Response(text, { status: response.status, headers: response.headers });
 }
 
-// Called by the site's fetch handler for /picks and /picks/*.
+// Called by the site's fetch handler for /quant, /quant/*, /picks and /picks/*.
 export async function picksRoute(request, env) {
   const url = new URL(request.url);
+  if (url.pathname === "/picks" || url.pathname.startsWith("/picks/"))
+    return Response.redirect(url.origin + BASE + "/" + url.pathname.replace(/^\/picks\/?/, "") + url.search, 301);
   if (url.pathname === BASE) return Response.redirect(url.origin + BASE + "/" + url.search, 308);
   if (request.method !== "GET" && request.method !== "HEAD")
     return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD" } });

@@ -1,4 +1,4 @@
-// The Quant Dashboard (public/quant.html): research runs and a simulated pick ledger, Kitchen login only.
+// The earlier Quant Dashboard (public/quant-old.html, at /quant-old): research runs and a simulated pick ledger, Kitchen login only.
 // Everything is kept as notes in the pick book under "quant:". Until the first write, the seed
 // (src/quant-seed.json: the first research run, Dec 19 2026) is what the page shows.
 // History is permanent: a run is written once, the list of runs only grows, and a ledger pick's

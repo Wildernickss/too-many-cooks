@@ -1,4 +1,4 @@
-// Too Many Cooks Quant Dashboard (public/quant.html). Kitchen login only: it reads the stored research
+// Too Many Cooks earlier Quant Dashboard (public/quant-old.html, at /quant-old). Kitchen login only: it reads the stored research
 // runs and the simulated ledger from /api/quant/* (src/quant.js) with the same admin password as the
 // main site. Every probability, edge and ledger figure is worked out here from that data.
 const S = { index: null, run: null, prev: null, ledger: null, sport: 'All', q: '', tier: 'All', rel: 'All', sort: 'edge', watch: new Set(), sel: null, saved: false, w: 25, call: 'All', spr: {} };

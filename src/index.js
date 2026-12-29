@@ -121,7 +121,7 @@ export class PickBook extends DurableObject {
       sql.exec("INSERT OR REPLACE INTO meta (k, v) VALUES (?, '1')", "removed:" + id);
     }
   }
-  // Only the "picks-board" instance gets requests here: the daily picks board (src/picks.js).
+  // Only the "picks-board" instance gets requests here: the Quant Dashboard board (src/picks.js).
   fetch(request) {
     return picksFetch(this.ctx.storage.sql, request);
   }
@@ -182,8 +182,10 @@ async function body(request) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    // The daily picks board (src/picks.js, built from picks/): its own pages and data under /picks/.
-    if (url.pathname === "/picks" || url.pathname.startsWith("/picks/")) return picksRoute(request, env);
+    // The Quant Dashboard: the daily picks board (src/picks.js, built from picks/), its own pages and
+    // data under /quant/ (/picks/ redirects there). The earlier research-run page is /quant-old.
+    const p0 = url.pathname;
+    if (p0 === "/quant" || p0.startsWith("/quant/") || p0 === "/picks" || p0.startsWith("/picks/")) return picksRoute(request, env);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
 
     // Which deploy is live, so an open Kitchen page can tell it is out of date.

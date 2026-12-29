@@ -27,9 +27,9 @@ Each graded pick saves the all-time record as it stood (`rec`), so its card says
 
 To check the drawing by hand: Actions tab, "Plate the cards", Run workflow. It does a dry run that posts nothing, then draws whatever is waiting. It needs no secrets; the site checks a token GitHub signs for that workflow (`src/github.js`). GitHub's own schedule proved unreliable (it never fired), which is why the site draws the cards itself.
 
-## Quant Dashboard (Kitchen login only)
+## Old Quant runs (Kitchen login only)
 
-`/quant` (`public/quant.html`, `public/quant.js`) is a research terminal for the kitchen: game analysis, props, a market scanner, a news feed, calculators, a simulated pick ledger and a log of research runs. The page itself is an empty shell; all of its data comes from `/api/quant/*` (`src/quant.js`), which needs the admin password.
+`/quant-old` (`public/quant-old.html`, `public/quant.js`; it was `/quant` until Dec 29, 2026) is a research terminal for the kitchen: game analysis, props, a market scanner, a news feed, calculators, a simulated pick ledger and a log of research runs. The page itself is an empty shell; all of its data comes from `/api/quant/*` (`src/quant.js`), which needs the admin password.
 
 Runs and the ledger are kept as notes in the pick book. History is permanent: a run is written once, the list of runs only grows, and a ledger pick's play, book, price and stamp can never change (only its closing price and grade are filled in later). Until the first write the page shows the seed, `src/quant-seed.json` (the first run, Dec 19 2026).
 
@@ -37,13 +37,13 @@ Writing: `PUT /api/quant/run/<id>` (id like `2026-12-19T11:12`) and `PUT /api/qu
 
 The ledger is simulated. No probability on the page is a model output unless a run supplies one; market numbers are sportsbook prices with the margin removed.
 
-## Daily picks board (/picks/)
+## Quant Dashboard (/quant/)
 
-`/picks/` is the men's college basketball research board (version 3 of the board first built at too-many-cooks-picks.latteranole1.chatgpt.site): every D-I game on ESPN's scoreboard, the three CBB models (spread, total, moneyline), price checks against DraftKings via ESPN, Covers injury reports, line movement, travel, Lean of the Day / Other Leans, saved games, an odds calculator and the historical tests. Pick of the Day stays **Pass** by design: every base model lost money in the historical test, so the board never promotes a lean to an official pick.
+`/quant/` (the Kitchen bar's 📈 Quant Dashboard button; `/picks/` redirects here) is the men's college basketball research board (version 3 of the board first built at too-many-cooks-picks.latteranole1.chatgpt.site): every D-I game on ESPN's scoreboard, the three CBB models (spread, total, moneyline), price checks against DraftKings via ESPN, Covers injury reports, line movement, travel, Lean of the Day / Other Leans, saved games, an odds calculator and the historical tests. Pick of the Day stays **Pass** by design: every base model lost money in the historical test, so the board never promotes a lean to an official pick.
 
 - Source: `picks/` (its own README and START-HERE). Change the board there, run `npm test` and then `npm run site` from `picks/`, which rebuilds `src/picks-board.js` (generated; never edit it by hand).
-- Serving: `src/picks.js`. Requests to `/picks/*` go to a separate instance of the pick book's Durable Object class, named `picks-board`, whose own SQLite database caches the public game data; the real pick book (`main`) is never touched. Saved games and paper picks stay in the visitor's browser; the board's server-side records route is off.
-- Refresh: `GET /picks/api/cbb?view=summary` advances the day's collection (repeat while `pending` or `missingDays` falls), `GET /picks/api/cbb?view=status` reads the saved report, `GET /picks/api/cbb` returns the whole board, `GET /picks/api/cbb/results.csv` the historical test rows.
+- Serving: `src/picks.js`. Requests to `/quant/*` go to a separate instance of the pick book's Durable Object class, named `picks-board`, whose own SQLite database caches the public game data; the real pick book (`main`) is never touched. Saved games and paper picks stay in the visitor's browser; the board's server-side records route is off.
+- Refresh: `GET /quant/api/cbb?view=summary` advances the day's collection (repeat while `pending` or `missingDays` falls), `GET /quant/api/cbb?view=status` reads the saved report, `GET /quant/api/cbb` returns the whole board, `GET /quant/api/cbb/results.csv` the historical test rows.
 
 ## Secrets (Cloudflare > Worker > Settings > Variables and Secrets)
 

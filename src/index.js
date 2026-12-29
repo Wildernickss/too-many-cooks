@@ -8,6 +8,8 @@ import { getLadder, changeLadder, ladderDone } from "./ladder.js";
 import { quantApi } from "./quant.js";
 import { bakedinApi } from "./bakedin.js";
 import { mothesisApi } from "./mothesis.js";
+import { picksRoute } from "./picks.js";
+export { PicksBoard } from "./picks.js";
 
 const RESULTS = ["pending", "win", "loss", "push"];
 const str = (v, n) => (v == null ? "" : String(v)).trim().slice(0, n);
@@ -177,6 +179,8 @@ async function body(request) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    // The daily picks board (src/picks.js, built from picks/): its own pages and data under /picks/.
+    if (url.pathname === "/picks" || url.pathname.startsWith("/picks/")) return picksRoute(request, env);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
 
     // Which deploy is live, so an open Kitchen page can tell it is out of date.

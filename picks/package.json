@@ -1,0 +1,23 @@
+{
+  "name": "too-many-cooks-dashboard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/start.mjs --dev",
+    "build": "node scripts/assemble.mjs && node scripts/build.mjs",
+    "db:generate": "drizzle-kit generate",
+    "test": "node --test tests/*.test.js",
+    "validate": "node scripts/validate-artifact.mjs",
+    "start": "node scripts/start.mjs",
+    "backtest": "node scripts/cbb-bench.mjs",
+    "update": "node scripts/update.mjs",
+    "site": "node scripts/site.mjs"
+  },
+  "devDependencies": {
+    "drizzle-orm": "0.45.2",
+    "drizzle-kit": "0.31.10"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

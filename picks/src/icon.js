@@ -1,0 +1,32 @@
+const paths={
+ grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ star:'m12 2 3.05 6.35 6.95 1.02-5.04 4.89 1.19 6.92L12 17.9l-6.15 3.28 1.19-6.92L2 9.37l6.95-1.02Z',
+ chart:'M4 20V9m6 11V4m6 16V12m5 8V7',
+ search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6',
+ down:'m6 9 6 6 6-6',left:'m15 6-6 6 6 6',right:'m9 6 6 6-6 6',x:'M6 6l12 12M6 18 18 6',
+ refresh:'M20 9a8.5 8.5 0 0 0-15.5-2L3 10m0-6v6h6m-5 5a8.5 8.5 0 0 0 15.5 2l1.5-3m0 6v-6h-6',
+ calendar:'M6 5h12a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3ZM3 10h18M8 3v4m8-4v4',
+ help:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9.6 9a2.5 2.5 0 1 1 4 2c-1.6 1-1.6 1.6-1.6 2.6M12 17h.01',
+ info:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 11v5M12 7.5v.2',
+ sliders:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm6 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
+ watch:'M2 12Q12 -3 22 12 12 27 2 12Zm13 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+ book:'M3 4q4-2 9 1 5-3 9-1v15q-4-2-9 1-5-3-9-1ZM12 5v15',
+ pass:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-13 0h8',dash:'M5 12h14',
+ plus:'M12 4v16M4 12h16',check:'m4 13 5 5L20 6',clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 2',
+ trend:'m3 17 6-6 4 4 8-9M15 6h6v6',
+ ball:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4M3 10q9 2 11 11M10 3q2 9 11 11',
+ football:'M3 21Q0 0 21 3q3 21-18 18ZM9 15l6-6m-5 1 4 4m1-7 2 2M7 15l2 2M3 14l7 7M14 3l7 7',
+ hockey:'M2 9a10 5 0 1 0 20 0 10 5 0 1 0-20 0Zm0 0v6a10 5 0 0 0 20 0V9',
+ soccer:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 8l4 3-1.6 4.5H9.6L8 11Zm0 0V3m4 8 4.5-2M8 11 3.5 9m6.1 6.5L7 19m7.4-3.5L17 19',
+ calc:'M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM8 7h8M8 12h.2M12 12h.2M16 12h.2M8 16h.2M12 16h.2M16 16h.2',
+ expand:'M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5',
+ file:'M6 3h9l4 4v14H5V3Zm2 9h8m-8 4h6M14 3v5h5',
+ target:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-4 0a5 5 0 1 1-10 0 5 5 0 1 1 10 0Zm-5 0h.1',
+ list:'M8 6h13M8 12h13M8 18h13M3 6h.3M3 12h.3M3 18h.3',
+ shield:'M12 2 4 5v6q0 7 8 11 8-4 8-11V5ZM8 12l3 3 5-6',
+ alert:'M12 3 2 20h20ZM12 9v4m0 3v.3',
+ pin:'M12 22q-8-8-8-13a8 8 0 1 1 16 0q0 5-8 13Zm3-13a3 3 0 1 0-6 0 3 3 0 1 0 6 0Z',
+ }
+export const icon=(name,size=18,fill=false)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fill?'currentColor':'none'}" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`
+export const ball=l=>({NBA:'ball',CBB:'ball',CFB:'football',NFL:'football',NHL:'hockey',EPL:'soccer','La Liga':'soccer'})[l]||'grid'
+

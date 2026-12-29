@@ -1,0 +1,4415 @@
+{
+ "id": "2026-12-29T07:12",
+ "date": "2026-12-29",
+ "label": "Tue Dec 29, 7:12 AM ET",
+ "kind": "Scheduled",
+ "status": "partial",
+ "read_note": "Run started 7:12 AM ET Tuesday. Slates: 3 bowls, 9 NBA, 11 NHL, ~28 CBB, 3 EPL; no NFL, La Liga on break. Most prices are stored copies from Dec 28 evening to Dec 29 7:02 AM ET (marked live:false where not read today). No open ledger picks to grade (no plays Dec 28). X not read.",
+ "summary": "No qualified plays. Watch: Brighton ML at Tottenham (total 4 with price -1; qualifies at 2.62 or better). Leans: Virginia-Clemson Under 139.5 (3, no named book).",
+ "coverage": [
+  {
+   "sport": "NFL",
+   "slate": 0,
+   "priced": 0,
+   "note": "No NFL games on Tue Dec 29."
+  },
+  {
+   "sport": "CFB",
+   "slate": 3,
+   "priced": 3,
+   "note": "Three bowls (FBSchedules): Birmingham ECU-South Carolina 2 PM, Pop-Tarts Oklahoma State-Clemson 5:30 PM, Alamo #18 Houston-#17 Oregon 9 PM, all ESPN. FanDuel (two games) and Circa (all three) named; no reads from today, no splits."
+  },
+  {
+   "sport": "NBA",
+   "slate": 9,
+   "priced": 7,
+   "note": "9 games (FantasyData). bet365 via Dimers (7:02 AM) for 4 games, BetOnline via Bang The Book and FanDuel for 2, Fanatics single price for PHI-SAC; BKN-POR and HOU-LAL unpriced at a named book."
+  },
+  {
+   "sport": "NHL",
+   "slate": 11,
+   "priced": 11,
+   "note": "11 games (Daily Faceoff). ONE named book only: DraftKings via an ESPN stored copy (Dec 28 7:08 PM ET); 3-book minimum NOT met. Goalies 0 of 22 confirmed at 4:55 AM ET."
+  },
+  {
+   "sport": "CBB",
+   "slate": 28,
+   "priced": 17,
+   "note": "Slate count unconfirmed: 28 D-I games found across Dimers/TheSpread pages (ESPN/CBS scoreboard not read). 17 games have at least one named-book price, but 14 of those are single-market reads from Dimers best-bets lists; only TAMU-CC/Houston and B-CU/Cincinnati have full boards, and Virginia-Clemson's odds name no book. 15-game count met only on single-market prices; Syracuse-FSU unpriced. Torvik/KenPom/BPI only for Virginia-Clemson (via TheSpread)."
+  },
+  {
+   "sport": "EPL",
+   "slate": 3,
+   "priced": 3,
+   "note": "Hull-Leeds and Tottenham-Brighton 2:30 PM ET, Everton-Man City 3:15 PM ET (Football Web Pages, SI). 1X2 at Betfred, Ladbrokes, Coral, William Hill, Virgin Bet, Smarkets (ToffeeWeb, Dec 28 PM) plus bet365 single prices (Squawka)."
+  },
+  {
+   "sport": "La Liga",
+   "slate": 0,
+   "priced": 0,
+   "note": "Winter break; resumes Jan 2, 2027."
+  }
+ ],
+ "data_sources": [
+  {
+   "name": "X via Claude in Chrome",
+   "status": "not_connected",
+   "note": "No Claude in Chrome (mcp__claude-in-chrome__) tools in this scheduled cloud session; X not read."
+  },
+  {
+   "name": "Daily Faceoff / ESPN NHL odds and injuries / FantasyData",
+   "status": "partial",
+   "note": "Slate, goalies, DK prices (stored copy Dec 28 evening); injury page truncated at Toronto."
+  },
+  {
+   "name": "FanDuel Research / VSiN / Oddspedia (bowls)",
+   "status": "partial",
+   "note": "FanDuel and Circa prices; VSiN text partly from extracted summary; data.vsin.com splits blocked; BetMGM blog redirected."
+  },
+  {
+   "name": "Dimers (NBA, CBB)",
+   "status": "ok",
+   "note": "bet365 tables 7:02 AM ET; CBB best-bets 6:32 AM ET. ATL-CHI game page failed."
+  },
+  {
+   "name": "Bang The Book (NBA)",
+   "status": "partial",
+   "note": "CHI-ATL and MIA-DAL read; ORL-CHA blocked."
+  },
+  {
+   "name": "Action Network (CBB)",
+   "status": "failed",
+   "note": "Virginia-Clemson and Syracuse-FSU pages returned client errors."
+  },
+  {
+   "name": "Legion Report CBB schedule",
+   "status": "failed",
+   "note": "robots disallowed."
+  },
+  {
+   "name": "ToffeeWeb / Football Faithful / Squawka (EPL)",
+   "status": "ok",
+   "note": "Stored copies from Dec 28 afternoon to Dec 29 3:44 AM ET."
+  },
+  {
+   "name": "Covers / Bleacher Report bowls",
+   "status": "partial",
+   "note": "Kalshi prices only; BR list dated Dec 11."
+  }
+ ],
+ "errors": [
+  "07:12: Action Network NCAAB pages (Virginia-Clemson, Syracuse-FSU) returned client errors.",
+  "07:12: data.vsin.com splits/projections pages blocked (permission not granted); BetMGM blog pages redirected to http.",
+  "07:12: FanDuel Research MIA-DAL page server error; Dimers ATL-CHI game page client error; Bang The Book ORL-CHA blocked.",
+  "07:12: ESPN NHL injuries page truncated (Carolina and Toronto missing)."
+ ],
+ "missing": [
+  "X/Twitter insiders and capper picks (Claude in Chrome not available in this cloud session)",
+  "Betting splits for every game except Virginia-Clemson bets % (no money %)",
+  "NHL: second and third named books; confirmed goalies",
+  "NBA: named-book prices for BKN-POR and HOU-LAL; injuries for 7 of 9 games",
+  "CBB: full D-I slate count from ESPN/CBS; full boards for most games; Torvik/KenPom beyond Virginia-Clemson; Syracuse-FSU odds",
+  "CFB: opening lines, splits, today-dated prices; Houston QB and South Carolina QB status",
+  "EPL: confirmed lineups; Asian handicap; prices from today",
+  "Props: no named-book props verified this run"
+ ],
+ "sources": {
+  "r29_dfo_sched": {
+   "n": "Daily Faceoff NHL schedule Dec 29, 2026 (read Dec 28 19:57 UTC)",
+   "u": "https://www.dailyfaceoff.com/nhl-daily-schedule/2026-12-29"
+  },
+  "r29_dfo_goalies": {
+   "n": "Daily Faceoff starting goalies (read Dec 29 04:55 AM ET, 0 of 22 confirmed)",
+   "u": "https://www.dailyfaceoff.com/starting-goalies"
+  },
+  "r29_espn_nhl": {
+   "n": "ESPN NHL odds (DraftKings), stored copy Dec 28 7:08 PM ET",
+   "u": "https://www.espn.com/nhl/odds"
+  },
+  "r29_fd_nhl": {
+   "n": "FantasyData NHL implied team totals Dec 29, 2026 (book not named)",
+   "u": "https://fantasydata.com/nhl/vegas-implied-team-totals?date=2026-12-29"
+  },
+  "r29_espn_nhlinj": {
+   "n": "ESPN NHL injuries (read Dec 29 3:39 AM ET; truncated)",
+   "u": "https://www.espn.com/nhl/injuries"
+  },
+  "r29_fbs": {
+   "n": "FBSchedules: bowl schedule Dec 28-30, 2026",
+   "u": "https://fbschedules.com/college-football-bowl-games-2026-schedule-tv-channels-for-dec-28-30/"
+  },
+  "r29_br_bowls": {
+   "n": "Bleacher Report bowl odds (Dec 11, 2026; book not named for list)",
+   "u": "https://bleacherreport.com/articles/25543937-bowl-games-2026-27-odds-predictions-bracket-most-exciting-matchups-schedule"
+  },
+  "r29_cov_bowls": {
+   "n": "Covers bowl game odds (Kalshi prices)",
+   "u": "https://www.covers.com/ncaaf/bowl-game-odds"
+  },
+  "r29_fd_alamo": {
+   "n": "FanDuel Research: Oregon vs Houston Alamo Bowl odds (FanDuel Sportsbook; read Dec 28 9:53 PM ET)",
+   "u": "https://www.fanduel.com/research/oregon-vs-houston-alamo-bowl-college-football-odds-picks-best-bets-for-12-29-2026"
+  },
+  "r29_fd_bham": {
+   "n": "FanDuel Research: South Carolina vs East Carolina Birmingham Bowl odds (FanDuel Sportsbook; read Dec 28 9:39 AM ET)",
+   "u": "https://fanduel.com/research/south-carolina-vs-east-carolina-birmingham-bowl-college-football-odds-picks-best-bets-for-12-29-2026"
+  },
+  "r29_vsin_alamo": {
+   "n": "VSiN: Houston vs Oregon Alamo Bowl prediction (Circa odds Dec 27 2:30 PM ET)",
+   "u": "https://vsin.com/college-football/houston-vs-oregon-prediction-valero-alamo-bowl-december-29-2026/"
+  },
+  "r29_vsin_pop": {
+   "n": "VSiN: Oklahoma State vs Clemson Pop-Tarts Bowl prediction (Circa odds Dec 27 12:30 PM ET)",
+   "u": "https://vsin.com/college-football/oklahoma-state-vs-clemson-prediction-pop-tarts-bowl-december-29-2026/"
+  },
+  "r29_vsin_bham": {
+   "n": "VSiN: East Carolina vs South Carolina Birmingham Bowl prediction (Circa odds Dec 26 6 PM ET)",
+   "u": "https://vsin.com/college-football/east-carolina-vs-south-carolina-prediction-birmingham-bowl-december-29-2026/"
+  },
+  "r29_op_alamo": {
+   "n": "Oddspedia: Alamo Bowl odds and picks (Dec 21; book not named)",
+   "u": "https://oddspedia.com/insights/college-football/alamo-bowl-odds.md"
+  },
+  "r29_op_pop": {
+   "n": "Oddspedia: Pop-Tarts Bowl odds and picks (Dec 21; book not named)",
+   "u": "https://oddspedia.com/insights/college-football/pop-tarts-bowl-odds.md"
+  },
+  "r29_op_bham": {
+   "n": "Oddspedia: Birmingham Bowl odds and picks (Dec 21; book not named)",
+   "u": "https://oddspedia.com/insights/college-football/birmingham-bowl-odds.md"
+  },
+  "r29_fd_nbasched": {
+   "n": "FantasyData NBA implied team totals Dec 29, 2026 (schedule; odds blank)",
+   "u": "https://fantasydata.com/nba/vegas-implied-team-totals?date=2026-12-29"
+  },
+  "r29_fd_nba": {
+   "n": "FanDuel Research: NBA predictions and odds Dec 29, 2026 (numberFire; pub Dec 28 6:20 PM ET)",
+   "u": "https://www.fanduel.com/research/nba-predictions-odds-12-29-2026"
+  },
+  "r29_dim_nbabb": {
+   "n": "Dimers NBA best bets Dec 29, 2026 (upd 12:31 AM ET)",
+   "u": "https://www.dimers.com/nba/news/nba-best-bets-12-29-2026-ac"
+  },
+  "r29_dim_dalmia": {
+   "n": "Dimers Heat vs Mavericks (bet365 table, 7:02 AM ET)",
+   "u": "https://www.dimers.com/nba/predictions/2026_71_dal_mia"
+  },
+  "r29_dim_indlac": {
+   "n": "Dimers Clippers vs Pacers (7:02 AM ET; book not named)",
+   "u": "https://www.dimers.com/nba/predictions/2026_71_ind_lac"
+  },
+  "r29_dim_chaorl": {
+   "n": "Dimers Magic vs Hornets (bet365 table, 7:02 AM ET)",
+   "u": "https://www.dimers.com/nba/predictions/2026_71_cha_orl"
+  },
+  "r29_dim_memsas": {
+   "n": "Dimers Spurs vs Grizzlies (bet365 table, 7:02 AM ET)",
+   "u": "https://www.dimers.com/nba/predictions/2026_71_mem_sas"
+  },
+  "r29_dim_okcmil": {
+   "n": "Dimers Bucks vs Thunder (bet365 table, 7:02 AM ET)",
+   "u": "https://www.dimers.com/nba/predictions/2026_71_okc_mil"
+  },
+  "r29_btb_chiatl": {
+   "n": "Bang The Book: Bulls vs Hawks (odds checked Dec 28 6:01 PM ET, BetOnline)",
+   "u": "https://bangthebook.com/chicago-bulls-vs-atlanta-hawks-prediction-2026-12-29/"
+  },
+  "r29_btb_miadal": {
+   "n": "Bang The Book: Heat vs Mavericks (odds checked Dec 28 7:01 PM ET, BetOnline)",
+   "u": "https://bangthebook.com/miami-heat-vs-dallas-mavericks-prediction-2026-12-29/"
+  },
+  "r29_dim_cbbbb": {
+   "n": "Dimers men's CBB best bets Dec 29, 2026 (upd 6:32 AM ET)",
+   "u": "https://www.dimers.com/cbb/news/mens-college-basketball-best-bets-12-29-2026-ac"
+  },
+  "r29_dim_allbb": {
+   "n": "Dimers best bets all sports Dec 29, 2026 (upd 12:01 AM ET)",
+   "u": "https://www.dimers.com/news/best-bets-12-29-2026-ac"
+  },
+  "r29_dim_hou": {
+   "n": "Dimers Texas A&M-CC vs Houston (odds 6:31 AM ET)",
+   "u": "https://www.dimers.com/cbb/news/texas-am-cc-vs-houston-prediction-12-29-2026-ac"
+  },
+  "r29_dim_cin": {
+   "n": "Dimers Bethune-Cookman vs Cincinnati (odds 3:31 AM ET)",
+   "u": "https://www.dimers.com/cbb/news/bethune-cookman-vs-cincinnati-prediction-12-29-2026-ac"
+  },
+  "r29_ts_uva": {
+   "n": "TheSpread: Virginia vs Clemson prediction (Dec 28; odds via TheSpread, book not named)",
+   "u": "https://www.thespread.com/ncaab-articles/virginia-vs-clemson-prediction-december-29-2026/"
+  },
+  "r29_ds_uva": {
+   "n": "Doc's Sports: Virginia vs Clemson (Dec 28)",
+   "u": "https://www.docsports.com/free-picks/ncaa-college-basketball/2026/virginia-cavaliers-vs-clemson-tigers-prediction-12-29-2026-college-basketball-picks-best-bets-odds.html"
+  },
+  "r29_fwp": {
+   "n": "Football Web Pages: Premier League Dec 29, 2026",
+   "u": "https://www.footballwebpages.co.uk/premier-league/20261229"
+  },
+  "r29_si_xmas": {
+   "n": "SI: full Premier League 2026-27 Christmas schedule",
+   "u": "https://www.si.com/soccer/full-premier-league-2026-27-christmas-schedule"
+  },
+  "r29_ff_evemci": {
+   "n": "Football Faithful: Everton vs Man City odds (read Dec 28 3:45 PM ET)",
+   "u": "https://thefootballfaithful.com/everton-vs-manchester-city-prediction-odds-29-12-2026/"
+  },
+  "r29_ff_totbha": {
+   "n": "Football Faithful: Tottenham vs Brighton odds (read Dec 28 2:55 PM ET)",
+   "u": "https://thefootballfaithful.com/tottenham-hotspur-vs-brighton-hove-albion-prediction-odds-29-12-2026/"
+  },
+  "r29_ff_hullee": {
+   "n": "Football Faithful: Hull vs Leeds odds (read Dec 28 2:59 PM ET)",
+   "u": "https://thefootballfaithful.com/hull-city-vs-leeds-united-prediction-odds-29-12-2026/"
+  },
+  "r29_tw_evemci": {
+   "n": "ToffeeWeb: Everton v Man City betting tips (read Dec 28 9:13 PM ET)",
+   "u": "https://www.toffeeweb.com/everton-v-manchester-city-betting-tips-premier-league-29-12-2026/"
+  },
+  "r29_tw_totbha": {
+   "n": "ToffeeWeb: Tottenham v Brighton betting tips (read Dec 28 6:06 PM ET)",
+   "u": "https://www.toffeeweb.com/tottenham-hotspur-v-brighton-hove-albion-betting-tips-premier-league-29-12/"
+  },
+  "r29_tw_hullee": {
+   "n": "ToffeeWeb: Hull v Leeds betting tips (read Dec 28 5:46 PM ET)",
+   "u": "https://www.toffeeweb.com/hull-city-v-leeds-united-betting-tips-premier-league-29-12-2026/"
+  },
+  "r29_sq_evemci": {
+   "n": "Squawka: Everton vs Man City preview (bet365; read Dec 29 3:44 AM ET)",
+   "u": "https://www.squawka.com/ca/news/premier-league/match-preview-everton-vs-manchester-city-29-12-26-premier-league/"
+  },
+  "r29_sq_totbha": {
+   "n": "Squawka: Tottenham vs Brighton preview (bet365; read Dec 28 5:09 PM ET)",
+   "u": "https://www.squawka.com/ca/news/premier-league/match-preview-tottenham-vs-brighton-29-12-26-premier-league/"
+  },
+  "r29_sq_hullee": {
+   "n": "Squawka: Hull vs Leeds preview (bet365; read Dec 28 3:12 PM ET)",
+   "u": "https://www.squawka.com/ca/news/premier-league/match-preview-hull-city-vs-leeds-29-12-26-premier-league/"
+  }
+ },
+ "props": [],
+ "intel": [
+  {
+   "title": "Sellers status unclear for Birmingham Bowl",
+   "body": "VSiN: fair to wonder if LaNorris Sellers plays, though he wants to. South Carolina already without Stewart, Harbor, Peak and three defenders.",
+   "tier": "analysis",
+   "rel": "med",
+   "sport": "CFB",
+   "game": "cfb-ecu-sc",
+   "at": "Dec 28",
+   "s": "r29_vsin_bham"
+  },
+  {
+   "title": "Mestemaker opts out; OSU starts true freshman",
+   "body": "Oklahoma State QB Drew Mestemaker opted out for the draft; a true freshman makes his first start. Line has flipped from OSU -2.5 (Dec 11) to Clemson -2.5.",
+   "tier": "analysis",
+   "rel": "high",
+   "sport": "CFB",
+   "game": "cfb-okst-clem",
+   "at": "Dec 28",
+   "s": "r29_vsin_pop"
+  },
+  {
+   "title": "Houston QB unresolved for Alamo Bowl",
+   "body": "Weigman (shoulder) missed the final two games; VSiN lists Weigman or Henderson. Oregon OC Nagle leaving for Florida State; Oregon absences unnamed.",
+   "tier": "analysis",
+   "rel": "med",
+   "sport": "CFB",
+   "game": "cfb-hou-ore",
+   "at": "Dec 28",
+   "s": "r29_vsin_alamo"
+  },
+  {
+   "title": "Guentzel not expected for Tampa Bay",
+   "body": "ESPN injury note (Dec 28): coach said Jake Guentzel is not expected to play Tuesday vs Nashville; Hagel also listed out.",
+   "tier": "credible",
+   "rel": "med",
+   "sport": "NHL",
+   "game": "nhl-nsh-tb",
+   "at": "Dec 28",
+   "s": "r29_espn_nhlinj"
+  },
+  {
+   "title": "Patrick Kane questionable for Chicago",
+   "body": "Listed day-to-day / questionable (ESPN, Dec 28 note). Bedard on IR to Mar 23.",
+   "tier": "credible",
+   "rel": "med",
+   "sport": "NHL",
+   "game": "nhl-vgk-chi",
+   "at": "Dec 28",
+   "s": "r29_espn_nhlinj"
+  },
+  {
+   "title": "Brighton the consensus pick at Spurs",
+   "body": "Football Faithful, ToffeeWeb and Squawka all back Brighton; best price 2.56 Smarkets / 2.50 Betfred is just below the ~2.6 fair price.",
+   "tier": "sentiment",
+   "rel": "low",
+   "sport": "EPL",
+   "game": "epl-tot-bha",
+   "at": "Dec 28",
+   "s": "r29_tw_totbha"
+  },
+  {
+   "title": "La Liga on winter break",
+   "body": "No La Liga fixtures on Dec 29 (carried from the Dec 28 runs: resumes Jan 2, 2027).",
+   "tier": "credible",
+   "rel": "high",
+   "sport": "Soccer",
+   "game": null,
+   "at": "Dec 28",
+   "s": "r29_si_xmas"
+  }
+ ],
+ "games": [
+  {
+   "id": "cfb-ecu-sc",
+   "sport": "CFB",
+   "away": "East Carolina",
+   "home": "South Carolina",
+   "start": "Tue 2:00 PM ET (JLab Birmingham Bowl, Protective Stadium, Birmingham; ESPN; neutral site)",
+   "odds": [
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      14.5,
+      -114
+     ],
+     "h": [
+      -14.5,
+      -106
+     ],
+     "t": "Dec 28 ~9:39 AM ET (FanDuel Research page read)",
+     "live": false,
+     "s": "r29_fd_bham"
+    },
+    {
+     "b": "FanDuel",
+     "m": "tot",
+     "a": [
+      47.5,
+      -110
+     ],
+     "h": [
+      47.5,
+      -110
+     ],
+     "t": "Dec 28 ~9:39 AM ET (FanDuel Research page read)",
+     "live": false,
+     "s": "r29_fd_bham"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      460
+     ],
+     "h": [
+      null,
+      -650
+     ],
+     "t": "Dec 28 ~9:39 AM ET (FanDuel Research page read)",
+     "live": false,
+     "s": "r29_fd_bham"
+    },
+    {
+     "b": "Circa Sports",
+     "m": "sp",
+     "a": [
+      15.5,
+      null
+     ],
+     "h": [
+      -15.5,
+      null
+     ],
+     "t": "Dec 26 6:00 PM ET (via VSiN)",
+     "live": false,
+     "s": "r29_vsin_bham"
+    },
+    {
+     "b": "Circa Sports",
+     "m": "tot",
+     "a": [
+      47,
+      null
+     ],
+     "h": [
+      47,
+      null
+     ],
+     "t": "Dec 26 6:00 PM ET (via VSiN)",
+     "live": false,
+     "s": "r29_vsin_bham"
+    }
+   ],
+   "odds_note": "FanDuel South Carolina -14.5 / 47.5 / -650; Circa -15.5 / 47 (Dec 26). Oddspedia (no book named, Dec 21) -14.5, 46.5, -700/+450. Kalshi (Covers) SC 85%. No read from today; no opening line or splits found.",
+   "history": [
+    {
+     "m": "Spread, South Carolina",
+     "s": "r29_br_bowls",
+     "pts": [
+      {
+       "t": "Dec 11 (Bleacher Report, book not named)",
+       "v": -11.5
+      },
+      {
+       "t": "Dec 21 (Oddspedia, book not named)",
+       "v": -14.5
+      },
+      {
+       "t": "Dec 26 (Circa via VSiN)",
+       "v": -15.5
+      },
+      {
+       "t": "Dec 28 (FanDuel)",
+       "v": -14.5
+      }
+     ]
+    }
+   ],
+   "handle": [],
+   "third_party": [
+    {
+     "name": "numberFire",
+     "side": "home",
+     "prob": 89.7,
+     "s": "r29_fd_bham"
+    }
+   ],
+   "factors": {
+    "Injuries / opt-outs": [
+     {
+      "x": "South Carolina without EDGE Dylan Stewart, WR Nyck Harbor, LT Jacarrius Peak and three other defenders; RB Matt Fuller hurt (status not stated). QB LaNorris Sellers status unclear: writer 'fair to wonder if he plays' but he 'wants to play'.",
+      "tier": "analysis",
+      "s": "r29_vsin_bham"
+     },
+     {
+      "x": "ECU: DC Jordon Hankins left for Georgia Tech, OC Jordan Davis fired; HC Blake Harrell calling plays. QB Katin Houser transferred to Illinois; Emory Williams / Mitch Griffis at QB.",
+      "tier": "analysis",
+      "s": "r29_vsin_bham"
+     }
+    ],
+    "Season stats": [
+     {
+      "x": "ECU 7-5 (5-3 AAC), 21.3 ppg (114th), 22.8 allowed (40th); 1st nationally in TFL (8.8/g); won 4 of last 5. South Carolina 6-6 (4-5 SEC), 28.4 ppg (73rd), 25.0 allowed (60th).",
+      "tier": "analysis",
+      "s": "r29_op_bham"
+     }
+    ]
+   },
+   "score": {
+    "side": "a",
+    "market": "tot",
+    "selection": "Under 47.5",
+    "line": 47.5,
+    "factors": [
+     {
+      "k": "injury",
+      "pts": 1,
+      "note": "South Carolina missing WR Harbor, LT Peak and RB Fuller hurt, Sellers uncertain; ECU fired its OC and lost its DC: offensive depth hit on both sides.",
+      "s": "r29_vsin_bham"
+     },
+     {
+      "k": "matchup",
+      "pts": -1,
+      "note": "Season averages project ~49 (ECU ~23 = avg of 21.3 scored and SC's 25.0 allowed; SC ~26 = avg of 28.4 and ECU's 22.8 allowed), 1.5 over 47.5.",
+      "s": "r29_fd_bham"
+     },
+     {
+      "k": "sentiment",
+      "pts": 1,
+      "note": "VSiN (Burke) Under 47; Oddspedia Under 46.5.",
+      "s": "r29_vsin_bham"
+     }
+    ],
+    "total": 1,
+    "units": 0
+   },
+   "verdict": "rejected",
+   "verdict_note": "Pass (total 1). Sellers' status is unresolved material news; no current-day prices, splits or opener. Side: SC -14.5 not scored beyond notes (QB pending).",
+   "matchup": {
+    "s": "r29_op_bham",
+    "asof": "Dec 21-28, 2026 (Oddspedia, FanDuel, VSiN)",
+    "window": "2026 regular season",
+    "head": "Short-handed Gamecocks favored by two touchdowns",
+    "body": "ECU's defense leads the country in tackles for loss but the offense ranks 114th in scoring and the staff has turned over. South Carolina has opt-outs on both lines and a question mark at QB.",
+    "change": "New this run",
+    "records": [
+     [
+      "Season",
+      "7-5",
+      "6-6"
+     ]
+    ],
+    "compare": [
+     [
+      "Points",
+      21.3,
+      28.4,
+      0
+     ],
+     [
+      "Points allowed",
+      22.8,
+      25.0,
+      1
+     ]
+    ],
+    "recent": {
+     "a": [],
+     "h": []
+    },
+    "players": {
+     "a": [],
+     "h": [
+      [
+       "LaNorris Sellers (QB)",
+       null,
+       "2,312 pass yds, 18 TD, 8 INT; 777 rush yds, 8 TD",
+       "status unclear"
+      ]
+     ]
+    },
+    "gaps": "No last-5 scores, yardage splits or venue splits found.",
+    "call": "pass"
+   }
+  },
+  {
+   "id": "cfb-okst-clem",
+   "sport": "CFB",
+   "away": "Oklahoma State",
+   "home": "Clemson",
+   "start": "Tue 5:30 PM ET (Pop-Tarts Bowl, Camping World Stadium, Orlando; ESPN; neutral site)",
+   "odds": [
+    {
+     "b": "Circa Sports",
+     "m": "sp",
+     "a": [
+      2.5,
+      -110
+     ],
+     "h": [
+      -2.5,
+      -110
+     ],
+     "t": "Dec 27 12:30 PM ET (via VSiN)",
+     "live": false,
+     "s": "r29_vsin_pop"
+    },
+    {
+     "b": "Circa Sports",
+     "m": "tot",
+     "a": [
+      51,
+      -110
+     ],
+     "h": [
+      51,
+      -110
+     ],
+     "t": "Dec 27 12:30 PM ET (via VSiN)",
+     "live": false,
+     "s": "r29_vsin_pop"
+    }
+   ],
+   "odds_note": "Only Circa is a named book (Clemson -2.5, 51). Oddspedia (no book, Dec 21) Clemson -2.5, 51.5, ML -130/+110. Bleacher Report (Dec 11) had Oklahoma State -2.5, before the Mestemaker opt-out. BetMGM blog redirected; no FanDuel page found.",
+   "history": [
+    {
+     "m": "Spread, Clemson",
+     "s": "r29_br_bowls",
+     "pts": [
+      {
+       "t": "Dec 11 (BR, book not named)",
+       "v": 2.5
+      },
+      {
+       "t": "Dec 21 (Oddspedia)",
+       "v": -2.5
+      },
+      {
+       "t": "Dec 27 (Circa)",
+       "v": -2.5
+      }
+     ]
+    }
+   ],
+   "handle": [],
+   "third_party": [],
+   "factors": {
+    "Injuries / opt-outs": [
+     {
+      "x": "Oklahoma State QB Drew Mestemaker (3,926 yds, 34 TD) opted out; a true freshman (Brodie/Broderick Vehrs, name differs by source) makes his first college start. OC Sean Brophy left for Arizona State.",
+      "tier": "analysis",
+      "s": "r29_vsin_pop"
+     },
+     {
+      "x": "Clemson QB Trent Pearman, senior career backup (447 yds, 2 TD in first start vs Duke). Clemson 'not at full strength'; LB Sammy Brown confirmed playing.",
+      "tier": "analysis",
+      "s": "r29_vsin_pop"
+     }
+    ],
+    "Season stats": [
+     {
+      "x": "Both 8-4. Oklahoma State 41.8 ppg / 30.9 allowed, 519.3 ypg (1st in total offense, with Mestemaker). Clemson 20.9 ppg / 19.4 allowed, 330.1 ypg allowed; won 4 of last 5.",
+      "tier": "analysis",
+      "s": "r29_op_pop"
+     }
+    ]
+   },
+   "score": {
+    "side": "h",
+    "market": "sp",
+    "selection": "Clemson -2.5",
+    "line": -2.5,
+    "factors": [
+     {
+      "k": "injury",
+      "pts": 2,
+      "note": "Oklahoma State loses its 3,926-yard QB to an opt-out and starts a true freshman in his first college game; OC also gone.",
+      "s": "r29_vsin_pop"
+     },
+     {
+      "k": "matchup",
+      "pts": -2,
+      "note": "Season scoring margins OSU +10.9 vs Clemson +1.5: a 9.4-pt gap against Clemson (built with Mestemaker).",
+      "s": "r29_op_pop"
+     },
+     {
+      "k": "line_move",
+      "pts": 1,
+      "note": "Bleacher Report (Dec 11) had Oklahoma State -2.5; now Clemson -2.5 at Circa, a 5-pt swing toward Clemson after the opt-out.",
+      "s": "r29_br_bowls"
+     },
+     {
+      "k": "sentiment",
+      "pts": 1,
+      "note": "VSiN (Cohen) Clemson -2, 1.5u; Oddspedia Clemson -2.5.",
+      "s": "r29_vsin_pop"
+     }
+    ],
+    "total": 2,
+    "units": 0
+   },
+   "verdict": "rejected",
+   "verdict_note": "Pass (total 2, with a -2 matchup factor). Season stats are stale given the QB change; only one named book (Circa, Dec 27).",
+   "matchup": {
+    "s": "r29_op_pop",
+    "asof": "Dec 21-28, 2026",
+    "window": "2026 regular season",
+    "head": "Backup QBs on both sides in Orlando",
+    "body": "Oklahoma State's top offense loses Mestemaker to the draft; Clemson's defense (11th in adjusted EPA allowed per VSiN) faces a true freshman.",
+    "change": "New this run",
+    "records": [
+     [
+      "Season",
+      "8-4",
+      "8-4"
+     ]
+    ],
+    "compare": [
+     [
+      "Points",
+      41.8,
+      20.9,
+      0
+     ],
+     [
+      "Points allowed",
+      30.9,
+      19.4,
+      1
+     ]
+    ],
+    "recent": {
+     "a": [],
+     "h": []
+    },
+    "players": {
+     "a": [
+      [
+       "Drew Mestemaker (QB)",
+       null,
+       "3,926 yds, 34 TD",
+       "opted out"
+      ]
+     ],
+     "h": [
+      [
+       "Trent Pearman (QB)",
+       null,
+       "447 yds, 2 TD in first start",
+       null
+      ]
+     ]
+    },
+    "gaps": "No last-5 scores or venue splits.",
+    "call": "pass"
+   }
+  },
+  {
+   "id": "cfb-hou-ore",
+   "sport": "CFB",
+   "away": "#18 Houston",
+   "home": "#17 Oregon",
+   "start": "Tue 9:00 PM ET (Valero Alamo Bowl, Alamodome, San Antonio; ESPN; neutral site)",
+   "odds": [
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      3.5,
+      -106
+     ],
+     "h": [
+      -3.5,
+      -114
+     ],
+     "t": "Dec 28 ~9:53 PM ET (FanDuel Research page read)",
+     "live": false,
+     "s": "r29_fd_alamo"
+    },
+    {
+     "b": "FanDuel",
+     "m": "tot",
+     "a": [
+      59.5,
+      -115
+     ],
+     "h": [
+      59.5,
+      -105
+     ],
+     "t": "Dec 28 ~9:53 PM ET (FanDuel Research page read)",
+     "live": false,
+     "s": "r29_fd_alamo"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      150
+     ],
+     "h": [
+      null,
+      -182
+     ],
+     "t": "Dec 28 ~9:53 PM ET (FanDuel Research page read)",
+     "live": false,
+     "s": "r29_fd_alamo"
+    },
+    {
+     "b": "Circa Sports",
+     "m": "sp",
+     "a": [
+      3,
+      -105
+     ],
+     "h": [
+      -3,
+      -115
+     ],
+     "t": "Dec 27 2:30 PM ET (via VSiN)",
+     "live": false,
+     "s": "r29_vsin_alamo"
+    },
+    {
+     "b": "Circa Sports",
+     "m": "tot",
+     "a": [
+      61,
+      -110
+     ],
+     "h": [
+      61,
+      -110
+     ],
+     "t": "Dec 27 2:30 PM ET (via VSiN)",
+     "live": false,
+     "s": "r29_vsin_alamo"
+    }
+   ],
+   "odds_note": "Oregon -3 to -3.5; totals disagree (FanDuel 59.5, Circa 61, Oddspedia 56.5 on Dec 21). Kalshi Oregon 62%.",
+   "history": [
+    {
+     "m": "Total",
+     "s": "r29_op_alamo",
+     "pts": [
+      {
+       "t": "Dec 21 (Oddspedia, no book)",
+       "v": 56.5
+      },
+      {
+       "t": "Dec 27 (Circa)",
+       "v": 61
+      },
+      {
+       "t": "Dec 28 (FanDuel)",
+       "v": 59.5
+      }
+     ]
+    }
+   ],
+   "handle": [],
+   "third_party": [
+    {
+     "name": "numberFire",
+     "side": "home",
+     "prob": 60.9,
+     "s": "r29_fd_alamo"
+    }
+   ],
+   "factors": {
+    "QB / injuries": [
+     {
+      "x": "Houston QB Conner Weigman (right shoulder) missed the last two games; Keisean Henderson started both. VSiN lists Weigman or Henderson as starter: unresolved.",
+      "tier": "analysis",
+      "s": "r29_op_alamo"
+     },
+     {
+      "x": "Oregon QB Dante Moore out for the season; Dylan Raiola 2,143 yds, 17 TD in 8 games. Oregon has 'a much longer list of potential absences' (unnamed). OC Slade Nagle leaving for FSU.",
+      "tier": "analysis",
+      "s": "r29_vsin_alamo"
+     },
+     {
+      "x": "Houston's Fritz expects all five opt-out candidates (Overmyer, Boswell, Hurst, Thomas, Mayo) to play.",
+      "tier": "analysis",
+      "s": "r29_vsin_alamo"
+     }
+    ],
+    "Season stats": [
+     {
+      "x": "Houston 9-3, 34.6 ppg / 24.3 allowed, 478.3 ypg, nation's best 56.1% 3rd-down rate, 3-9 ATS. Oregon 8-4, 34.2 / 20.5, 417.3 ypg, 6-6 ATS; lost 33-27 2OT to Washington.",
+      "tier": "analysis",
+      "s": "r29_fd_alamo"
+     },
+     {
+      "x": "Net adjusted EPA/play: Oregon 0.28 (13th), Houston 0.14 (35th). Fritz 5-1 SU/ATS in bowls.",
+      "tier": "analysis",
+      "s": "r29_vsin_alamo"
+     }
+    ]
+   },
+   "score": {
+    "side": "a",
+    "market": "sp",
+    "selection": "Houston +3.5",
+    "line": 3.5,
+    "factors": [
+     {
+      "k": "price",
+      "pts": 0,
+      "note": "FanDuel +3.5 -106 is the only named +3.5; Circa +3 -105. Within 1 pt of consensus.",
+      "s": "r29_fd_alamo"
+     },
+     {
+      "k": "ratings",
+      "pts": 0,
+      "note": "numberFire Oregon 60.9% vs FanDuel no-vig ~61.7%: neutral.",
+      "s": "r29_fd_alamo"
+     },
+     {
+      "k": "matchup",
+      "pts": 0,
+      "note": "Scoring margins Houston +10.3 vs Oregon +13.7: 3.4-pt gap, right on the line.",
+      "s": "r29_fd_alamo"
+     },
+     {
+      "k": "sentiment",
+      "pts": 1,
+      "note": "VSiN (Cohen) Houston +3.5 and ML; Oddspedia Houston +3.5.",
+      "s": "r29_vsin_alamo"
+     }
+    ],
+    "total": 1,
+    "units": 0
+   },
+   "verdict": "rejected",
+   "verdict_note": "Pass (total 1). Houston QB (Weigman vs Henderson) unresolved; Oregon absences unnamed.",
+   "matchup": {
+    "s": "r29_fd_alamo",
+    "asof": "Dec 21-28, 2026",
+    "window": "2026 regular season",
+    "head": "Ranked teams, backup-QB questions",
+    "body": "Houston's offense converts third downs at the nation's best rate; Oregon's defense is better (20.5 allowed, 26th). Both have QB changes.",
+    "change": "New this run",
+    "records": [
+     [
+      "Season",
+      "9-3",
+      "8-4"
+     ]
+    ],
+    "compare": [
+     [
+      "Points",
+      34.6,
+      34.2,
+      0
+     ],
+     [
+      "Points allowed",
+      24.3,
+      20.5,
+      1
+     ],
+     [
+      "Total yards",
+      478.3,
+      417.3,
+      0
+     ]
+    ],
+    "recent": {
+     "a": [],
+     "h": []
+    },
+    "players": {
+     "a": [
+      [
+       "Keisean Henderson (QB)",
+       2,
+       "533 pass yds, 2 TD; 132 rush yds in two starts",
+       null
+      ]
+     ],
+     "h": [
+      [
+       "Dylan Raiola (QB)",
+       8,
+       "2,143 yds, 17 TD",
+       null
+      ]
+     ]
+    },
+    "gaps": "No last-5 scores; Weigman status unknown.",
+    "call": "pass"
+   }
+  },
+  {
+   "id": "nba-chi-atl",
+   "sport": "NBA",
+   "away": "Chicago Bulls",
+   "home": "Atlanta Hawks",
+   "start": "Tue 7:00 PM ET (State Farm Arena)",
+   "odds": [
+    {
+     "b": "BetOnline (via Bang The Book)",
+     "m": "sp",
+     "a": [
+      4.5,
+      -109
+     ],
+     "h": [
+      -4.5,
+      -110
+     ],
+     "t": "Dec 28 6:01 PM ET",
+     "live": false,
+     "s": "r29_btb_chiatl"
+    },
+    {
+     "b": "BetOnline (via Bang The Book)",
+     "m": "tot",
+     "a": [
+      231.5,
+      -110
+     ],
+     "h": [
+      231.5,
+      -110
+     ],
+     "t": "Dec 28 6:01 PM ET",
+     "live": false,
+     "s": "r29_btb_chiatl"
+    },
+    {
+     "b": "BetOnline (via Bang The Book)",
+     "m": "ml",
+     "a": [
+      null,
+      159
+     ],
+     "h": [
+      null,
+      -190
+     ],
+     "t": "Dec 28 6:01 PM ET",
+     "live": false,
+     "s": "r29_btb_chiatl"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      156
+     ],
+     "h": [
+      null,
+      -186
+     ],
+     "t": "Dec 28 6:20 PM ET (FanDuel Research)",
+     "live": false,
+     "s": "r29_fd_nba"
+    }
+   ],
+   "odds_note": "Hawks -4.5 (BTB open and now), 231.5. FanDuel Research also shows -4.5 / 231.5.",
+   "history": [],
+   "handle": [],
+   "third_party": [
+    {
+     "name": "numberFire",
+     "side": "home",
+     "prob": 76.5,
+     "s": "r29_fd_nba"
+    },
+    {
+     "name": "Dimers",
+     "side": "home",
+     "prob": 64.9,
+     "s": "r29_dim_nbabb"
+    }
+   ],
+   "factors": {
+    "Injuries": [
+     {
+      "x": "Hawks OUT Jalen Johnson (ankle), CJ McCollum (calf), Mouhamed Gueye (foot), Aaron Wiggins (Achilles); Corey Kispert DTD (personal). Bulls: Jalen Smith out (calf), Nic Claxton DTD (foot).",
+      "tier": "credible",
+      "s": "r29_btb_chiatl"
+     }
+    ],
+    "Season stats": [
+     {
+      "x": "Bulls 13-18 (7-8 road), 115.5 / 118.7; Hawks 18-13 (8-7 home), 113.4 / 112.1. Chicago won the first meeting 125-117.",
+      "tier": "credible",
+      "s": "r29_btb_chiatl"
+     }
+    ]
+   },
+   "score": {
+    "side": "h",
+    "market": "sp",
+    "selection": "Hawks -4.5",
+    "line": -4.5,
+    "factors": [
+     {
+      "k": "ratings",
+      "pts": 1,
+      "note": "numberFire 76.5% vs FanDuel no-vig ~63% (+13 pts) but Dimers 64.9% is on the market: mixed, +1.",
+      "s": "r29_fd_nba"
+     },
+     {
+      "k": "matchup",
+      "pts": 1,
+      "note": "Net ppg Hawks +1.3 vs Bulls -3.2: 4.5-pt gap plus home court vs a 4.5 line.",
+      "s": "r29_btb_chiatl"
+     },
+     {
+      "k": "injury",
+      "pts": -1,
+      "note": "Hawks missing Jalen Johnson and McCollum (plus Wiggins, Gueye); Bulls only Smith out.",
+      "s": "r29_btb_chiatl"
+     },
+     {
+      "k": "form",
+      "pts": 0,
+      "note": "Both 2-3 in last five.",
+      "s": "r29_btb_chiatl"
+     }
+    ],
+    "total": 1,
+    "units": 0
+   },
+   "verdict": "rejected",
+   "verdict_note": "Pass (total 1). No today read at a named US book; no splits.",
+   "matchup": {
+    "s": "r29_btb_chiatl",
+    "asof": "Dec 28, 2026 (Bang The Book)",
+    "window": "2026-27 season",
+    "head": "Hawks short-handed vs Bulls",
+    "body": "Atlanta is missing Jalen Johnson and McCollum; Chicago allows 118.7 per game.",
+    "change": "New this run",
+    "records": [
+     [
+      "Season",
+      "13-18",
+      "18-13"
+     ],
+     [
+      "Away / home",
+      "7-8",
+      "8-7"
+     ]
+    ],
+    "compare": [
+     [
+      "Points",
+      115.5,
+      113.4,
+      0
+     ],
+     [
+      "Points allowed",
+      118.7,
+      112.1,
+      1
+     ]
+    ],
+    "recent": {
+     "a": [
+      [
+       "n/a",
+       "vs DET",
+       "L",
+       106,
+       115
+      ],
+      [
+       "n/a",
+       "vs MIA",
+       "W",
+       143,
+       110
+      ],
+      [
+       "n/a",
+       "vs MIA",
+       "L",
+       122,
+       128
+      ],
+      [
+       "n/a",
+       "vs DAL",
+       "L",
+       107,
+       128
+      ],
+      [
+       "n/a",
+       "vs SA",
+       "W",
+       111,
+       107
+      ]
+     ],
+     "h": [
+      [
+       "n/a",
+       "vs SA",
+       "L",
+       96,
+       132
+      ],
+      [
+       "n/a",
+       "vs CHA",
+       "L",
+       107,
+       111
+      ],
+      [
+       "n/a",
+       "vs DET",
+       "W",
+       129,
+       102
+      ],
+      [
+       "n/a",
+       "vs OKC",
+       "L",
+       110,
+       120
+      ],
+      [
+       "n/a",
+       "vs ORL",
+       "W",
+       99,
+       91
+      ]
+     ]
+    },
+    "players": {
+     "a": [],
+     "h": []
+    },
+    "gaps": "BTB lists last-5 opponents and scores without dates or home/away; shown as 'vs'.",
+    "call": "pass"
+   }
+  },
+  {
+   "id": "nba-orl-cha",
+   "sport": "NBA",
+   "away": "Orlando Magic",
+   "home": "Charlotte Hornets",
+   "start": "Tue 7:00 PM ET (Spectrum Center)",
+   "odds": [
+    {
+     "b": "bet365 (via Dimers)",
+     "m": "sp",
+     "a": [
+      1.5,
+      -115
+     ],
+     "h": [
+      -1.5,
+      -105
+     ],
+     "t": "Dec 29 7:02 AM ET (Dimers bet365 table)",
+     "live": true,
+     "s": "r29_dim_chaorl"
+    },
+    {
+     "b": "bet365 (via Dimers)",
+     "m": "tot",
+     "a": [
+      205.5,
+      -106
+     ],
+     "h": [
+      205.5,
+      -114
+     ],
+     "t": "Dec 29 7:02 AM ET (Dimers bet365 table)",
+     "live": true,
+     "s": "r29_dim_chaorl"
+    },
+    {
+     "b": "bet365 (via Dimers)",
+     "m": "ml",
+     "a": [
+      null,
+      -109
+     ],
+     "h": [
+      null,
+      -111
+     ],
+     "t": "Dec 29 7:02 AM ET (Dimers bet365 table)",
+     "live": true,
+     "s": "r29_dim_chaorl"
+    }
+   ],
+   "odds_note": "Pick'em-ish: Hornets -1.5, 205.5. Dimers narrative shows different Magic prices (+108 ML).",
+   "history": [],
+   "handle": [],
+   "third_party": [
+    {
+     "name": "Dimers",
+     "side": "away",
+     "prob": 54.1,
+     "s": "r29_dim_chaorl"
+    },
+    {
+     "name": "numberFire",
+     "side": "home",
+     "prob": 54.5,
+     "s": "r29_fd_nba"
+    }
+   ],
+   "factors": {
+    "Notes": [
+     {
+      "x": "Dimers game page (7:02 AM) Magic 54.1%; Dimers best-bets page (12:31 AM) had Hornets 57.4%: the model flipped. Projected 103-102 Magic.",
+      "tier": "analysis",
+      "s": "r29_dim_chaorl"
+     }
+    ]
+   },
+   "verdict": "none",
+   "verdict_note": "Not scored: models split (Dimers Magic, numberFire Hornets), no records, injuries or splits read."
+  },
+  {
+   "id": "nba-lac-ind",
+   "sport": "NBA",
+   "away": "LA Clippers",
+   "home": "Indiana Pacers",
+   "start": "Tue 7:00 PM ET (Gainbridge Fieldhouse)",
+   "odds": [
+    {
+     "b": "Dimers (book not named)",
+     "m": "sp",
+     "a": [
+      6.5,
+      -104
+     ],
+     "h": [
+      -6.5,
+      -115
+     ],
+     "t": "Dec 29 7:02 AM ET",
+     "live": true,
+     "s": "r29_dim_indlac"
+    },
+    {
+     "b": "Dimers (book not named)",
+     "m": "tot",
+     "a": [
+      224.5,
+      100
+     ],
+     "h": [
+      224.5,
+      -104
+     ],
+     "t": "Dec 29 7:02 AM ET",
+     "live": true,
+     "s": "r29_dim_indlac"
+    },
+    {
+     "b": "Dimers (book not named)",
+     "m": "ml",
+     "a": [
+      null,
+      245
+     ],
+     "h": [
+      null,
+      -257
+     ],
+     "t": "Dec 29 7:02 AM ET",
+     "live": true,
+     "s": "r29_dim_indlac"
+    }
+   ],
+   "odds_note": "Pacers -6.5, 224.5; Dimers narrative does not name the book.",
+   "history": [],
+   "handle": [],
+   "third_party": [
+    {
+     "name": "Dimers",
+     "side": "home",
+     "prob": 70.0,
+     "s": "r29_dim_indlac"
+    },
+    {
+     "name": "Dimers, IND 115-109",
+     "side": "home",
+     "margin": 6,
+     "s": "r29_dim_indlac"
+    },
+    {
+     "name": "numberFire",
+     "side": "home",
+     "prob": 60.0,
+     "s": "r29_fd_nba"
+    }
+   ],
+   "factors": {},
+   "verdict": "none",
+   "verdict_note": "Not scored: no named-book price."
+  },
+  {
+   "id": "nba-mia-dal",
+   "sport": "NBA",
+   "away": "Miami Heat",
+   "home": "Dallas Mavericks",
+   "start": "Tue 8:00 PM ET (American Airlines Center)",
+   "odds": [
+    {
+     "b": "bet365 (via Dimers)",
+     "m": "sp",
+     "a": [
+      -1.5,
+      -111
+     ],
+     "h": [
+      1.5,
+      -109
+     ],
+     "t": "Dec 29 7:02 AM ET (Dimers bet365 table)",
+     "live": true,
+     "s": "r29_dim_dalmia"
+    },
+    {
+     "b": "bet365 (via Dimers)",
+     "m": "tot",
+     "a": [
+      231.5,
+      -114
+     ],
+     "h": [
+      231.5,
+      -106
+     ],
+     "t": "Dec 29 7:02 AM ET (Dimers bet365 table)",
+     "live": true,
+     "s": "r29_dim_dalmia"
+    },
+    {
+     "b": "bet365 (via Dimers)",
+     "m": "ml",
+     "a": [
+      null,
+      -119
+     ],
+     "h": [
+      null,
+      -101
+     ],
+     "t": "Dec 29 7:02 AM ET (Dimers bet365 table)",
+     "live": true,
+     "s": "r29_dim_dalmia"
+    },
+    {
+     "b": "BetOnline (via Bang The Book)",
+     "m": "sp",
+     "a": [
+      -1.5,
+      -109
+     ],
+     "h": [
+      1.5,
+      -111
+     ],
+     "t": "Dec 28 7:01 PM ET",
+     "live": false,
+     "s": "r29_btb_miadal"
+    },
+    {
+     "b": "BetOnline (via Bang The Book)",
+     "m": "tot",
+     "a": [
+      231.5,
+      -110
+     ],
+     "h": [
+      231.5,
+      -110
+     ],
+     "t": "Dec 28 7:01 PM ET",
+     "live": false,
+     "s": "r29_btb_miadal"
+    },
+    {
+     "b": "BetOnline (via Bang The Book)",
+     "m": "ml",
+     "a": [
+      null,
+      -117
+     ],
+     "h": [
+      null,
+      -101
+     ],
+     "t": "Dec 28 7:01 PM ET",
+     "live": false,
+     "s": "r29_btb_miadal"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      -116
+     ],
+     "h": [
+      null,
+      -102
+     ],
+     "t": "Dec 28 6:20 PM ET (FanDuel Research)",
+     "live": false,
+     "s": "r29_fd_nba"
+    }
+   ],
+   "odds_note": "Heat -1.5 road favorite; total 231.5 (FanDuel Research 230.5). BTB open: Heat ML -105, total 230.5.",
+   "history": [],
+   "handle": [],
+   "third_party": [
+    {
+     "name": "Dimers",
+     "side": "away",
+     "prob": 58.4,
+     "s": "r29_dim_dalmia"
+    },
+    {
+     "name": "numberFire",
+     "side": "home",
+     "prob": 57.4,
+     "s": "r29_fd_nba"
+    }
+   ],
+   "factors": {
+    "Injuries": [
+     {
+      "x": "Mavericks OUT: Kyrie Irving (knee), P.J. Washington (finger), Dereck Lively II (foot), Tobi Lawal (ankle), Jett Howard (knee). Heat: none returned.",
+      "tier": "credible",
+      "s": "r29_btb_miadal"
+     }
+    ],
+    "Season stats": [
+     {
+      "x": "Heat 20-12 (7-7 road), 117.6 / 117.6; Mavericks 19-11 (11-5 home), 114.4 / 111.8. Cooper Flagg 27.6 ppg. Dallas won 113-109 in Miami earlier. Dallas has an extra day of rest.",
+      "tier": "credible",
+      "s": "r29_btb_miadal"
+     }
+    ]
+   },
+   "score": {
+    "side": "a",
+    "market": "ml",
+    "selection": "Heat ML",
+    "line": null,
+    "factors": [
+     {
+      "k": "line_move",
+      "pts": 1,
+      "note": "BTB: Heat ML opened -105, now -117 (BetOnline); bet365 -119.",
+      "s": "r29_btb_miadal"
+     },
+     {
+      "k": "injury",
+      "pts": 1,
+      "note": "Dallas without Irving, Washington and Lively; Heat report clean.",
+      "s": "r29_btb_miadal"
+     },
+     {
+      "k": "ratings",
+      "pts": 0,
+      "note": "Dimers Heat 58.4% vs numberFire Mavericks 57.4%: they cancel.",
+      "s": "r29_dim_dalmia"
+     },
+     {
+      "k": "form",
+      "pts": -1,
+      "note": "Heat 2-3 last five (lost by 46 at BOS, by 33 to CHI); Dallas 4-1.",
+      "s": "r29_btb_miadal"
+     },
+     {
+      "k": "rest_travel",
+      "pts": -1,
+      "note": "Dallas has an extra day between games (BTB).",
+      "s": "r29_btb_miadal"
+     }
+    ],
+    "total": 0,
+    "units": 0
+   },
+   "verdict": "rejected",
+   "verdict_note": "Pass (total 0).",
+   "matchup": {
+    "s": "r29_btb_miadal",
+    "asof": "Dec 28, 2026 (Bang The Book)",
+    "window": "2026-27 season",
+    "head": "Depleted Mavericks host Heat",
+    "body": "Dallas is 11-5 at home but missing Irving, Washington and Lively. Miami has lost three of five.",
+    "change": "New this run",
+    "records": [
+     [
+      "Season",
+      "20-12",
+      "19-11"
+     ],
+     [
+      "Away / home",
+      "7-7",
+      "11-5"
+     ]
+    ],
+    "compare": [
+     [
+      "Points",
+      117.6,
+      114.4,
+      0
+     ],
+     [
+      "Points allowed",
+      117.6,
+      111.8,
+      1
+     ]
+    ],
+    "recent": {
+     "a": [
+      [
+       "n/a",
+       "vs CHA",
+       "L",
+       123,
+       129
+      ],
+      [
+       "n/a",
+       "vs BOS",
+       "L",
+       85,
+       131
+      ],
+      [
+       "n/a",
+       "vs CHI",
+       "L",
+       110,
+       143
+      ],
+      [
+       "n/a",
+       "vs CHI",
+       "W",
+       128,
+       122
+      ],
+      [
+       "n/a",
+       "vs SAC",
+       "W",
+       119,
+       107
+      ]
+     ],
+     "h": [
+      [
+       "n/a",
+       "vs PHX",
+       "W",
+       117,
+       109
+      ],
+      [
+       "n/a",
+       "vs SAC",
+       "W",
+       117,
+       111
+      ],
+      [
+       "n/a",
+       "vs GS",
+       "W",
+       128,
+       118
+      ],
+      [
+       "n/a",
+       "vs CHI",
+       "W",
+       128,
+       107
+      ],
+      [
+       "n/a",
+       "vs PHI",
+       "L",
+       108,
+       111
+      ]
+     ]
+    },
+    "players": {
+     "a": [],
+     "h": [
+      [
+       "Cooper Flagg",
+       null,
+       "27.6 ppg",
+       null
+      ]
+     ]
+    },
+    "gaps": "Last-5 dates and venues not given.",
+    "call": "pass"
+   }
+  },
+  {
+   "id": "nba-mil-okc",
+   "sport": "NBA",
+   "away": "Milwaukee Bucks",
+   "home": "Oklahoma City Thunder",
+   "start": "Tue 8:00 PM ET (Paycom Center)",
+   "odds": [
+    {
+     "b": "bet365 (via Dimers)",
+     "m": "sp",
+     "a": [
+      12.5,
+      -115
+     ],
+     "h": [
+      -12.5,
+      -105
+     ],
+     "t": "Dec 29 7:02 AM ET (Dimers bet365 table)",
+     "live": true,
+     "s": "r29_dim_okcmil"
+    },
+    {
+     "b": "bet365 (via Dimers)",
+     "m": "tot",
+     "a": [
+      224.5,
+      -111
+     ],
+     "h": [
+      224.5,
+      -109
+     ],
+     "t": "Dec 29 7:02 AM ET (Dimers bet365 table)",
+     "live": true,
+     "s": "r29_dim_okcmil"
+    },
+    {
+     "b": "bet365 (via Dimers)",
+     "m": "ml",
+     "a": [
+      null,
+      450
+     ],
+     "h": [
+      null,
+      -600
+     ],
+     "t": "Dec 29 7:02 AM ET (Dimers bet365 table)",
+     "live": true,
+     "s": "r29_dim_okcmil"
+    },
+    {
+     "b": "BetRivers (via Dimers)",
+     "m": "sp",
+     "a": [
+      11.5,
+      -106
+     ],
+     "h": [
+      -11.5,
+      null
+     ],
+     "t": "Dec 29 12:31 AM ET (Dimers best bets)",
+     "live": true,
+     "s": "r29_dim_nbabb"
+    }
+   ],
+   "odds_note": "Thunder -11.5 to -12.5.",
+   "history": [],
+   "handle": [],
+   "third_party": [
+    {
+     "name": "Dimers",
+     "side": "home",
+     "prob": 82.2,
+     "s": "r29_dim_okcmil"
+    },
+    {
+     "name": "Dimers, OKC 118-107",
+     "side": "home",
+     "margin": 11,
+     "s": "r29_dim_okcmil"
+    },
+    {
+     "name": "numberFire",
+     "side": "home",
+     "prob": 88.8,
+     "s": "r29_fd_nba"
+    }
+   ],
+   "factors": {},
+   "score": {
+    "side": "a",
+    "market": "sp",
+    "selection": "Bucks +12.5",
+    "line": 12.5,
+    "factors": [
+     {
+      "k": "ratings",
+      "pts": 0,
+      "note": "Dimers OKC by 11 (1.5 under 12.5) but numberFire 88.8% is above the ~82.5% no-vig: mixed.",
+      "s": "r29_dim_okcmil"
+     },
+     {
+      "k": "price",
+      "pts": 0,
+      "note": "bet365 +12.5 -115 vs BetRivers +11.5 -106: about the same value.",
+      "s": "r29_dim_okcmil"
+     }
+    ],
+    "total": 0,
+    "units": 0
+   },
+   "verdict": "rejected",
+   "verdict_note": "Pass (total 0). No injuries, records or splits read."
+  },
+  {
+   "id": "nba-sas-mem",
+   "sport": "NBA",
+   "away": "San Antonio Spurs",
+   "home": "Memphis Grizzlies",
+   "start": "Tue 8:00 PM ET (FedExForum)",
+   "odds": [
+    {
+     "b": "bet365 (via Dimers)",
+     "m": "sp",
+     "a": [
+      -4.5,
+      -109
+     ],
+     "h": [
+      4.5,
+      -111
+     ],
+     "t": "Dec 29 7:02 AM ET (Dimers bet365 table)",
+     "live": true,
+     "s": "r29_dim_memsas"
+    },
+    {
+     "b": "bet365 (via Dimers)",
+     "m": "tot",
+     "a": [
+      217.5,
+      -111
+     ],
+     "h": [
+      217.5,
+      -109
+     ],
+     "t": "Dec 29 7:02 AM ET (Dimers bet365 table)",
+     "live": true,
+     "s": "r29_dim_memsas"
+    },
+    {
+     "b": "bet365 (via Dimers)",
+     "m": "ml",
+     "a": [
+      null,
+      -188
+     ],
+     "h": [
+      null,
+      158
+     ],
+     "t": "Dec 29 7:02 AM ET (Dimers bet365 table)",
+     "live": true,
+     "s": "r29_dim_memsas"
+    },
+    {
+     "b": "Caesars (via Dimers)",
+     "m": "ml",
+     "a": [
+      null,
+      -193
+     ],
+     "h": [
+      null,
+      null
+     ],
+     "t": "Dec 29 12:31 AM ET (Dimers best bets)",
+     "live": true,
+     "s": "r29_dim_nbabb"
+    }
+   ],
+   "odds_note": "Spurs -4.5, 217.5.",
+   "history": [],
+   "handle": [],
+   "third_party": [
+    {
+     "name": "Dimers",
+     "side": "away",
+     "prob": 66.6,
+     "s": "r29_dim_memsas"
+    },
+    {
+     "name": "Dimers, SAS 111-107",
+     "side": "away",
+     "margin": 4,
+     "s": "r29_dim_memsas"
+    },
+    {
+     "name": "numberFire",
+     "side": "away",
+     "prob": 64.1,
+     "s": "r29_fd_nba"
+    }
+   ],
+   "factors": {},
+   "score": {
+    "side": "a",
+    "market": "sp",
+    "selection": "Spurs -4.5",
+    "line": -4.5,
+    "factors": [
+     {
+      "k": "ratings",
+      "pts": 0,
+      "note": "Dimers SAS by 4 vs 4.5; numberFire 64.1% vs ~63.5% no-vig: on the number.",
+      "s": "r29_dim_memsas"
+     }
+    ],
+    "total": 0,
+    "units": 0
+   },
+   "verdict": "rejected",
+   "verdict_note": "Pass (total 0)."
+  },
+  {
+   "id": "nba-phi-sac",
+   "sport": "NBA",
+   "away": "Philadelphia 76ers",
+   "home": "Sacramento Kings",
+   "start": "Tue 10:00 PM ET (Golden 1 Center)",
+   "odds": [
+    {
+     "b": "Fanatics (via Dimers)",
+     "m": "sp",
+     "a": [
+      null,
+      null
+     ],
+     "h": [
+      8,
+      -105
+     ],
+     "t": "Dec 29 12:31 AM ET (Dimers best bets)",
+     "live": true,
+     "s": "r29_dim_nbabb"
+    }
+   ],
+   "odds_note": "Only Kings +8 (-105) at Fanatics found.",
+   "history": [],
+   "handle": [],
+   "third_party": [
+    {
+     "name": "numberFire",
+     "side": "away",
+     "prob": 71.2,
+     "s": "r29_fd_nba"
+    }
+   ],
+   "factors": {},
+   "verdict": "none",
+   "verdict_note": "Not scored: one price only."
+  },
+  {
+   "id": "nba-bkn-por",
+   "sport": "NBA",
+   "away": "Brooklyn Nets",
+   "home": "Portland Trail Blazers",
+   "start": "Tue 10:00 PM ET (Moda Center)",
+   "odds": [],
+   "odds_note": "No named-book price found (Dimers best bets lists Nets +6.5 with a Polymarket price only).",
+   "history": [],
+   "handle": [],
+   "third_party": [
+    {
+     "name": "numberFire",
+     "side": "home",
+     "prob": 77.0,
+     "s": "r29_fd_nba"
+    }
+   ],
+   "factors": {},
+   "verdict": "none",
+   "verdict_note": "Not priced."
+  },
+  {
+   "id": "nba-hou-lal",
+   "sport": "NBA",
+   "away": "Houston Rockets",
+   "home": "Los Angeles Lakers",
+   "start": "Tue 10:30 PM ET (Crypto.com Arena)",
+   "odds": [],
+   "odds_note": "No named-book price found (Dimers best bets lists Rockets ML -127 with a Polymarket price; wording on that page is garbled).",
+   "history": [],
+   "handle": [],
+   "third_party": [
+    {
+     "name": "numberFire",
+     "side": "home",
+     "prob": 54.7,
+     "s": "r29_fd_nba"
+    },
+    {
+     "name": "Dimers",
+     "side": "away",
+     "prob": 59.5,
+     "s": "r29_dim_nbabb"
+    }
+   ],
+   "factors": {},
+   "verdict": "none",
+   "verdict_note": "Not priced."
+  },
+  {
+   "id": "nhl-cbj-mtl",
+   "sport": "NHL",
+   "away": "Columbus Blue Jackets",
+   "home": "Montreal Canadiens",
+   "start": "Tue 7:00 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      130
+     ],
+     "h": [
+      null,
+      -155
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      1.5,
+      -205
+     ],
+     "h": [
+      -1.5,
+      170
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      5.5,
+      -125
+     ],
+     "h": [
+      5.5,
+      105
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    }
+   ],
+   "odds_note": "One named book only (DraftKings via ESPN, stored copy from Dec 28 evening). FantasyData implied totals CBJ 2.55 / MTL 2.95 (book not named).",
+   "history": [],
+   "handle": [],
+   "third_party": [],
+   "factors": {
+    "Goalies (projected, unconfirmed)": [
+     {
+      "x": "Greaves (7-12-0, .884) vs Fowler (13-6-5, .906)",
+      "tier": "analysis",
+      "s": "r29_dfo_goalies"
+     }
+    ],
+    "Records": [
+     {
+      "x": "CBJ 18-18 (8-9 away); MTL 20-12 (9-8 home).",
+      "tier": "credible",
+      "s": "r29_espn_nhl"
+     }
+    ],
+    "Injuries": [
+     {
+      "x": "CBJ: Fantilli DTD, Voronkov out. MTL: Guhle IR, Larkin IR, Slafkovsky out, Demidov out.",
+      "tier": "credible",
+      "s": "r29_espn_nhlinj"
+     }
+    ]
+   },
+   "verdict": "none",
+   "verdict_note": "Not scored: one named book (DK, Dec 28 evening), no splits, goalies unconfirmed. Needs 3 books (VegasInsider/Covers) in a later run."
+  },
+  {
+   "id": "nhl-dal-ott",
+   "sport": "NHL",
+   "away": "Dallas Stars",
+   "home": "Ottawa Senators",
+   "start": "Tue 7:00 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      120
+     ],
+     "h": [
+      null,
+      -142
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      1.5,
+      -218
+     ],
+     "h": [
+      -1.5,
+      180
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      5.5,
+      -108
+     ],
+     "h": [
+      5.5,
+      -112
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    }
+   ],
+   "odds_note": "One named book only (DraftKings via ESPN, stored copy from Dec 28 evening). FantasyData implied totals DAL 2.54 / OTT 2.96 (book not named).",
+   "history": [],
+   "handle": [],
+   "third_party": [],
+   "factors": {
+    "Goalies (projected, unconfirmed)": [
+     {
+      "x": "Oettinger (19-7-2, .908) vs Ullmark (18-5-1, .928)",
+      "tier": "analysis",
+      "s": "r29_dfo_goalies"
+     }
+    ],
+    "Records": [
+     {
+      "x": "DAL 22-12 (9-5 away); OTT 23-11 (12-4 home).",
+      "tier": "credible",
+      "s": "r29_espn_nhl"
+     }
+    ],
+    "Injuries": [
+     {
+      "x": "DAL: Robertson, Seguin, Rantanen, Faksa, Duchene IR; DeSmith out. OTT: Eklund, Foegele IR.",
+      "tier": "credible",
+      "s": "r29_espn_nhlinj"
+     }
+    ]
+   },
+   "verdict": "none",
+   "verdict_note": "Not scored: one named book (DK, Dec 28 evening), no splits, goalies unconfirmed. Needs 3 books (VegasInsider/Covers) in a later run."
+  },
+  {
+   "id": "nhl-nsh-tb",
+   "sport": "NHL",
+   "away": "Nashville Predators",
+   "home": "Tampa Bay Lightning",
+   "start": "Tue 7:00 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      150
+     ],
+     "h": [
+      null,
+      -180
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      1.5,
+      -175
+     ],
+     "h": [
+      -1.5,
+      145
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      6.5,
+      114
+     ],
+     "h": [
+      6.5,
+      -135
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    }
+   ],
+   "odds_note": "One named book only (DraftKings via ESPN, stored copy from Dec 28 evening). FantasyData implied totals NSH 2.52 / TB 2.98 (book not named).",
+   "history": [],
+   "handle": [],
+   "third_party": [],
+   "factors": {
+    "Goalies (projected, unconfirmed)": [
+     {
+      "x": "Saros (14-8-6, .911) vs Vasilevskiy (13-10-4, .896)",
+      "tier": "analysis",
+      "s": "r29_dfo_goalies"
+     }
+    ],
+    "Records": [
+     {
+      "x": "NSH 20-10 (11-4 away); TB 20-13 (11-5 home).",
+      "tier": "credible",
+      "s": "r29_espn_nhl"
+     }
+    ],
+    "Injuries": [
+     {
+      "x": "TB: Guentzel out (coach: not expected Tuesday), Hagel out, Gourde out, D'Astous out. NSH: Colton out.",
+      "tier": "credible",
+      "s": "r29_espn_nhlinj"
+     }
+    ]
+   },
+   "verdict": "none",
+   "verdict_note": "Not scored: one named book (DK, Dec 28 evening), no splits, goalies unconfirmed. Needs 3 books (VegasInsider/Covers) in a later run."
+  },
+  {
+   "id": "nhl-det-nyr",
+   "sport": "NHL",
+   "away": "Detroit Red Wings",
+   "home": "New York Rangers",
+   "start": "Tue 7:00 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      130
+     ],
+     "h": [
+      null,
+      -155
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      1.5,
+      -198
+     ],
+     "h": [
+      -1.5,
+      164
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      5.5,
+      -125
+     ],
+     "h": [
+      5.5,
+      105
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    }
+   ],
+   "odds_note": "One named book only (DraftKings via ESPN, stored copy from Dec 28 evening). FantasyData implied totals DET 2.76 / NYR 3.24 (book not named).",
+   "history": [],
+   "handle": [],
+   "third_party": [],
+   "factors": {
+    "Goalies (projected, unconfirmed)": [
+     {
+      "x": "Postava (6-1-1, .937) vs Korpisalo (8-4-1, .893)",
+      "tier": "analysis",
+      "s": "r29_dfo_goalies"
+     }
+    ],
+    "Records": [
+     {
+      "x": "DET 14-19 (6-9 away); NYR 20-16 (13-6 home).",
+      "tier": "credible",
+      "s": "r29_espn_nhl"
+     }
+    ],
+    "Injuries": [
+     {
+      "x": "NYR: Shesterkin IR (season-ending per ESPN note), Tolvanen, Bjorkstrand IR. DET: Arvidsson out, Montembeault IR.",
+      "tier": "credible",
+      "s": "r29_espn_nhlinj"
+     }
+    ]
+   },
+   "verdict": "none",
+   "verdict_note": "Not scored: one named book (DK, Dec 28 evening), no splits, goalies unconfirmed. Needs 3 books (VegasInsider/Covers) in a later run."
+  },
+  {
+   "id": "nhl-car-pit",
+   "sport": "NHL",
+   "away": "Carolina Hurricanes",
+   "home": "Pittsburgh Penguins",
+   "start": "Tue 7:00 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      -205
+     ],
+     "h": [
+      null,
+      170
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      -1.5,
+      124
+     ],
+     "h": [
+      1.5,
+      -148
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      6.5,
+      -105
+     ],
+     "h": [
+      6.5,
+      -115
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    }
+   ],
+   "odds_note": "One named book only (DraftKings via ESPN, stored copy from Dec 28 evening). FantasyData implied totals CAR 3.8 / PIT 2.7 (book not named).",
+   "history": [],
+   "handle": [],
+   "third_party": [],
+   "factors": {
+    "Goalies (projected, unconfirmed)": [
+     {
+      "x": "Kochetkov (20-2-1, .911) vs Murashov (6-8-2, .893)",
+      "tier": "analysis",
+      "s": "r29_dfo_goalies"
+     }
+    ],
+    "Records": [
+     {
+      "x": "CAR 28-6 (14-4 away); PIT 15-20 (9-9 home).",
+      "tier": "credible",
+      "s": "r29_espn_nhl"
+     }
+    ],
+    "Injuries": [
+     {
+      "x": "PIT: Girard, Rakell, Lizotte, Chinakhov, van Riemsdyk, Graves IR. CAR section missing from fetched page.",
+      "tier": "credible",
+      "s": "r29_espn_nhlinj"
+     }
+    ]
+   },
+   "verdict": "none",
+   "verdict_note": "Not scored: one named book (DK, Dec 28 evening), no splits, goalies unconfirmed. Needs 3 books (VegasInsider/Covers) in a later run."
+  },
+  {
+   "id": "nhl-sj-cgy",
+   "sport": "NHL",
+   "away": "San Jose Sharks",
+   "home": "Calgary Flames",
+   "start": "Tue 8:00 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      105
+     ],
+     "h": [
+      null,
+      -125
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      1.5,
+      -238
+     ],
+     "h": [
+      -1.5,
+      195
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      6.5,
+      -115
+     ],
+     "h": [
+      6.5,
+      -105
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    }
+   ],
+   "odds_note": "One named book only (DraftKings via ESPN, stored copy from Dec 28 evening). FantasyData implied totals SJ 3.15 / CGY 3.35 (book not named).",
+   "history": [],
+   "handle": [],
+   "third_party": [],
+   "factors": {
+    "Goalies (projected, unconfirmed)": [
+     {
+      "x": "Nedeljkovic (11-6-1, .892) vs Wolf (8-9-4, .883)",
+      "tier": "analysis",
+      "s": "r29_dfo_goalies"
+     }
+    ],
+    "Records": [
+     {
+      "x": "SJ 20-18 (9-11 away); CGY 15-20 (8-8 home).",
+      "tier": "credible",
+      "s": "r29_espn_nhl"
+     }
+    ],
+    "Injuries": [
+     {
+      "x": "SJ: Misa out, Askarov IR. CGY: Parekh DTD, Bahl IR.",
+      "tier": "credible",
+      "s": "r29_espn_nhlinj"
+     }
+    ]
+   },
+   "verdict": "none",
+   "verdict_note": "Not scored: one named book (DK, Dec 28 evening), no splits, goalies unconfirmed. Needs 3 books (VegasInsider/Covers) in a later run."
+  },
+  {
+   "id": "nhl-vgk-chi",
+   "sport": "NHL",
+   "away": "Vegas Golden Knights",
+   "home": "Chicago Blackhawks",
+   "start": "Tue 8:00 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      -185
+     ],
+     "h": [
+      null,
+      154
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      -1.5,
+      130
+     ],
+     "h": [
+      1.5,
+      -155
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      6.5,
+      -102
+     ],
+     "h": [
+      6.5,
+      -118
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    }
+   ],
+   "odds_note": "One named book only (DraftKings via ESPN, stored copy from Dec 28 evening). FantasyData implied totals VGK 3.65 / CHI 2.85 (book not named).",
+   "history": [],
+   "handle": [],
+   "third_party": [],
+   "factors": {
+    "Goalies (projected, unconfirmed)": [
+     {
+      "x": "Hart (9-7-5, .885) vs Knight (11-14-1, .886)",
+      "tier": "analysis",
+      "s": "r29_dfo_goalies"
+     }
+    ],
+    "Records": [
+     {
+      "x": "VGK 20-9 (9-5 away); CHI 14-21 (9-9 home).",
+      "tier": "credible",
+      "s": "r29_espn_nhl"
+     }
+    ],
+    "Injuries": [
+     {
+      "x": "CHI: Bedard IR, Kane DTD (questionable), Teravainen DTD. VGK: Andersson, Olofsson out (summary only).",
+      "tier": "credible",
+      "s": "r29_espn_nhlinj"
+     }
+    ]
+   },
+   "verdict": "none",
+   "verdict_note": "Not scored: one named book (DK, Dec 28 evening), no splits, goalies unconfirmed. Needs 3 books (VegasInsider/Covers) in a later run."
+  },
+  {
+   "id": "nhl-stl-col",
+   "sport": "NHL",
+   "away": "St. Louis Blues",
+   "home": "Colorado Avalanche",
+   "start": "Tue 9:00 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      170
+     ],
+     "h": [
+      null,
+      -205
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      1.5,
+      -142
+     ],
+     "h": [
+      -1.5,
+      120
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      6.5,
+      -115
+     ],
+     "h": [
+      6.5,
+      -105
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    }
+   ],
+   "odds_note": "One named book only (DraftKings via ESPN, stored copy from Dec 28 evening). FantasyData implied totals STL 2.76 / COL 3.74 (book not named).",
+   "history": [],
+   "handle": [],
+   "third_party": [],
+   "factors": {
+    "Goalies (projected, unconfirmed)": [
+     {
+      "x": "Hofer (16-10-3, .918) vs Wedgewood (5-4-4, .887)",
+      "tier": "analysis",
+      "s": "r29_dfo_goalies"
+     }
+    ],
+    "Records": [
+     {
+      "x": "STL 21-15 (9-8 away); COL 22-10 (12-2 home).",
+      "tier": "credible",
+      "s": "r29_espn_nhl"
+     }
+    ],
+    "Injuries": [
+     {
+      "x": "COL: Blackwood out (G), Manson IR, O'Connor out. STL: Dube IR, Krug IR.",
+      "tier": "credible",
+      "s": "r29_espn_nhlinj"
+     }
+    ]
+   },
+   "verdict": "none",
+   "verdict_note": "Not scored: one named book (DK, Dec 28 evening), no splits, goalies unconfirmed. Needs 3 books (VegasInsider/Covers) in a later run."
+  },
+  {
+   "id": "nhl-nj-uta",
+   "sport": "NHL",
+   "away": "New Jersey Devils",
+   "home": "Utah Mammoth",
+   "start": "Tue 9:00 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      -115
+     ],
+     "h": [
+      null,
+      -105
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      -1.5,
+      235
+     ],
+     "h": [
+      1.5,
+      -290
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      6.5,
+      -108
+     ],
+     "h": [
+      6.5,
+      -112
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    }
+   ],
+   "odds_note": "One named book only (DraftKings via ESPN, stored copy from Dec 28 evening). FantasyData implied totals NJ 3.28 / UTA 3.22 (book not named).",
+   "history": [],
+   "handle": [],
+   "third_party": [],
+   "factors": {
+    "Goalies (projected, unconfirmed)": [
+     {
+      "x": "Allen (9-6-0, .874) vs Vejmelka (14-10-3, .884)",
+      "tier": "analysis",
+      "s": "r29_dfo_goalies"
+     }
+    ],
+    "Records": [
+     {
+      "x": "NJ 27-13 (11-7 away); UTA 20-15 (10-3 home).",
+      "tier": "credible",
+      "s": "r29_espn_nhl"
+     }
+    ],
+    "Injuries": [
+     {
+      "x": "NJ: Glass DTD, Pesce, Kovacevic IR.",
+      "tier": "credible",
+      "s": "r29_espn_nhlinj"
+     }
+    ]
+   },
+   "verdict": "none",
+   "verdict_note": "Not scored: one named book (DK, Dec 28 evening), no splits, goalies unconfirmed. Needs 3 books (VegasInsider/Covers) in a later run."
+  },
+  {
+   "id": "nhl-phi-sea",
+   "sport": "NHL",
+   "away": "Philadelphia Flyers",
+   "home": "Seattle Kraken",
+   "start": "Tue 9:40 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      -125
+     ],
+     "h": [
+      null,
+      105
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      -1.5,
+      195
+     ],
+     "h": [
+      1.5,
+      -238
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      6.5,
+      -105
+     ],
+     "h": [
+      6.5,
+      -115
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    }
+   ],
+   "odds_note": "One named book only (DraftKings via ESPN, stored copy from Dec 28 evening). FantasyData implied totals PHI 3.37 / SEA 3.13 (book not named).",
+   "history": [],
+   "handle": [],
+   "third_party": [],
+   "factors": {
+    "Goalies (projected, unconfirmed)": [
+     {
+      "x": "Woll (9-12-3, .896) vs Grubauer (7-6-4, .891)",
+      "tier": "analysis",
+      "s": "r29_dfo_goalies"
+     }
+    ],
+    "Records": [
+     {
+      "x": "PHI 15-18 (6-11 away); SEA 15-14 (9-8 home).",
+      "tier": "credible",
+      "s": "r29_espn_nhl"
+     }
+    ],
+    "Injuries": [
+     {
+      "x": "PHI: Tippett IR. SEA: Samoskevich, Evans, Catton IR.",
+      "tier": "credible",
+      "s": "r29_espn_nhlinj"
+     }
+    ]
+   },
+   "verdict": "none",
+   "verdict_note": "Not scored: one named book (DK, Dec 28 evening), no splits, goalies unconfirmed. Needs 3 books (VegasInsider/Covers) in a later run."
+  },
+  {
+   "id": "nhl-tor-ana",
+   "sport": "NHL",
+   "away": "Toronto Maple Leafs",
+   "home": "Anaheim Ducks",
+   "start": "Tue 10:00 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      102
+     ],
+     "h": [
+      null,
+      null
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    },
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      1.5,
+      -238
+     ],
+     "h": [
+      -1.5,
+      null
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    },
+    {
+     "b": "DraftKings",
+     "m": "tot",
+     "a": [
+      6.5,
+      -118
+     ],
+     "h": [
+      6.5,
+      null
+     ],
+     "t": "Dec 28 7:08 PM ET (ESPN odds page, stored copy)",
+     "live": false,
+     "s": "r29_espn_nhl"
+    }
+   ],
+   "odds_note": "One named book only (DraftKings via ESPN, stored copy from Dec 28 evening). FantasyData implied totals TOR 3.18 / ANA 3.32 (book not named). ANA moneyline and ANA-side puck-line/total prices not read verbatim.",
+   "history": [],
+   "handle": [],
+   "third_party": [],
+   "factors": {
+    "Goalies (projected, unconfirmed)": [
+     {
+      "x": "Stolarz (9-7-4, .906) vs Brossoit (5-2-1, .870)",
+      "tier": "analysis",
+      "s": "r29_dfo_goalies"
+     }
+    ],
+    "Records": [
+     {
+      "x": "TOR 12-21 (6-7 away); ANA 19-18.",
+      "tier": "credible",
+      "s": "r29_espn_nhl"
+     }
+    ],
+    "Injuries": [
+     {
+      "x": "ANA: Husso DTD (G), Terry IR. TOR section not retrieved.",
+      "tier": "credible",
+      "s": "r29_espn_nhlinj"
+     }
+    ]
+   },
+   "verdict": "none",
+   "verdict_note": "Not scored: one named book (DK, Dec 28 evening), no splits, goalies unconfirmed. Needs 3 books (VegasInsider/Covers) in a later run."
+  },
+  {
+   "id": "cbb-uva-clem",
+   "sport": "CBB",
+   "away": "#7 Virginia",
+   "home": "Clemson",
+   "start": "Tue 12:00 PM ET (Littlejohn Coliseum; ESPN2 per TheSpread, ESPN+ per Doc's Sports)",
+   "odds": [
+    {
+     "b": "TheSpread (book not named)",
+     "m": "sp",
+     "a": [
+      -9.5,
+      -110
+     ],
+     "h": [
+      9.5,
+      -110
+     ],
+     "t": "Dec 29 (TheSpread, read Dec 28 10:46 PM ET)",
+     "live": false,
+     "s": "r29_ts_uva"
+    },
+    {
+     "b": "TheSpread (book not named)",
+     "m": "tot",
+     "a": [
+      139.5,
+      -105
+     ],
+     "h": [
+      139.5,
+      -115
+     ],
+     "t": "Dec 29 (TheSpread)",
+     "live": false,
+     "s": "r29_ts_uva"
+    },
+    {
+     "b": "TheSpread (book not named)",
+     "m": "ml",
+     "a": [
+      null,
+      -525
+     ],
+     "h": [
+      null,
+      375
+     ],
+     "t": "Dec 29 (TheSpread)",
+     "live": false,
+     "s": "r29_ts_uva"
+    }
+   ],
+   "odds_note": "No named sportsbook. Opened Virginia -10.5 (Doc's Sports still shows -10.5), now -9.5 with 63% of spread bets on Virginia (reverse line movement). ML opened -700. Under price -110 to -115.",
+   "history": [
+    {
+     "m": "Spread, Virginia",
+     "s": "r29_ts_uva",
+     "pts": [
+      {
+       "t": "Open",
+       "v": -10.5
+      },
+      {
+       "t": "Dec 29",
+       "v": -9.5
+      }
+     ]
+    }
+   ],
+   "handle": [
+    {
+     "b": "TheSpread (book not named)",
+     "m": "sp",
+     "bets_a": 63,
+     "bets_h": 37,
+     "s": "r29_ts_uva"
+    }
+   ],
+   "third_party": [
+    {
+     "name": "KenPom, UVA 75-64",
+     "side": "away",
+     "margin": 11,
+     "s": "r29_ts_uva"
+    },
+    {
+     "name": "BartTorvik T-Rank",
+     "side": "away",
+     "margin": 10,
+     "s": "r29_ts_uva"
+    },
+    {
+     "name": "ESPN BPI",
+     "side": "away",
+     "margin": 8.1,
+     "s": "r29_ts_uva"
+    },
+    {
+     "name": "Dimers",
+     "side": "away",
+     "prob": 81.0,
+     "s": "r29_dim_cbbbb"
+    }
+   ],
+   "factors": {
+    "Injuries": [
+     {
+      "x": "Clemson: Zac Foster out (torn ACL); Carter Welling (ACL) not expected; Harris Reynolds out since Nov 23 (knee); Dillon Hunter eligibility appeal unresolved. Honor Huff joined this month. No Virginia injuries listed.",
+      "tier": "analysis",
+      "s": "r29_ts_uva"
+     }
+    ],
+    "Season stats": [
+     {
+      "x": "Virginia 12-1, 84.2 ppg / 63.8 allowed, Torvik defense 6th (93.7), 5-0 away, 5-8 ATS, beat UConn 70-59 Dec 20. Clemson 7-7 (lost 4 straight incl. 3 in Maui), 70.0 / 67.6, KenPom adj. offense 141st, tempo 339th, 2-12 ATS, 6-2 home.",
+      "tier": "analysis",
+      "s": "r29_ts_uva"
+     }
+    ],
+    "Totals form": [
+     {
+      "x": "Virginia's last four went under; Clemson's last six went under (120.3 combined average).",
+      "tier": "analysis",
+      "s": "r29_ts_uva"
+     }
+    ]
+   },
+   "score": {
+    "side": "h",
+    "market": "tot",
+    "selection": "Under 139.5",
+    "line": 139.5,
+    "factors": [
+     {
+      "k": "form",
+      "pts": 1,
+      "note": "UVA last 4 unders, Clemson last 6 unders averaging 120.3 combined.",
+      "s": "r29_ts_uva"
+     },
+     {
+      "k": "matchup",
+      "pts": 1,
+      "note": "Clemson plays at the 339th-fastest tempo; Virginia's defense is 6th in Torvik adj. efficiency.",
+      "s": "r29_ts_uva"
+     },
+     {
+      "k": "line_move",
+      "pts": 1,
+      "note": "Under price moved -110 to -115.",
+      "s": "r29_ts_uva"
+     },
+     {
+      "k": "ratings",
+      "pts": 0,
+      "note": "KenPom 75-64 = 139, on the total.",
+      "s": "r29_ts_uva"
+     }
+    ],
+    "total": 3,
+    "units": 0
+   },
+   "verdict": "watch",
+   "trigger": "Needs a named-book total of 139.5+ at about -110 (price factor cannot be scored without a named book); even then total 3 is a lean.",
+   "verdict_note": "Lean (3) on Under 139.5; no named book. Side: Virginia -9.5 fades the line move (RLM toward Clemson) and the ratings sit at 8-11, so no side play.",
+   "matchup": {
+    "s": "r29_ts_uva",
+    "asof": "Dec 28, 2026 (TheSpread, Doc's Sports)",
+    "window": "2026-27 season",
+    "head": "No. 7 Virginia at short-handed Clemson",
+    "body": "Virginia is 12-1 with a top-10 defense; Clemson is 7-7, plays slowly and is missing several rotation players.",
+    "change": "New this run",
+    "records": [
+     [
+      "Season",
+      "12-1",
+      "7-7"
+     ],
+     [
+      "Away / home",
+      "5-0",
+      "6-2"
+     ]
+    ],
+    "compare": [
+     [
+      "Points",
+      84.2,
+      70.0,
+      0
+     ],
+     [
+      "Points allowed",
+      63.8,
+      67.6,
+      1
+     ]
+    ],
+    "recent": {
+     "a": [],
+     "h": []
+    },
+    "players": {
+     "a": [
+      [
+       "Sam Lewis",
+       null,
+       "16.1 ppg",
+       null
+      ],
+      [
+       "Thijs De Ridder",
+       null,
+       "14.2 ppg, 7.3 rpg",
+       null
+      ],
+      [
+       "Chance Mallory",
+       null,
+       "14.0 ppg",
+       null
+      ]
+     ],
+     "h": [
+      [
+       "Ace Buckner",
+       null,
+       "16.6 ppg",
+       "34 vs Colgate Dec 22"
+      ]
+     ]
+    },
+    "gaps": "No named-book odds; last-5 scores not listed. Lean is on the Under 139.5 (total), not a side.",
+    "call": "lean"
+   }
+  },
+  {
+   "id": "cbb-tamucc-hou",
+   "sport": "CBB",
+   "away": "Texas A&M-CC",
+   "home": "Houston",
+   "start": "Tue 2:00 PM ET (Fertitta Center)",
+   "odds": [
+    {
+     "b": "BetRivers",
+     "m": "sp",
+     "a": [
+      35.5,
+      -108
+     ],
+     "h": [
+      null,
+      null
+     ],
+     "t": "Dec 29 6:31 AM ET (via Dimers)",
+     "live": true,
+     "s": "r29_dim_hou"
+    },
+    {
+     "b": "BetMGM",
+     "m": "sp",
+     "a": [
+      null,
+      null
+     ],
+     "h": [
+      -35.5,
+      -105
+     ],
+     "t": "Dec 29 6:31 AM ET (via Dimers)",
+     "live": true,
+     "s": "r29_dim_hou"
+    },
+    {
+     "b": "Caesars",
+     "m": "tot",
+     "a": [
+      138.5,
+      -110
+     ],
+     "h": [
+      138.5,
+      null
+     ],
+     "t": "Dec 29 6:31 AM ET (via Dimers)",
+     "live": true,
+     "s": "r29_dim_hou"
+    },
+    {
+     "b": "FanDuel",
+     "m": "tot",
+     "a": [
+      138.5,
+      null
+     ],
+     "h": [
+      138.5,
+      -105
+     ],
+     "t": "Dec 29 6:31 AM ET (via Dimers)",
+     "live": true,
+     "s": "r29_dim_hou"
+    },
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      5500
+     ],
+     "h": [
+      null,
+      -100000
+     ],
+     "t": "Dec 29 6:31 AM ET (via Dimers)",
+     "live": true,
+     "s": "r29_dim_hou"
+    }
+   ],
+   "odds_note": "Houston -35.5, 138.5 (best-price table across books).",
+   "history": [],
+   "handle": [],
+   "third_party": [
+    {
+     "name": "Dimers, HOU 85-54",
+     "side": "home",
+     "margin": 31,
+     "prob": 99.4,
+     "s": "r29_dim_hou"
+    },
+    {
+     "name": "Dimers cover prob, A&M-CC +35.5",
+     "side": "away",
+     "prob": 56.0,
+     "s": "r29_dim_hou"
+    }
+   ],
+   "factors": {},
+   "score": {
+    "side": "a",
+    "market": "sp",
+    "selection": "Texas A&M-CC +35.5",
+    "line": 35.5,
+    "factors": [
+     {
+      "k": "ratings",
+      "pts": 2,
+      "note": "Dimers Houston by 31, 4.5 under 35.5 (56% cover).",
+      "s": "r29_dim_hou"
+     }
+    ],
+    "total": 2,
+    "units": 0
+   },
+   "verdict": "rejected",
+   "verdict_note": "Pass (total 2). Only one model; no records, injuries or splits read."
+  },
+  {
+   "id": "cbb-bcu-cin",
+   "sport": "CBB",
+   "away": "Bethune-Cookman",
+   "home": "Cincinnati",
+   "start": "Tue 5:00 PM ET (Fifth Third Arena)",
+   "odds": [
+    {
+     "b": "BetMGM",
+     "m": "sp",
+     "a": [
+      null,
+      null
+     ],
+     "h": [
+      -24.5,
+      -105
+     ],
+     "t": "Dec 29 3:31 AM ET (via Dimers)",
+     "live": true,
+     "s": "r29_dim_cin"
+    },
+    {
+     "b": "Caesars",
+     "m": "sp",
+     "a": [
+      24.5,
+      -110
+     ],
+     "h": [
+      null,
+      null
+     ],
+     "t": "Dec 29 3:31 AM ET (via Dimers)",
+     "live": true,
+     "s": "r29_dim_cin"
+    },
+    {
+     "b": "Caesars",
+     "m": "tot",
+     "a": [
+      147.5,
+      -110
+     ],
+     "h": [
+      147.5,
+      null
+     ],
+     "t": "Dec 29 3:31 AM ET (via Dimers)",
+     "live": true,
+     "s": "r29_dim_cin"
+    },
+    {
+     "b": "BetMGM",
+     "m": "tot",
+     "a": [
+      147.5,
+      null
+     ],
+     "h": [
+      147.5,
+      -105
+     ],
+     "t": "Dec 29 3:31 AM ET (via Dimers)",
+     "live": true,
+     "s": "r29_dim_cin"
+    },
+    {
+     "b": "DraftKings",
+     "m": "ml",
+     "a": [
+      null,
+      2700
+     ],
+     "h": [
+      null,
+      -7698
+     ],
+     "t": "Dec 29 3:31 AM ET (via Dimers)",
+     "live": true,
+     "s": "r29_dim_cin"
+    }
+   ],
+   "odds_note": "Cincinnati -24.5, 147.5.",
+   "history": [],
+   "handle": [],
+   "third_party": [
+    {
+     "name": "Dimers, CIN 86-61",
+     "side": "home",
+     "margin": 25,
+     "prob": 98.1,
+     "s": "r29_dim_cin"
+    }
+   ],
+   "factors": {},
+   "score": {
+    "side": "h",
+    "market": "sp",
+    "selection": "Cincinnati -24.5",
+    "line": -24.5,
+    "factors": [
+     {
+      "k": "ratings",
+      "pts": 0,
+      "note": "Dimers by 25 vs 24.5: on the number.",
+      "s": "r29_dim_cin"
+     }
+    ],
+    "total": 0,
+    "units": 0
+   },
+   "verdict": "rejected",
+   "verdict_note": "Pass (total 0)."
+  },
+  {
+   "id": "cbb-morgan-aub",
+   "sport": "CBB",
+   "away": "Morgan State",
+   "home": "Auburn",
+   "start": "Tue 8:30 PM ET",
+   "odds": [
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      39.5,
+      -108
+     ],
+     "h": [
+      null,
+      null
+     ],
+     "t": "Dec 29 6:32 AM ET (Dimers)",
+     "live": true,
+     "s": "r29_dim_cbbbb"
+    },
+    {
+     "b": "BetMGM",
+     "m": "sp",
+     "a": [
+      38.5,
+      -105
+     ],
+     "h": [
+      null,
+      null
+     ],
+     "t": "Dec 29 12:01 AM ET (Dimers)",
+     "live": false,
+     "s": "r29_dim_allbb"
+    }
+   ],
+   "odds_note": "Single-market price from a Dimers best-bets list (model-ranked), not a full board. Dimers model Morgan State +39.5 cover 59%.",
+   "history": [],
+   "handle": [],
+   "third_party": [],
+   "factors": {},
+   "verdict": "none",
+   "verdict_note": "Not scored: one market at one or two books; no ratings, records or injuries read."
+  },
+  {
+   "id": "cbb-valpo-brad",
+   "sport": "CBB",
+   "away": "Valparaiso",
+   "home": "Bradley",
+   "start": "Tue 9:00 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      null,
+      null
+     ],
+     "h": [
+      5.5,
+      -113
+     ],
+     "t": "Dec 29 6:32 AM ET (Dimers)",
+     "live": true,
+     "s": "r29_dim_cbbbb"
+    },
+    {
+     "b": "BetRivers",
+     "m": "sp",
+     "a": [
+      null,
+      null
+     ],
+     "h": [
+      3.5,
+      115
+     ],
+     "t": "Dec 29 12:01 AM ET (Dimers)",
+     "live": false,
+     "s": "r29_dim_allbb"
+    }
+   ],
+   "odds_note": "Single-market price from a Dimers best-bets list (model-ranked), not a full board. Home/away not stated on Dimers; listed as Valparaiso vs Bradley. Dimers Bradley +3.5 55.5%. Lines conflict (+5.5 vs +3.5).",
+   "history": [],
+   "handle": [],
+   "third_party": [],
+   "factors": {},
+   "verdict": "none",
+   "verdict_note": "Not scored: one market at one or two books; no ratings, records or injuries read."
+  },
+  {
+   "id": "cbb-yale-usf",
+   "sport": "CBB",
+   "away": "Yale",
+   "home": "San Francisco",
+   "start": "Tue 10:00 PM ET",
+   "odds": [
+    {
+     "b": "BetMGM",
+     "m": "sp",
+     "a": [
+      null,
+      null
+     ],
+     "h": [
+      -6.5,
+      -102
+     ],
+     "t": "Dec 29 6:32 AM ET (Dimers)",
+     "live": true,
+     "s": "r29_dim_cbbbb"
+    }
+   ],
+   "odds_note": "Single-market price from a Dimers best-bets list (model-ranked), not a full board. Home/away not stated.",
+   "history": [],
+   "handle": [],
+   "third_party": [],
+   "factors": {},
+   "verdict": "none",
+   "verdict_note": "Not scored: one market at one or two books; no ratings, records or injuries read."
+  },
+  {
+   "id": "cbb-uic-murray",
+   "sport": "CBB",
+   "away": "Illinois-Chicago",
+   "home": "Murray State",
+   "start": "Tue 8:00 PM ET",
+   "odds": [
+    {
+     "b": "BetMGM",
+     "m": "tot",
+     "a": [
+      149.5,
+      -105
+     ],
+     "h": [
+      149.5,
+      null
+     ],
+     "t": "Dec 29 6:32 AM ET (Dimers)",
+     "live": true,
+     "s": "r29_dim_cbbbb"
+    }
+   ],
+   "odds_note": "Single-market price from a Dimers best-bets list (model-ranked), not a full board. Dimers pick Over 149.5.",
+   "history": [],
+   "handle": [],
+   "third_party": [],
+   "factors": {},
+   "verdict": "none",
+   "verdict_note": "Not scored: one market at one or two books; no ratings, records or injuries read."
+  },
+  {
+   "id": "cbb-ilst-evan",
+   "sport": "CBB",
+   "away": "Illinois State",
+   "home": "Evansville",
+   "start": "Tue 8:00 PM ET",
+   "odds": [
+    {
+     "b": "FanDuel",
+     "m": "ml",
+     "a": [
+      null,
+      -265
+     ],
+     "h": [
+      null,
+      null
+     ],
+     "t": "Dec 29 6:32 AM ET (Dimers)",
+     "live": true,
+     "s": "r29_dim_cbbbb"
+    }
+   ],
+   "odds_note": "Single-market price from a Dimers best-bets list (model-ranked), not a full board. Dimers Illinois State 76.5%.",
+   "history": [],
+   "handle": [],
+   "third_party": [],
+   "factors": {},
+   "verdict": "none",
+   "verdict_note": "Not scored: one market at one or two books; no ratings, records or injuries read."
+  },
+  {
+   "id": "cbb-colum-alb",
+   "sport": "CBB",
+   "away": "Columbia",
+   "home": "Albany",
+   "start": "Tue 6:30 PM ET",
+   "odds": [
+    {
+     "b": "BetRivers",
+     "m": "sp",
+     "a": [
+      -7.5,
+      106
+     ],
+     "h": [
+      null,
+      null
+     ],
+     "t": "Dec 29 6:32 AM ET (Dimers)",
+     "live": true,
+     "s": "r29_dim_cbbbb"
+    }
+   ],
+   "odds_note": "Single-market price from a Dimers best-bets list (model-ranked), not a full board. ",
+   "history": [],
+   "handle": [],
+   "third_party": [],
+   "factors": {},
+   "verdict": "none",
+   "verdict_note": "Not scored: one market at one or two books; no ratings, records or injuries read."
+  },
+  {
+   "id": "cbb-etamu-tex",
+   "sport": "CBB",
+   "away": "East Texas A&M",
+   "home": "Texas",
+   "start": "Tue 8:00 PM ET",
+   "odds": [
+    {
+     "b": "BetMGM",
+     "m": "sp",
+     "a": [
+      36.5,
+      -105
+     ],
+     "h": [
+      null,
+      null
+     ],
+     "t": "Dec 29 6:32 AM ET (Dimers)",
+     "live": true,
+     "s": "r29_dim_cbbbb"
+    },
+    {
+     "b": "BetRivers",
+     "m": "sp",
+     "a": [
+      37.5,
+      -108
+     ],
+     "h": [
+      null,
+      null
+     ],
+     "t": "Dec 29 12:01 AM ET (Dimers)",
+     "live": false,
+     "s": "r29_dim_allbb"
+    }
+   ],
+   "odds_note": "Single-market price from a Dimers best-bets list (model-ranked), not a full board. ",
+   "history": [],
+   "handle": [],
+   "third_party": [],
+   "factors": {},
+   "verdict": "none",
+   "verdict_note": "Not scored: one market at one or two books; no ratings, records or injuries read."
+  },
+  {
+   "id": "cbb-den-colo",
+   "sport": "CBB",
+   "away": "Denver",
+   "home": "Colorado",
+   "start": "Tue 8:00 PM ET",
+   "odds": [
+    {
+     "b": "BetMGM",
+     "m": "tot",
+     "a": [
+      145.5,
+      -105
+     ],
+     "h": [
+      145.5,
+      null
+     ],
+     "t": "Dec 29 6:32 AM ET (Dimers)",
+     "live": true,
+     "s": "r29_dim_cbbbb"
+    }
+   ],
+   "odds_note": "Single-market price from a Dimers best-bets list (model-ranked), not a full board. Dimers pick Over 145.5.",
+   "history": [],
+   "handle": [],
+   "third_party": [],
+   "factors": {},
+   "verdict": "none",
+   "verdict_note": "Not scored: one market at one or two books; no ratings, records or injuries read."
+  },
+  {
+   "id": "cbb-drake-inst",
+   "sport": "CBB",
+   "away": "Drake",
+   "home": "Indiana State",
+   "start": "Tue 7:00 PM ET",
+   "odds": [
+    {
+     "b": "BetMGM",
+     "m": "sp",
+     "a": [
+      null,
+      null
+     ],
+     "h": [
+      3.5,
+      -102
+     ],
+     "t": "Dec 29 6:32 AM ET (Dimers)",
+     "live": true,
+     "s": "r29_dim_cbbbb"
+    }
+   ],
+   "odds_note": "Single-market price from a Dimers best-bets list (model-ranked), not a full board. ",
+   "history": [],
+   "handle": [],
+   "third_party": [],
+   "factors": {},
+   "verdict": "none",
+   "verdict_note": "Not scored: one market at one or two books; no ratings, records or injuries read."
+  },
+  {
+   "id": "cbb-uni-belm",
+   "sport": "CBB",
+   "away": "Northern Iowa",
+   "home": "Belmont",
+   "start": "Tue 7:00 PM ET",
+   "odds": [
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      5.5,
+      100
+     ],
+     "h": [
+      null,
+      null
+     ],
+     "t": "Dec 29 6:32 AM ET (Dimers)",
+     "live": true,
+     "s": "r29_dim_cbbbb"
+    }
+   ],
+   "odds_note": "Single-market price from a Dimers best-bets list (model-ranked), not a full board. ",
+   "history": [],
+   "handle": [],
+   "third_party": [],
+   "factors": {},
+   "verdict": "none",
+   "verdict_note": "Not scored: one market at one or two books; no ratings, records or injuries read."
+  },
+  {
+   "id": "cbb-alcorn-vandy",
+   "sport": "CBB",
+   "away": "Alcorn State",
+   "home": "Vanderbilt",
+   "start": "Tue 8:00 PM ET",
+   "odds": [
+    {
+     "b": "DraftKings",
+     "m": "sp",
+     "a": [
+      49.5,
+      -109
+     ],
+     "h": [
+      null,
+      null
+     ],
+     "t": "Dec 29 12:01 AM ET (Dimers)",
+     "live": false,
+     "s": "r29_dim_allbb"
+    }
+   ],
+   "odds_note": "Single-market price from a Dimers best-bets list (model-ranked), not a full board. Dimers model Alcorn +49.5 65%.",
+   "history": [],
+   "handle": [],
+   "third_party": [],
+   "factors": {},
+   "verdict": "none",
+   "verdict_note": "Not scored: one market at one or two books; no ratings, records or injuries read."
+  },
+  {
+   "id": "cbb-marist-msm",
+   "sport": "CBB",
+   "away": "Marist",
+   "home": "Mount St. Mary's",
+   "start": "Tue 7:00 PM ET",
+   "odds": [
+    {
+     "b": "BetRivers",
+     "m": "tot",
+     "a": [
+      128.5,
+      112
+     ],
+     "h": [
+      128.5,
+      null
+     ],
+     "t": "Dec 29 12:01 AM ET (Dimers)",
+     "live": false,
+     "s": "r29_dim_allbb"
+    }
+   ],
+   "odds_note": "Single-market price from a Dimers best-bets list (model-ranked), not a full board. ",
+   "history": [],
+   "handle": [],
+   "third_party": [],
+   "factors": {},
+   "verdict": "none",
+   "verdict_note": "Not scored: one market at one or two books; no ratings, records or injuries read."
+  },
+  {
+   "id": "cbb-liu-fla",
+   "sport": "CBB",
+   "away": "LIU",
+   "home": "Florida",
+   "start": "Tue 6:00 PM ET",
+   "odds": [
+    {
+     "b": "BetRivers",
+     "m": "sp",
+     "a": [
+      41.5,
+      -108
+     ],
+     "h": [
+      null,
+      null
+     ],
+     "t": "Dec 29 12:01 AM ET (Dimers)",
+     "live": false,
+     "s": "r29_dim_allbb"
+    }
+   ],
+   "odds_note": "Single-market price from a Dimers best-bets list (model-ranked), not a full board. Dimers model LIU +41.5 60%.",
+   "history": [],
+   "handle": [],
+   "third_party": [],
+   "factors": {},
+   "verdict": "none",
+   "verdict_note": "Not scored: one market at one or two books; no ratings, records or injuries read."
+  },
+  {
+   "id": "cbb-mvsu-bay",
+   "sport": "CBB",
+   "away": "Mississippi Valley State",
+   "home": "Baylor",
+   "start": "Tue 7:00 PM ET",
+   "odds": [
+    {
+     "b": "FanDuel",
+     "m": "sp",
+     "a": [
+      37.5,
+      -102
+     ],
+     "h": [
+      null,
+      null
+     ],
+     "t": "Dec 29 12:01 AM ET (Dimers)",
+     "live": false,
+     "s": "r29_dim_allbb"
+    }
+   ],
+   "odds_note": "Single-market price from a Dimers best-bets list (model-ranked), not a full board. ",
+   "history": [],
+   "handle": [],
+   "third_party": [],
+   "factors": {},
+   "verdict": "none",
+   "verdict_note": "Not scored: one market at one or two books; no ratings, records or injuries read."
+  },
+  {
+   "id": "cbb-syr-fsu",
+   "sport": "CBB",
+   "away": "Syracuse",
+   "home": "Florida State",
+   "start": "Tue 6:00 PM ET",
+   "odds": [],
+   "odds_note": "Not priced (Action Network page failed; no other named-book read).",
+   "history": [],
+   "handle": [],
+   "third_party": [],
+   "factors": {},
+   "verdict": "none",
+   "verdict_note": "Not priced."
+  },
+  {
+   "id": "cbb-scst-sc",
+   "sport": "CBB",
+   "away": "South Carolina State",
+   "home": "South Carolina",
+   "start": "Tue 6:00 PM ET",
+   "odds": [],
+   "odds_note": "Not priced (Action Network page failed; no other named-book read).",
+   "history": [],
+   "handle": [],
+   "third_party": [],
+   "factors": {},
+   "verdict": "none",
+   "verdict_note": "Not priced."
+  },
+  {
+   "id": "epl-tot-bha",
+   "sport": "EPL",
+   "away": "Brighton & Hove Albion",
+   "home": "Tottenham Hotspur",
+   "start": "Tue 2:30 PM ET (19:30 UK, Tottenham Hotspur Stadium; Sky)",
+   "odds": [
+    {
+     "b": "Betfred",
+     "m": "ml",
+     "a": [
+      null,
+      150
+     ],
+     "h": [
+      null,
+      188
+     ],
+     "t": "Dec 28 ~6:06 PM ET (ToffeeWeb read)",
+     "live": false,
+     "s": "r29_tw_totbha"
+    },
+    {
+     "b": "Ladbrokes",
+     "m": "ml",
+     "a": [
+      null,
+      145
+     ],
+     "h": [
+      null,
+      175
+     ],
+     "t": "Dec 28 ~6:06 PM ET (ToffeeWeb read)",
+     "live": false,
+     "s": "r29_tw_totbha"
+    },
+    {
+     "b": "Coral",
+     "m": "ml",
+     "a": [
+      null,
+      145
+     ],
+     "h": [
+      null,
+      180
+     ],
+     "t": "Dec 28 ~6:06 PM ET (ToffeeWeb read)",
+     "live": false,
+     "s": "r29_tw_totbha"
+    },
+    {
+     "b": "William Hill",
+     "m": "ml",
+     "a": [
+      null,
+      145
+     ],
+     "h": [
+      null,
+      180
+     ],
+     "t": "Dec 28 ~6:06 PM ET (ToffeeWeb read)",
+     "live": false,
+     "s": "r29_tw_totbha"
+    },
+    {
+     "b": "Virgin Bet",
+     "m": "ml",
+     "a": [
+      null,
+      138
+     ],
+     "h": [
+      null,
+      180
+     ],
+     "t": "Dec 28 ~6:06 PM ET (ToffeeWeb read)",
+     "live": false,
+     "s": "r29_tw_totbha"
+    },
+    {
+     "b": "Smarkets (exchange)",
+     "m": "ml",
+     "a": [
+      null,
+      156
+     ],
+     "h": [
+      null,
+      205
+     ],
+     "t": "Dec 28 ~6:06 PM ET (ToffeeWeb read)",
+     "live": false,
+     "s": "r29_tw_totbha"
+    }
+   ],
+   "odds_note": "ml a = Brighton (away), h = Tottenham. Five-bookmaker no-vig: Brighton 38.2% (fair 2.62 / +162). Best: Smarkets 2.56 (2.53 after 2% commission), Betfred 2.50. Football Faithful's earlier reads (Dec 28 PM) have Betfred 2.50, William Hill 2.45, Smarkets 2.56. bet365 Brighton +140 (Squawka). O/U 2.5: Over 1.80 Ladbrokes/Coral; Under 2.10 bet365. Three-way market; draw prices (decimal): Betfred 3.30, Ladbrokes 3.40, Coral 3.40, William Hill 3.10, Virgin Bet 3.25, Smarkets (exchange) 3.50.",
+   "history": [],
+   "handle": [],
+   "third_party": [
+    {
+     "name": "Squawka preview model",
+     "side": "away",
+     "prob": 49.0,
+     "s": "r29_sq_totbha"
+    }
+   ],
+   "factors": {
+    "Team news": [
+     {
+      "x": "Spurs out: Xavi Simons, Wilson Odobert, Savinho (FF/TW); Squawka also lists Adarabioyo and Mudryk. Brighton out: Lewis Dunk, Malick Yalcouyé; Squawka also Evan Ferguson, Kaoru Mitoma, Zadok Yohanna, Tzimas doubt.",
+      "tier": "analysis",
+      "s": "r29_sq_totbha"
+     }
+    ],
+    "Table": [
+     {
+      "x": "Spurs 11th, 23 pts (6-5-6, 18-17). Brighton 33 pts (10-3-4, 36-11): 3rd per FF/TW, 2nd per Squawka.",
+      "tier": "analysis",
+      "s": "r29_sq_totbha"
+     }
+    ]
+   },
+   "score": {
+    "side": "a",
+    "market": "ml",
+    "selection": "Brighton ML",
+    "line": null,
+    "factors": [
+     {
+      "k": "price",
+      "pts": -1,
+      "note": "Best price Smarkets 2.56 = 2.53 after commission (-1.3 pts vs 38.2% no-vig); best bookmaker Betfred 2.50 (-1.8 pts). Worse than fair by 1-3 pts.",
+      "s": "r29_tw_totbha"
+     },
+     {
+      "k": "matchup",
+      "pts": 1,
+      "note": "Brighton 33 pts, GD +25 (36-11) vs Spurs 23 pts, GD +1 (18-17).",
+      "s": "r29_sq_totbha"
+     },
+     {
+      "k": "form",
+      "pts": 1,
+      "note": "Brighton unbeaten in five (3W 2D, won last three 4-0, 4-0, 2-1); Spurs 1W 2D 2L.",
+      "s": "r29_sq_totbha"
+     },
+     {
+      "k": "ratings",
+      "pts": 2,
+      "note": "Squawka's preview model gives Brighton 49% vs 38.2% no-vig (+11 pts).",
+      "s": "r29_sq_totbha"
+     },
+     {
+      "k": "injury",
+      "pts": 0,
+      "note": "Spurs without Xavi Simons, Odobert, Savinho/Savio; Brighton without Dunk and Yalcouyé (Squawka alone adds Mitoma, Ferguson). Roughly even.",
+      "s": "r29_ff_totbha"
+     },
+     {
+      "k": "sentiment",
+      "pts": 1,
+      "note": "Football Faithful, ToffeeWeb and Squawka all pick Brighton (1-2 / 0-1).",
+      "s": "r29_tw_totbha"
+     }
+    ],
+    "total": 4,
+    "units": 0
+   },
+   "verdict": "watch",
+   "verdict_note": "Total 4 with price -1, so it does not qualify. Price is the single pending item.",
+   "trigger": "Qualifies (total 5+) if a named book offers Brighton at 2.62 (+162) or better before kickoff, making price 0 or better, with lineups confirming no new Brighton absences."
+  },
+  {
+   "id": "epl-eve-mci",
+   "sport": "EPL",
+   "away": "Manchester City",
+   "home": "Everton",
+   "start": "Tue 3:15 PM ET (20:15 UK, Hill Dickinson Stadium; Sky Sports)",
+   "odds": [
+    {
+     "b": "Betfred",
+     "m": "ml",
+     "a": [
+      null,
+      -161
+     ],
+     "h": [
+      null,
+      400
+     ],
+     "t": "Dec 28 ~9:13 PM ET (ToffeeWeb read)",
+     "live": false,
+     "s": "r29_tw_evemci"
+    },
+    {
+     "b": "Ladbrokes",
+     "m": "ml",
+     "a": [
+      null,
+      -175
+     ],
+     "h": [
+      null,
+      400
+     ],
+     "t": "Dec 28 ~9:13 PM ET (ToffeeWeb read)",
+     "live": false,
+     "s": "r29_tw_evemci"
+    },
+    {
+     "b": "Coral",
+     "m": "ml",
+     "a": [
+      null,
+      -175
+     ],
+     "h": [
+      null,
+      425
+     ],
+     "t": "Dec 28 ~9:13 PM ET (ToffeeWeb read)",
+     "live": false,
+     "s": "r29_tw_evemci"
+    },
+    {
+     "b": "William Hill",
+     "m": "ml",
+     "a": [
+      null,
+      -161
+     ],
+     "h": [
+      null,
+      360
+     ],
+     "t": "Dec 28 ~9:13 PM ET (ToffeeWeb read)",
+     "live": false,
+     "s": "r29_tw_evemci"
+    },
+    {
+     "b": "Virgin Bet",
+     "m": "ml",
+     "a": [
+      null,
+      -175
+     ],
+     "h": [
+      null,
+      400
+     ],
+     "t": "Dec 28 ~9:13 PM ET (ToffeeWeb read)",
+     "live": false,
+     "s": "r29_tw_evemci"
+    },
+    {
+     "b": "Smarkets (exchange)",
+     "m": "ml",
+     "a": [
+      null,
+      -152
+     ],
+     "h": [
+      null,
+      450
+     ],
+     "t": "Dec 28 ~9:13 PM ET (ToffeeWeb read)",
+     "live": false,
+     "s": "r29_tw_evemci"
+    }
+   ],
+   "odds_note": "ml a = Man City (away), h = Everton. No-vig City 58.4%. bet365 City -163 (Squawka). O/U 2.5: Over 1.60 William Hill; Under 2.30 bet365/Grosvenor. BTTS Yes 1.62 William Hill. Three-way market; draw prices (decimal): Betfred 4.20, Ladbrokes 4.00, Coral 4.00, William Hill 3.90, Virgin Bet 4.20, Smarkets (exchange) 4.50.",
+   "history": [],
+   "handle": [],
+   "third_party": [
+    {
+     "name": "Squawka preview model",
+     "side": "away",
+     "prob": 49.0,
+     "s": "r29_sq_evemci"
+    }
+   ],
+   "factors": {
+    "Team news": [
+     {
+      "x": "Everton: Norgaard injured, Garner suspended (Squawka only). City: none.",
+      "tier": "analysis",
+      "s": "r29_sq_evemci"
+     }
+    ]
+   },
+   "score": {
+    "side": "a",
+    "market": "ml",
+    "selection": "Man City ML",
+    "line": null,
+    "factors": [
+     {
+      "k": "matchup",
+      "pts": 2,
+      "note": "City GD +12 or +13 vs Everton -7 (18-25).",
+      "s": "r29_sq_evemci"
+     },
+     {
+      "k": "injury",
+      "pts": 1,
+      "note": "Everton without Norgaard (injured) and Garner (suspended), per Squawka only; City no fresh absences.",
+      "s": "r29_sq_evemci"
+     },
+     {
+      "k": "ratings",
+      "pts": -2,
+      "note": "Squawka's model gives City 49% vs 58.4% no-vig.",
+      "s": "r29_sq_evemci"
+     },
+     {
+      "k": "sentiment",
+      "pts": 1,
+      "note": "FF and ToffeeWeb City 1-2; Squawka City 0-1.",
+      "s": "r29_tw_evemci"
+     }
+    ],
+    "total": 2,
+    "units": 0
+   },
+   "verdict": "rejected",
+   "verdict_note": "Pass (total 2, ratings -2). Form data conflict between sources (Everton DLWLL vs 0W in five; City LDWWW vs unbeaten)."
+  },
+  {
+   "id": "epl-hul-lee",
+   "sport": "EPL",
+   "away": "Leeds United",
+   "home": "Hull City",
+   "start": "Tue 2:30 PM ET (19:30 UK, MKM Stadium; Sky)",
+   "odds": [
+    {
+     "b": "Betfred",
+     "m": "ml",
+     "a": [
+      null,
+      -120
+     ],
+     "h": [
+      null,
+      333
+     ],
+     "t": "Dec 28 ~5:46 PM ET (ToffeeWeb read)",
+     "live": false,
+     "s": "r29_tw_hullee"
+    },
+    {
+     "b": "Ladbrokes",
+     "m": "ml",
+     "a": [
+      null,
+      -110
+     ],
+     "h": [
+      null,
+      290
+     ],
+     "t": "Dec 28 ~5:46 PM ET (ToffeeWeb read)",
+     "live": false,
+     "s": "r29_tw_hullee"
+    },
+    {
+     "b": "Coral",
+     "m": "ml",
+     "a": [
+      null,
+      -110
+     ],
+     "h": [
+      null,
+      290
+     ],
+     "t": "Dec 28 ~5:46 PM ET (ToffeeWeb read)",
+     "live": false,
+     "s": "r29_tw_hullee"
+    },
+    {
+     "b": "William Hill",
+     "m": "ml",
+     "a": [
+      null,
+      -118
+     ],
+     "h": [
+      null,
+      300
+     ],
+     "t": "Dec 28 ~5:46 PM ET (ToffeeWeb read)",
+     "live": false,
+     "s": "r29_tw_hullee"
+    },
+    {
+     "b": "Virgin Bet",
+     "m": "ml",
+     "a": [
+      null,
+      -127
+     ],
+     "h": [
+      null,
+      330
+     ],
+     "t": "Dec 28 ~5:46 PM ET (ToffeeWeb read)",
+     "live": false,
+     "s": "r29_tw_hullee"
+    },
+    {
+     "b": "Smarkets (exchange)",
+     "m": "ml",
+     "a": [
+      null,
+      -110
+     ],
+     "h": [
+      null,
+      370
+     ],
+     "t": "Dec 28 ~5:46 PM ET (ToffeeWeb read)",
+     "live": false,
+     "s": "r29_tw_hullee"
+    }
+   ],
+   "odds_note": "ml a = Leeds (away), h = Hull. No-vig Leeds 50.1%, Hull 22.8%. bet365 Hull +375 (Squawka). Under 2.5 1.73-1.80 (Ladbrokes, Coral, William Hill); bet365 Under -138. Three-way market; draw prices (decimal): Betfred 3.50, Ladbrokes 3.40, Coral 3.50, William Hill 3.30, Virgin Bet 3.45, Smarkets (exchange) 3.70.",
+   "history": [],
+   "handle": [],
+   "third_party": [
+    {
+     "name": "Squawka preview model",
+     "side": "home",
+     "prob": 39.0,
+     "s": "r29_sq_hullee"
+    }
+   ],
+   "factors": {
+    "Team news": [
+     {
+      "x": "Hull: nine out (FF/TW) incl. three suspensions; Giles doubtful. Leeds: Joseph out; Stach doubtful; Squawka also Aaronson out, Ampadu suspended.",
+      "tier": "analysis",
+      "s": "r29_tw_hullee"
+     }
+    ]
+   },
+   "score": {
+    "side": "a",
+    "market": "ml",
+    "selection": "Leeds ML",
+    "line": null,
+    "factors": [
+     {
+      "k": "injury",
+      "pts": 1,
+      "note": "Hull missing nine incl. Matazo, Morita and suspended Gyabi, Dowell, Zambrano; Leeds without Joseph (Squawka adds Aaronson and suspended Ampadu).",
+      "s": "r29_tw_hullee"
+     },
+     {
+      "k": "matchup",
+      "pts": 0,
+      "note": "Leeds 6th, 27 pts, GD +8; Hull 8th/9th, 25 pts, GD +6: close.",
+      "s": "r29_tw_hullee"
+     },
+     {
+      "k": "ratings",
+      "pts": -2,
+      "note": "Squawka's model has Hull 39% vs 22.8% no-vig, i.e. against Leeds.",
+      "s": "r29_sq_hullee"
+     },
+     {
+      "k": "sentiment",
+      "pts": 0,
+      "note": "FF and ToffeeWeb pick Leeds 0-1; Squawka picks Hull 1-0: split.",
+      "s": "r29_tw_hullee"
+     }
+    ],
+    "total": -1,
+    "units": 0
+   },
+   "verdict": "rejected",
+   "verdict_note": "Pass (total -1)."
+  }
+ ]
+}

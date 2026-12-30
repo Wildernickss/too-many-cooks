@@ -254,4 +254,58 @@ export async function teamResults(league,id,day){
  return rows.sort(byDate).slice(-15)
 }
 
-export {asSlate,injuryRows,extractMarkets}
+// Yesterday's covers: which side covered the closing spread in each final.
+// The line is the one ESPN still carries on the finished event (its close when
+// given, else the last line it showed). A game with no line, a pick'em, or a
+// line whose sign disagrees with ESPN's favorite flag is counted, never guessed.
+function closingLine(raw) {
+  for(const row of (Array.isArray(raw)?raw:[raw])) {
+    if(!row || typeof row!=='object') continue
+    const book=text(row.provider?.name)||text(row.provider?.displayName)
+    const ps=row.pointSpread?.home
+    const fromClose=point(ps?.close?.line ?? ps?.current?.line)
+    const line=fromClose ?? number(row.spread)
+    if(line===null || Math.abs(line)>60) continue
+    const favAway=row.awayTeamOdds?.favorite, favHome=row.homeTeamOdds?.favorite
+    const flag=favHome===true&&favAway!==true?'home':favAway===true&&favHome!==true?'away':null
+    return {line,book:book||'ESPN feed',kind:fromClose!==null&&ps?.close?.line!=null?'Close':'Last shown',flag}
+  }
+  return null
+}
+function coversFrom(data,league,day) {
+  if(!Array.isArray(data?.events)) throw new Error('ESPN scoreboard missing events')
+  const out={league,day,finals:0,lined:0,favorites:0,underdogs:0,pushes:0,pickem:0,noLine:0,conflicts:0,upsets:0,games:[]}
+  const seen=new Set()
+  for(const event of data.events) {
+    const g=normalize(event,league,true)
+    if(!g || seen.has(g.eventId) || toDate(g.start)!==day) continue
+    seen.add(g.eventId)
+    out.finals++
+    const c=event?.competitions?.[0] ?? event
+    const close=closingLine(c?.odds)
+    const row={away:g.away,home:g.home,a:g.a,h:g.h,line:null,book:null,kind:null,favorite:null,result:'No line'}
+    const margin=g.h-g.a
+    if(!close){out.noLine++;out.games.push(row);continue}
+    Object.assign(row,{line:close.line,book:close.book,kind:close.kind})
+    if(close.line===0){out.pickem++;row.result="Pick'em";out.games.push(row);continue}
+    const fav=close.line<0?'home':'away'
+    if(close.flag && close.flag!==fav){out.conflicts++;row.result='Line unverified';out.games.push(row);continue}
+    out.lined++
+    row.favorite=fav==='home'?g.home:g.away
+    const ats=margin+close.line // home side against the spread
+    if(ats===0){out.pushes++;row.result='Push'}
+    else if((ats>0)===(fav==='home')){out.favorites++;row.result='Favorite covered'}
+    else {out.underdogs++;row.result='Underdog covered'}
+    if(margin!==0 && (margin>0)!==(fav==='home')){out.upsets++;row.upset=true}
+    out.games.push(row)
+  }
+  return out
+}
+export async function fetchCovers(league,day) {
+  const path=validate(league)
+  if(typeof day!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(day)||!Number.isFinite(Date.parse(day))) throw new Error('Expected YYYY-MM-DD')
+  const group=league==='CBB'?'&groups=50&limit=400':league==='CFB'?'&groups=80&limit=200':''
+  return coversFrom(await read(base+path+'/scoreboard?dates='+day.replaceAll('-','')+group,10000),league,day)
+}
+
+export {asSlate,injuryRows,extractMarkets,coversFrom}

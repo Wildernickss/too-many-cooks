@@ -58,8 +58,45 @@ function render(){
  ${notice&&!save?`<div class="notice">${I('info',17)}<span>${esc(notice)}</span>${btn('dismiss','Dismiss','x')}</div>`:''}
  <div class="filterline"><div class="sports">${labels.map(x=>`<button data-a="league" aria-pressed="${league===x}" data-val="${x}" class="${league===x?'active':''}">${I(ball(x),17)}${x}</button>`).join('')}</div>
  <div class="searchtools"><label class="search">${I('search')}<input type="search" id="query" aria-label="Search teams and players" placeholder="Search teams, players…" value="${esc(query)}"></label>${btn('settings','Filter markets and sort games','sliders','', 'square border '+(market!=='All markets'||order!=='Priority'?'set':''))}</div></div>
- ${!save&&league==='CBB'&&coverageData?ribbon(coverageData)+dailyList(coverageData):''}<div id="workspace"></div>`
+ ${!save&&league==='CBB'&&coverageData?ribbon(coverageData)+dailyList(coverageData):''}${save?'':'<section id="covers" class="panel covers" aria-label="Previous day against the spread"></section>'}<div id="workspace"></div>`
  board()
+ if(!save)showCovers()
+}
+// Previous day's finals against the closing spread: did favorites or underdogs cover?
+let coverData=new Map()
+async function loadCovers(date){
+ if(coverData.has(date))return
+ coverData.set(date,'loading')
+ try{
+  const r=await fetch('/api/covers?'+new URLSearchParams({date,league:'All'}),{signal:AbortSignal.timeout(25000)})
+  if(!r.ok)throw new Error()
+  const data=await r.json();if(!Array.isArray(data.leagues))throw new Error()
+  coverData.set(date,data)
+ }catch{coverData.set(date,'failed')}
+ showCovers()
+}
+function coverLine(x){
+ if(x.error)return `<div class="coverrow"><span class="lg">${esc(x.league)}</span><span class="muted">${esc(x.error)}</span></div>`
+ const decided=x.favorites+x.underdogs
+ const lean=!decided?'No graded spreads':x.underdogs>x.favorites?'Underdogs covered more':x.favorites>x.underdogs?'Favorites covered more':'Even split'
+ const share=decided?Math.round(100*x.underdogs/decided):null
+ const extra=[x.pushes?x.pushes+' push'+(x.pushes>1?'es':''):'',x.pickem?x.pickem+" pick'em":'',x.noLine?x.noLine+' no line':'',x.conflicts?x.conflicts+' unverified':''].filter(Boolean).join(' · ')
+ const games=x.games.map(g=>`<tr><td>${esc(g.away)} ${g.a} @ ${esc(g.home)} ${g.h}</td><td>${g.favorite?esc(g.favorite)+' '+(-Math.abs(g.line)):g.line===0?'PK':'—'}</td><td class="${g.result==='Underdog covered'?'dog':g.result==='Favorite covered'?'fav':''}">${esc(g.result)}${g.upset?' · won outright':''}</td><td class="muted">${g.book?esc(g.book)+' · '+esc(g.kind):''}</td></tr>`).join('')
+ return `<details class="coverrow"><summary><span class="lg">${esc(x.league)}</span><span><b class="fav">${x.favorites}</b> favorite${x.favorites===1?'':'s'} covered</span><span><b class="dog">${x.underdogs}</b> underdog${x.underdogs===1?'':'s'} covered</span>${share!=null?`<span class="bar" title="${share}% of graded spreads went to the underdog"><i style="width:${share}%"></i></span>`:''}<span class="verdict">${lean}</span><span class="muted">${x.upsets} outright dog win${x.upsets===1?'':'s'} · ${x.finals} finals${extra?' · '+extra:''}</span></summary>
+ <div class="covergames"><table><thead><tr><th>Final</th><th>Favorite · close</th><th>Against the spread</th><th>Line source</th></tr></thead><tbody>${games}</tbody></table></div></details>`
+}
+function showCovers(){
+ const el=$('#covers');if(!el)return
+ const date=dateShift(day,-1)
+ if(date>=today()){el.innerHTML='';el.hidden=true;return}
+ el.hidden=false
+ const data=coverData.get(date)
+ if(!data){loadCovers(date)}
+ const head=`<div class="coverhead"><h2>${I('chart',16)} Against the spread · ${displayDay(date)}</h2><span class="muted">Closing lines as carried by ESPN on each final · research context, not a signal</span></div>`
+ if(!data||data==='loading'){el.innerHTML=head+'<p class="muted">Checking yesterday’s finals…</p>';return}
+ if(data==='failed'){el.innerHTML=head+'<p class="muted">Yesterday’s finals are unavailable right now.</p>';return}
+ const rows=data.leagues.filter(x=>(league===labels[0]||x.league===league)&&(x.error||x.finals>0))
+ el.innerHTML=head+(rows.length?rows.map(coverLine).join(''):'<p class="muted">No finals for this sport on that date.</p>')+`<p class="muted">Read ${minutes(data.readAt)} ET. A game ESPN shows without a line, or whose line disagrees with ESPN’s favorite flag, is counted but not graded.</p>`
 }
 const status=(s)=>`<span class="badge ${s.toLowerCase()}">${I(s==='Watch'?'watch':s==='Pass'?'pass':'dash',15)}${s}</span>`
 const star=(g)=>`<button aria-label="${saved(g)?'Unsave':'Save'} ${esc(g.away)} at ${esc(g.home)}" aria-pressed="${saved(g)}" class="square favorite ${saved(g)?'lit':''}" data-a="save" data-id="${esc(g.id)}">${I('star',19,saved(g))}</button>`

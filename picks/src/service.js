@@ -3,12 +3,35 @@ const json=(data, status=200)=>Response.json(data,{status,headers:{'Cache-Contro
 const failure=(message,status=400)=>json({message},status)
 const leaguesList=['NBA','NHL','CBB','CFB','NFL','EPL','La Liga']
 const isText=(s,n=110)=>typeof s==='string'&&s.trim().length>0&&s.length<=n
+// Yesterday's covers (favorites vs underdogs against the closing spread), per league.
+// Finals only change rarely after the night ends, so a short per-isolate cache is enough.
+const coverCache=new Map()
+const etDay=ms=>new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'America/New_York'}).format(new Date(ms))
+async function covers(params){
+ const today=etDay(Date.now())
+ const yesterday=etDay(Date.parse(today+'T12:00:00Z')-86400000)
+ const date=params.get('date')||yesterday, league=params.get('league')||'All'
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||date>=today)return failure('Choose a finished Eastern date before today.')
+ if(league!=='All'&&!leaguesList.includes(league))return failure('Invalid league')
+ const wanted=league==='All'?leaguesList:[league]
+ const leagues=await Promise.all(wanted.map(async lg=>{
+   const key=lg+'|'+date,hit=coverCache.get(key)
+   if(hit&&Date.now()-hit.at<600000)return hit.value
+   try{
+     const value={...await fetchCovers(lg,date),readAt:new Date().toISOString()}
+     coverCache.set(key,{at:Date.now(),value})
+     return value
+   }catch{return {league:lg,day:date,error:'ESPN did not return this scoreboard.'}}
+ }))
+ return json({day:date,readAt:new Date().toISOString(),leagues})
+}
 async function handleApi(req,env,url) {
  // Never use browser-provided identity headers. By default, the browser
  // handles personal saves. Only a server-side verified session may set an owner.
  const owner=typeof env.resolveSession==='function'?await env.resolveSession(req):null
  const {pathname,searchParams:params}=url
  if(pathname==='/api/cbb'||pathname==='/api/cbb/results.csv')return college(req,env,url)
+ if(pathname==='/api/covers'&&req.method==='GET') return covers(params)
  if(pathname==='/api/feed'&&req.method==='GET') {
    const league=params.get('league'),date=params.get('date'),type=params.get('type'),event=params.get('event')
    if(!leaguesList.includes(league)||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||!['history','slate','injuries','team'].includes(type))return failure('Invalid scoreboard request')

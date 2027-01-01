@@ -798,7 +798,8 @@ dialog.pastry select,dialog.pastry input,dialog.pastry textarea{border-color:#db
     const box = $("#chefTab");
     if (!token || !chefs.length) { box.hidden = true; return; }
     const rows = [...chefs, ""].map(c => {
-      const mine = picks.filter(p => (p.chef || "") === c); if (!mine.length) return "";
+      const mine = picks.filter(p => (p.chef || "") === c); if (!mine.length && !c) return "";
+      if (!mine.length) return '<div>' + esc(c) + ': <b>0.0u</b> · 0 graded</div>';
       const n = r => mine.filter(p => p.result === r).length, u = mine.reduce((s, p) => s + (p.result === "pending" ? 0 : profit(p)), 0);
       const graded = mine.length - n("pending");
       // Click a name: his picks line by line, newest first.

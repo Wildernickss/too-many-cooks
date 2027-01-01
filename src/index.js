@@ -17,7 +17,7 @@ const str = (v, n) => (v == null ? "" : String(v)).trim().slice(0, n);
 // chosen from this list on the pick form. Since Dec 24 the chef signs the pick ticket in Discord (the
 // VIP rooms); the public site and the result cards still never carry it. Keep it in step
 // with the Executive Chef role in Discord when someone joins or leaves.
-export const CHEFS = ["Wildernickss", "acandrew77", "chewy", "Cryptocowboy", "Ctbro93", "fitzcarlton1993", "Skillz25", "Smacked247", "stanielnotdaniel69", "Spoonie Luv"];
+export const CHEFS = ["Wildernickss", "acandrew77", "chewy", "Cryptocowboy", "Ctbro93", "fitzcarlton1993", "Skillz25", "Smacked247", "stanielnotdaniel69", "Spoonie Luv", "maudddi"];
 const publicPick = ({ chef, ...p }) => p; // what the public sees: no chef
 
 // Clean a pick before it is stored. Returns null when it is not a valid pick.
